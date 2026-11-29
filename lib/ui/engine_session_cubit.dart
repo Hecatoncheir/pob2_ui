@@ -52,10 +52,12 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
   EngineSessionCubit({
     Future<EngineConnection> Function(EngineOptions)? open,
     this.onSnapshot,
+    this.onConnectionLost,
   }) : _open = open ?? EngineSessionClient.open,
        super(const EngineSessionState());
   final Future<EngineConnection> Function(EngineOptions) _open;
   final Future<void> Function(EngineSnapshot)? onSnapshot;
+  final void Function()? onConnectionLost;
   EngineConnection? _connection;
 
   EngineWorkshopReader? get workshopReader => switch (_connection) {
@@ -68,7 +70,9 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
   Timer? _retry;
   int _generation = 0;
   int _connectionId = 0;
+  int _watchRevision = 0;
   Future<void> _applying = Future.value();
+  final _pendingWrites = <String, Completer<EngineSnapshot?>>{};
 
   Future<void> connect(
     EngineOptions options, {
@@ -115,50 +119,111 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
     }
   }
 
+  Future<void> connectPrepared(
+    EngineOptions options,
+    Future<EngineSnapshot> Function(EngineConnection) prepare,
+    void Function(EngineSnapshot) activate,
+  ) async {
+    final previousGeneration = _generation;
+    final connection = await _open(options);
+    var attached = false;
+    try {
+      final snapshot = await prepare(connection);
+      _checkGeneration(previousGeneration);
+      final releasing = disconnect();
+      final generation = _generation;
+      await releasing;
+      _checkGeneration(generation);
+      _connection = connection;
+      attached = true;
+      emit(EngineSessionState(options: options));
+      _accept(EngineChange(snapshot: snapshot, kind: 'snapshot'), generation);
+      activate(snapshot);
+      _subscribe(connection, snapshot.revision, generation);
+    } finally {
+      if (!attached) await connection.close();
+    }
+  }
+
+  void _checkGeneration(int generation) {
+    if (generation != _generation || isClosed) {
+      throw StateError('Подключение к общей сессии изменилось');
+    }
+  }
+
   void _subscribe(EngineConnection connection, int revision, int generation) {
+    _watchRevision = revision;
+    final id = _connectionId;
+    void lost(Object error) {
+      if (id == _connectionId) _lost(error, generation);
+    }
+
     _watch = connection
         .watch(state.options.sessionId, revision)
         .listen(
-          (event) => _accept(event, generation),
-          onError: (Object error) => _lost(error, generation),
-          onDone: () => _lost(StateError('Поток изменений закрыт'), generation),
+          (event) {
+            if (id != _connectionId ||
+                event.snapshot.revision <= _watchRevision)
+              return;
+            _watchRevision = event.snapshot.revision;
+            _accept(event, generation);
+          },
+          onError: lost,
+          onDone: () => lost(StateError('Поток изменений закрыт')),
           cancelOnError: true,
         );
   }
 
   void _accept(EngineChange event, int generation) {
     if (generation != _generation || isClosed) return;
-    if (event.snapshot.revision <= (state.snapshot?.revision ?? 0)) return;
+    final latest = state.snapshot;
+    final advances = event.snapshot.revision > (latest?.revision ?? 0);
     final changes = [...state.changes, event];
     emit(
       EngineSessionState(
         options: state.options,
-        snapshot: event.snapshot,
+        snapshot: advances ? event.snapshot : latest,
         connected: true,
-        message: event.description,
+        message: event.snapshot.revision >= (latest?.revision ?? 0)
+            ? event.description
+            : state.message,
         changes: List.unmodifiable(
           changes.skip(changes.length > 8 ? changes.length - 8 : 0),
         ),
       ),
     );
-    _applying = _applying.then(
-      (_) => _applySnapshot(event.snapshot, generation),
-    );
+    if (advances) _queueSnapshot(event.snapshot, generation);
+    _pendingWrites.remove(event.requestId)?.complete(event.snapshot);
+  }
+
+  void _queueSnapshot(EngineSnapshot snapshot, int generation) {
+    final id = _connectionId;
+    _applying = _applying.then((_) async {
+      if (id == _connectionId) await _applySnapshot(snapshot, generation, id);
+    });
   }
 
   Future<void> waitForSnapshot() => _applying;
 
-  Future<void> _applySnapshot(EngineSnapshot snapshot, int generation) async {
+  Future<void> _applySnapshot(
+    EngineSnapshot snapshot,
+    int generation,
+    int connectionId,
+  ) async {
     if (generation != _generation) return;
     try {
       await onSnapshot?.call(snapshot);
     } catch (error) {
-      if (generation == _generation && !isClosed)
+      if (connectionId != _connectionId || isClosed) return;
+      if (error is GrpcError && _mayHaveCommitted(error)) {
+        _lost(error, generation);
+      } else {
         _status(
           'Не удалось применить снимок: $error',
           connected: state.connected,
           connecting: state.connecting,
         );
+      }
     }
   }
 
@@ -179,11 +244,14 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
 
   void _lost(Object error, int generation) {
     if (generation != _generation || _retry != null || isClosed) return;
+    final wasConnected = state.connected;
+    _connectionId++;
     _status(
       '${engineError(error)}. Переподключение…',
       connected: false,
       connecting: true,
     );
+    if (wasConnected) onConnectionLost?.call();
     _retry = Timer(const Duration(seconds: 1), () {
       _retry = null;
       unawaited(_reconnect(generation));
@@ -208,11 +276,29 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
         throw StateError(
           'Сервер вернул более старую сессию; подключите её заново',
         );
-      _status('Соединение восстановлено');
-      _subscribe(connection, revision, generation);
+      _resumeWatch(connection, snapshot, generation);
     } catch (error) {
       _lost(error, generation);
     }
+  }
+
+  void _resumeWatch(
+    EngineConnection connection,
+    EngineSnapshot snapshot,
+    int generation,
+  ) {
+    emit(
+      EngineSessionState(
+        options: state.options,
+        snapshot: snapshot,
+        connected: true,
+        message: 'Соединение восстановлено',
+        changes: state.changes,
+      ),
+    );
+    _queueSnapshot(snapshot, generation);
+    // История и подтверждения запросов догружаются с прежней позиции подписки.
+    _subscribe(connection, _watchRevision, generation);
   }
 
   Future<void> rename(String name) async {
@@ -220,25 +306,24 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
     final connection = _connection;
     if (!state.connected || current == null || connection == null)
       throw StateError('Нет соединения с общей сессией');
-    // Ответ может быть старее уже полученного события; состояние меняет поток.
-    await connection.rename(current, name.trim(), engineRequestId());
+    await renameShared(current, name.trim());
   }
 
-  Future<void> setLevel(EngineSnapshot current, int level) =>
-      _connectedTo(current).setLevel(current, level, engineRequestId());
+  Future<void> setLevel(EngineSnapshot current, int level) async {
+    await _write(current, (connection, id) async {
+      await connection.setLevel(current, level, id);
+      return null;
+    });
+  }
 
   Future<EngineSnapshot> setCondition(
     EngineSnapshot current,
     String name,
     Object? value,
-  ) async {
-    try {
-      return await _connectedTo(current)
-          .setCondition(current, name, value, engineRequestId());
-    } on GrpcError catch (error) {
-      throw StateError(engineError(error));
-    }
-  }
+  ) => _write(
+    current,
+    (connection, id) => connection.setCondition(current, name, value, id),
+  );
 
   Future<void> calculate(EngineSnapshot current) =>
       _connectedTo(current).calculate(current, engineRequestId());
@@ -283,8 +368,10 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
       throw StateError('PoB не подтвердил совместимость поддержки');
     }
     final snapshot = state.snapshot!;
-    await _connectedTo(snapshot)
-        .addSupport(snapshot, offer.selection, engineRequestId());
+    await _write(snapshot, (connection, id) async {
+      await connection.addSupport(snapshot, offer.selection, id);
+      return null;
+    });
   }
 
   bool get supportsEquipmentPreview =>
@@ -323,26 +410,18 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
   Future<EngineSnapshot> writeEquipment(
     EngineSnapshot current,
     EngineEquipmentEdit edit,
-  ) async {
-    try {
-      return await _connectedTo(current)
-          .editEquipment(current, edit, engineRequestId());
-    } on GrpcError catch (error) {
-      throw StateError(engineError(error));
-    }
-  }
+  ) => _write(
+    current,
+    (connection, id) => connection.editEquipment(current, edit, id),
+  );
 
   Future<EngineSnapshot> selectWeaponSet(
     EngineSnapshot current,
     int weaponSet,
-  ) async {
-    try {
-      return await _connectedTo(current)
-          .selectWeaponSet(current, weaponSet, engineRequestId());
-    } on GrpcError catch (error) {
-      throw StateError(engineError(error));
-    }
-  }
+  ) => _write(
+    current,
+    (connection, id) => connection.selectWeaponSet(current, weaponSet, id),
+  );
 
   bool get supportsTreePreview =>
       state.connected && (_connection?.supportsTreePreview ?? false);
@@ -386,12 +465,10 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
       throw StateError('Выполните предпросмотр для текущей ревизии');
     }
     final snapshot = state.snapshot!;
-    try {
-      return await _connectedTo(snapshot)
-          .editJewel(snapshot, offer.edit, engineRequestId());
-    } on GrpcError catch (error) {
-      throw StateError(engineError(error));
-    }
+    return _write(
+      snapshot,
+      (connection, id) => connection.editJewel(snapshot, offer.edit, id),
+    );
   }
 
   Future<EnginePassivePage> findPassives(
@@ -428,12 +505,10 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
       throw StateError('Выполните предпросмотр для текущей ревизии');
     }
     final snapshot = state.snapshot!;
-    try {
-      return await _connectedTo(snapshot)
-          .editTree(snapshot, offer.edit, engineRequestId());
-    } on GrpcError catch (error) {
-      throw StateError(engineError(error));
-    }
+    return _write(
+      snapshot,
+      (connection, id) => connection.editTree(snapshot, offer.edit, id),
+    );
   }
 
   Future<EngineSnapshot> selectTreeSpec(
@@ -445,11 +520,10 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
     if (!connection.supportsTreeSpecs) {
       throw StateError('Дерево пока недоступно');
     }
-    try {
-      return await connection.selectTreeSpec(current, spec, engineRequestId());
-    } on GrpcError catch (error) {
-      throw StateError(engineError(error));
-    }
+    return _write(
+      current,
+      (connection, id) => connection.selectTreeSpec(current, spec, id),
+    );
   }
 
   Future<EngineSnapshot> selectTreeClass(
@@ -460,11 +534,10 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
     if (!connection.supportsTreeClass) {
       throw StateError('Для смены класса обновите движок.');
     }
-    try {
-      return await connection.selectTreeClass(current, edit, engineRequestId());
-    } on GrpcError catch (error) {
-      throw StateError(engineError(error));
-    }
+    return _write(
+      current,
+      (connection, id) => connection.selectTreeClass(current, edit, id),
+    );
   }
 
   bool get supportsSkillGroups => switch (_connection) {
@@ -476,14 +549,14 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
   Future<EngineSnapshot> editSkillGroup(
     EngineSnapshot current,
     EngineSkillGroupEdit edit,
-  ) async {
-    final connection = _connectedTo(current) as EngineSkillGroupWriter;
-    try {
-      return await connection.editSkillGroup(current, edit, engineRequestId());
-    } on GrpcError catch (error) {
-      throw StateError(engineError(error));
-    }
-  }
+  ) => _write(
+    current,
+    (connection, id) => (connection as EngineSkillGroupWriter).editSkillGroup(
+      current,
+      edit,
+      id,
+    ),
+  );
 
   bool get supportsSkillChoice => switch (_connection) {
     final EngineSkillChoiceWriter writer when state.connected =>
@@ -497,10 +570,12 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
     int id,
   ) async {
     final connection = _connectedTo(current);
-    final writer = connection as EngineSkillChoiceWriter;
     final connectionId = _connectionId;
-    Future<EngineSnapshot> choose(EngineSnapshot snapshot) =>
-        writer.chooseSkill(snapshot, control, id, engineRequestId());
+    Future<EngineSnapshot> choose(EngineSnapshot snapshot) => _confirmWrite(
+      snapshot,
+      (connection, requestId) => (connection as EngineSkillChoiceWriter)
+          .chooseSkill(snapshot, control, id, requestId),
+    );
     try {
       try {
         return await choose(current);
@@ -531,17 +606,11 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
         fresh.build?.xml == build.xml;
   }
 
-  Future<EngineSnapshot> replaceBuild(
-    EngineSnapshot current,
-    String xml,
-  ) async {
-    try {
-      return await _connectedTo(current)
-          .replaceBuild(current, xml, engineRequestId());
-    } on GrpcError catch (error) {
-      throw StateError(engineError(error));
-    }
-  }
+  Future<EngineSnapshot> replaceBuild(EngineSnapshot current, String xml) =>
+      _write(
+        current,
+        (connection, id) => connection.replaceBuild(current, xml, id),
+      );
 
   Future<Future<void> Function()?> openEditorBridge(
     McpEditorRequest execute,
@@ -553,17 +622,70 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
         .openEditorBridge(current.sessionId, execute, afterReply);
   }
 
-  Future<EngineSnapshot> renameShared(
+  Future<EngineSnapshot> renameShared(EngineSnapshot current, String name) =>
+      _write(current, (connection, id) => connection.rename(current, name, id));
+
+  Future<EngineSnapshot> _write(
     EngineSnapshot current,
-    String name,
+    Future<EngineSnapshot?> Function(EngineConnection, String) send,
   ) async {
     try {
-      return await _connectedTo(current)
-          .rename(current, name, engineRequestId());
+      return await _confirmWrite(current, send);
     } on GrpcError catch (error) {
       throw StateError(engineError(error));
     }
   }
+
+  Future<EngineSnapshot> _confirmWrite(
+    EngineSnapshot current,
+    Future<EngineSnapshot?> Function(EngineConnection, String) send,
+  ) async {
+    final connection = _connectedTo(current);
+    final id = engineRequestId();
+    final accepted = _pendingWrites[id] = Completer<EngineSnapshot?>();
+    final confirmation = accepted.future.then(
+      (snapshot) =>
+          snapshot ??
+          (throw StateError('Подключение к общей сессии изменилось')),
+    );
+    try {
+      final sent = _sendWrite(() => send(connection, id), accepted)
+          .then<EngineSnapshot>((reply) {
+            if (reply?.revision == current.revision) return current;
+            return confirmation.timeout(
+              const Duration(seconds: 15),
+              onTimeout: () =>
+                  throw StateError('Нет подтверждения правки от движка'),
+            );
+          });
+      return await Future.any([confirmation, sent]);
+    } finally {
+      _pendingWrites.remove(id);
+    }
+  }
+
+  Future<EngineSnapshot?> _sendWrite(
+    Future<EngineSnapshot?> Function() send,
+    Completer<EngineSnapshot?> accepted,
+  ) async {
+    try {
+      return await send();
+    } on GrpcError catch (error) {
+      if (!_mayHaveCommitted(error)) rethrow;
+    }
+    if (accepted.isCompleted || !state.connected) return null;
+    try {
+      // Повторяет тот же запрос, включая исходную ревизию и request_id.
+      return await send();
+    } on GrpcError catch (error) {
+      if (!_mayHaveCommitted(error)) rethrow;
+      return null;
+    }
+  }
+
+  bool _mayHaveCommitted(GrpcError error) =>
+      error.code == StatusCode.unavailable ||
+      error.code == StatusCode.deadlineExceeded;
 
   bool _isCurrentOffer(String sessionId, int connectionId, int revision) =>
       connectionId == _connectionId &&
@@ -592,6 +714,11 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
 
   Future<void> disconnect() async {
     _generation++;
+    _watchRevision = 0;
+    for (final pending in _pendingWrites.values) {
+      pending.complete(null);
+    }
+    _pendingWrites.clear();
     _retry?.cancel();
     _retry = null;
     await _disposeConnection();

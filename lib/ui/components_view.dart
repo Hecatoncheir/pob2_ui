@@ -158,10 +158,10 @@ class _ComponentsViewState extends State<ComponentsView> {
       BlocBuilder<EngineSessionCubit, EngineSessionState>(
         bloc: model.engineSession,
         builder: (context, state) => DotLabel(
-          state.connected || model.engine.connected
+          state.connected || model.workspaceConnected
               ? 'Подключён PoB2Engine'
               : 'PoB2Engine не подключён',
-          active: state.connected || model.engine.connected,
+          active: state.connected || model.workspaceConnected,
         ),
       ),
       if (_version?['version'] case final String version?)
@@ -180,7 +180,7 @@ class _ComponentsViewState extends State<ComponentsView> {
           onPressed: _action(_doctor),
           child: const AppText('Запустить doctor'),
         ),
-        if (model.ready && !model.engine.connected)
+        if (model.ready && !model.workspaceConnected)
           OutlinedButton(
             onPressed: _action(model.connect),
             child: const AppText('Подключить движок'),

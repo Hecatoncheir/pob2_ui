@@ -607,18 +607,22 @@ void main() {
               enabled: true,
               onFocus: (id) => focused = id,
               onCapture: () async => TreeProgressionStep(90, []),
-              createComparison: (_, {baseline}) => ProgressionComparisonBloc(
-                (_) async => (
-                  before: fixture.fixture,
-                  after: fixture.fixture,
-                  nodes: (added: {2}, removed: <int>{}),
+              createComparison: (_, {baseline}) =>
+                  throw StateError('Неожиданное сравнение'),
+              createApplication: (step) => (
+                comparison: ProgressionComparisonBloc(
+                  (_) async => (
+                    before: fixture.fixture,
+                    after: fixture.fixture,
+                    nodes: (added: {2}, removed: <int>{}),
+                  ),
+                  () async {},
                 ),
-                () async {},
+                apply: (parts) async {
+                  expect(parts, {ProgressionPart.tree});
+                  applied = step;
+                },
               ),
-              onApply: (step, parts) async {
-                expect(parts, {ProgressionPart.tree});
-                applied = step;
-              },
             ),
           ),
         ),
@@ -793,7 +797,7 @@ Future<void> _mountPlan(
             enabled: true,
             onFocus: (_) {},
             onCapture: () async => capture,
-            onApply: (_, _) async => fail('Сборка не должна измениться'),
+            createApplication: (_) => fail('Сборка не должна измениться'),
             createComparison:
                 create ??
                 (_, {baseline}) => throw StateError('Неожиданное сравнение'),

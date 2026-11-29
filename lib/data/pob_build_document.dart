@@ -90,9 +90,16 @@ class PobBuildDocument {
     return result.single == XPathBoolean.trueInstance;
   }
 
-  String get progressionSkills => captureProgressionSkills(_xml.rootElement);
-  String get progressionEquipment =>
-      captureProgressionEquipment(_xml.rootElement, _activeSpec);
+  String? get progressionSkills => _hasProgressionSet('Skills', 'SkillSet')
+      ? captureProgressionSkills(_xml.rootElement)
+      : null;
+  String? get progressionEquipment => _hasProgressionSet('Items', 'ItemSet')
+      ? captureProgressionEquipment(_xml.rootElement, _activeSpec)
+      : null;
+
+  bool _hasProgressionSet(String section, String set) =>
+      _xml.rootElement.getElement(section)?.findElements(set).isNotEmpty ==
+      true;
 
   String withTreeAllocation(PobBuildDocument source) {
     final target = _activeSpec;

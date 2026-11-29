@@ -70,6 +70,28 @@ JsonMap _report() => {
 };
 
 void main() {
+  test('Резервный поиск использует одну копию на весь расчёт', () async {
+    final engine = PowerEngine();
+    final copies = <PowerEngine>[];
+    Future<T> preview<T>(Future<T> Function(WorkbenchClient) action) {
+      final copy = PowerEngine();
+      copies.add(copy);
+      return action(copy);
+    }
+
+    final model = NodePowerCubit(engine, (_) async => {}, withPreview: preview);
+    addTearDown(model.close);
+    await model.load();
+    await model.calculate();
+
+    expect(model.state.report, isNotNull);
+    expect(engine.requests, isEmpty);
+    expect(copies[0].requests.map((request) => request['action']), ['catalog']);
+    expect(copies[1].requests.map((request) => request['action']), [
+      'start',
+      'poll',
+    ]);
+  });
   test('Назначение убирает только выбранный узел; остальные строки остаются до нового отчёта Lua', () async {
     final engine = PowerEngine();
     engine.result['entries'] = [

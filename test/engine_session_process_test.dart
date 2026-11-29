@@ -8,15 +8,19 @@ import 'package:pob2_ui/data/engine_session_client.dart';
 import 'package:pob2_ui/data/installation_store.dart';
 import 'package:pob2_ui/data/pob_build_document.dart';
 import 'package:pob2_ui/data/pob_build_library.dart';
+import 'package:pob2_ui/data/pob_window_repository.dart';
+import 'package:pob2_ui/data/tree_progression_exchange.dart';
 import 'package:pob2_ui/data/workbench_client.dart';
 import 'package:pob2_ui/domain/build_report.dart';
 import 'package:pob2_ui/domain/condition_definition.dart';
+import 'package:pob2_ui/domain/component.dart';
 import 'package:pob2_ui/domain/engine_session.dart';
 import 'package:pob2_ui/domain/tree_allocation_mode.dart';
 import 'package:pob2_ui/domain/tree_progression.dart';
 import 'package:pob2_ui/ui/condition_editor_cubit.dart';
 import 'package:pob2_ui/ui/node_power_cubit.dart';
 import 'package:pob2_ui/ui/workshop_cubit.dart';
+import 'package:xml/xml.dart';
 
 import 'support/engine_mcp_peer.dart';
 import 'support/temporary_directory.dart';
@@ -159,6 +163,12 @@ void main() {
     timeout: const Timeout(Duration(minutes: 2)),
   );
   test(
+    'После остановки движка мастерская сохраняет отчёт и восстанавливает ту же сессию',
+    () => _checkReportReconnect(executable!),
+    skip: workshopSkip,
+    timeout: const Timeout(Duration(minutes: 2)),
+  );
+  test(
     'Штатное дерево назначает и снимает пассивы во всех режимах',
     () => _checkSharedTree(executable!),
     skip: workshopSkip,
@@ -233,6 +243,12 @@ void main() {
     timeout: const Timeout(Duration(minutes: 3)),
   );
   test(
+    'Создание и импорт персонажа открывают первую ревизию без WorkbenchService',
+    () => _checkBuildFactory(executable!),
+    skip: _skipWorkshopRelease(canUseWorkshop),
+    timeout: const Timeout(Duration(minutes: 2)),
+  );
+  test(
     'Движок передаёт команду только окну с включённым разрешением',
     () => _checkEditorBridge(executable!),
     skip: _skipWorkshopRelease(canUseWorkshop),
@@ -296,6 +312,37 @@ Future<void> _checkSharedCondition(String executable) async {
   await _rejectDivergedFile(model, file, saved);
 }
 
+Future<void> _checkReportReconnect(String executable) async {
+  final (:model, :flags, :file, options: _) = await _startWorkshop(
+    executable,
+    'witch_fireball',
+  );
+  final before = model.engineSession.state.snapshot!;
+  final report = model.state.report!;
+  final xml = await file.readAsString();
+  final lost = model.stream.firstWhere(
+    (state) => state.document?.stale == true,
+  );
+  final restored = model.stream.firstWhere(
+    (state) =>
+        state.document?.stale == false && state.report != report && !state.busy,
+  );
+
+  final stopped = await Process.run(executable, ['shutdown', ...flags]);
+  expect(stopped.exitCode, 0, reason: '${stopped.stderr}');
+  expect(
+    (await lost.timeout(const Duration(seconds: 15))).report,
+    same(report),
+  );
+  final recovered = await restored.timeout(const Duration(seconds: 45));
+  expect(recovered.report!.stats, report.stats);
+  expect(recovered.error, isNull);
+  expect(model.workspaceConnected, isTrue);
+  expect(model.engineSession.state.snapshot!.sessionId, before.sessionId);
+  expect(model.engineSession.state.snapshot!.revision, before.revision);
+  expect(await file.readAsString(), xml);
+}
+
 Future<void> _rejectDivergedFile(
   WorkshopCubit model,
   File file,
@@ -354,6 +401,11 @@ Future<void> _checkPrimaryLibrary(String executable) async {
   await _initializePrimary(model);
   final id = model.engineSession.state.snapshot!.sessionId;
   expect(id, startsWith('build-'));
+  final initialFile = File.fromUri(root.uri.resolve('builds/Fireball.xml'));
+  expect(
+    await initialFile.readAsBytes(),
+    await File('integration_test/fixtures/witch_fireball.xml').readAsBytes(),
+  );
   final file = await _renamePrimaryBuild(model, root);
   expect(
     await _cliBuildXml(executable, flags, session: id),
@@ -371,6 +423,7 @@ Future<void> _checkPrimaryLibrary(String executable) async {
     options.executable,
     primary: options,
     deferTree: true,
+    workbench: _SessionReportWorkbench(options.executable),
   );
   await _initializePrimary(resumed);
   expect(resumed.state.report, isNotNull);
@@ -389,9 +442,77 @@ Future<void> _checkPrimaryLibrary(String executable) async {
   final exported = await _cliBuildXml(executable, flags, session: id);
   expect(PobBuildDocument(exported).notes, 'Правка файла');
   await _checkPrimaryShareCode(resumed, file, id);
+  await resumed.openBuild('Fireball renamed.xml');
+  expect(resumed.state.error, isNull);
+  expect(resumed.engineSession.state.snapshot!.sessionId, id);
+  expect(await file.readAsString(), diskEdit);
+  await _checkPrimaryConfirmedEdit(resumed, file);
+  await _checkPrimaryWorkbenchIsolation(resumed, file);
+  await _checkStaleWorkbenchPreview(resumed);
+  await _checkPrimaryCreation(resumed);
   await resumed.close();
 
   await _checkPrimaryConflict(root, options, file, id);
+}
+
+Future<void> _checkPrimaryConfirmedEdit(WorkshopCubit model, File file) async {
+  final before = model.engineSession.state.snapshot!;
+  final save = model.sharedNotesEditor(model.state.library.activeId!)!;
+  await save('Правка из мастерской');
+  await model.engineSession.waitForSnapshot();
+
+  final confirmed = model.engineSession.state.changes.singleWhere(
+    (event) => event.snapshot.revision == before.revision + 1,
+  );
+  expect(confirmed.kind, 'build_changed');
+  expect(confirmed.requestId, isNotEmpty);
+  final xml = confirmed.snapshot.build!.xml;
+  expect(PobBuildDocument(xml).notes, 'Правка из мастерской');
+  expect(await file.readAsString(), xml);
+  expect(model.state.history.undo, 1);
+}
+
+Future<void> _checkPrimaryWorkbenchIsolation(
+  WorkshopCubit model,
+  File file,
+) async {
+  final before = model.engineSession.state.snapshot!;
+  final xml = await file.readAsString();
+  expect(model.workspaceConnected, isTrue);
+  expect(model.engine.connected, isFalse);
+  expect(await model.exportXml(), before.build!.xml);
+  await model.refreshReport();
+  expect(model.state.error, isNull);
+  await model.requestTree();
+  final captured = await model.captureProgression(model.progressionKey!);
+  expect(captured, isNotNull, reason: model.state.error);
+  expect(captured!.parts, {ProgressionPart.tree, ProgressionPart.skills});
+
+  late WorkbenchClient temporary;
+  final preview = await model.withWorkbenchPreview((client) async {
+    temporary = client;
+    await client.call('pob_set_config', {
+      'values': {'enemyLevel': 77},
+    });
+    return client.exportBuildXml();
+  });
+  expect(temporary, isNot(same(model.engine)));
+  expect(temporary.connected, isFalse);
+  final condition = XmlDocument.parse(preview)
+      .findAllElements('Input')
+      .singleWhere((input) => input.getAttribute('name') == 'enemyLevel');
+  expect(condition.getAttribute('number'), '77');
+  expect(PobBuildDocument(preview).notes, PobBuildDocument(xml).notes);
+  expect(model.engineSession.state.snapshot, same(before));
+  expect(await file.readAsString(), xml);
+
+  await model.executeMcpEditorTool('pob_set_config', {
+    'values': {'enemyLevel': 81},
+  }, edit: true);
+  final confirmed = model.engineSession.state.changes.last;
+  expect(confirmed.snapshot.revision, before.revision + 1);
+  expect(model.state.report!.config['enemyLevel'], 81);
+  expect(await file.readAsString(), confirmed.snapshot.build!.xml);
 }
 
 Future<void> _initializePrimary(WorkshopCubit model) async {
@@ -403,6 +524,173 @@ Future<void> _initializePrimary(WorkshopCubit model) async {
   expect(model.hasSharedTree, isTrue, reason: model.state.error);
 }
 
+Future<void> _checkStaleWorkbenchPreview(WorkshopCubit model) async {
+  final before = model.engineSession.state.snapshot!;
+  final external = await EngineSessionClient.open(
+    model.engineSession.state.options,
+  );
+  addTearDown(external.close);
+  final change = model.engineSession.stream.firstWhere(
+    (state) => state.snapshot?.revision == before.revision + 1,
+  );
+  late WorkbenchClient temporary;
+  await expectLater(
+    model.withWorkbenchPreview((client) async {
+      temporary = client;
+      await external.setCondition(before, 'enemyLevel', 82, 'preview-conflict');
+      await change;
+      return client.exportBuildXml();
+    }),
+    throwsStateError,
+  );
+  expect(temporary.connected, isFalse);
+  await model.engineSession.waitForSnapshot();
+  expect(model.state.report!.config['enemyLevel'], 82);
+}
+
+Future<void> _checkPrimaryCreation(WorkshopCubit model) async {
+  final original = model.engineSession.state.snapshot!;
+  await model.copyBuild();
+  expect(model.state.error, isNull);
+  expect(
+    model.engineSession.state.snapshot!.sessionId,
+    isNot(original.sessionId),
+  );
+  expect(await model.exportXml(), original.build!.xml);
+  await model.createBuild(1, 12, name: 'Новая Ведьма');
+  expect(model.state.error, isNull);
+  expect(model.state.report!.level, 12);
+  expect(model.workspaceConnected, isTrue);
+  expect(model.engine.connected, isFalse);
+}
+
+Future<void> _checkBuildFactory(String executable) async {
+  final root = await Directory.systemTemp.createTemp('pob2-factory-');
+  addTearDown(() => removeTemporaryDirectory(root));
+  final builds = await Directory.fromUri(root.uri.resolve('builds/')).create();
+  final library = PobBuildLibrary(root);
+  await library.configure(builds.path);
+  final options = EngineOptions(
+    executable: executable,
+    profile: 'factory-test',
+    runtimeDirectory: root.uri.resolve('runtime').toFilePath(),
+    dataDirectory: root.uri.resolve('data').toFilePath(),
+  );
+  addTearDown(() async {
+    await Process.run(executable, [
+      'shutdown',
+      '--profile',
+      options.profile,
+      '--runtime-dir',
+      options.runtimeDirectory,
+      '--data-dir',
+      options.dataDirectory,
+    ]);
+    await _waitForShutdown(options);
+  });
+  final window = _CharacterWindow();
+  final model = WorkshopCubit(
+    EngineComponents(store: InstallationStore(root), executable: executable),
+    _UnexpectedWorkbench(),
+    createEngine: _UnexpectedWorkbench.new,
+    library: library,
+    primaryEngine: options,
+    pobWindow: window,
+    deferTree: true,
+  );
+  addTearDown(model.close);
+  await model.initialize();
+  expect(model.workspaceConnected, isTrue, reason: model.state.error);
+  final classes = await model.loadNewBuildClasses();
+  final witch =
+      classes.singleWhere((row) => row['name'] == 'Witch')['id'] as int;
+  await model.createBuild(witch, 12, name: 'Ведьма из формы');
+  final created = _expectFirstRevision(model, 'Ведьма из формы', 12);
+  await _checkRejectedCreation(model, created, witch);
+
+  await model.importPobCharacter('Персонаж из PoB');
+  final imported = _expectFirstRevision(model, 'Персонаж из PoB', 42);
+  expect(imported.sessionId, isNot(created.sessionId));
+  expect(await model.exportXml(), imported.build!.xml);
+  window.valid = false;
+  await model.importPobCharacter('Повреждённый персонаж');
+  expect(model.state.error, isNotNull);
+  expect(model.engineSession.state.snapshot, same(imported));
+  expect((await library.scan()).entries.length, 2);
+}
+
+EngineSnapshot _expectFirstRevision(
+  WorkshopCubit model,
+  String title,
+  int level,
+) {
+  expect(model.state.error, isNull);
+  final snapshot = model.engineSession.state.snapshot!;
+  expect(snapshot.revision, 1);
+  expect(snapshot.build!.inputRevision, 1);
+  expect(snapshot.buildName, title);
+  expect(model.state.report!.characterClass, 'Witch');
+  expect(model.state.report!.level, level);
+  return snapshot;
+}
+
+Future<void> _checkRejectedCreation(
+  WorkshopCubit model,
+  EngineSnapshot created,
+  int witch,
+) async {
+  await model.createBuild(999, 12, name: 'Несуществующий класс');
+  expect(model.state.error, contains('Класс не найден'));
+  expect(model.engineSession.state.snapshot, same(created));
+  final connection = await EngineSessionClient.open(
+    model.engineSession.state.options,
+  );
+  addTearDown(connection.close);
+  final factory = connection as EngineBuildFactory;
+  final first = await factory.createBuild(
+    'direct',
+    'Проверка повтора',
+    'factory-id',
+    classId: witch,
+    level: 90,
+  );
+  final again = await factory.createBuild(
+    'direct',
+    'Проверка повтора',
+    'factory-id',
+    classId: witch,
+    level: 90,
+  );
+  expect(again.revision, 1);
+  expect(again.build!.xml, first.build!.xml);
+  final events = StreamIterator(connection.watch('direct', 0));
+  addTearDown(events.cancel);
+  expect(await events.moveNext(), isTrue);
+  expect(events.current.snapshot.revision, 1);
+}
+
+class _UnexpectedWorkbench extends WorkbenchClient {
+  @override
+  Future<void> connect(Installations pair) async =>
+      fail('Сценарий запустил WorkbenchService');
+}
+
+class _CharacterWindow extends PobWindowRepository {
+  bool valid = true;
+
+  @override
+  Future<JsonMap> readCharacter(Installations components, String name) async =>
+      {
+        'name': name,
+        'class': 'Witch',
+        'level': 42,
+        if (valid)
+          'passives': {
+            'hashes': [54447, 51184],
+          },
+      };
+}
+
 Future<File> _renamePrimaryBuild(WorkshopCubit model, Directory root) async {
   final renamed = model.stream.firstWhere(
     (state) => !state.busy && state.library.active?.title == 'Fireball renamed',
@@ -410,6 +698,13 @@ Future<File> _renamePrimaryBuild(WorkshopCubit model, Directory root) async {
   await model.renameBuild('Fireball renamed');
   await renamed.timeout(const Duration(seconds: 30));
   await model.engineSession.waitForSnapshot();
+  final revision = model.engineSession.state.snapshot!.revision;
+  await model.undo();
+  expect(model.state.library.activeId, 'Fireball.xml');
+  expect(model.engineSession.state.snapshot!.revision, revision + 1);
+  await model.redo();
+  expect(model.state.library.activeId, 'Fireball renamed.xml');
+  expect(model.engineSession.state.snapshot!.revision, revision + 2);
   return File.fromUri(root.uri.resolve('builds/Fireball%20renamed.xml'));
 }
 
@@ -424,13 +719,22 @@ Future<void> _checkPrimaryShareCode(
   expect(code, isNotEmpty);
   await model.importShareCode(code!);
   final report = model.state.report;
+  expect(model.hasSharedTree, isTrue);
   await model.waitForPrimarySession();
   expect(model.state.error, isNull);
   expect(model.state.report, same(report));
   final copy = model.engineSession.state.snapshot!;
   expect(copy.sessionId, isNot(sourceId));
+  expect(copy.revision, 1);
   expect(PobBuildDocument(copy.build!.xml).notes, 'Правка файла');
   expect(await file.readAsString(), saved);
+
+  final target = model.state.library.activeId;
+  await model.importXml('<PathOfBuilding2><Build>');
+  expect(model.state.error, isNotNull);
+  expect(model.state.library.activeId, target);
+  expect(model.state.report, same(report));
+  expect(model.engineSession.state.snapshot, same(copy));
 }
 
 Future<void> _checkPrimaryConflict(
@@ -468,13 +772,32 @@ WorkshopCubit _primaryWorkshop(
   String executable, {
   EngineOptions? primary,
   bool deferTree = false,
+  WorkbenchClient? workbench,
 }) => WorkshopCubit(
   EngineComponents(store: InstallationStore(root), executable: executable),
-  WorkbenchClient(executable),
+  workbench ?? WorkbenchClient(executable),
   library: PobBuildLibrary(root),
   primaryEngine: primary,
   deferTree: deferTree,
 );
+
+class _SessionReportWorkbench extends WorkbenchClient {
+  _SessionReportWorkbench(super.executable);
+
+  @override
+  Future<JsonMap> call(String name, [JsonMap arguments = const {}]) {
+    if ({
+      'pob_check_build',
+      'pob_get_tree',
+      'pob_import_xml',
+      'pob_export_xml',
+      'pob_set_config',
+    }.contains(name)) {
+      fail('Операция $name обратилась к постоянному WorkbenchClient');
+    }
+    return super.call(name, arguments);
+  }
+}
 
 Future<_SharedWorkshop> _startWorkshop(
   String executable,
@@ -703,6 +1026,85 @@ Future<void> _checkSharedProgression(
   await model.redo();
   expect((await repository.load()).single.title, 'Первые пассивы');
   expect(await _cliBuildXml(executable, opened.flags), xml);
+  await _checkSharedStage(executable, opened, xml);
+}
+
+Future<void> _checkSharedStage(
+  String executable,
+  _SharedWorkshop opened,
+  String xml,
+) async {
+  final model = opened.model;
+  final key = model.progressionKey!;
+  final step = TreeProgressionStep(10, {});
+  final preview = model.progressionSourceRevision;
+  final before = preview.snapshot!;
+  final calculated = model.engineSession.stream.firstWhere(
+    (state) => state.snapshot?.revision == before.revision + 1,
+  );
+  await model.engineSession.calculate(before);
+  expect(
+    (await calculated).snapshot!.build!.inputRevision,
+    before.build!.inputRevision,
+  );
+
+  await model.applyProgression(key, step, revision: preview);
+  expect(model.state.error, isNull);
+  expect(model.state.report!.level, 10);
+  final applied = model.engineSession.state.changes.last;
+  expect(applied.kind, 'build_changed');
+  expect(applied.requestId, isNotEmpty);
+  expect(applied.snapshot.revision, before.revision + 2);
+  final after = applied.snapshot.build!.xml;
+  expect(
+    splitTreeProgression(after).progression!.steps.single.title,
+    'Первые пассивы',
+  );
+  expect(await opened.file.readAsString(), after);
+
+  await model.undo();
+  expect(model.engineSession.state.snapshot!.revision, before.revision + 3);
+  expect(await opened.file.readAsString(), xml);
+  await model.redo();
+  expect(model.engineSession.state.snapshot!.revision, before.revision + 4);
+  expect(await _cliBuildXml(executable, opened.flags), after);
+  await _rejectStaleStage(opened, key, step);
+}
+
+Future<void> _rejectStaleStage(
+  _SharedWorkshop opened,
+  TreeProgressionKey key,
+  TreeProgressionStep step,
+) async {
+  final model = opened.model;
+  await model.undo();
+  expect(model.state.history.redo, 1);
+  final preview = model.progressionSourceRevision;
+  final before = preview.snapshot!;
+  final connection = await EngineSessionClient.open(opened.options);
+  addTearDown(connection.close);
+  final xml = PobBuildDocument(before.build!.xml)
+      .withNotes('Правка из другого клиента');
+  final watched = model.engineSession.stream.firstWhere(
+    (state) => state.snapshot?.revision == before.revision + 1,
+  );
+  final external = await connection.replaceBuild(
+    before,
+    xml,
+    'external-stage-edit',
+  );
+  await watched;
+  await model.engineSession.waitForSnapshot();
+
+  expect(model.state.history.redo, 0);
+  await model.redo();
+  await model.applyProgression(key, step, revision: preview);
+  expect(model.state.error, contains('Откройте этап снова'));
+  expect(
+    (await connection.snapshot(before.sessionId)).revision,
+    external.revision,
+  );
+  expect(await opened.file.readAsString(), external.build!.xml);
 }
 
 Future<void> _checkWorkshopReads(String executable) async {

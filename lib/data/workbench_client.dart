@@ -8,6 +8,14 @@ import 'package:pob2_engine_api/pob2/v1/workbench.pbgrpc.dart' as api;
 import '../domain/component.dart';
 import 'bundled_engine.dart';
 
+typedef WorkbenchPreviewCall = Future<Map<String, dynamic>> Function(
+  String name,
+  Map<String, dynamic> arguments,
+);
+typedef WorkbenchPreview = Future<T> Function<T>(
+  Future<T> Function(WorkbenchClient) action,
+);
+
 class WorkbenchClient {
   WorkbenchClient([String? executable, this.environment])
     : executable = executable ?? defaultEngineExecutable();
@@ -20,8 +28,6 @@ class WorkbenchClient {
   Process? _worker;
   ClientChannel? _channel;
   api.WorkbenchServiceClient? _rpc;
-  ({String xml, int? mode})? _pendingBuild;
-  Future<void>? _restoringBuild;
   final _subscriptions = <StreamSubscription<String>>[];
 
   bool get connected => _rpc != null;
@@ -139,40 +145,9 @@ class WorkbenchClient {
         _ => throw const FormatException('Lua не вернул XML сборки'),
       };
 
-  void restoreOnDemand(String xml, int? mode) {
-    _pendingBuild = (xml: xml, mode: mode);
-  }
-
-  bool get hasDeferredBuild => _pendingBuild != null;
-
-  Future<void> _restoreBuild() async {
-    final pending = _pendingBuild;
-    if (pending == null) return;
-    await _invoke('pob_import_xml', {'xml': pending.xml});
-    if (!identical(_pendingBuild, pending)) return;
-    if (pending.mode case final mode?) {
-      await _invoke('pob_tree_options', {'mode': mode});
-    }
-    if (identical(_pendingBuild, pending)) _pendingBuild = null;
-  }
-
   Future<({Map<String, dynamic> result, List<dynamic> content})>
-  callWithContent(
-    String name, [
-    Map<String, dynamic> arguments = const {},
-  ]) async {
-    if (_pendingBuild != null && name != 'pob_tree_textures') {
-      final connection = _rpc;
-      final loading = _restoringBuild ??= _restoreBuild();
-      try {
-        await loading;
-        if (_rpc != connection) throw StateError('Рабочая копия закрыта');
-      } finally {
-        if (_restoringBuild == loading) _restoringBuild = null;
-      }
-    }
-    return _invoke(name, arguments);
-  }
+  callWithContent(String name, [Map<String, dynamic> arguments = const {}]) =>
+      _invoke(name, arguments);
 
   Future<({Map<String, dynamic> result, List<dynamic> content})> _invoke(
     String name,
@@ -229,8 +204,6 @@ class WorkbenchClient {
     _worker = null;
     _channel = null;
     _rpc = null;
-    _pendingBuild = null;
-    _restoringBuild = null;
     _subscriptions.clear();
     tools = const {};
     await channel?.terminate();

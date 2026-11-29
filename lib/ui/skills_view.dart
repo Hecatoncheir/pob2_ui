@@ -121,7 +121,7 @@ class _SkillsViewState extends State<SkillsView> {
   bool get _busy =>
       workspace.state.busy ||
       widget.model.state.busy ||
-      !widget.model.engine.connected;
+      !widget.model.workspaceConnected;
 
   Widget _groups(SkillWorkspaceState state) {
     final groups = widget.model.state.report!.skillGroups.toList();

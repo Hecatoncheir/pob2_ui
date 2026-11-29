@@ -106,6 +106,8 @@ class _TreeViewState extends State<TreeView>
     widget.model.loadTreeSceneImages,
     sharedMetrics: widget.model.readSharedPowerMetrics,
     sharedPower: widget.model.watchSharedPower,
+    withPreview: widget.model.withWorkbenchPreview,
+    loadPreviewImages: widget.model.loadPreviewTreeSceneImages,
   );
   late final pathModel = TreePathCubit(widget.model);
   @override
@@ -1097,10 +1099,7 @@ class _NodeDialogState extends State<_NodeDialog> {
   late final details = _load();
   int? attribute;
   Future<({List<String> lines, List<JsonMap> attributes})> _load() async {
-    final tooltip = await widget.model.engine.call('pob_node_tooltip', {
-      'id': widget.node.id,
-      'compare': false,
-    });
+    final tooltip = await widget.model.nodeTooltip(widget.node.id);
     final node = await widget.model.readTreeNode(widget.node.id);
     final attributes = jsonRows(node['attributeOptions']);
     final index = attributes.indexWhere(

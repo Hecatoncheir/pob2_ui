@@ -95,6 +95,27 @@ class _SkillChoiceConnection extends FakeEngineConnection
   }
 }
 
+class _RenameConnection extends FakeEngineConnection {
+  _RenameConnection(this.reply);
+
+  final Future<EngineSnapshot> Function(
+    _RenameConnection connection,
+    String name,
+    String requestId,
+  )
+  reply;
+
+  @override
+  Future<EngineSnapshot> rename(
+    EngineSnapshot current,
+    String name,
+    String requestId,
+  ) {
+    renames.add((before: current, name: name, requestId: requestId));
+    return reply(this, name, requestId);
+  }
+}
+
 void main() {
   const original = EngineBuild(xml: '<Build/>', level: 1, inputRevision: 1);
   for (final (name, fresh, retry) in [
@@ -260,8 +281,10 @@ void main() {
     second.change('CLI');
     second.change('MCP');
     var opens = 0;
+    final applied = <int>[];
     final cubit = EngineSessionCubit(
       open: (_) async => opens++ == 0 ? first : second,
+      onSnapshot: (snapshot) async => applied.add(snapshot.revision),
     );
     addTearDown(first.events.close);
     addTearDown(second.events.close);
@@ -269,12 +292,16 @@ void main() {
     await cubit.connect(const EngineOptions());
     final lost = cubit.stream.firstWhere((state) => !state.connected);
     final restored = cubit.stream.firstWhere(
-      (state) => state.snapshot?.revision == 3,
+      (state) =>
+          state.snapshot?.revision == 3 &&
+          state.changes.last.snapshot.revision == 3,
     );
     first.events.addError(StateError('соединение потеряно'));
     expect((await lost.timeout(const Duration(seconds: 2))).connected, false);
     await restored.timeout(const Duration(seconds: 3));
+    await cubit.waitForSnapshot();
     expect(second.watchedRevisions, [1]);
+    expect(applied, [1, 3]);
     expect(cubit.state.snapshot!.buildName, 'MCP');
     expect(cubit.state.changes.map((event) => event.snapshot.revision), [
       1,
@@ -300,6 +327,130 @@ void main() {
     );
     expect(cubit.state.snapshot!.buildName, 'Из приложения');
     expect(cubit.state.snapshot!.revision, 2);
+  });
+
+  test('Подтверждение после обрыва не откатывает актуальный снимок', () async {
+    final second = FakeEngineConnection();
+    final lost = Completer<void>();
+    final first = _RenameConnection((connection, name, id) async {
+      second.change(name, requestId: id);
+      second.change('Более новая правка');
+      connection.events.addError(const GrpcError.unavailable());
+      await lost.future;
+      throw const GrpcError.unavailable();
+    });
+    var opens = 0;
+    final cubit = EngineSessionCubit(
+      open: (_) async => opens++ == 0 ? first : second,
+      onConnectionLost: lost.complete,
+    );
+    addTearDown(first.events.close);
+    addTearDown(second.events.close);
+    addTearDown(cubit.close);
+    await cubit.connect(const EngineOptions());
+
+    final confirmed = await cubit
+        .renameShared(cubit.state.snapshot!, 'Правка UI')
+        .timeout(const Duration(seconds: 5));
+    expect(confirmed.revision, 2);
+    expect(cubit.state.snapshot!.revision, 3);
+    expect(cubit.state.snapshot!.buildName, 'Более новая правка');
+    expect(first.renames, hasLength(1));
+  });
+
+  test('Ответ команды и чужое событие не подтверждают правку', () async {
+    final connection = _RenameConnection(
+      (_, _, _) async => const EngineSnapshot('main', 'Имя из ответа', 3),
+    );
+    final cubit = EngineSessionCubit(open: (_) async => connection);
+    addTearDown(connection.events.close);
+    addTearDown(cubit.close);
+    await cubit.connect(const EngineOptions());
+
+    EngineSnapshot? result;
+    final saving = cubit
+        .renameShared(cubit.state.snapshot!, 'Новое имя')
+        .then((snapshot) => result = snapshot);
+    await Future<void>.delayed(Duration.zero);
+    expect(result, isNull);
+    expect(cubit.state.snapshot!.revision, 1);
+
+    connection.change('Внешняя правка');
+    await Future<void>.delayed(Duration.zero);
+    expect(result, isNull);
+    expect(cubit.state.snapshot!.buildName, 'Внешняя правка');
+
+    final id = connection.renames.single.requestId;
+    connection.change('Подтверждённое имя', requestId: id);
+    expect(await saving, same(connection.current));
+  });
+
+  test('Подтверждение из потока завершает запись до ответа команды', () async {
+    final reply = Completer<EngineSnapshot>();
+    final connection = _RenameConnection((_, _, _) => reply.future);
+    final cubit = EngineSessionCubit(open: (_) async => connection);
+    addTearDown(connection.events.close);
+    addTearDown(cubit.close);
+    await cubit.connect(const EngineOptions());
+
+    final saving = cubit.renameShared(cubit.state.snapshot!, 'Новое имя');
+    final id = connection.renames.single.requestId;
+    connection.change('Новое имя', requestId: id);
+    expect(
+      await saving.timeout(const Duration(seconds: 1)),
+      connection.current,
+    );
+    // Ответ первого вызова теряется уже после принятия правки.
+    reply.completeError(const GrpcError.unavailable());
+    await Future<void>.delayed(Duration.zero);
+    expect(connection.renames, hasLength(1));
+  });
+
+  test('При потере ответа повтор сохраняет ревизию и request_id', () async {
+    final connection = _RenameConnection((connection, name, id) async {
+      if (connection.renames.length == 1) {
+        throw const GrpcError.deadlineExceeded();
+      }
+      connection.change(name, requestId: id);
+      return connection.current;
+    });
+    final cubit = EngineSessionCubit(open: (_) async => connection);
+    addTearDown(connection.events.close);
+    addTearDown(cubit.close);
+    await cubit.connect(const EngineOptions());
+
+    final confirmed = await cubit.renameShared(
+      cubit.state.snapshot!,
+      'Новое имя',
+    );
+    final id = connection.renames.first.requestId;
+    expect(connection.renames.map((request) => request.before.revision), [
+      1,
+      1,
+    ]);
+    expect(connection.renames.map((request) => request.requestId), [id, id]);
+    expect(confirmed.revision, 2);
+    expect(
+      cubit.state.changes.where((event) => event.requestId == id),
+      hasLength(1),
+    );
+  });
+
+  test('Конфликт ожидаемой ревизии не повторяет правку', () async {
+    final connection = _RenameConnection((_, _, _) async {
+      throw const GrpcError.aborted();
+    });
+    final cubit = EngineSessionCubit(open: (_) async => connection);
+    addTearDown(connection.events.close);
+    addTearDown(cubit.close);
+    await cubit.connect(const EngineOptions());
+
+    await expectLater(
+      cubit.renameShared(cubit.state.snapshot!, 'Новое имя'),
+      throwsStateError,
+    );
+    expect(connection.renames, hasLength(1));
+    expect(cubit.state.snapshot!.revision, 1);
   });
 
   test(

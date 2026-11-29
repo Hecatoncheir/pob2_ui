@@ -460,7 +460,7 @@ class _KeyboardActionsState extends State<_KeyboardActions> {
   }
 
   void _import(BuildContext context) {
-    if (model.engine.connected && model.buildFolderReady && !model.state.busy)
+    if (model.workspaceConnected && model.buildFolderReady && !model.state.busy)
       showXmlImport(context, model);
   }
 
@@ -578,15 +578,15 @@ class _SidebarTools extends StatelessWidget {
             child: Center(
               key: const Key('engine-connection-status'),
               child: Semantics(
-                label: model.engine.connected
+                label: model.workspaceConnected
                     ? translateUi(context, 'Подключён PoB2Engine')
                     : null,
-                excludeSemantics: model.engine.connected,
+                excludeSemantics: model.workspaceConnected,
                 child: DotLabel(
-                  model.engine.connected
+                  model.workspaceConnected
                       ? 'PoB2Engine'
                       : 'PoB2Engine не подключён',
-                  active: model.engine.connected,
+                  active: model.workspaceConnected,
                   maxLines: 2,
                   textAlign: TextAlign.center,
                 ),
@@ -752,7 +752,7 @@ class _Recents extends StatelessWidget {
             .take(3)
             .map(
               (entry) => TextButton(
-                onPressed: model.state.busy || !model.engine.connected
+                onPressed: model.state.busy || !model.workspaceConnected
                     ? null
                     : () {
                         model.openBuild(entry.id);

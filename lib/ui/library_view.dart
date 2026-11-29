@@ -128,7 +128,7 @@ class _LibraryViewState extends State<LibraryView> {
           if (canImport) ...[
             OutlinedButton.icon(
               key: const Key('import-from-pob'),
-              onPressed: busy || !model.engine.connected
+              onPressed: busy || !model.workspaceConnected
                   ? null
                   : model.importFromPob,
               icon: const SparkArt('icons/upload', width: 16),
@@ -266,7 +266,7 @@ class _BuildCard extends StatelessWidget {
               icon: const Icon(Icons.notes_rounded, size: 18),
             ),
             TextButton(
-              onPressed: model.state.busy || !model.engine.connected
+              onPressed: model.state.busy || !model.workspaceConnected
                   ? null
                   : () {
                       model.openBuild(entry.id);

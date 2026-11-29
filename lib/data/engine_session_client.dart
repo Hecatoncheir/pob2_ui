@@ -147,6 +147,25 @@ abstract interface class EngineWorkshopReader {
   });
 }
 
+abstract interface class EngineBuildFactory {
+  Set<String> get workbenchTools;
+  Future<List<JsonMap>> readBuildClasses();
+  Future<JsonMap> readOriginalCatalog(JsonMap arguments);
+  Future<EngineSnapshot> createBuild(
+    String sessionId,
+    String name,
+    String requestId, {
+    int? classId,
+    required int level,
+  });
+  Future<EngineSnapshot> importCharacter(
+    String sessionId,
+    String name,
+    String requestId,
+    JsonMap character,
+  );
+}
+
 abstract interface class EngineTreePowerReader {
   bool get supportsTreePower;
   Future<List<JsonMap>> readPowerMetrics(EngineSnapshot snapshot);
@@ -187,6 +206,7 @@ String engineRequestId() {
 class EngineSessionClient
     implements
         EngineConnection,
+        EngineBuildFactory,
         EngineWorkshopReader,
         EngineSkillChoiceWriter,
         EngineSkillGroupWriter,
@@ -209,6 +229,7 @@ class EngineSessionClient
     this.supportsTreeClass,
     this._supportsEditorBridge,
     this._workshopCapabilities,
+    this.workbenchTools,
   );
   final Process _helper;
   final StreamSubscription<String> _output;
@@ -236,6 +257,8 @@ class EngineSessionClient
   final bool supportsTreeClass;
   final bool _supportsEditorBridge;
   final Set<String> _workshopCapabilities;
+  @override
+  final Set<String> workbenchTools;
   final _textureCalls = <ResponseStream<builds.GetTreeTexturesResponse>>{};
   bool _closed = false;
 
@@ -339,6 +362,7 @@ class EngineSessionClient
         info.capabilities.contains('build.tree_class'),
         info.capabilities.contains('ui.bridge'),
         info.capabilities.toSet(),
+        Set.unmodifiable(info.workbenchTools),
       );
     } catch (_) {
       await channel?.terminate();
@@ -346,6 +370,94 @@ class EngineSessionClient
       await output.cancel();
       await errors.cancel();
       rethrow;
+    }
+  }
+
+  @override
+  Future<List<JsonMap>> readBuildClasses() async {
+    final page = await _rpc.getCatalog(
+      catalog.GetCatalogRequest(kind: 'classes', limit: 100),
+      options: _calculationTimeout,
+    );
+    return [
+      for (final entry in page.entries)
+        {'id': int.parse(entry.id), 'name': entry.name},
+    ];
+  }
+
+  @override
+  Future<JsonMap> readOriginalCatalog(JsonMap arguments) async {
+    final response = await _rpc.getOriginalCatalog(
+      catalog.GetCatalogRequest(
+        kind: arguments['kind'] as String?,
+        query: arguments['query'] as String?,
+        offset: arguments['offset'] as int?,
+        limit: arguments['limit'] as int?,
+      ),
+      options: _calculationTimeout,
+    );
+    return jsonDecode(utf8.decode(response.catalogJson)) as JsonMap;
+  }
+
+  @override
+  Future<EngineSnapshot> createBuild(
+    String sessionId,
+    String name,
+    String requestId, {
+    int? classId,
+    required int level,
+  }) {
+    _requireBuildFactory('build.create');
+    final request = pb.CreateBuildRequest(
+      sessionId: sessionId,
+      buildName: name,
+      requestId: requestId,
+      classId: classId,
+      level: level,
+    );
+    return _createWithRetry(
+      () => _rpc.createBuild(request, options: _calculationTimeout),
+    );
+  }
+
+  @override
+  Future<EngineSnapshot> importCharacter(
+    String sessionId,
+    String name,
+    String requestId,
+    JsonMap character,
+  ) {
+    _requireBuildFactory('build.import_character');
+    final request = pb.ImportCharacterRequest(
+      sessionId: sessionId,
+      buildName: name,
+      requestId: requestId,
+      characterJson: utf8.encode(jsonEncode(character)),
+    );
+    return _createWithRetry(
+      () => _rpc.importCharacter(request, options: _calculationTimeout),
+    );
+  }
+
+  void _requireBuildFactory(String capability) {
+    if (!_workshopCapabilities.contains(capability)) {
+      throw StateError(
+        'Обновите PoB2Engine для создания сборки в общей сессии.',
+      );
+    }
+  }
+
+  Future<EngineSnapshot> _createWithRetry(
+    Future<pb.CreateSessionResponse> Function() send,
+  ) async {
+    try {
+      return _snapshot((await send()).snapshot);
+    } on GrpcError catch (error) {
+      if (_closed ||
+          (error.code != StatusCode.unavailable &&
+              error.code != StatusCode.deadlineExceeded))
+        rethrow;
+      return _snapshot((await send()).snapshot);
     }
   }
 

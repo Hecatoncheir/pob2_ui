@@ -17,6 +17,11 @@ import 'progression_shopping_dialog.dart';
 import 'progression_timeline_reports.dart';
 import 'tree_progression_bloc.dart';
 
+typedef ProgressionApplication = ({
+  ProgressionComparisonBloc comparison,
+  Future<void> Function(Set<ProgressionPart>) apply,
+});
+
 class TreeProgressionPanel extends StatelessWidget {
   const TreeProgressionPanel({
     super.key,
@@ -24,7 +29,7 @@ class TreeProgressionPanel extends StatelessWidget {
     required this.enabled,
     required this.onFocus,
     required this.onCapture,
-    required this.onApply,
+    required this.createApplication,
     required this.createComparison,
     this.createRemaining,
     this.loadReports,
@@ -38,8 +43,7 @@ class TreeProgressionPanel extends StatelessWidget {
   final bool enabled;
   final ValueChanged<int> onFocus;
   final Future<TreeProgressionStep?> Function() onCapture;
-  final Future<void> Function(TreeProgressionStep, Set<ProgressionPart>)
-  onApply;
+  final ProgressionApplication Function(TreeProgressionStep) createApplication;
   final ProgressionComparisonBloc Function(
     TreeProgressionStep, {
     TreeProgressionStep? baseline,
@@ -496,14 +500,15 @@ class TreeProgressionPanel extends StatelessWidget {
   }
 
   Future<void> _apply(BuildContext context, TreeProgressionStep step) async {
+    final application = createApplication(step);
     final parts = await sparkDialog<Set<ProgressionPart>>(
       context,
       BlocProvider(
-        create: (_) => createComparison(step),
+        create: (_) => application.comparison,
         child: ProgressionApplyDialog(step.parts, nodes),
       ),
     );
-    if (parts != null && context.mounted) await onApply(step, parts);
+    if (parts != null && context.mounted) await application.apply(parts);
   }
 
   Future<void> _edit(BuildContext context, TreeProgressionStep step) async {

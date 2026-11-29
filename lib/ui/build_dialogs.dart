@@ -4,6 +4,7 @@ import 'core/app_text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
+import '../domain/build_report.dart';
 import 'core/motion.dart';
 import 'core/spark_art.dart';
 import 'core/spark_theme.dart';
@@ -12,8 +13,9 @@ import 'workshop_cubit.dart';
 import 'pob_link_dialog.dart';
 
 Future<void> showNewBuild(BuildContext context, WorkshopCubit model) async {
-  if (await model.loadClasses() && context.mounted) {
-    await sparkDialog<void>(context, _NewBuildDialog(model));
+  final classes = await model.loadNewBuildClasses();
+  if (classes.isNotEmpty && context.mounted) {
+    await sparkDialog<void>(context, _NewBuildDialog(model, classes));
   }
 }
 
@@ -47,8 +49,9 @@ Future<void> showPobLinkImport(
 }
 
 class _NewBuildDialog extends StatefulWidget {
-  const _NewBuildDialog(this.model);
+  const _NewBuildDialog(this.model, this.classes);
   final WorkshopCubit model;
+  final List<JsonMap> classes;
   @override
   State<_NewBuildDialog> createState() => _NewBuildDialogState();
 }
@@ -130,7 +133,7 @@ class _NewBuildDialogState extends State<_NewBuildDialog> {
         spacing: 8,
         runSpacing: 4,
         children: [
-          for (final entry in widget.model.state.classes)
+          for (final entry in widget.classes)
             _classChoice(field, entry['id'] as int, '${entry['name']}'),
         ],
       ),

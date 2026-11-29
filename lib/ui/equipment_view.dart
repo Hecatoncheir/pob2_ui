@@ -14,7 +14,6 @@ import 'item_description.dart';
 import 'item_editor_dialog.dart';
 import 'workshop_cubit.dart';
 import 'trade_search_dialog.dart';
-import '../data/trade_search_repository.dart';
 
 class ItemsView extends StatefulWidget {
   const ItemsView({super.key, required this.model});
@@ -184,8 +183,7 @@ class _ItemsViewState extends State<ItemsView> {
                     key: const Key('equipment-trade'),
                     onPressed:
                         widget.model.state.busy ||
-                            !TradeSearchRepository(widget.model.engine)
-                                .available
+                            !widget.model.tradeSearch.available
                         ? null
                         : () => showTradeSearch(
                             context,

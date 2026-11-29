@@ -9,6 +9,7 @@ import 'dart:typed_data';
 import '../data/component_source.dart';
 import '../data/engine_session_client.dart';
 import '../data/equipment_repository.dart';
+import '../data/trade_search_repository.dart';
 import '../data/workbench_client.dart';
 import '../data/mcp_editor_gateway.dart';
 import '../data/mcp_error_message.dart';
@@ -50,7 +51,18 @@ import '../domain/engine_session.dart';
 import 'engine_session_cubit.dart';
 
 typedef _BuildSnapshot = ({String xml, String title});
+typedef _EngineBuildVersion = ({
+  String sessionId,
+  int inputRevision,
+  String title,
+});
 typedef _ComponentValidation = Future<void> Function(Installations);
+typedef _PrimarySnapshot = ({EngineSnapshot snapshot, bool keepDisk});
+typedef _PrimaryXmlRead = ({
+  BuildReport report,
+  TreeGeometry? tree,
+  TreeProgressionTransfer? progression,
+});
 typedef _EngineXmlBinding = ({
   int inputRevision,
   String libraryRevision,
@@ -82,6 +94,7 @@ typedef WorkshopJewelOffer = ({
   int inputRevision,
   int bindingEpoch,
 });
+typedef ProgressionSourceRevision = ({int epoch, EngineSnapshot? snapshot});
 
 const _missingEngineXml = 'В общей сессии нет XML сборки';
 const _staleTree = 'Выполните предпросмотр для текущей ревизии';
@@ -90,6 +103,7 @@ const _staleTreeGeometry =
 const _staleBuild =
     'Сборка изменилась. Дождитесь новой ревизии и повторите действие';
 const _staleCondition = 'Сборка изменилась. Откройте условие заново.';
+const _staleProgression = 'Сборка изменилась. Откройте этап снова.';
 const _divergedBuild =
     'Файл сборки изменился. Проверьте версии перед переподключением.';
 
@@ -114,16 +128,20 @@ class WorkshopCubit extends Cubit<WorkshopState> {
        library = library ?? BuildLibrary(components.store.root),
        files = files ?? XmlFileService(),
        pobWindow = pobWindow ?? PobWindowRepository(),
-       buildLocations = buildLocations ?? PobBuildLocations(),
        _shareLinks = shareLinks ?? PobShareLinks(),
        _openEngineSession = openEngineSession,
        _primaryEngine = primaryEngine,
-       super(initialState ?? WorkshopState());
+       super(initialState ?? WorkshopState()) {
+    this.buildLocations =
+        buildLocations ??
+        PobBuildLocations(this.pobWindow.discoverBuildFolders);
+  }
   final ComponentSource components;
   final Future<EngineConnection> Function(EngineOptions)? _openEngineSession;
   late final engineSession = EngineSessionCubit(
     open: _openEngineSession,
     onSnapshot: _applyEngineSnapshot,
+    onConnectionLost: _engineConnectionLost,
   );
   final EngineOptions? _primaryEngine;
   final bool deferTree;
@@ -135,6 +153,9 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   EngineBindingKey? _engineBinding;
   int _engineBindingEpoch = 0;
   _EngineXmlBinding? _engineXmlBinding;
+  int _engineLossEpoch = 0;
+  bool _restoringEngineReport = false;
+  bool get restoringEngineReport => _restoringEngineReport;
   EngineBindingKey? get _currentEngineBinding {
     final id = state.library.activeId;
     return id == null ? null : (folder: sharedLibrary?.directory ?? '', id: id);
@@ -156,13 +177,15 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     final epoch = ++_engineBindingEpoch;
     _engineBinding = bindCurrentBuild ? _currentEngineBinding : null;
     _engineXmlBinding = input;
+    _restoringEngineReport = false;
+    if (_sharedHistory != null) _clearHistory();
     try {
       await engineSession.connect(
         options,
         createName: createName,
         createXml: xml,
       );
-      if (syncXml) await _confirmEngineXmlBinding(epoch);
+      if (syncXml) await _finishSharedConnection(epoch);
     } catch (_) {
       if (epoch == _engineBindingEpoch) _clearEngineBinding();
       rethrow;
@@ -185,6 +208,11 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     }
   }
 
+  Future<void> _finishSharedConnection(int epoch) async {
+    await _confirmEngineXmlBinding(epoch);
+    if (epoch == _engineBindingEpoch) await _releaseLocalWorkbench();
+  }
+
   _EngineXmlBinding _startEngineXmlBinding(
     ({String folder, String id})? opened,
   ) {
@@ -205,12 +233,24 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     _engineBindingEpoch++;
     _engineBinding = null;
     _engineXmlBinding = null;
+    _restoringEngineReport = false;
+    if (_sharedHistory != null) _clearHistory();
   }
 
   Future<void> disconnectEngine() async {
     _primaryAttempt = _currentEngineBinding;
     _clearEngineBinding();
     await engineSession.disconnect();
+  }
+
+  void _engineConnectionLost() {
+    if (_closing || isClosed || !hasSharedTree) return;
+    _engineLossEpoch++;
+    _restoringEngineReport = true;
+    _setReportStale(
+      true,
+      status: 'Связь с PoB2Engine прервана. Переподключение…',
+    );
   }
 
   Future<void> _applyEngineSnapshot(EngineSnapshot snapshot) async {
@@ -222,7 +262,8 @@ class WorkshopCubit extends Cubit<WorkshopState> {
         _closing ||
         _engineBinding != binding ||
         _currentEngineBinding != binding ||
-        epoch != _engineBindingEpoch)
+        epoch != _engineBindingEpoch ||
+        !engineSession.state.connected)
       return;
     if (_engineXmlBinding != null) {
       await _acceptEngineXml(snapshot);
@@ -236,6 +277,8 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   }
 
   bool get usesPrimaryEngine => _primaryEngine != null;
+  bool get _opensPrimaryXml =>
+      usesPrimaryEngine && sharedLibrary?.directory != null;
 
   Future<void> waitForPrimarySession() async {
     var opening = _primaryOpening;
@@ -302,9 +345,9 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       await engineSession.connect(
         options,
         initialSnapshot: (connection) =>
-            _restorePrimarySession(connection, saved, disk, epoch),
+            _restoreBackgroundSnapshot(connection, saved, disk, epoch),
       );
-      await _confirmEngineXmlBinding(epoch);
+      await _finishSharedConnection(epoch);
     } catch (error) {
       if (isClosed ||
           _closing ||
@@ -360,14 +403,26 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     );
   }
 
-  Future<EngineSnapshot> _restorePrimarySession(
+  Future<EngineSnapshot> _restoreBackgroundSnapshot(
+    EngineConnection connection,
+    SavedEngineBinding saved,
+    PobBuildVersion disk,
+    int epoch,
+  ) async {
+    final loaded = await _restorePrimarySession(connection, saved, disk, epoch);
+    _checkPrimaryEpoch(epoch);
+    _primaryDiskRevision = loaded.keepDisk ? loaded.snapshot.revision : null;
+    return loaded.snapshot;
+  }
+
+  Future<_PrimarySnapshot> _restorePrimarySession(
     EngineConnection connection,
     SavedEngineBinding saved,
     PobBuildVersion disk,
     int epoch,
   ) async {
     final session = await _existingPrimarySession(connection, saved.sessionId);
-    if (epoch != _engineBindingEpoch) throw StateError(_staleBuild);
+    _checkPrimaryEpoch(epoch);
 
     if (session == null)
       return _createPrimarySession(connection, saved, disk, epoch);
@@ -375,22 +430,24 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     if (engineXml == null) throw StateError(_missingEngineXml);
     final sameEngine = saved.engineHash == PobEngineBindings.hash(engineXml);
     final sameFile = saved.fileHash == PobEngineBindings.hash(disk.xml);
-    if (engineXml == disk.xml || (sameFile && sameEngine)) {
-      return _loadedFromDisk(session, epoch);
+    final initialXml =
+        saved.engineHash == null && session.build?.inputRevision == 1;
+    if (engineXml == disk.xml || (sameFile && (sameEngine || initialXml))) {
+      return (snapshot: session, keepDisk: true);
     }
-    if (sameFile) return session;
+    if (sameFile) return (snapshot: session, keepDisk: false);
     if (!sameEngine) throw StateError(_divergedBuild);
-    await _checkEngineFile(_engineXmlBinding!);
-    if (epoch != _engineBindingEpoch) throw StateError(_staleBuild);
+    await _checkBuildFile(disk.entry, xml: disk.xml);
+    _checkPrimaryEpoch(epoch);
     final replaced = await connection.replaceBuild(
       session,
       disk.xml,
       engineRequestId(),
     );
-    return _loadedFromDisk(replaced, epoch);
+    return (snapshot: replaced, keepDisk: true);
   }
 
-  Future<EngineSnapshot> _createPrimarySession(
+  Future<_PrimarySnapshot> _createPrimarySession(
     EngineConnection connection,
     SavedEngineBinding saved,
     PobBuildVersion disk,
@@ -403,17 +460,17 @@ class WorkshopCubit extends Cubit<WorkshopState> {
         engineRequestId(),
         xml: disk.xml,
       );
-      return _loadedFromDisk(created, epoch);
+      return (snapshot: created, keepDisk: true);
     } on GrpcError catch (error) {
       if (error.code != StatusCode.alreadyExists) rethrow;
       return _restorePrimarySession(connection, saved, disk, epoch);
     }
   }
 
-  EngineSnapshot _loadedFromDisk(EngineSnapshot snapshot, int epoch) {
-    if (epoch != _engineBindingEpoch) throw StateError(_staleBuild);
-    _primaryDiskRevision = snapshot.revision;
-    return snapshot;
+  void _checkPrimaryEpoch(int epoch) {
+    if (_closing || isClosed || epoch != _engineBindingEpoch) {
+      throw StateError(_staleBuild);
+    }
   }
 
   Future<EngineSnapshot?> _existingPrimarySession(
@@ -453,6 +510,10 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     }
     final incoming = snapshot.build;
     if (incoming == null) return;
+    if (_restoringEngineReport) {
+      await _restoreEngineReport(snapshot, binding);
+      return;
+    }
     if (incoming.inputRevision > binding.inputRevision) {
       await _run(() async {
         await _mirrorEngineBuild(snapshot, binding);
@@ -462,20 +523,77 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       return;
     }
     if (state.library.active?.title != snapshot.buildName) {
-      await _renameLocalBuild(snapshot.buildName, binding: binding);
+      await _renameLocalBuild(snapshot.buildName, confirmed: snapshot);
       if (state.error case final error?) throw StateError(error);
     }
   }
+
+  Future<void> _restoreEngineReport(
+    EngineSnapshot snapshot,
+    _EngineXmlBinding binding,
+  ) async {
+    final lossEpoch = _engineLossEpoch;
+    final bindingEpoch = _engineBindingEpoch;
+    GrpcError? transportError;
+    await _run(() async {
+      try {
+        await _readRecoveredBuild(snapshot, binding);
+        if (_isCurrentRecovery(snapshot, bindingEpoch, lossEpoch)) {
+          _restoringEngineReport = false;
+          _setReportStale(false, status: 'Общая сессия восстановлена');
+        }
+      } on GrpcError catch (error) {
+        transportError = error;
+        rethrow;
+      }
+    });
+    if (transportError case final error?) throw error;
+    if (state.error case final error?) throw StateError(error);
+  }
+
+  Future<void> _readRecoveredBuild(
+    EngineSnapshot snapshot,
+    _EngineXmlBinding binding,
+  ) async {
+    if (snapshot.build!.inputRevision > binding.inputRevision) {
+      await _mirrorEngineBuild(snapshot, binding);
+      _clearHistory();
+      return;
+    }
+    final previousTitle = state.library.active!.title;
+    if (previousTitle != snapshot.buildName) {
+      await _persistRename(
+        snapshot.buildName,
+        previousTitle,
+        confirmed: snapshot,
+      );
+    }
+    await _readReport(snapshot: snapshot, persist: false);
+  }
+
+  bool _isCurrentRecovery(
+    EngineSnapshot snapshot,
+    int bindingEpoch,
+    int lossEpoch,
+  ) =>
+      bindingEpoch == _engineBindingEpoch &&
+      lossEpoch == _engineLossEpoch &&
+      engineSession.state.connected &&
+      identical(snapshot, engineSession.state.snapshot);
 
   Future<String> _checkEngineFile(_EngineXmlBinding binding) async {
     final entry = state.library.active;
     if (entry == null || entry.revision != binding.libraryRevision) {
       throw StateError(_divergedBuild);
     }
+    return _checkBuildFile(entry, xml: binding.fileXml);
+  }
+
+  Future<String> _checkBuildFile(LibraryEntry entry, {String? xml}) async {
     final file = await sharedLibrary!.changed(entry.id, null);
     if (file == null ||
-        file.entry.revision != binding.libraryRevision ||
-        (binding.fileXml != null && file.xml != binding.fileXml)) {
+        file.entry.revision != entry.revision ||
+        (xml != null && file.xml != xml)) {
       throw StateError(_divergedBuild);
     }
     return file.xml;
@@ -519,6 +637,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
         backgroundTree: backgroundTree,
       );
     }
+    if (epoch != _engineBindingEpoch) throw StateError(_staleBuild);
     _engineXmlBinding = (
       inputRevision: incoming.inputRevision,
       libraryRevision: state.library.active!.revision!,
@@ -536,13 +655,10 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     required bool keepDisk,
     required bool backgroundTree,
   }) async {
-    final before = previous == null ? null : await _currentXml();
     _markStale();
     try {
-      final (:xml, :progression) = splitTreeProgression(snapshot.build!.xml);
-      final workbenchReady = previous == null ? _connect(xml: xml) : null;
-      if (previous != null) await _loadXml(xml);
-      final report = _readReport(
+      final progression = splitTreeProgression(snapshot.build!.xml).progression;
+      await _readReport(
         target: target,
         title: snapshot.buildName,
         progression: progression,
@@ -551,24 +667,27 @@ class WorkshopCubit extends Cubit<WorkshopState> {
         savedXml: saved.file,
         expectedXml: saved.disk,
         snapshot: snapshot,
-        workbenchReady: workbenchReady,
         backgroundTree: backgroundTree,
       );
-      await Future.wait([report, ?workbenchReady]);
-      if (progression == null) await _clearMissingProgression(saved.disk);
-    } catch (_) {
-      if (previous != null) {
-        await _restoreWorking(before!, previous, target);
-      } else {
-        _update(state.copyWith(clearReport: true));
+      if (progression == null) {
+        await _clearMissingProgression(saved.disk, state.library.activeId);
       }
+    } catch (_) {
+      final restored = previous == null
+          ? null
+          : _withStaleReport(
+              previous,
+              _restoringEngineReport || previous.stale,
+            );
+      _update(
+        state.copyWith(document: restored, clearReport: previous == null),
+      );
       rethrow;
     }
   }
 
-  Future<void> _clearMissingProgression(String previousXml) async {
+  Future<void> _clearMissingProgression(String previousXml, String? id) async {
     final plan = splitTreeProgression(previousXml).progression;
-    final id = state.library.activeId;
     if (plan == null || id == null) return;
     final key = _progressionKey(id, plan.version, plan.characterClass);
     await progressionRepository(key).restoreFromSnapshot([]);
@@ -577,6 +696,12 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   final PobShareLinks _shareLinks;
   WorkbenchClient _engine;
   WorkbenchClient get engine => _engine;
+  bool get workspaceConnected => hasSharedTree
+      ? engineSession.state.connected && !_restoringEngineReport
+      : engine.connected ||
+            (usesPrimaryEngine &&
+                state.report == null &&
+                engine.tools.isNotEmpty);
   final WorkbenchClient Function() _createEngine;
   final SessionRepository session;
   final BuildStorage library;
@@ -688,14 +813,21 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     TreeProgressionKey key,
     TreeProgressionStep step, {
     Set<ProgressionPart> parts = const {ProgressionPart.tree},
+    ProgressionSourceRevision? revision,
   }) async {
-    if (key != progressionKey || state.document!.stale) return;
     if (parts.isEmpty || !step.parts.containsAll(parts)) return;
+    final source = revision ?? progressionSourceRevision;
+    if (source.snapshot != null || hasSharedTree) {
+      await _applySharedProgression(key, step, parts, source);
+      return;
+    }
+    if (!_canCompareProgression(key) || source.epoch != _engineBindingEpoch)
+      return;
     final starts = _progressionStarts;
     await _changeBuild(
-      () async {
-        final build = PobBuildDocument(await _currentXml());
-        await _loadXml(build.withProgression(step, parts: parts));
+      (client) async {
+        final build = PobBuildDocument(await client.exportBuildXml());
+        await _loadXml(build.withProgression(step, parts: parts), client);
       },
       validate: parts.contains(ProgressionPart.tree)
           ? (xml) => _verifyAppliedProgression(xml, step, starts)
@@ -703,25 +835,106 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     );
   }
 
-  ProgressionComparisonSession progressionComparison(TreeProgressionKey key) =>
-      ProgressionComparisonSession(() async {
-        final report = state.report;
-        if (report == null || !_canCompareProgression(key)) {
-          throw StateError('Сборка изменилась. Откройте этап снова.');
-        }
-        final xml = await _currentXml();
-        if (!_canCompareProgression(key) || state.report != report) {
-          throw StateError('Сборка изменилась. Откройте этап снова.');
-        }
-        return (
-          components: Map<Component, Installation>.unmodifiable(
-            components.active,
-          ),
-          report: report,
-          xml: xml,
-          starts: _progressionStarts,
+  ProgressionSourceRevision get progressionSourceRevision => (
+    epoch: _engineBindingEpoch,
+    snapshot: hasSharedTree ? engineSession.state.snapshot : null,
+  );
+
+  Future<void> _applySharedProgression(
+    TreeProgressionKey key,
+    TreeProgressionStep step,
+    Set<ProgressionPart> parts,
+    ProgressionSourceRevision source,
+  ) async {
+    await _applyEngineEdit(
+      expectedInput: source.snapshot?.build?.inputRevision ?? 0,
+      epoch: source.epoch,
+      staleMessage: _staleProgression,
+      apply: (current) async {
+        _checkProgressionSource(key, source);
+        final candidate = await _prepareSharedProgression(current, step, parts);
+        await _checkEngineFile(
+          _engineXmlBinding ?? (throw StateError(_staleProgression)),
         );
-      }, engine: _createEngine());
+        final confirmedSource = _checkProgressionSource(key, source)!;
+        if (candidate == confirmedSource.build!.xml) return confirmedSource;
+        return engineSession.replaceBuild(confirmedSource, candidate);
+      },
+    );
+  }
+
+  Future<String> _prepareSharedProgression(
+    EngineSnapshot current,
+    TreeProgressionStep step,
+    Set<ProgressionPart> parts,
+  ) async {
+    final (:xml, :progression) = splitTreeProgression(current.build!.xml);
+    final candidate = PobBuildDocument(xml).withProgression(step, parts: parts);
+    final starts = _progressionStarts;
+    return _withTemporaryWorkbench((workbench) async {
+      await workbench.call('pob_import_xml', {'xml': candidate});
+      final checked = await workbench.exportBuildXml();
+      if (parts.contains(ProgressionPart.tree)) {
+        _verifyAppliedProgression(checked, step, starts);
+      }
+      return attachTreeProgression(checked, progression);
+    });
+  }
+
+  EngineSnapshot? _checkProgressionSource(
+    TreeProgressionKey key,
+    ProgressionSourceRevision source,
+  ) {
+    if (key != progressionKey ||
+        state.document?.stale != false ||
+        source.epoch != _engineBindingEpoch) {
+      throw StateError(_staleProgression);
+    }
+    final snapshot = source.snapshot;
+    if (snapshot == null && !hasSharedTree) return null;
+    final current = _engineEditSource(
+      snapshot?.build?.inputRevision,
+      source.epoch,
+      _staleProgression,
+    ).snapshot;
+    if (_buildVersion(current) != _buildVersion(snapshot!)) {
+      throw StateError(_staleProgression);
+    }
+    return current;
+  }
+
+  ProgressionComparisonSession progressionComparison(
+    TreeProgressionKey key, {
+    ProgressionSourceRevision? revision,
+  }) {
+    final source = revision ?? progressionSourceRevision;
+    return ProgressionComparisonSession(
+      () => _readProgressionSource(key, source),
+      engine: _createEngine(),
+    );
+  }
+
+  Future<ProgressionComparisonSource> _readProgressionSource(
+    TreeProgressionKey key,
+    ProgressionSourceRevision source,
+  ) async {
+    _checkProgressionSource(key, source);
+    final report = state.report;
+    final snapshot = source.snapshot;
+    final xml = snapshot == null
+        ? await _currentXml()
+        : splitTreeProgression(snapshot.build!.xml).xml;
+    if (state.busy || state.report != report || report == null) {
+      throw StateError(_staleProgression);
+    }
+    _checkProgressionSource(key, source);
+    return (
+      components: Map<Component, Installation>.unmodifiable(components.active),
+      report: report,
+      xml: xml,
+      starts: _progressionStarts,
+    );
+  }
 
   bool _canCompareProgression(TreeProgressionKey key) =>
       key == progressionKey && !state.busy && state.document?.stale == false;
@@ -740,11 +953,16 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   }
 
   final PobWindowRepository pobWindow;
-  final PobBuildLocations buildLocations;
+  late final PobBuildLocations buildLocations;
   McpEditorCubit? _mcpEditor;
   McpEditorCubit get mcpEditor => _mcpEditor ??= McpEditorCubit(this);
-  late GameCatalogRepository _catalogs = GameCatalogRepository(engine);
+  late GameCatalogRepository _catalogs = GameCatalogRepository(
+    engine,
+    withPreview: withWorkbenchPreview,
+  );
   GameCatalogRepository get catalogs => _catalogs;
+  TradeSearchRepository get tradeSearch =>
+      TradeSearchRepository(engine, preview: _callWorkbenchPreview);
   late final treeIcons = TreeIconRepository(
     root: Directory.fromUri(components.store.root.uri.resolve('tree-cache/')),
     readShared: _readSharedTexture,
@@ -778,11 +996,12 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   bool Function()? modalOpen;
   final List<_BuildSnapshot> _undoHistory = [];
   final List<_BuildSnapshot> _redoHistory = [];
+  ({int epoch, _EngineBuildVersion version})? _sharedHistory;
 
   bool get ready =>
       components.requiredComponents.every(components.active.containsKey);
   bool get luaReady =>
-      engine.connected &&
+      workspaceConnected &&
       (state.classes.isNotEmpty || (state.report != null && hasSharedTree));
 
   Future<BuildComparison> compareSavedBuilds(
@@ -798,7 +1017,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
 
   bool get canCompareTreePaths =>
       ready &&
-      engine.connected &&
+      workspaceConnected &&
       !state.busy &&
       state.document?.stale == false &&
       (_canCompareSharedPaths ||
@@ -950,7 +1169,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     final option = first ? comparison.reports.first : comparison.reports.second;
     late String updated;
     return _changeBuild(
-      () => _loadXml(updated),
+      (client) => _loadXml(updated, client),
       guard: (before) {
         final current = PobBuildDocument(before);
         if (!isTreePathCurrent(comparison) ||
@@ -978,24 +1197,29 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       final images = await loadTreeSceneImages(scene);
       return NodePreview(tooltip: hovered!, scene: scene, images: images);
     }
-    return _legacyNodePreview(id);
+    return withWorkbenchPreview(
+      (client) => _legacyNodePreview(id, client, hovered),
+    );
   }
 
-  Future<NodePreview> _legacyNodePreview(int id) async {
-    final tip = await _sharedNodeTooltip(id, compare: true);
-    if (!engine.tools.contains('pob_tree_hover')) {
+  Future<NodePreview> _legacyNodePreview(
+    int id,
+    WorkbenchClient client,
+    JsonMap? tip,
+  ) async {
+    if (!client.tools.contains('pob_tree_hover')) {
       return NodePreview(
         tooltip:
             tip ??
-            await engine.call('pob_node_tooltip', {'id': id, 'compare': true}),
+            await client.call('pob_node_tooltip', {'id': id, 'compare': true}),
       );
     }
-    final result = await engine.call('pob_tree_hover', {
+    final result = await client.call('pob_tree_hover', {
       'id': id,
       'compare': true,
     });
     final scene = OriginalTreeScene.fromJson(jsonMap(result['scene']));
-    final images = await loadTreeSceneImages(scene);
+    final images = await loadPreviewTreeSceneImages(scene, client);
     return NodePreview(
       tooltip: tip ?? jsonMap(result['tooltip']),
       scene: scene,
@@ -1008,9 +1232,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     required bool compare,
     bool includeScene = false,
   }) async {
-    final snapshot = _engineXmlBinding == null
-        ? null
-        : engineSession.state.snapshot;
+    final snapshot = _confirmedSharedSnapshot;
     if (snapshot == null) return null;
     return engineSession.workshopReader?.readNodeTooltip(
       snapshot,
@@ -1022,13 +1244,18 @@ class WorkshopCubit extends Cubit<WorkshopState> {
 
   Future<List<int>> progressionPath(int id) async {
     final report = state.report;
-    final result =
-        await _sharedNodeTooltip(id, compare: false) ??
-        await engine.call('pob_node_tooltip', {'id': id, 'compare': false});
+    final result = await nodeTooltip(id);
     if (state.report != report || state.busy) return const [];
     final path = NodePreview(tooltip: result).path;
     return path.firstOrNull == id ? List.unmodifiable(path.reversed) : const [];
   }
+
+  Future<JsonMap> nodeTooltip(int id) async =>
+      await _sharedNodeTooltip(id, compare: false) ??
+      await withWorkbenchPreview(
+        (client) =>
+            client.call('pob_node_tooltip', {'id': id, 'compare': false}),
+      );
 
   ({EngineTreePowerReader reader, EngineSnapshot snapshot})? get _sharedPower {
     if (_engineXmlBinding == null) return null;
@@ -1056,11 +1283,16 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       engineSession.workshopReader?.readTreeTexture(reference);
 
   Future<Map<String, Uint8List>> loadTreeSceneImages(OriginalTreeScene scene) =>
-      treeIcons.overlay(
-        state.document!.tree!.withScene(scene),
-        engine,
-        _componentSource,
-      );
+      loadPreviewTreeSceneImages(scene, engine);
+
+  Future<Map<String, Uint8List>> loadPreviewTreeSceneImages(
+    OriginalTreeScene scene,
+    WorkbenchClient client,
+  ) => treeIcons.overlay(
+    state.document!.tree!.withScene(scene),
+    client,
+    _componentSource,
+  );
 
   bool get canRollback => components.requiredComponents.every(
     components.store.previous.containsKey,
@@ -1132,28 +1364,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   Future<void> _initializeWorkspace() async {
     await _run(_loadWorkspace);
     if (!ready || state.error != null || _closing || isClosed) return;
-
-    if (await _restoreLatestPrimary() || _closing || isClosed) return;
-    final conflict = state.error?.contains(_divergedBuild) == true
-        ? state.error
-        : null;
     await _run(_resume);
-    if (conflict != null && state.error == null) {
-      _update(state.copyWith(operation: (busy: false, error: conflict)));
-    }
-  }
-
-  Future<bool> _restoreLatestPrimary() async {
-    final shared = sharedLibrary;
-    final key = _currentEngineBinding;
-    if (_primaryEngine == null ||
-        shared == null ||
-        key == null ||
-        state.document != null) {
-      return false;
-    }
-    await _startPrimarySession(shared, key);
-    return hasSharedTree || _currentEngineBinding != key;
   }
 
   Future<void> _loadWorkspace() async {
@@ -1229,8 +1440,9 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     final previous = shared.directory;
     final builds = await shared.configure(folder);
     final changed = previous != shared.directory;
+    final connected = workspaceConnected;
     _setSharedLibrary(builds, changingFolder: changed);
-    if (changed && engine.connected) await _resumeLibrary();
+    if (changed && connected) await _resumeLibrary();
   }
 
   Future<void> refreshPobBuilds() => _run(() async {
@@ -1481,7 +1693,8 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   }
 
   Future<String?> _componentBuildXml() async {
-    if (engine.connected && state.document?.stale == false) return _savedXml();
+    if (workspaceConnected && state.document?.stale == false)
+      return _savedXml();
     if (state.library.activeId case final id?) {
       return splitTreeProgression(await library.read(id)).xml;
     }
@@ -1512,11 +1725,21 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     WorkshopDocument? document,
     String status,
   ) async {
+    if (hasSharedTree) {
+      await _closeComponentEngine(candidate);
+      catalogs.clear();
+      _update(state.copyWith(classes: classes, status: status));
+      addLog(status);
+      return;
+    }
     final previous = engine;
     previous.onDisconnected = null;
     _engine = candidate;
     candidate.onDisconnected = _lostConnection;
-    _catalogs = GameCatalogRepository(candidate);
+    _catalogs = GameCatalogRepository(
+      candidate,
+      withPreview: withWorkbenchPreview,
+    );
     treeIcons.clear();
     _undoHistory.clear();
     _redoHistory.clear();
@@ -1574,6 +1797,10 @@ class WorkshopCubit extends Cubit<WorkshopState> {
 
   Future<void> _resume() async {
     if (!ready) return;
+    if (usesPrimaryEngine && sharedLibrary != null) {
+      await _resumePrimaryBuild();
+      return;
+    }
     if (state.document != null) _markStale();
     await _connect();
     if (await _resumeLibrary(keepWorking: false)) return;
@@ -1588,6 +1815,27 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     }
   }
 
+  Future<void> _resumePrimaryBuild() async {
+    if (state.library.activeId case final id? when _opensPrimaryXml) {
+      await _openBuild(id);
+      return;
+    }
+    final connection = await _openPrimaryConnection('catalog');
+    try {
+      await _discoverWorkbenchTools(connection);
+      final catalog = await _buildFactory(connection)
+          .readOriginalCatalog({'kind': 'classes'});
+      _update(
+        state.copyWith(
+          classes: _classEntries(catalog),
+          status: 'Подключён PoB2Engine',
+        ),
+      );
+    } finally {
+      await connection.close();
+    }
+  }
+
   Future<bool> _resumeLibrary({bool keepWorking = true}) async {
     final active = state.library.active;
     if (active == null) return false;
@@ -1595,6 +1843,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       await _openBuild(active.id, keepWorking: keepWorking);
       return true;
     } catch (error) {
+      if (_opensPrimaryXml) rethrow;
       addLog(
         'Не удалось открыть последнюю сборку, проверяем копию восстановления: $error',
       );
@@ -1602,42 +1851,90 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     }
   }
 
-  Future<void> _connect({String? xml}) async {
+  Future<void> _connect() async {
     _update(state.copyWith(classes: []));
     engine.onDisconnected = _lostConnection;
     await engine.connect(components.active);
     catalogs.clear();
-    final classes = xml == null
-        ? await _readClasses(engine)
-        : const <JsonMap>[];
-    if (xml != null) {
-      final mode = state.treeMode;
-      engine.restoreOnDemand(
-        xml,
-        mode == TreeAllocationMode.common ? null : mode.luaValue,
-      );
-    }
+    final classes = await _readClasses(engine);
     _update(state.copyWith(classes: classes, status: 'Подключён PoB2Engine'));
     addLog(state.status);
+  }
+
+  Future<void> _discoverWorkbenchTools(EngineConnection connection) async {
+    if (connection case final EngineBuildFactory factory
+        when factory.workbenchTools.isNotEmpty) {
+      engine.tools = factory.workbenchTools;
+      return;
+    }
+    if (engine.tools.isNotEmpty) return;
+    engine.tools = await _withTemporaryWorkbench(
+      (client) async => client.tools,
+    );
+  }
+
+  Future<void> _releaseLocalWorkbench() async {
+    if (!engine.connected) return;
+    final tools = engine.tools;
+    engine.onDisconnected = null;
+    await _closeComponentEngine(engine);
+    engine.tools = tools;
   }
 
   Future<bool> loadClasses() async {
     if (state.classes.isNotEmpty) return true;
     await _run(() async {
-      final classes = await _readClasses(engine);
+      final classes = _opensPrimaryXml
+          ? _classEntries(await _readOriginalCatalog({'kind': 'classes'}))
+          : await withWorkbenchPreview(_readClasses);
       _update(state.copyWith(classes: classes));
     });
     return state.classes.isNotEmpty;
   }
 
-  Future<List<JsonMap>> _readClasses(WorkbenchClient client) async {
-    final result = await client.call('pob_catalog', {'kind': 'classes'});
-    return switch (result) {
-      {'entries': final List<dynamic> entries} =>
-        entries.map(_classEntry).toList(),
-      _ => throw const FormatException('Lua не вернул каталог классов'),
-    };
+  Future<List<JsonMap>> loadNewBuildClasses() async {
+    if (!_opensPrimaryXml)
+      return await loadClasses() ? state.classes : const [];
+    var classes = const <JsonMap>[];
+    await _run(() async {
+      final connection = await _openPrimaryConnection('catalog');
+      try {
+        classes = await _buildFactory(connection).readBuildClasses();
+      } finally {
+        await connection.close();
+      }
+    });
+    return classes;
   }
+
+  Future<EngineConnection> _openPrimaryConnection(String id) =>
+      (_openEngineSession ?? EngineSessionClient.open)(_primaryOptions(id));
+
+  EngineBuildFactory _buildFactory(EngineConnection connection) =>
+      switch (connection) {
+        final EngineBuildFactory factory => factory,
+        _ => throw StateError(
+          'Движок не предоставляет создание сборок общей сессии',
+        ),
+      };
+
+  Future<JsonMap> _readOriginalCatalog(JsonMap arguments) async {
+    final connection = await _openPrimaryConnection('catalog');
+    try {
+      return await _buildFactory(connection).readOriginalCatalog(arguments);
+    } finally {
+      await connection.close();
+    }
+  }
+
+  Future<List<JsonMap>> _readClasses(WorkbenchClient client) async =>
+      _classEntries(await client.call('pob_catalog', {'kind': 'classes'}));
+
+  List<JsonMap> _classEntries(JsonMap result) => switch (result) {
+    {'entries': final List<dynamic> entries} =>
+      entries.map(_classEntry).toList(),
+    _ => throw const FormatException('Lua не вернул каталог классов'),
+  };
 
   void _lostConnection(Object error) {
     if (isClosed) return;
@@ -1691,10 +1988,20 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   });
 
   Future<void> importPobCharacter(String name) => _run(() async {
-    if (!engine.tools.contains('pob_import_character')) {
+    if (!_opensPrimaryXml && !engine.tools.contains('pob_import_character')) {
       throw StateError('Обновите MCP в разделе «Компоненты».');
     }
     final character = await pobWindow.readCharacter(components.active, name);
+    if (_opensPrimaryXml) {
+      await _openPrimaryBuild(
+        target: LibraryState(entries: state.library.entries),
+        title: name,
+        create: (connection, id, requestId) =>
+            _buildFactory(connection)
+                .importCharacter(id, name, requestId, character),
+      );
+      return;
+    }
     await _switchBuild(
       () async {
         await engine.call('pob_import_character', {'character': character});
@@ -1708,11 +2015,12 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   Future<void> _importCopy(
     String xml, {
     String title = 'Импортированная сборка',
-  }) => _switchXml(
-    xml,
-    target: LibraryState(entries: state.library.entries),
-    title: title,
-  );
+  }) {
+    final target = LibraryState(entries: state.library.entries);
+    return _opensPrimaryXml
+        ? _openPrimaryXml(xml, target: target, title: title)
+        : _switchXml(xml, target: target, title: title);
+  }
 
   Future<void> openXmlFile() => _run(() async {
     final selected = await files.open();
@@ -1743,17 +2051,39 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     () => _createBuild({'name': name, 'classId': classId, 'level': level}),
   );
 
-  Future<void> _createBuild(JsonMap arguments) => _switchBuild(
-    () async {
-      await engine.call('pob_create_build', arguments);
-      await _restoreTreeMode();
-    },
-    target: LibraryState(entries: state.library.entries),
-    title: arguments['name'] as String?,
-  );
+  Future<void> _createBuild(JsonMap arguments) => _opensPrimaryXml
+      ? _createPrimaryBuild(arguments)
+      : _switchBuild(
+          () async {
+            await engine.call('pob_create_build', arguments);
+            await _restoreTreeMode();
+          },
+          target: LibraryState(entries: state.library.entries),
+          title: arguments['name'] as String?,
+        );
+
+  Future<void> _createPrimaryBuild(JsonMap arguments) {
+    final title = arguments['name'] as String? ?? 'Новая сборка';
+    return _openPrimaryBuild(
+      target: LibraryState(entries: state.library.entries),
+      title: title,
+      create: (connection, id, requestId) => _buildFactory(connection)
+          .createBuild(
+            id,
+            title,
+            requestId,
+            classId: arguments['classId'] as int?,
+            level: arguments['level'] as int? ?? 1,
+          ),
+    );
+  }
 
   Future<void> refreshReport() => _run(() async {
     if (state.report == null) return;
+    if (_confirmedSharedSnapshot case final snapshot?) {
+      await _readReport(snapshot: snapshot, persist: false);
+      return;
+    }
     _markStale();
     await _readReport(persist: sharedLibrary == null);
   });
@@ -1772,16 +2102,30 @@ class WorkshopCubit extends Cubit<WorkshopState> {
 
   Future<({BuildReport report, String xml})> _readResult([
     EngineSnapshot? snapshot,
-    Future<void>? workbenchReady,
   ]) async {
-    if (snapshot != null && snapshot.build != null) {
-      final report = await engineSession.workshopReader?.readReport(snapshot);
-      if (report != null) return (report: report, xml: snapshot.build!.xml);
+    if (snapshot != null) {
+      return (
+        report: await _readConfirmedReport(snapshot),
+        xml: snapshot.build!.xml,
+      );
     }
-    await workbenchReady;
     final result = await engine.call('pob_check_build');
     final report = parseBuildReport(result);
-    return (report: report, xml: await _currentXml());
+    return (report: report, xml: await engine.exportBuildXml());
+  }
+
+  Future<BuildReport> _readConfirmedReport(EngineSnapshot snapshot) async {
+    final reader = engineSession.workshopReader;
+    final report = await reader?.readReport(snapshot);
+    if (report != null) return report;
+    final latest = engineSession.state.snapshot;
+    if (latest?.build != null &&
+        latest!.revision > snapshot.revision &&
+        _buildVersion(latest) == _buildVersion(snapshot)) {
+      final refreshed = await reader?.readReport(latest);
+      if (refreshed != null) return refreshed;
+    }
+    throw StateError(_staleBuild);
   }
 
   Future<void> _readReport({
@@ -1793,10 +2137,9 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     TreeProgressionTransfer? progression,
     TreeProgressionKey? progressionSource,
     EngineSnapshot? snapshot,
-    Future<void>? workbenchReady,
     bool backgroundTree = false,
   }) async {
-    final (:report, :xml) = await _readResult(snapshot, workbenchReady);
+    final (:report, :xml) = await _readResult(snapshot);
     final validateProgression = progression != null && expectedXml == null;
     final active = target ?? state.library;
     final readTree = _needsTreeGeometry(
@@ -1805,7 +2148,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       backgroundTree: backgroundTree,
     );
     final (:tree, :error) = readTree
-        ? await _readWorkshopTree(snapshot, workbenchReady: workbenchReady)
+        ? await _readWorkshopTree(snapshot)
         : (tree: null, error: null);
     if (validateProgression) {
       _checkProgression(progression, report, tree);
@@ -1860,12 +2203,14 @@ class WorkshopCubit extends Cubit<WorkshopState> {
         document: (
           report: report,
           tree: tree,
-          stale: false,
+          stale: _restoringEngineReport,
           treeError: geometry.error,
         ),
         library: builds,
         sessionSaved: saved,
-        status: 'Сборка рассчитана исходным Lua',
+        status: _restoringEngineReport
+            ? state.status
+            : 'Сборка рассчитана исходным Lua',
       ),
     );
     addLog(state.status);
@@ -1974,27 +2319,18 @@ class WorkshopCubit extends Cubit<WorkshopState> {
 
   Future<({TreeGeometry? tree, String? error})> _readWorkshopTree(
     EngineSnapshot? snapshot, {
-    Future<void>? workbenchReady,
     bool includeScene = true,
   }) async {
-    final geometry = snapshot == null
-        ? null
-        : await engineSession.workshopReader?.readTree(
-            snapshot,
-            includeScene: includeScene,
-          );
-    if (geometry != null && (!includeScene || geometry.original != null)) {
-      return (tree: geometry, error: null);
+    if (snapshot == null) {
+      return _readTree(engine, includeScene: includeScene);
     }
-    await workbenchReady;
-    final artwork = await _readTree(engine, includeScene: includeScene);
-    if (geometry == null) return artwork;
-    final scene = artwork.tree?.version == geometry.version
-        ? artwork.tree?.original
-        : null;
+    final geometry = await engineSession.workshopReader?.readTree(
+      snapshot,
+      includeScene: includeScene,
+    );
     return (
-      tree: scene == null ? geometry : geometry.withScene(scene),
-      error: null,
+      tree: geometry,
+      error: geometry == null ? _staleTreeGeometry : null,
     );
   }
 
@@ -2025,7 +2361,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       !isClosed &&
       !state.busy &&
       ready &&
-      client.connected &&
+      workspaceConnected &&
       identical(client, engine) &&
       state.document?.stale == false &&
       identical(_pendingTreeArtwork?.tree, tree) &&
@@ -2243,23 +2579,36 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     bool current() => _canLoadTreeArtwork(currentTree, client);
     if (!current()) return;
     final viewport = _treeViewport;
+    Future<TreeGeometry> load(WorkbenchClient assets) => treeIcons.load(
+      tree,
+      assets,
+      source,
+      canContinue: current,
+      viewport: identical(viewport?.nodes, tree.nodes) ? viewport?.area : null,
+      onVisible: (partial) {
+        if (current()) _publishTreeArtwork(partial);
+      },
+    );
     final loaded = tree.iconError != null
         ? tree
-        : await treeIcons.load(
-            tree,
-            client,
-            source,
-            canContinue: current,
-            viewport: identical(viewport?.nodes, tree.nodes)
-                ? viewport?.area
-                : null,
-            onVisible: (partial) {
-              if (current()) _publishTreeArtwork(partial);
-            },
-          );
+        : await _loadArtworkSource(tree, client, load);
     if (!current() || identical(loaded, currentTree)) return;
     _pendingTreeArtwork = null;
     _publishTreeArtwork(loaded);
+  }
+
+  Future<TreeGeometry> _loadArtworkSource(
+    TreeGeometry tree,
+    WorkbenchClient client,
+    Future<TreeGeometry> Function(WorkbenchClient) load,
+  ) async {
+    try {
+      return hasSharedTree && tree.original?.assetId == null
+          ? await withWorkbenchPreview(load)
+          : await load(client);
+    } catch (error) {
+      return tree.withIcons(tree.icons, 'Часть иконок недоступна: $error');
+    }
   }
 
   void _publishTreeArtwork(TreeGeometry loaded) {
@@ -2276,20 +2625,25 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     );
   }
 
-  void _markStale() {
+  void _markStale() => _setReportStale(true);
+
+  void _setReportStale(bool stale, {String? status}) {
     if (state.document case final document?) {
       _update(
         state.copyWith(
-          document: (
-            report: document.report,
-            tree: document.tree,
-            stale: true,
-            treeError: document.treeError,
-          ),
+          status: status,
+          document: _withStaleReport(document, stale),
         ),
       );
     }
   }
+
+  WorkshopDocument _withStaleReport(WorkshopDocument document, bool stale) => (
+    report: document.report,
+    tree: document.tree,
+    stale: stale,
+    treeError: document.treeError,
+  );
 
   Future<void> openBuild(String id) => _run(() => _openBuild(id));
 
@@ -2327,33 +2681,209 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     bool automatic = false,
     bool keepWorking = true,
   }) async {
+    await _flushText();
     final copy = await shared.preserveLocal(disk);
     disk = await shared.open(disk.entry.id);
     if (copy != null) _update(state.copyWith(library: _withEntry(copy)));
-    _seenBuildXml = disk.xml;
-    final entry = disk.entry;
-    if (automatic && _managedEngine) {
-      _primaryAttempt = null;
-      _clearEngineBinding();
-      await engineSession.disconnect();
-    }
-    if (!automatic || entry.revision != state.library.active?.revision) {
-      await _switchXml(
+    final target = _withEntry(disk.entry, activeId: disk.entry.id);
+    if (_opensPrimaryXml) {
+      await _openPrimaryXml(
         disk.xml,
-        target: _withEntry(entry, activeId: entry.id),
-        persist: false,
-        keepWorking: keepWorking,
+        target: target,
+        title: disk.entry.title,
+        disk: disk,
       );
-      await shared.activate(entry.id);
-      if (automatic) {
-        _update(state.copyWith(status: 'Сборка обновлена из Path of Building'));
-      }
+    } else {
+      await _openLocalXml(shared, disk, target, automatic, keepWorking);
+    }
+    if (automatic) {
+      _update(state.copyWith(status: 'Сборка обновлена из Path of Building'));
     }
     if (copy != null) {
       final message = 'Правки PoB II сохранены отдельно: ${copy.title}';
       _update(state.copyWith(status: message));
       addLog(message);
     }
+  }
+
+  Future<void> _openPrimaryXml(
+    String source, {
+    required LibraryState target,
+    required String title,
+    PobBuildVersion? disk,
+  }) => _openPrimaryBuild(
+    target: target,
+    title: title,
+    disk: disk,
+    create: (connection, id, requestId) =>
+        connection.create(id, title, requestId, xml: source),
+  );
+
+  Future<void> _openPrimaryBuild({
+    required LibraryState target,
+    required String title,
+    required Future<EngineSnapshot> Function(EngineConnection, String, String)
+    create,
+    PobBuildVersion? disk,
+  }) async {
+    await _flushText();
+    final shared = sharedLibrary!;
+    final folder = shared.directory!;
+    final epoch = _engineBindingEpoch;
+    final saved = disk == null
+        ? null
+        : await _ensurePrimaryBinding(shared, (
+            folder: folder,
+            id: disk.entry.id,
+          ), disk);
+    final sessionId = saved?.sessionId ?? 'build-${engineRequestId()}';
+    late EngineSnapshot opened;
+    late _PrimaryXmlRead read;
+    late LibraryState builds;
+    late String fileXml;
+    await engineSession.connectPrepared(
+      _primaryOptions(sessionId),
+      (connection) async {
+        _checkPrimaryEpoch(epoch);
+        final loaded = saved == null
+            ? (
+                snapshot: await create(
+                  connection,
+                  sessionId,
+                  engineRequestId(),
+                ),
+                keepDisk: false,
+              )
+            : await _restorePrimarySession(connection, saved, disk!, epoch);
+        opened = loaded.snapshot;
+        read = await _readPrimaryXml(connection, opened, target);
+        await _discoverWorkbenchTools(connection);
+        _checkPrimaryEpoch(epoch);
+        fileXml = loaded.keepDisk ? disk!.xml : opened.build!.xml;
+        builds = await _saveOpenedPrimaryXml(
+          target,
+          read,
+          fileXml,
+          title: disk == null ? title : opened.buildName,
+          disk: disk,
+          keepDisk: loaded.keepDisk,
+        );
+        return opened;
+      },
+      (snapshot) =>
+          _activatePrimaryXml(snapshot, builds, read, fileXml, folder),
+    );
+    await _releaseLocalWorkbench();
+    await _checkpointPrimarySession(opened, fileXml);
+  }
+
+  Future<_PrimaryXmlRead> _readPrimaryXml(
+    EngineConnection connection,
+    EngineSnapshot snapshot,
+    LibraryState target,
+  ) async {
+    final build = snapshot.build;
+    if (build == null) throw StateError(_missingEngineXml);
+    if (connection is! EngineWorkshopReader) {
+      throw StateError('Движок не предоставляет отчёт общей сессии');
+    }
+    final reader = connection as EngineWorkshopReader;
+    final report = await reader.readReport(snapshot);
+    if (report == null) throw StateError(_staleBuild);
+    final progression = splitTreeProgression(build.xml).progression;
+    final readTree = _needsTreeGeometry(
+      target,
+      progression != null,
+      backgroundTree: false,
+    );
+    final tree = readTree ? await reader.readTree(snapshot) : null;
+    if (progression != null) _checkProgression(progression, report, tree);
+    return (report: report, tree: tree, progression: progression);
+  }
+
+  Future<LibraryState> _saveOpenedPrimaryXml(
+    LibraryState target,
+    _PrimaryXmlRead read,
+    String fileXml, {
+    required String title,
+    required PobBuildVersion? disk,
+    required bool keepDisk,
+  }) async {
+    final builds = keepDisk
+        ? await _activateUnchangedFile(target, disk!)
+        : await _saveBuild(
+            target,
+            read.report,
+            fileXml,
+            title: title,
+            expectedXml: disk?.xml,
+          );
+    if (read.progression case final plan?) {
+      await _restoreProgression(
+        plan,
+        builds.activeId!,
+        fromEngine: disk != null,
+      );
+    } else if (disk != null && !keepDisk) {
+      await _clearMissingProgression(disk.xml, builds.activeId);
+    }
+    return builds;
+  }
+
+  Future<LibraryState> _activateUnchangedFile(
+    LibraryState target,
+    PobBuildVersion disk,
+  ) async {
+    await _checkBuildFile(disk.entry, xml: disk.xml);
+    await sharedLibrary!.activate(disk.entry.id);
+    return target;
+  }
+
+  void _activatePrimaryXml(
+    EngineSnapshot snapshot,
+    LibraryState builds,
+    _PrimaryXmlRead read,
+    String fileXml,
+    String folder,
+  ) {
+    _clearEngineBinding();
+    _managedEngine = true;
+    _engineBinding = _primaryAttempt = (folder: folder, id: builds.activeId!);
+    _engineXmlBinding = (
+      inputRevision: snapshot.build!.inputRevision,
+      libraryRevision: builds.active!.revision!,
+      fileXml: fileXml,
+    );
+    _seenBuildXml = fileXml;
+    _publishReadReport(
+      read.report,
+      builds,
+      true,
+      (tree: read.tree, error: null),
+      deferred: read.tree == null ? snapshot : null,
+      backgroundTree: false,
+    );
+    _clearHistory();
+  }
+
+  Future<void> _openLocalXml(
+    PobBuildLibrary shared,
+    PobBuildVersion disk,
+    LibraryState target,
+    bool automatic,
+    bool keepWorking,
+  ) async {
+    _seenBuildXml = disk.xml;
+    if (automatic && disk.entry.revision == state.library.active?.revision) {
+      return;
+    }
+    await _switchXml(
+      disk.xml,
+      target: target,
+      persist: false,
+      keepWorking: keepWorking,
+    );
+    await shared.activate(disk.entry.id);
   }
 
   void _watchOpenBuild() {
@@ -2395,7 +2925,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       !_closing &&
       !isClosed &&
       !state.busy &&
-      engine.connected &&
+      workspaceConnected &&
       state.report != null &&
       modalOpen?.call() != true;
 
@@ -2531,6 +3061,18 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     final source = _storedProgressionKey;
     final title =
         '${state.library.active?.title ?? state.report!.name} · копия';
+    if (_opensPrimaryXml) {
+      await _openPrimaryXml(
+        await _exportedXml(),
+        target: LibraryState(entries: state.library.entries),
+        title: title,
+      );
+      return;
+    }
+    await _copyLocalBuild(title, source);
+  });
+
+  Future<void> _copyLocalBuild(String title, TreeProgressionKey? source) async {
     if (sharedLibrary != null) {
       final xml = await _savedXml();
       await _switchBuild(
@@ -2565,31 +3107,44 @@ class WorkshopCubit extends Cubit<WorkshopState> {
           );
     _update(state.copyWith(library: builds));
     _clearHistory();
-  });
+  }
 
   Future<void> renameBuild(String title) {
+    if (_engineXmlBinding != null) return _renameSharedBuild(title.trim());
     if (_engineBinding != null) return _run(() => engineSession.rename(title));
     return _renameLocalBuild(title);
   }
 
-  Future<void> _renameLocalBuild(String title, {_EngineXmlBinding? binding}) =>
+  Future<void> _renameSharedBuild(String title) => _run(() async {
+    if (title.isEmpty || title == state.library.active!.title) return;
+    final source = (await _captureSharedEdit())!;
+    final confirmed = await engineSession.renameShared(source.snapshot, title);
+    if (source.epoch != _engineBindingEpoch) throw StateError(_staleBuild);
+    await _persistRename(
+      confirmed.buildName,
+      source.snapshot.buildName,
+      confirmed: confirmed,
+    );
+  });
+
+  Future<void> _renameLocalBuild(String title, {EngineSnapshot? confirmed}) =>
       _run(() async {
         if (state.report == null || title.trim().isEmpty) return;
         final previousTitle = state.library.active?.title ?? state.report!.name;
         if (previousTitle == title.trim()) return;
-        await _persistRename(title.trim(), previousTitle, binding);
+        await _persistRename(title.trim(), previousTitle, confirmed: confirmed);
       });
 
   Future<void> _persistRename(
     String title,
-    String previousTitle,
-    _EngineXmlBinding? binding,
-  ) async {
+    String? undoTitle, {
+    EngineSnapshot? confirmed,
+  }) async {
+    final epoch = _engineBindingEpoch;
+    final binding = confirmed == null ? null : _engineXmlBinding!;
     final diskXml = binding == null ? null : await _checkEngineFile(binding);
     await _flushText();
-    final xml = diskXml == null
-        ? await _currentXml()
-        : engineSession.state.snapshot!.build!.xml;
+    final xml = confirmed?.build?.xml ?? await _currentXml();
     final builds = await _saveBuild(
       state.library,
       state.report!,
@@ -2598,37 +3153,36 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       progressionSource: _storedProgressionKey,
       expectedXml: diskXml,
     );
+    if (confirmed != null && epoch != _engineBindingEpoch) {
+      throw StateError(_staleBuild);
+    }
     _update(state.copyWith(library: builds));
-    _recordRename(binding, xml, previousTitle);
-    if (binding != null) {
-      _seenBuildXml = xml;
-      await _checkpointPrimarySession(engineSession.state.snapshot!, xml);
+    if (confirmed != null) {
+      await _checkpointRename(confirmed);
+      if (undoTitle != null) {
+        _recordSharedUndo(confirmed, (
+          xml: xml,
+          title: undoTitle,
+        ), binding!.inputRevision);
+      }
+    } else if (undoTitle != null) {
+      _pushUndo(xml, title: undoTitle);
     }
   }
 
-  void _recordRename(
-    _EngineXmlBinding? binding,
-    String xml,
-    String previousTitle,
-  ) {
-    if (binding == null) {
-      _pushUndo(xml, title: previousTitle);
-      return;
-    }
-    _updateEngineFileRevision(binding);
-    _pushUndo(engineSession.state.snapshot!.build!.xml, title: previousTitle);
-  }
-
-  void _updateEngineFileRevision(_EngineXmlBinding binding) {
+  Future<void> _checkpointRename(EngineSnapshot snapshot) async {
+    final build = snapshot.build!;
     _engineXmlBinding = (
-      inputRevision: binding.inputRevision,
+      inputRevision: build.inputRevision,
       libraryRevision: state.library.active!.revision!,
-      fileXml: engineSession.state.snapshot!.build!.xml,
+      fileXml: build.xml,
     );
+    _seenBuildXml = build.xml;
+    await _checkpointPrimarySession(snapshot, build.xml);
   }
 
   Future<JsonMap> readTreeNode(int id) async {
-    final catalog = await engine.call('pob_catalog', {
+    final catalog = await _callWorkbenchPreview('pob_catalog', {
       'kind': 'nodes',
       'query': '$id',
       'limit': 200,
@@ -2659,8 +3213,8 @@ class WorkshopCubit extends Cubit<WorkshopState> {
 
   Future<BuildEditResult> selectMastery(int nodeId, int effectId) =>
       _changeBuild(
-        () async {
-          await engine.call('pob_tree_action', {
+        (client) async {
+          await client.call('pob_tree_action', {
             'id': nodeId,
             'action': 'allocate',
             'mastery': effectId,
@@ -2679,8 +3233,8 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     int id,
     bool allocated, {
     int? attribute,
-  }) => _changeBuild(() async {
-    await engine.call('pob_tree_action', {
+  }) => _changeBuild((client) async {
+    await client.call('pob_tree_action', {
       'id': id,
       'action': allocated && attribute == null ? 'refund' : 'allocate',
       if (attribute != null) 'attribute': attribute,
@@ -2801,6 +3355,10 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   Future<void> selectTreeMode(TreeAllocationMode mode) => _run(() async {
     if (state.report == null) return;
     if (mode == state.treeMode && state.document?.stale == false) return;
+    if (hasSharedTree) {
+      _update(state.copyWith(treeMode: mode));
+      return;
+    }
     _markStale();
     await engine.call('pob_tree_options', {'mode': mode.luaValue});
     _update(state.copyWith(treeMode: mode));
@@ -2821,13 +3379,13 @@ class WorkshopCubit extends Cubit<WorkshopState> {
 
   Future<BuildEditResult> selectTreeSpec(int id) => treeSpecSelection()(id);
 
-  Future<BuildEditResult> _selectLocalTreeSpec(int id) => _changeBuild(
-    () async {
-      await engine.call('pob_tree_options', {'spec': id});
-      // MCP применяет mode к текущему набору до обработки spec.
-      await engine.call('pob_tree_options', {'mode': state.treeMode.luaValue});
-    },
-  );
+  Future<BuildEditResult> _selectLocalTreeSpec(int id) => _changeBuild((
+    client,
+  ) async {
+    await client.call('pob_tree_options', {'spec': id});
+    // MCP применяет mode к текущему набору до обработки spec.
+    await client.call('pob_tree_options', {'mode': state.treeMode.luaValue});
+  });
 
   Future<BuildEditResult> selectTreeClass({
     required int classId,
@@ -2854,13 +3412,13 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   }
 
   Future<BuildEditResult> _selectLocalTreeClass(EngineTreeClassEdit edit) =>
-      _changeBuild(() async {
+      _changeBuild((client) async {
         final sameClass = state.classes.any(
           (entry) =>
               entry['id'] == edit.classId &&
               entry['name'] == state.report!.characterClass,
         );
-        await engine.call('pob_tree_options', {
+        await client.call('pob_tree_options', {
           if (!sameClass) 'class': edit.classId,
           'ascendancy': edit.ascendancyId,
           if (edit.mode == 'connect') 'connect': true,
@@ -2875,9 +3433,9 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     });
   }
 
-  Future<void> _loadXml(String xml) async {
-    await engine.call('pob_import_xml', {'xml': xml});
-    await _restoreTreeMode();
+  Future<void> _loadXml(String xml, [WorkbenchClient? client]) async {
+    await (client ?? engine).call('pob_import_xml', {'xml': xml});
+    await _restoreTreeMode(client);
   }
 
   Future<void> Function(String, int) mainSkillEditor() {
@@ -2906,8 +3464,8 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       );
       return;
     }
-    await _changeBuild(() async {
-      await engine.call('pob_select_main_skill', {
+    await _changeBuild((client) async {
+      await client.call('pob_select_main_skill', {
         'control': control,
         'id': id,
       });
@@ -2969,13 +3527,13 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   }
 
   Future<BuildEditResult> _legacySkillGroup(EngineSkillGroupEdit edit) =>
-      _changeBuild(() async {
+      _changeBuild((client) async {
         final method = switch (edit) {
           (delete: true, id: _, label: _, gems: _) => 'pob_delete_skill_group',
           (id: null, label: _, delete: _, gems: _) => 'pob_add_skill_group',
           _ => 'pob_update_skill_group',
         };
-        await engine.call(method, {
+        await client.call(method, {
           if (edit.id != null) 'groupId': edit.id,
           if (!edit.delete) 'label': edit.label,
           if (!edit.delete) 'gems': edit.gems,
@@ -2991,16 +3549,20 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     int? itemId,
     required bool compare,
   }) async {
-    if (_engineXmlBinding == null) return null;
-    final snapshot = engineSession.state.snapshot;
+    final snapshot = _confirmedSharedSnapshot;
     if (snapshot == null) return null;
-    return engineSession.workshopReader?.readEquipmentDetails(
+    final details = await engineSession.workshopReader?.readEquipmentDetails(
       snapshot,
       slot: slot,
       raw: raw,
       itemId: itemId,
       compare: compare,
     );
+    return details ??
+        await withWorkbenchPreview(
+          (client) => EquipmentRepository(client)
+              .inspect(slot: slot, raw: raw, itemId: itemId, compare: compare),
+        );
   }
 
   Future<ItemInspection> previewEquipmentItem(
@@ -3008,9 +3570,11 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     String? raw,
     int? itemId,
   }) async {
-    Future<ItemInspection> previewInWorkbench() =>
-        EquipmentRepository(engine)
-            .inspect(slot: slot, raw: raw, itemId: itemId, compare: true);
+    Future<ItemInspection> previewInWorkbench() => withWorkbenchPreview(
+      (client) =>
+          EquipmentRepository(client)
+              .inspect(slot: slot, raw: raw, itemId: itemId, compare: true),
+    );
     if (!hasSharedTree) return previewInWorkbench();
 
     final epoch = _engineBindingEpoch;
@@ -3069,8 +3633,8 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   }) {
     final binding = _engineXmlBinding;
     if (binding == null) {
-      return _changeBuild(() async {
-        await engine.call('pob_equip_item', {
+      return _changeBuild((client) async {
+        await client.call('pob_equip_item', {
           'slot': slot,
           if (raw != null) 'raw': raw,
           if (itemId != null) 'itemId': itemId,
@@ -3098,8 +3662,8 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   Future<BuildEditResult> selectWeaponSet(int index) {
     final binding = _engineXmlBinding;
     if (binding == null) {
-      return _changeBuild(() async {
-        await engine.call('pob_select_weapon_set', {'index': index});
+      return _changeBuild((client) async {
+        await client.call('pob_select_weapon_set', {'index': index});
       });
     }
     return _applyEngineEdit(
@@ -3128,8 +3692,8 @@ class WorkshopCubit extends Cubit<WorkshopState> {
         _engineBindingEpoch,
       );
     }
-    return _changeBuild(() async {
-      await engine.call('pob_set_config', {
+    return _changeBuild((client) async {
+      await client.call('pob_set_config', {
         'values': {key: value},
       });
     });
@@ -3172,11 +3736,11 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     required String staleMessage,
     required Future<EngineSnapshot> Function(EngineSnapshot) apply,
     bool calculate = false,
-    bool recordUndo = true,
     bool backgroundTree = false,
   }) async {
     var committed = false;
     await _run(() async {
+      _requireSharedReport();
       final (:snapshot, :binding) = _engineEditSource(
         expectedInput,
         epoch,
@@ -3184,17 +3748,17 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       );
       await _checkEngineFile(binding);
       if (epoch != _engineBindingEpoch) throw StateError(staleMessage);
-      final updated = await apply(snapshot);
+      final confirmed = await apply(snapshot);
       if (epoch != _engineBindingEpoch) throw StateError(staleMessage);
       await _acceptEngineEdit(
         snapshot,
-        updated,
+        confirmed,
         binding,
-        recordUndo,
+        true,
         backgroundTree: backgroundTree,
       );
       committed = true;
-      if (calculate) unawaited(_calculateEngineCondition(updated));
+      if (calculate) unawaited(_calculateEngineCondition(confirmed));
     });
     return (
       committed: committed,
@@ -3211,7 +3775,13 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   }) async {
     if (after.build!.inputRevision <= binding.inputRevision) return;
     await _mirrorEngineBuild(after, binding, backgroundTree: backgroundTree);
-    if (recordUndo) _pushUndo(before.build!.xml, title: before.buildName);
+    if (recordUndo) {
+      _recordSharedUndo(
+        after,
+        _buildSnapshot(before),
+        before.build!.inputRevision,
+      );
+    }
   }
 
   Future<void> _calculateEngineCondition(EngineSnapshot snapshot) async {
@@ -3241,21 +3811,43 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     required bool edit,
   }) async {
     JsonMap? response;
-    Future<void> execute() async =>
-        response = await engine.call(tool, arguments);
+    Future<void> execute(WorkbenchClient client) async =>
+        response = await client.call(tool, arguments);
     if (edit) {
       final result = await _changeBuild(execute);
       if (!result.committed)
         throw McpEditorFault('EDITOR_EDIT_FAILED', result.error!);
       if (tool == 'pob_tree_options') _syncMcpTreeMode(arguments);
     } else {
-      await _run(execute);
+      await _run(() async => response = await _readMcpBuild(tool, arguments));
     }
     return response ??
         (throw McpEditorFault(
           'EDITOR_FAILED',
           state.error ?? 'Действие недоступно',
         ));
+  }
+
+  Future<JsonMap> _readMcpBuild(String tool, JsonMap arguments) async {
+    if (_confirmedSharedSnapshot case final snapshot?) {
+      switch (tool) {
+        case 'pob_check_build' when arguments['targets'] == null:
+          return {
+            'report': (await _readConfirmedReport(snapshot)).raw,
+            'revision': snapshot.revision,
+            'checks': <JsonMap>[],
+            'targetsPassed': null,
+          };
+        case 'pob_export_xml':
+          return {'xml': snapshot.build!.xml};
+      }
+    }
+    if (_opensPrimaryXml &&
+        tool == 'pob_catalog' &&
+        (_confirmedSharedSnapshot == null || arguments['kind'] == 'classes')) {
+      return _readOriginalCatalog(arguments);
+    }
+    return withWorkbenchPreview((client) => client.call(tool, arguments));
   }
 
   void _syncMcpTreeMode(JsonMap arguments) {
@@ -3276,7 +3868,9 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   ) async {
     ({JsonMap result, List<dynamic> content})? response;
     await _run(() async {
-      response = await engine.callWithContent(tool, arguments);
+      response = await withWorkbenchPreview(
+        (client) => client.callWithContent(tool, arguments),
+      );
     });
     return response ??
         (throw McpEditorFault(
@@ -3286,7 +3880,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   }
 
   Future<BuildEditResult> _changeBuild(
-    Future<void> Function() action, {
+    Future<void> Function(WorkbenchClient) action, {
     void Function(String xml)? guard,
     void Function(String xml)? validate,
   }) async {
@@ -3294,21 +3888,13 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     await _run(() async {
       final document = state.document;
       if (document == null) return;
-      final builds = state.library;
       final shared = await _captureSharedEdit();
-      final before = await _currentXml();
-      guard?.call(before);
-      _markStale();
-      try {
-        await action();
-        final after = await _currentXml();
-        validate?.call(after);
-        await _finishWorkshopEdit(before, after, shared);
-        committed = true;
-      } catch (_) {
-        await _restoreWorking(before, document, builds);
-        rethrow;
+      if (shared != null) {
+        await _applyWorkbenchCandidate(shared, action, guard, validate);
+      } else {
+        await _applyLocalEdit(document, action, guard, validate);
       }
+      committed = true;
     });
     return (
       committed: committed,
@@ -3316,38 +3902,117 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     );
   }
 
+  Future<void> _applyLocalEdit(
+    WorkshopDocument document,
+    Future<void> Function(WorkbenchClient) action,
+    void Function(String xml)? guard,
+    void Function(String xml)? validate,
+  ) async {
+    final builds = state.library;
+    final before = await engine.exportBuildXml();
+    guard?.call(before);
+    _markStale();
+    try {
+      await action(engine);
+      final after = await engine.exportBuildXml();
+      validate?.call(after);
+      await _readReport();
+      if (after != before) _pushUndo(before);
+    } catch (_) {
+      await _restoreWorking(before, document, builds);
+      rethrow;
+    }
+  }
+
+  Future<void> _applyWorkbenchCandidate(
+    _SharedEditSource shared,
+    Future<void> Function(WorkbenchClient) action,
+    void Function(String xml)? guard,
+    void Function(String xml)? validate,
+  ) async {
+    final (:xml, :progression) = splitTreeProgression(
+      shared.snapshot.build!.xml,
+    );
+    guard?.call(xml);
+    final candidate = await _withWorkbenchCopy(shared.snapshot, (client) async {
+      final before = await client.exportBuildXml();
+      await action(client);
+      final after = await client.exportBuildXml();
+      validate?.call(after);
+      return after == before ? null : after;
+    });
+    if (candidate == null) return;
+    await _checkEngineFile(shared.binding);
+    if (shared.epoch != _engineBindingEpoch) throw StateError(_staleBuild);
+    final confirmed = await engineSession.replaceBuild(
+      shared.snapshot,
+      attachTreeProgression(candidate, progression),
+    );
+    if (shared.epoch != _engineBindingEpoch) throw StateError(_staleBuild);
+    await _acceptEngineEdit(shared.snapshot, confirmed, shared.binding, true);
+  }
+
   Future<_SharedEditSource?> _captureSharedEdit() async {
     final binding = _engineXmlBinding;
     if (binding == null) return null;
+    _requireSharedReport();
     final epoch = _engineBindingEpoch;
     final source = _engineEditSource(binding.inputRevision, epoch, _staleBuild);
     await _checkEngineFile(binding);
+    if (epoch != _engineBindingEpoch) throw StateError(_staleBuild);
     return (snapshot: source.snapshot, binding: binding, epoch: epoch);
   }
 
-  Future<void> _finishWorkshopEdit(
-    String before,
-    String after,
-    _SharedEditSource? shared,
+  void _requireSharedReport() {
+    if (!workspaceConnected) {
+      throw StateError('Дождитесь восстановления отчёта общей сессии.');
+    }
+  }
+
+  Future<T> withWorkbenchPreview<T>(
+    Future<T> Function(WorkbenchClient) action,
   ) async {
-    if (shared == null) {
-      await _readReport();
-      if (after != before) _pushUndo(before);
-      return;
+    final snapshot = _confirmedSharedSnapshot;
+    if (snapshot == null) return action(engine);
+    final epoch = _engineBindingEpoch;
+    final mode = state.treeMode;
+    final result = await _withWorkbenchCopy(snapshot, action);
+    if (epoch != _engineBindingEpoch ||
+        mode != state.treeMode ||
+        _buildVersion(snapshot) != _buildVersion(_confirmedSharedSnapshot!)) {
+      throw StateError(_staleBuild);
     }
-    if (after == before) {
-      await _readReport(persist: false);
-      return;
+    return result;
+  }
+
+  Future<JsonMap> _callWorkbenchPreview(String tool, JsonMap arguments) =>
+      withWorkbenchPreview((client) => client.call(tool, arguments));
+
+  Future<T> _withWorkbenchCopy<T>(
+    EngineSnapshot snapshot,
+    Future<T> Function(WorkbenchClient) action,
+  ) async {
+    final mode = state.treeMode;
+    final xml = splitTreeProgression(snapshot.build!.xml).xml;
+    return _withTemporaryWorkbench((client) async {
+      await client.call('pob_import_xml', {'xml': xml});
+      if (mode != TreeAllocationMode.common) {
+        await client.call('pob_tree_options', {'mode': mode.luaValue});
+      }
+      return action(client);
+    });
+  }
+
+  Future<T> _withTemporaryWorkbench<T>(
+    Future<T> Function(WorkbenchClient) action,
+  ) async {
+    final client = _createEngine();
+    try {
+      await client.connect(components.active);
+      return await action(client);
+    } finally {
+      await client.close();
     }
-    final plan = splitTreeProgression(shared.snapshot.build!.xml).progression;
-    await _checkEngineFile(shared.binding);
-    if (shared.epoch != _engineBindingEpoch) throw StateError(_staleBuild);
-    final updated = await engineSession.replaceBuild(
-      shared.snapshot,
-      attachTreeProgression(after, plan),
-    );
-    if (shared.epoch != _engineBindingEpoch) throw StateError(_staleBuild);
-    await _acceptEngineEdit(shared.snapshot, updated, shared.binding, true);
   }
 
   void _pushUndo(String xml, {String? title}) {
@@ -3357,6 +4022,35 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     ));
     _redoHistory.clear();
     _publishHistory();
+  }
+
+  _BuildSnapshot _buildSnapshot(EngineSnapshot snapshot) =>
+      (xml: snapshot.build!.xml, title: snapshot.buildName);
+
+  _EngineBuildVersion _buildVersion(EngineSnapshot snapshot) => (
+    sessionId: snapshot.sessionId,
+    inputRevision: snapshot.build!.inputRevision,
+    title: snapshot.buildName,
+  );
+
+  void _recordSharedUndo(
+    EngineSnapshot confirmed,
+    _BuildSnapshot before,
+    int previousInput,
+  ) {
+    final previous = (
+      sessionId: confirmed.sessionId,
+      inputRevision: previousInput,
+      title: before.title,
+    );
+    if (_sharedHistory != (epoch: _engineBindingEpoch, version: previous)) {
+      _undoHistory.clear();
+    }
+    _sharedHistory = (
+      epoch: _engineBindingEpoch,
+      version: _buildVersion(confirmed),
+    );
+    _pushUndo(before.xml, title: before.title);
   }
 
   void _appendSnapshot(List<_BuildSnapshot> history, _BuildSnapshot snapshot) {
@@ -3371,6 +4065,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   );
 
   void _clearHistory() {
+    _sharedHistory = null;
     _undoHistory.clear();
     _redoHistory.clear();
     _publishHistory();
@@ -3393,59 +4088,47 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   Future<void> _moveSharedHistory(
     List<_BuildSnapshot> source,
     List<_BuildSnapshot> destination,
-  ) async {
-    final from = engineSession.state.snapshot;
-    final target = source.last;
-    if (from?.build == null) return;
-    if (from!.buildName != target.title) {
-      await _moveSharedTitle(source, destination, from, target);
-      return;
-    }
-    final restored = await _applyEngineEdit(
-      expectedInput: from.build!.inputRevision,
-      epoch: _engineBindingEpoch,
-      staleMessage: _staleBuild,
-      recordUndo: false,
-      apply: (current) => engineSession.replaceBuild(current, target.xml),
-    );
-    if (restored.committed)
-      _advanceSharedHistory(source, destination, from, target);
-  }
-
-  void _advanceSharedHistory(
-    List<_BuildSnapshot> source,
-    List<_BuildSnapshot> destination,
-    EngineSnapshot from,
-    _BuildSnapshot target,
-  ) {
-    if (source.lastOrNull != target) return;
-    source.removeLast();
-    _appendSnapshot(destination, (xml: from.build!.xml, title: from.buildName));
-    _publishHistory();
-  }
-
-  Future<void> _moveSharedTitle(
-    List<_BuildSnapshot> source,
-    List<_BuildSnapshot> destination,
-    EngineSnapshot from,
-    _BuildSnapshot target,
   ) => _run(() async {
-    final binding = _engineXmlBinding!;
-    final diskXml = await _checkEngineFile(binding);
-    if (target.xml != from.build!.xml) throw StateError(_staleBuild);
-    final renamed = await engineSession.renameShared(from, target.title);
-    final builds = await _saveBuild(
-      state.library,
-      state.report!,
-      renamed.build!.xml,
-      title: renamed.buildName,
-      progressionSource: _storedProgressionKey,
-      expectedXml: diskXml,
-    );
-    _update(state.copyWith(library: builds));
-    _updateEngineFileRevision(binding);
-    _advanceSharedHistory(source, destination, from, target);
+    final edit = (await _captureSharedEdit())!;
+    final current = edit.snapshot;
+    if (_sharedHistory !=
+        (epoch: edit.epoch, version: _buildVersion(current))) {
+      throw StateError(_staleBuild);
+    }
+    final target = source.last;
+    final confirmed = target.title == current.buildName
+        ? await _restoreSharedXml(edit, target.xml)
+        : await _restoreSharedTitle(edit, target);
+    if (edit.epoch != _engineBindingEpoch) throw StateError(_staleBuild);
+    source.removeLast();
+    _appendSnapshot(destination, _buildSnapshot(current));
+    _sharedHistory = (epoch: edit.epoch, version: _buildVersion(confirmed));
+    _publishHistory();
   });
+
+  Future<EngineSnapshot> _restoreSharedXml(
+    _SharedEditSource edit,
+    String xml,
+  ) async {
+    final confirmed = await engineSession.replaceBuild(edit.snapshot, xml);
+    if (edit.epoch != _engineBindingEpoch) throw StateError(_staleBuild);
+    await _acceptEngineEdit(edit.snapshot, confirmed, edit.binding, false);
+    return confirmed;
+  }
+
+  Future<EngineSnapshot> _restoreSharedTitle(
+    _SharedEditSource edit,
+    _BuildSnapshot target,
+  ) async {
+    if (target.xml != edit.snapshot.build!.xml) throw StateError(_staleBuild);
+    final confirmed = await engineSession.renameShared(
+      edit.snapshot,
+      target.title,
+    );
+    if (edit.epoch != _engineBindingEpoch) throw StateError(_staleBuild);
+    await _persistRename(confirmed.buildName, null, confirmed: confirmed);
+    return confirmed;
+  }
 
   Future<void> _moveLocalHistory(
     List<_BuildSnapshot> source,
@@ -3494,9 +4177,25 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     }
   }
 
-  Future<String> _currentXml() => engine.exportBuildXml();
+  EngineSnapshot? get _confirmedSharedSnapshot {
+    final binding = _engineXmlBinding;
+    if (binding == null) return null;
+    return _engineEditSource(
+      binding.inputRevision,
+      _engineBindingEpoch,
+      _staleBuild,
+    ).snapshot;
+  }
+
+  Future<String> _currentXml() async {
+    final snapshot = _confirmedSharedSnapshot;
+    return snapshot == null
+        ? engine.exportBuildXml()
+        : splitTreeProgression(snapshot.build!.xml).xml;
+  }
 
   Future<String> _savedXml() async {
+    if (hasSharedTree) return _currentXml();
     final xml = await _currentXml();
     final id = state.library.activeId;
     if (sharedLibrary case final shared? when id != null)
@@ -3514,6 +4213,8 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   }
 
   Future<String> _exportedXml() async {
+    if (_confirmedSharedSnapshot case final snapshot?)
+      return snapshot.build!.xml;
     final xml = await _savedXml();
     final key = progressionKey;
     if (key == null) return xml;

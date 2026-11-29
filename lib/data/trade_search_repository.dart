@@ -3,8 +3,10 @@ import '../domain/build_report.dart';
 import 'workbench_client.dart';
 
 class TradeSearchRepository {
-  TradeSearchRepository(this.engine);
+  TradeSearchRepository(this.engine, {WorkbenchPreviewCall? preview})
+    : _preview = preview ?? engine.call;
   final WorkbenchClient engine;
+  final WorkbenchPreviewCall _preview;
   bool get available =>
       engine.tools.containsAll({'pob_trade_catalog', 'pob_trade_search'});
 
@@ -12,12 +14,12 @@ class TradeSearchRepository {
     if (!available)
       throw const FormatException('Обновите MCP для поиска на рынке');
     return TradeCatalog.fromJson(
-      await engine.call('pob_trade_catalog', {'slot': slot}),
+      await _preview('pob_trade_catalog', {'slot': slot}),
     );
   }
 
   Future<Uri> prepare(JsonMap arguments) async {
-    final result = await engine.call('pob_trade_search', arguments);
+    final result = await _preview('pob_trade_search', arguments);
     if (result case {'source': 'original-lua', 'url': final String text}) {
       final uri = Uri.tryParse(text);
       if (uri != null && validTradeLink(uri)) return uri;

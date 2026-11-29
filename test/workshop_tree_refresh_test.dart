@@ -38,6 +38,54 @@ const _otherDps = 24.26;
 const _timeout = Duration(seconds: 8);
 
 void main() {
+  for (final changed in [false, true]) {
+    test(
+      changed
+          ? 'После обрыва мастерская читает актуальный снимок без события'
+          : 'После обрыва мастерская повторно читает отчёт той же ревизии',
+      () async {
+        final reopened = Completer<_TreeConnection>();
+        final scenario = await _Scenario.open(reopen: () => reopened.future);
+        final model = scenario.model;
+        final oldReport = model.state.report;
+        final oldSnapshot = model.engineSession.state.snapshot!;
+        final lost = model.stream.firstWhere(
+          (state) => state.document?.stale == true,
+        );
+        scenario.connection.events.addError(StateError('Связь потеряна'));
+        expect((await lost.timeout(_timeout)).report, same(oldReport));
+        expect(model.engineSession.state.snapshot, same(oldSnapshot));
+        expect(model.workspaceConnected, isFalse);
+
+        final xml = changed
+            ? scenario.initialXml.replaceFirst('level="90"', 'level="91"')
+            : scenario.initialXml;
+        final next = _TreeConnection(xml)
+          ..current = _snapshot(xml, changed ? 2 : 1);
+        addTearDown(next.events.close);
+        final paused = next.reportPause = _Pause();
+        reopened.complete(next);
+        await paused.started;
+        expect(model.state.report, same(oldReport));
+        expect(model.state.document!.stale, isTrue);
+        expect(model.workspaceConnected, isFalse);
+        expect(scenario.file.readAsStringSync(), scenario.initialXml);
+
+        paused.resume();
+        await model.engineSession.waitForSnapshot().timeout(_timeout);
+        expect(model.workspaceConnected, isTrue);
+        expect(model.state.document!.stale, isFalse);
+        expect(model.state.report, isNot(same(oldReport)));
+        expect(
+          model.state.report!.stats['TotalDPS'],
+          changed ? _otherDps : _oldDps,
+        );
+        expect(scenario.file.readAsStringSync(), xml);
+        expect(next.watchedRevisions, [1]);
+      },
+    );
+  }
+
   testWidgets('Новый DPS виден после записи XML, пока дерево загружается', (
     tester,
   ) async {
@@ -199,7 +247,9 @@ class _Scenario {
   final File file;
   final String initialXml;
 
-  static Future<_Scenario> open() async {
+  static Future<_Scenario> open({
+    Future<_TreeConnection> Function()? reopen,
+  }) async {
     final root = await Directory.systemTemp.createTemp('pob-tree-refresh-');
     addTearDown(() => removeTemporaryDirectory(root));
     final builds = await Directory.fromUri(root.uri.resolve('builds/'))
@@ -214,12 +264,17 @@ class _Scenario {
     await library.configure(builds.path);
     await library.activate('Fireball.xml');
     final connection = _TreeConnection(initial);
+    var opened = false;
     addTearDown(connection.events.close);
     final model = WorkshopCubit(
       ComponentRepository(store: InstallationStore(root)),
       _TreeWorkbench(initial),
       library: library,
-      openEngineSession: (_) async => connection,
+      openEngineSession: (_) async {
+        if (opened && reopen != null) return reopen();
+        opened = true;
+        return connection;
+      },
       deferTree: true,
       initialState: WorkshopState(
         library: await library.scan(),
@@ -318,6 +373,7 @@ class _TreeConnection extends FakeEngineConnection
   _TreeConnection(String xml) : super(_snapshot(xml, 1));
 
   final pauses = <int, _Pause>{};
+  _Pause? reportPause;
 
   @override
   bool get supportsTreePreview => true;
@@ -370,8 +426,12 @@ class _TreeConnection extends FakeEngineConnection
   }
 
   @override
-  Future<BuildReport> readReport(EngineSnapshot snapshot) async =>
-      _report(snapshot.build!.xml);
+  Future<BuildReport> readReport(EngineSnapshot snapshot) async {
+    final pause = reportPause;
+    reportPause = null;
+    await pause?.stop();
+    return _report(snapshot.build!.xml);
+  }
 
   @override
   Future<TreeGeometry> readTree(

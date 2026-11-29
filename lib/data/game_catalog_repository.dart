@@ -8,8 +8,13 @@ import '../domain/skill_gem.dart';
 import 'workbench_client.dart';
 
 class GameCatalogRepository {
-  GameCatalogRepository(this.engine);
+  GameCatalogRepository(this.engine, {this.withPreview});
   final WorkbenchClient engine;
+  final WorkbenchPreview? withPreview;
+
+  Future<JsonMap> _preview(String name, JsonMap arguments) =>
+      withPreview?.call((client) => client.call(name, arguments)) ??
+      engine.call(name, arguments);
   final Map<String, Future<List<JsonMap>>> _cache = {};
   final Map<String, Future<GemIcon>> _icons = {};
   final Map<String, Completer<GemIcon>> _queuedIcons = {};
@@ -33,7 +38,7 @@ class GameCatalogRepository {
     final arguments = groupId != null && sourceIndex != null
         ? <String, dynamic>{'groupId': groupId, 'sourceIndex': sourceIndex}
         : <String, dynamic>{'id': id, 'level': level, 'quality': quality};
-    final result = await engine.call('pob_gem_tooltip', arguments);
+    final result = await _preview('pob_gem_tooltip', arguments);
     if (result case {
       'source': 'original-lua',
       'lines': final List<dynamic> _,
@@ -53,7 +58,7 @@ class GameCatalogRepository {
       throw const FormatException(
         'Обновите MCP для каталога камней и совместимости',
       );
-    final result = await engine.call('pob_gem_supports', {
+    final result = await _preview('pob_gem_supports', {
       'gems': gems,
       if (groupId != null) 'groupId': groupId,
     });
@@ -70,7 +75,7 @@ class GameCatalogRepository {
     required String supportId,
     int? groupId,
   }) async {
-    final result = await engine.call('pob_preview_support', {
+    final result = await _preview('pob_preview_support', {
       'gems': gems,
       'targetIndex': targetIndex,
       'supportId': supportId,
@@ -118,7 +123,7 @@ class GameCatalogRepository {
         throw const FormatException(
           'Обновите MCP для оригинальных иконок камней',
         );
-      final result = await engine.call('pob_gem_icons', {
+      final result = await _preview('pob_gem_icons', {
         'ids': pending.keys.toList(),
       });
       final rows = {
@@ -173,18 +178,19 @@ class GameCatalogRepository {
   Future<List<JsonMap>> _load(String kind) =>
       _cache.putIfAbsent(kind, () async {
         try {
-          return await _pages(kind);
+          return await (withPreview?.call((client) => _pages(client, kind)) ??
+              _pages(engine, kind));
         } catch (_) {
           _cache.remove(kind);
           rethrow;
         }
       });
 
-  Future<List<JsonMap>> _pages(String kind) async {
+  Future<List<JsonMap>> _pages(WorkbenchClient client, String kind) async {
     final rows = <JsonMap>[];
     var total = 1;
     while (rows.length < total) {
-      final page = await engine.call('pob_catalog', {
+      final page = await client.call('pob_catalog', {
         'kind': kind,
         'offset': rows.length,
         'limit': 200,

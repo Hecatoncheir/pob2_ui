@@ -343,7 +343,7 @@ class McpEditorCubit extends Cubit<McpEditorState> {
     'processId': pid,
     'enabled': enabled,
     'connectionCommand': state.command,
-    'connected': model.engine.connected,
+    'connected': model.workspaceConnected,
     'busy': model.state.busy || _executing || _uiChanges > 0,
     'dialogOpen': model.modalOpen?.call() ?? false,
     'canCloseDialog': model.modalOpen?.call() ?? false,
@@ -453,7 +453,7 @@ class McpEditorCubit extends Cubit<McpEditorState> {
     JsonMap arguments,
     int? revision,
   ) async {
-    if (!model.engine.connected)
+    if (!model.workspaceConnected)
       throw const McpEditorFault(
         'ENGINE_DISCONNECTED',
         'Подключите Lua через pob_editor_app.',

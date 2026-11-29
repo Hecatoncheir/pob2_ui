@@ -9,7 +9,7 @@ enum BuildSetup {
   folder;
 
   static BuildSetup? pending(WorkshopCubit model) {
-    if (!model.ready || !model.engine.connected) return components;
+    if (!model.ready || !model.workspaceConnected) return components;
     if (!model.buildFolderReady) return folder;
     return null;
   }

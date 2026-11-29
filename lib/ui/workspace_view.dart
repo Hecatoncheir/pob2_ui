@@ -210,15 +210,18 @@ class _WorkspaceHeading extends StatelessWidget {
                   style: const TextStyle(fontSize: 10),
                 ),
               ),
-            if (MediaQuery.sizeOf(context).width >= 650)
-              DotLabel(
-                model.state.document!.stale ? 'Ожидает расчёта' : 'Сохранено',
-                active: !model.state.document!.stale,
-              ),
+            if (model.restoringEngineReport ||
+                MediaQuery.sizeOf(context).width >= 650)
+              DotLabel(_reportStatus, active: !model.state.document!.stale),
           ],
         ),
       ],
     );
+  }
+
+  String get _reportStatus {
+    if (model.restoringEngineReport) return 'Отчёт устарел';
+    return model.state.document!.stale ? 'Ожидает расчёта' : 'Сохранено';
   }
 }
 
@@ -228,7 +231,10 @@ Widget _historyButtons(BuildContext context, WorkshopCubit model) => Row(
     IconButton(
       key: const Key('undo-build'),
       tooltip: translateUi(context, 'Отменить действие'),
-      onPressed: model.state.busy || model.state.undoCount == 0
+      onPressed:
+          model.state.busy ||
+              model.restoringEngineReport ||
+              model.state.undoCount == 0
           ? null
           : model.undo,
       icon: const Icon(Icons.undo_rounded, size: 20),
@@ -236,7 +242,10 @@ Widget _historyButtons(BuildContext context, WorkshopCubit model) => Row(
     IconButton(
       key: const Key('redo-build'),
       tooltip: translateUi(context, 'Повторить действие'),
-      onPressed: model.state.busy || model.state.redoCount == 0
+      onPressed:
+          model.state.busy ||
+              model.restoringEngineReport ||
+              model.state.redoCount == 0
           ? null
           : model.redo,
       icon: const Icon(Icons.redo_rounded, size: 20),
@@ -257,13 +266,13 @@ class _BuildMenu extends StatelessWidget {
       if (model.pobWindow.supported)
         PopupMenuItem(
           key: const Key('import-from-pob'),
-          enabled: model.engine.connected,
+          enabled: model.workspaceConnected,
           value: 'import-pob',
           child: const AppText('Импортировать из PoB'),
         ),
       if (model.pobWindow.supported)
         PopupMenuItem(
-          enabled: model.engine.connected,
+          enabled: model.workspaceConnected,
           value: 'import-character',
           child: const AppText('Импортировать персонажа'),
         ),

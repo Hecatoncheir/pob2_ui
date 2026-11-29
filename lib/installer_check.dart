@@ -227,7 +227,8 @@ Future<void> _openWitch(WorkshopCubit model) async {
     _checkWitch(model);
     return;
   }
-  final witch = model.state.classes.firstWhere((row) => row['name'] == 'Witch');
+  final classes = await model.loadNewBuildClasses();
+  final witch = classes.firstWhere((row) => row['name'] == 'Witch');
   await model.createBuild(witch['id'] as int, 90, name: _name);
 }
 
