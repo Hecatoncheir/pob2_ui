@@ -123,13 +123,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m16a6aabd6a => 'PoB ส่งคืนรายการอักขระที่ไม่ถูกต้อง';
 
   @override
-  String get m5a8756b562 => 'PoB ยังเปิดอยู่ บันทึกบิลด์และปิด PoB ให้เสร็จ';
-
-  @override
-  String get m16298d522f =>
-      'PoB เริ่มแล้ว แต่บริดจ์ยังไม่ตอบสนอง โปรดตรวจสอบการเชื่อมต่ออีกครั้ง';
-
-  @override
   String get mb8ddc14d08 => 'PoB ไม่ได้ส่งคืนลิงก์การค้นหาที่ถูกต้อง';
 
   @override
@@ -146,10 +139,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get m4489788af8 => 'PoB ยืนยันความเข้ากันได้แล้ว';
-
-  @override
-  String get maaaf9e5923 =>
-      'PoB เปิดอยู่โดยไม่ได้เชื่อมต่อกับบริดจ์ โปรดเริ่มโปรแกรมใหม่หนึ่งครั้ง';
 
   @override
   String get mcc15d998ab => 'ไม่ได้เชื่อมต่อ PoB2Engine';
@@ -433,9 +422,6 @@ class AppLocalizationsTh extends AppLocalizations {
       'เลือกโหนดที่ไม่ได้กำหนดด้วยเส้นทางที่สามารถเข้าถึงได้';
 
   @override
-  String get m25511c66c8 => 'เลือกโฟลเดอร์ PoB สำหรับ PoE 2';
-
-  @override
   String get m4a02239801 => 'เลือกโฟลเดอร์เส้นทางการสร้างอาคาร';
 
   @override
@@ -561,6 +547,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mb6dc5488ee => 'เอนจินไม่ได้ส่งคืนโหนดที่เปลี่ยนแปลง';
 
   @override
+  String get md544c22a4f => 'เอนจินนี้ไม่รองรับรายงานของเซสชันที่ใช้ร่วมกัน';
+
+  @override
+  String get ma19696672d =>
+      'เอนจินนี้ไม่รองรับการสร้างบิลด์ในเซสชันที่ใช้ร่วมกัน';
+
+  @override
   String get m61f92fb847 => 'เอ็นจิ้นไม่ได้รายงานพารามิเตอร์การเชื่อมต่อ';
 
   @override
@@ -642,10 +635,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m10db96c5ff => 'ตั้งค่า PoB และ MCP เพื่อเปรียบเทียบ';
 
   @override
-  String get mbd97478bba =>
-      'การควบคุมหน้าต่าง PoB ผ่าน Wine ต้องใช้ X11 หรือ XWayland';
-
-  @override
   String get m34279a696f => 'ส่วนที่ไม่มีในขั้นจะใช้ข้อมูลจากบิลด์ปัจจุบัน';
 
   @override
@@ -691,6 +680,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get mea8da7a1c0 => 'เพิ่ม';
+
+  @override
+  String get m54458b90ef => 'โปรดรอให้กู้คืนรายงานของเซสชันที่ใช้ร่วมกัน';
 
   @override
   String get mab04eae138 => 'รอให้การดำเนินการปัจจุบันเสร็จสิ้น';
@@ -779,9 +771,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get m540fb030a9 => 'ติดไฟแสดง';
-
-  @override
-  String get m7ab4920661 => 'ปิด PoB ที่เลือกด้วยตนเองแล้วลองเริ่มอีกครั้ง';
 
   @override
   String get m37326b558a => 'ปิดอินสแตนซ์ PoB II อื่นๆ และทำการล้างข้อมูลซ้ำ';
@@ -1185,15 +1174,9 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get m6f37ba2ab7 => 'ไม่สามารถปิด PoB ได้';
-
-  @override
   String m8f6df28a92(String p0) {
     return 'ปิดเซสชัน Lua ไม่สำเร็จ: $p0';
   }
-
-  @override
-  String get m46ed8403b7 => 'ไม่สามารถเปิด PoB ได้';
 
   @override
   String get m6dc7d664a3 => 'ไม่สามารถป้องกันไดเร็กทอรีการเชื่อมต่อ MCP';
@@ -1446,6 +1429,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m323494c6da => 'ข้อความต้นฉบับจะแสดงขึ้นเมื่อการแปลไม่พร้อมใช้งาน';
 
   @override
+  String get m039b9675a9 => 'เอนจินยังไม่ได้ยืนยันการแก้ไข';
+
+  @override
   String get md6c5445cf8 => 'ไม่พบการติดตั้ง PoB เวอร์ชันก่อนหน้า';
 
   @override
@@ -1524,6 +1510,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m124cd4a205 => 'อัปเดต MCP เพื่อลบทักษะ';
 
   @override
+  String get m35e6427435 =>
+      'อัปเดต PoB2Engine เพื่อสร้างบิลด์ในเซสชันที่ใช้ร่วมกัน';
+
+  @override
   String get m3ec99cd760 => 'อัปเดต PoB2Engine\n[madc4848e6] อัปเดตข้อมูล PoB';
 
   @override
@@ -1577,6 +1567,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String m5e16506fb5(String p0, String p1, String p2) {
     return 'เซสชันทั่วไป $p0 การแก้ไข $p1: ชื่อ \"$p2\"';
   }
+
+  @override
+  String get m21f62c19fa => 'กู้คืนเซสชันที่ใช้ร่วมกันแล้ว';
 
   @override
   String get m4964128d55 => 'ไม่ได้เชื่อมต่อเซสชันทั่วไป';
@@ -1677,6 +1670,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get mb9b86803ad => 'เลิกทำ';
+
+  @override
+  String get m8fb07b1e93 => 'รายงานไม่เป็นปัจจุบัน';
 
   @override
   String get m1731619efa => 'การออกแบบ';
@@ -1851,6 +1847,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get mce1dabc47f => 'กำลังเชื่อมต่อกับ Lua';
+
+  @override
+  String get m9c7a3cf223 => 'การเชื่อมต่อกับเซสชันที่ใช้ร่วมกันเปลี่ยนไป';
 
   @override
   String get me2449ea8e4 => 'กำลังเชื่อมต่อ...';
@@ -2389,6 +2388,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mfc68d94f44 => 'ยืนยันการเชื่อมต่อ PoB แล้ว เปิดบิลด์เพื่อนำเข้า';
 
   @override
+  String get m716ee5c9a2 => 'ขาดการเชื่อมต่อกับ PoB2Engine กำลังเชื่อมต่อใหม่…';
+
+  @override
   String get ma44e570b5e => 'การเชื่อมต่อเอนจินขาดหาย โปรดเปิดบิลด์อีกครั้ง';
 
   @override
@@ -2681,10 +2683,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get md9dc2e9ec2 => 'ลบขั้น';
-
-  @override
-  String get m2748676635 =>
-      'PoB อีกชุดกำลังเปิดอยู่ ให้เชื่อมต่อใน «ส่วนประกอบ»';
 
   @override
   String get me77a383ee5 => 'โหนด';

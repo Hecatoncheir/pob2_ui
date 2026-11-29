@@ -123,14 +123,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m16a6aabd6a => 'PoB returned incorrect character list.';
 
   @override
-  String get m5a8756b562 =>
-      'PoB is still open. Save the build and finish closing PoB.';
-
-  @override
-  String get m16298d522f =>
-      'PoB started, but the bridge has not responded yet. Check the connection again.';
-
-  @override
   String get mb8ddc14d08 => 'PoB did not return the correct search link';
 
   @override
@@ -147,10 +139,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m4489788af8 => 'PoB confirmed compatibility';
-
-  @override
-  String get maaaf9e5923 =>
-      'PoB is open without a bridge connection. Restart it once.';
 
   @override
   String get mcc15d998ab => 'PoB2Engine disconnected';
@@ -435,9 +423,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Select an unassigned node with an accessible path.';
 
   @override
-  String get m25511c66c8 => 'Choose the PoB application folder for PoE 2';
-
-  @override
   String get m4a02239801 => 'Select the Path of Building build folder.';
 
   @override
@@ -565,6 +550,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mb6dc5488ee => 'The engine did not return the changed nodes';
 
   @override
+  String get md544c22a4f =>
+      'This engine does not provide a shared session report';
+
+  @override
+  String get ma19696672d =>
+      'This engine cannot create builds in the shared session';
+
+  @override
   String get m61f92fb847 => 'The engine did not report connection parameters';
 
   @override
@@ -646,10 +639,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m10db96c5ff => 'Set up PoB and MCP to compare builds';
 
   @override
-  String get mbd97478bba =>
-      'Managing the PoB window through Wine requires X11 or XWayland.';
-
-  @override
   String get m34279a696f =>
       'Missing milestone parts use data from the current build.';
 
@@ -696,6 +685,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mea8da7a1c0 => 'Added';
+
+  @override
+  String get m54458b90ef =>
+      'Wait for the shared session report to be restored.';
 
   @override
   String get mab04eae138 => 'Wait for the current operation to complete';
@@ -785,9 +778,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m540fb030a9 => 'Pin stats';
-
-  @override
-  String get m7ab4920661 => 'Close the selected PoB manually and try again.';
 
   @override
   String get m37326b558a =>
@@ -1195,15 +1185,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get m6f37ba2ab7 => 'Could not close PoB.';
-
-  @override
   String m8f6df28a92(String p0) {
     return 'Could not close the Lua session: $p0';
   }
-
-  @override
-  String get m46ed8403b7 => 'Could not start PoB.';
 
   @override
   String get m6dc7d664a3 => 'Failed to protect connection directory MCP';
@@ -1458,6 +1442,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Original text is shown when a translation is unavailable';
 
   @override
+  String get m039b9675a9 => 'The engine has not confirmed the change';
+
+  @override
   String get md6c5445cf8 => 'No previous PoB installation';
 
   @override
@@ -1538,6 +1525,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m124cd4a205 => 'Update MCP to remove skill';
 
   @override
+  String get m35e6427435 =>
+      'Update PoB2Engine to create a build in the shared session.';
+
+  @override
   String get m3ec99cd760 => 'Update PoB2Engine';
 
   @override
@@ -1591,6 +1582,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String m5e16506fb5(String p0, String p1, String p2) {
     return 'General session $p0, revision $p1: name \"$p2\"';
   }
+
+  @override
+  String get m21f62c19fa => 'Shared session restored';
 
   @override
   String get m4964128d55 => 'General session not connected';
@@ -1691,6 +1685,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mb9b86803ad => 'Undo';
+
+  @override
+  String get m8fb07b1e93 => 'Report is out of date';
 
   @override
   String get m1731619efa => 'Appearance';
@@ -1866,6 +1863,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mce1dabc47f => 'Connecting to Lua';
+
+  @override
+  String get m9c7a3cf223 => 'The shared session connection changed';
 
   @override
   String get me2449ea8e4 => 'Connecting…';
@@ -2406,6 +2406,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'PoB connection verified. Open a build to import it.';
 
   @override
+  String get m716ee5c9a2 => 'Connection to PoB2Engine lost. Reconnecting…';
+
+  @override
   String get ma44e570b5e =>
       'Connection to the engine was lost. Reopen the build.';
 
@@ -2703,10 +2706,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get md9dc2e9ec2 => 'Delete milestone';
-
-  @override
-  String get m2748676635 =>
-      'Another PoB installation is already open. Connect it in Components.';
 
   @override
   String get me77a383ee5 => 'Node';

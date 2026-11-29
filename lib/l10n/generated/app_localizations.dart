@@ -329,18 +329,6 @@ abstract class AppLocalizations {
   /// **'PoB returned incorrect character list.'**
   String get m16a6aabd6a;
 
-  /// PoB ещё открыт. Сохраните сборку и завершите закрытие в PoB.
-  ///
-  /// In en, this message translates to:
-  /// **'PoB is still open. Save the build and finish closing PoB.'**
-  String get m5a8756b562;
-
-  /// PoB запущен, но мост пока не отвечает. Проверьте связь ещё раз.
-  ///
-  /// In en, this message translates to:
-  /// **'PoB started, but the bridge has not responded yet. Check the connection again.'**
-  String get m16298d522f;
-
   /// PoB не вернул корректную ссылку поиска
   ///
   /// In en, this message translates to:
@@ -376,12 +364,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'PoB confirmed compatibility'**
   String get m4489788af8;
-
-  /// PoB уже открыт без связи с мостом. Перезапустите его один раз.
-  ///
-  /// In en, this message translates to:
-  /// **'PoB is open without a bridge connection. Restart it once.'**
-  String get maaaf9e5923;
 
   /// PoB2Engine не подключён
   ///
@@ -905,12 +887,6 @@ abstract class AppLocalizations {
   /// **'Select an unassigned node with an accessible path.'**
   String get maf17ce8a37;
 
-  /// Выберите папку с приложением PoB для PoE 2
-  ///
-  /// In en, this message translates to:
-  /// **'Choose the PoB application folder for PoE 2'**
-  String get m25511c66c8;
-
   /// Выберите папку сборок Path of Building.
   ///
   /// In en, this message translates to:
@@ -1145,6 +1121,18 @@ abstract class AppLocalizations {
   /// **'The engine did not return the changed nodes'**
   String get mb6dc5488ee;
 
+  /// Движок не предоставляет отчёт общей сессии
+  ///
+  /// In en, this message translates to:
+  /// **'This engine does not provide a shared session report'**
+  String get md544c22a4f;
+
+  /// Движок не предоставляет создание сборок общей сессии
+  ///
+  /// In en, this message translates to:
+  /// **'This engine cannot create builds in the shared session'**
+  String get ma19696672d;
+
   /// Движок не сообщил параметры подключения
   ///
   /// In en, this message translates to:
@@ -1295,12 +1283,6 @@ abstract class AppLocalizations {
   /// **'Set up PoB and MCP to compare builds'**
   String get m10db96c5ff;
 
-  /// Для управления окном PoB через Wine нужен X11 или XWayland.
-  ///
-  /// In en, this message translates to:
-  /// **'Managing the PoB window through Wine requires X11 or XWayland.'**
-  String get mbd97478bba;
-
   /// Для частей, которых нет в этапе, используются данные текущей сборки.
   ///
   /// In en, this message translates to:
@@ -1390,6 +1372,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Added'**
   String get mea8da7a1c0;
+
+  /// Дождитесь восстановления отчёта общей сессии.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for the shared session report to be restored.'**
+  String get m54458b90ef;
 
   /// Дождитесь завершения текущей операции
   ///
@@ -1540,12 +1528,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pin stats'**
   String get m540fb030a9;
-
-  /// Закройте выбранный PoB вручную и повторите запуск.
-  ///
-  /// In en, this message translates to:
-  /// **'Close the selected PoB manually and try again.'**
-  String get m7ab4920661;
 
   /// Закройте другие экземпляры PoB II и повторите очистку.
   ///
@@ -2309,23 +2291,11 @@ abstract class AppLocalizations {
   /// **'Could not download the build from {p0}.'**
   String m2a6db48354(String p0);
 
-  /// Не удалось закрыть PoB.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not close PoB.'**
-  String get m6f37ba2ab7;
-
   /// Не удалось закрыть сессию Lua: {p0}
   ///
   /// In en, this message translates to:
   /// **'Could not close the Lua session: {p0}'**
   String m8f6df28a92(String p0);
-
-  /// Не удалось запустить PoB.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not start PoB.'**
-  String get m46ed8403b7;
 
   /// Не удалось защитить каталог подключения MCP
   ///
@@ -2760,6 +2730,12 @@ abstract class AppLocalizations {
   /// **'Original text is shown when a translation is unavailable'**
   String get m323494c6da;
 
+  /// Нет подтверждения правки от движка
+  ///
+  /// In en, this message translates to:
+  /// **'The engine has not confirmed the change'**
+  String get m039b9675a9;
+
   /// Нет предыдущей установки PoB
   ///
   /// In en, this message translates to:
@@ -2916,6 +2892,12 @@ abstract class AppLocalizations {
   /// **'Update MCP to remove skill'**
   String get m124cd4a205;
 
+  /// Обновите PoB2Engine для создания сборки в общей сессии.
+  ///
+  /// In en, this message translates to:
+  /// **'Update PoB2Engine to create a build in the shared session.'**
+  String get m35e6427435;
+
   /// Обновить PoB2Engine
   ///
   /// In en, this message translates to:
@@ -3011,6 +2993,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'General session {p0}, revision {p1}: name \"{p2}\"'**
   String m5e16506fb5(String p0, String p1, String p2);
+
+  /// Общая сессия восстановлена
+  ///
+  /// In en, this message translates to:
+  /// **'Shared session restored'**
+  String get m21f62c19fa;
 
   /// Общая сессия не подключена
   ///
@@ -3209,6 +3197,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo'**
   String get mb9b86803ad;
+
+  /// Отчёт устарел
+  ///
+  /// In en, this message translates to:
+  /// **'Report is out of date'**
+  String get m8fb07b1e93;
 
   /// Оформление
   ///
@@ -3533,6 +3527,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Connecting to Lua'**
   String get mce1dabc47f;
+
+  /// Подключение к общей сессии изменилось
+  ///
+  /// In en, this message translates to:
+  /// **'The shared session connection changed'**
+  String get m9c7a3cf223;
 
   /// Подключение…
   ///
@@ -4530,6 +4530,12 @@ abstract class AppLocalizations {
   /// **'PoB connection verified. Open a build to import it.'**
   String get mfc68d94f44;
 
+  /// Связь с PoB2Engine прервана. Переподключение…
+  ///
+  /// In en, this message translates to:
+  /// **'Connection to PoB2Engine lost. Reconnecting…'**
+  String get m716ee5c9a2;
+
   /// Связь с движком потеряна. Повторно откройте сборку.
   ///
   /// In en, this message translates to:
@@ -5093,12 +5099,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete milestone'**
   String get md9dc2e9ec2;
-
-  /// Уже открыта другая установка PoB. Подключите её в разделе «Компоненты».
-  ///
-  /// In en, this message translates to:
-  /// **'Another PoB installation is already open. Connect it in Components.'**
-  String get m2748676635;
 
   /// Узел
   ///

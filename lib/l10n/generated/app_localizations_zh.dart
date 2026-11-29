@@ -120,12 +120,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m16a6aabd6a => 'PoB 傳回了錯誤的字元清單。';
 
   @override
-  String get m5a8756b562 => 'PoB 仍然開啟。請儲存流派並完成關閉 PoB。';
-
-  @override
-  String get m16298d522f => 'PoB 已啟動，但橋接尚未回應。請再檢查一次連線。';
-
-  @override
   String get mb8ddc14d08 => 'PoB 未返回正確的搜尋鏈接';
 
   @override
@@ -142,9 +136,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m4489788af8 => 'PoB 已確認相容性';
-
-  @override
-  String get maaaf9e5923 => 'PoB 已開啟，但尚未連接橋接器。請重新啟動一次。';
 
   @override
   String get mcc15d998ab => '尚未連線至 PoB2Engine';
@@ -426,9 +417,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get maf17ce8a37 => '選擇具有可存取路徑的未指派節點。';
 
   @override
-  String get m25511c66c8 => '請選擇 PoE 2 的 PoB 應用程式資料夾';
-
-  @override
   String get m4a02239801 => '選擇建置建置資料夾的路徑。';
 
   @override
@@ -552,6 +540,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mb6dc5488ee => '引擎未回傳變更的節點';
 
   @override
+  String get md544c22a4f => '此引擎不提供共用工作階段的報告';
+
+  @override
+  String get ma19696672d => '此引擎不支援在共用工作階段建立流派';
+
+  @override
   String get m61f92fb847 => '引擎未回報連線參數';
 
   @override
@@ -629,9 +623,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m10db96c5ff => '請先設定 PoB 和 MCP 再進行比較';
 
   @override
-  String get mbd97478bba => '透過 Wine 管理 PoB 視窗需要 X11 或 XWayland。';
-
-  @override
   String get m34279a696f => '階段中缺少的部分使用目前流派的資料。';
 
   @override
@@ -677,6 +668,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mea8da7a1c0 => '將配置';
+
+  @override
+  String get m54458b90ef => '請等待共用工作階段的報告還原。';
 
   @override
   String get mab04eae138 => '等待目前操作完成';
@@ -764,9 +758,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m540fb030a9 => '緊固指示器';
-
-  @override
-  String get m7ab4920661 => '請手動關閉所選的 PoB，然後重試。';
 
   @override
   String get m37326b558a => '關閉其他 PoB II 實例並重複清理。';
@@ -1167,15 +1158,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get m6f37ba2ab7 => '無法關閉 PoB。';
-
-  @override
   String m8f6df28a92(String p0) {
     return '無法關閉 Lua 工作階段：$p0';
   }
-
-  @override
-  String get m46ed8403b7 => '無法啟動 PoB。';
 
   @override
   String get m6dc7d664a3 => '无法保护连接目录 MCP';
@@ -1428,6 +1413,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m323494c6da => '當翻譯不可用時顯示原始文本';
 
   @override
+  String get m039b9675a9 => '引擎尚未確認變更';
+
+  @override
   String get md6c5445cf8 => '沒有先前的 PoB 安裝';
 
   @override
@@ -1506,6 +1494,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m124cd4a205 => '更新 MCP 以刪除技能';
 
   @override
+  String get m35e6427435 => '請更新 PoB2Engine 以在共用工作階段建立流派。';
+
+  @override
   String get m3ec99cd760 => '更新 PoB2Engine';
 
   @override
@@ -1556,6 +1547,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String m5e16506fb5(String p0, String p1, String p2) {
     return '常規會話 $p0，修訂版 $p1：名稱“$p2”';
   }
+
+  @override
+  String get m21f62c19fa => '已還原共用工作階段';
 
   @override
   String get m4964128d55 => '常規會話未連接';
@@ -1655,6 +1649,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mb9b86803ad => '復原';
+
+  @override
+  String get m8fb07b1e93 => '報告已過時';
 
   @override
   String get m1731619efa => '設計';
@@ -1827,6 +1824,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mce1dabc47f => '正在連線至 Lua';
+
+  @override
+  String get m9c7a3cf223 => '共用工作階段的連線已變更';
 
   @override
   String get me2449ea8e4 => '正在連接...';
@@ -2359,6 +2359,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mfc68d94f44 => '已確認連線至 PoB。請開啟要匯入的流派。';
 
   @override
+  String get m716ee5c9a2 => '與 PoB2Engine 的連線已中斷，正在重新連線…';
+
+  @override
   String get ma44e570b5e => '與引擎的連線已中斷。請重新開啟配置。';
 
   @override
@@ -2645,9 +2648,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get md9dc2e9ec2 => '刪除階段';
-
-  @override
-  String get m2748676635 => '已開啟另一個 PoB 安裝。請在「元件」中連接。';
 
   @override
   String get me77a383ee5 => '節點';
@@ -3052,12 +3052,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m16a6aabd6a => 'PoB 傳回了錯誤的字元清單。';
 
   @override
-  String get m5a8756b562 => 'PoB 仍然開啟。請儲存流派並完成關閉 PoB。';
-
-  @override
-  String get m16298d522f => 'PoB 已啟動，但橋接尚未回應。請再檢查一次連線。';
-
-  @override
   String get mb8ddc14d08 => 'PoB 未返回正確的搜尋鏈接';
 
   @override
@@ -3074,9 +3068,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m4489788af8 => 'PoB 已確認相容性';
-
-  @override
-  String get maaaf9e5923 => 'PoB 已開啟，但尚未連接橋接器。請重新啟動一次。';
 
   @override
   String get mcc15d998ab => '尚未連線至 PoB2Engine';
@@ -3358,9 +3349,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get maf17ce8a37 => '選擇具有可存取路徑的未指派節點。';
 
   @override
-  String get m25511c66c8 => '請選擇 PoE 2 的 PoB 應用程式資料夾';
-
-  @override
   String get m4a02239801 => '選擇建置建置資料夾的路徑。';
 
   @override
@@ -3484,6 +3472,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mb6dc5488ee => '引擎未回傳變更的節點';
 
   @override
+  String get md544c22a4f => '此引擎不提供共用工作階段的報告';
+
+  @override
+  String get ma19696672d => '此引擎不支援在共用工作階段建立流派';
+
+  @override
   String get m61f92fb847 => '引擎未回報連線參數';
 
   @override
@@ -3561,9 +3555,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m10db96c5ff => '請先設定 PoB 和 MCP 再進行比較';
 
   @override
-  String get mbd97478bba => '透過 Wine 管理 PoB 視窗需要 X11 或 XWayland。';
-
-  @override
   String get m34279a696f => '階段中缺少的部分使用目前流派的資料。';
 
   @override
@@ -3609,6 +3600,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mea8da7a1c0 => '將配置';
+
+  @override
+  String get m54458b90ef => '請等待共用工作階段的報告還原。';
 
   @override
   String get mab04eae138 => '等待目前操作完成';
@@ -3696,9 +3690,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m540fb030a9 => '緊固指示器';
-
-  @override
-  String get m7ab4920661 => '請手動關閉所選的 PoB，然後重試。';
 
   @override
   String get m37326b558a => '關閉其他 PoB II 實例並重複清理。';
@@ -4099,15 +4090,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get m6f37ba2ab7 => '無法關閉 PoB。';
-
-  @override
   String m8f6df28a92(String p0) {
     return '無法關閉 Lua 工作階段：$p0';
   }
-
-  @override
-  String get m46ed8403b7 => '無法啟動 PoB。';
 
   @override
   String get m6dc7d664a3 => '无法保护连接目录 MCP';
@@ -4360,6 +4345,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m323494c6da => '當翻譯不可用時顯示原始文本';
 
   @override
+  String get m039b9675a9 => '引擎尚未確認變更';
+
+  @override
   String get md6c5445cf8 => '沒有先前的 PoB 安裝';
 
   @override
@@ -4438,6 +4426,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m124cd4a205 => '更新 MCP 以刪除技能';
 
   @override
+  String get m35e6427435 => '請更新 PoB2Engine 以在共用工作階段建立流派。';
+
+  @override
   String get m3ec99cd760 => '更新 PoB2Engine';
 
   @override
@@ -4488,6 +4479,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String m5e16506fb5(String p0, String p1, String p2) {
     return '常規會話 $p0，修訂版 $p1：名稱“$p2”';
   }
+
+  @override
+  String get m21f62c19fa => '已還原共用工作階段';
 
   @override
   String get m4964128d55 => '常規會話未連接';
@@ -4587,6 +4581,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mb9b86803ad => '復原';
+
+  @override
+  String get m8fb07b1e93 => '報告已過時';
 
   @override
   String get m1731619efa => '設計';
@@ -4759,6 +4756,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mce1dabc47f => '正在連線至 Lua';
+
+  @override
+  String get m9c7a3cf223 => '共用工作階段的連線已變更';
 
   @override
   String get me2449ea8e4 => '正在連接...';
@@ -5291,6 +5291,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mfc68d94f44 => '已確認連線至 PoB。請開啟要匯入的流派。';
 
   @override
+  String get m716ee5c9a2 => '與 PoB2Engine 的連線已中斷，正在重新連線…';
+
+  @override
   String get ma44e570b5e => '與引擎的連線已中斷。請重新開啟配置。';
 
   @override
@@ -5577,9 +5580,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get md9dc2e9ec2 => '刪除階段';
-
-  @override
-  String get m2748676635 => '已開啟另一個 PoB 安裝。請在「元件」中連接。';
 
   @override
   String get me77a383ee5 => '節點';

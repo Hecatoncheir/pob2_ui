@@ -130,14 +130,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m16a6aabd6a => 'PoB a renvoyé une liste de caractères incorrecte.';
 
   @override
-  String get m5a8756b562 =>
-      'PoB est encore ouvert. Enregistrez le build et terminez la fermeture.';
-
-  @override
-  String get m16298d522f =>
-      'PoB a démarré, mais le pont ne répond pas encore. Vérifiez de nouveau la connexion.';
-
-  @override
   String get mb8ddc14d08 => 'PoB n\'a pas renvoyé le lien de recherche correct';
 
   @override
@@ -155,10 +147,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get m4489788af8 => 'PoB a confirmé la compatibilité';
-
-  @override
-  String get maaaf9e5923 =>
-      'PoB est ouvert sans connexion au pont. Redémarrez-le une fois.';
 
   @override
   String get mcc15d998ab => 'PoB2Engine déconnecté';
@@ -449,9 +437,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Sélectionnez un nœud non attribué avec un chemin accessible.';
 
   @override
-  String get m25511c66c8 => 'Choisissez le dossier de PoB pour PoE 2';
-
-  @override
   String get m4a02239801 =>
       'Sélectionnez le dossier de construction Chemin du bâtiment.';
 
@@ -584,6 +569,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mb6dc5488ee => 'Le moteur n’a pas renvoyé les nœuds modifiés';
 
   @override
+  String get md544c22a4f =>
+      'Ce moteur ne fournit pas de rapport pour la session partagée';
+
+  @override
+  String get ma19696672d =>
+      'Ce moteur ne permet pas de créer des builds dans la session partagée';
+
+  @override
   String get m61f92fb847 =>
       'Le moteur n\'a pas signalé les paramètres de connexion';
 
@@ -671,10 +664,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m10db96c5ff => 'Configurez PoB et MCP pour comparer les builds';
 
   @override
-  String get mbd97478bba =>
-      'La gestion de la fenêtre PoB via Wine nécessite X11 ou XWayland.';
-
-  @override
   String get m34279a696f =>
       'Les parties manquantes utilisent les données du build actuel.';
 
@@ -724,6 +713,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mea8da7a1c0 => 'Ajoutés';
+
+  @override
+  String get m54458b90ef =>
+      'Attendez la restauration du rapport de la session partagée.';
 
   @override
   String get mab04eae138 => 'Attendez la fin de l\'opération en cours';
@@ -815,10 +808,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get m540fb030a9 => 'Fasten indicators';
-
-  @override
-  String get m7ab4920661 =>
-      'Fermez le PoB sélectionné manuellement, puis réessayez.';
 
   @override
   String get m37326b558a =>
@@ -1229,15 +1218,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get m6f37ba2ab7 => 'Impossible de fermer PoB.';
-
-  @override
   String m8f6df28a92(String p0) {
     return 'Impossible de fermer la session Lua : $p0';
   }
-
-  @override
-  String get m46ed8403b7 => 'Impossible de démarrer PoB.';
 
   @override
   String get m6dc7d664a3 =>
@@ -1494,6 +1477,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le texte original s\'affiche lorsqu\'une traduction n\'est pas disponible';
 
   @override
+  String get m039b9675a9 => 'Le moteur n’a pas confirmé la modification';
+
+  @override
   String get md6c5445cf8 => 'Aucune installation précédente de PoB';
 
   @override
@@ -1577,6 +1563,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m124cd4a205 => 'Mettre à jour MCP pour supprimer la compétence';
 
   @override
+  String get m35e6427435 =>
+      'Mettez PoB2Engine à jour pour créer un build dans la session partagée.';
+
+  @override
   String get m3ec99cd760 => 'Mettre à jour le moteur PoB2';
 
   @override
@@ -1630,6 +1620,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String m5e16506fb5(String p0, String p1, String p2) {
     return 'Session générale $p0, révision $p1 : nom \"$p2\"';
   }
+
+  @override
+  String get m21f62c19fa => 'Session partagée restaurée';
 
   @override
   String get m4964128d55 => 'Session générale non connectée';
@@ -1731,6 +1724,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mb9b86803ad => 'Annuler l’action';
+
+  @override
+  String get m8fb07b1e93 => 'Le rapport est obsolète';
 
   @override
   String get m1731619efa => 'Conception';
@@ -1912,6 +1908,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mce1dabc47f => 'Connexion à Lua';
+
+  @override
+  String get m9c7a3cf223 => 'La connexion à la session partagée a changé';
 
   @override
   String get me2449ea8e4 => 'Connexion…';
@@ -2459,6 +2458,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Connexion à PoB confirmée. Ouvrez un build pour l’importer.';
 
   @override
+  String get m716ee5c9a2 => 'Connexion à PoB2Engine interrompue. Reconnexion…';
+
+  @override
   String get ma44e570b5e =>
       'La connexion au moteur a été perdue. Rouvrez le build.';
 
@@ -2761,10 +2763,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get md9dc2e9ec2 => 'Supprimer l’étape';
-
-  @override
-  String get m2748676635 =>
-      'Une autre installation de PoB est déjà ouverte. Connectez-la dans « Composants ».';
 
   @override
   String get me77a383ee5 => 'Nœud';

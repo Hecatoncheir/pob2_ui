@@ -123,14 +123,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m16a6aabd6a => 'PoB вернул неверный список персонажей.';
 
   @override
-  String get m5a8756b562 =>
-      'PoB ещё открыт. Сохраните сборку и завершите закрытие в PoB.';
-
-  @override
-  String get m16298d522f =>
-      'PoB запущен, но мост пока не отвечает. Проверьте связь ещё раз.';
-
-  @override
   String get mb8ddc14d08 => 'PoB не вернул корректную ссылку поиска';
 
   @override
@@ -147,10 +139,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get m4489788af8 => 'PoB подтвердил совместимость';
-
-  @override
-  String get maaaf9e5923 =>
-      'PoB уже открыт без связи с мостом. Перезапустите его один раз.';
 
   @override
   String get mcc15d998ab => 'PoB2Engine не подключён';
@@ -434,9 +422,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get maf17ce8a37 => 'Выберите неназначенный узел с доступным путём.';
 
   @override
-  String get m25511c66c8 => 'Выберите папку с приложением PoB для PoE 2';
-
-  @override
   String get m4a02239801 => 'Выберите папку сборок Path of Building.';
 
   @override
@@ -562,6 +547,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mb6dc5488ee => 'Движок не вернул изменённые узлы';
 
   @override
+  String get md544c22a4f => 'Движок не предоставляет отчёт общей сессии';
+
+  @override
+  String get ma19696672d =>
+      'Движок не предоставляет создание сборок общей сессии';
+
+  @override
   String get m61f92fb847 => 'Движок не сообщил параметры подключения';
 
   @override
@@ -643,10 +635,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m10db96c5ff => 'Для сравнения подготовьте PoB и MCP';
 
   @override
-  String get mbd97478bba =>
-      'Для управления окном PoB через Wine нужен X11 или XWayland.';
-
-  @override
   String get m34279a696f =>
       'Для частей, которых нет в этапе, используются данные текущей сборки.';
 
@@ -694,6 +682,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mea8da7a1c0 => 'Добавятся';
+
+  @override
+  String get m54458b90ef => 'Дождитесь восстановления отчёта общей сессии.';
 
   @override
   String get mab04eae138 => 'Дождитесь завершения текущей операции';
@@ -784,10 +775,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get m540fb030a9 => 'Закрепить показатели';
-
-  @override
-  String get m7ab4920661 =>
-      'Закройте выбранный PoB вручную и повторите запуск.';
 
   @override
   String get m37326b558a =>
@@ -1194,15 +1181,9 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get m6f37ba2ab7 => 'Не удалось закрыть PoB.';
-
-  @override
   String m8f6df28a92(String p0) {
     return 'Не удалось закрыть сессию Lua: $p0';
   }
-
-  @override
-  String get m46ed8403b7 => 'Не удалось запустить PoB.';
 
   @override
   String get m6dc7d664a3 => 'Не удалось защитить каталог подключения MCP';
@@ -1456,6 +1437,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m323494c6da => 'Нет перевода — показываем оригинал';
 
   @override
+  String get m039b9675a9 => 'Нет подтверждения правки от движка';
+
+  @override
   String get md6c5445cf8 => 'Нет предыдущей установки PoB';
 
   @override
@@ -1535,6 +1519,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m124cd4a205 => 'Обновите MCP для удаления умения';
 
   @override
+  String get m35e6427435 =>
+      'Обновите PoB2Engine для создания сборки в общей сессии.';
+
+  @override
   String get m3ec99cd760 => 'Обновить PoB2Engine';
 
   @override
@@ -1588,6 +1576,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String m5e16506fb5(String p0, String p1, String p2) {
     return 'Общая сессия $p0, ревизия $p1: название «$p2»';
   }
+
+  @override
+  String get m21f62c19fa => 'Общая сессия восстановлена';
 
   @override
   String get m4964128d55 => 'Общая сессия не подключена';
@@ -1688,6 +1679,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mb9b86803ad => 'Отменить действие';
+
+  @override
+  String get m8fb07b1e93 => 'Отчёт устарел';
 
   @override
   String get m1731619efa => 'Оформление';
@@ -1864,6 +1858,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mce1dabc47f => 'Подключение Lua';
+
+  @override
+  String get m9c7a3cf223 => 'Подключение к общей сессии изменилось';
 
   @override
   String get me2449ea8e4 => 'Подключение…';
@@ -2406,6 +2403,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Связь с PoB подтверждена. Откройте сборку для импорта.';
 
   @override
+  String get m716ee5c9a2 => 'Связь с PoB2Engine прервана. Переподключение…';
+
+  @override
   String get ma44e570b5e =>
       'Связь с движком потеряна. Повторно откройте сборку.';
 
@@ -2700,10 +2700,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get md9dc2e9ec2 => 'Удалить этап';
-
-  @override
-  String get m2748676635 =>
-      'Уже открыта другая установка PoB. Подключите её в разделе «Компоненты».';
 
   @override
   String get me77a383ee5 => 'Узел';

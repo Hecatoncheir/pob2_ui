@@ -77,14 +77,6 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "PoB returned incorrect character data.": (l) => l.mebbddaaf16,
   "PoB вернул неверный список персонажей.": (l) => l.m16a6aabd6a,
   "PoB returned incorrect character list.": (l) => l.m16a6aabd6a,
-  "PoB ещё открыт. Сохраните сборку и завершите закрытие в PoB.": (l) =>
-      l.m5a8756b562,
-  "PoB is still open. Save the build and finish closing PoB.": (l) =>
-      l.m5a8756b562,
-  "PoB запущен, но мост пока не отвечает. Проверьте связь ещё раз.": (l) =>
-      l.m16298d522f,
-  "PoB started, but the bridge has not responded yet. Check the connection again.":
-      (l) => l.m16298d522f,
   "PoB не вернул корректную ссылку поиска": (l) => l.mb8ddc14d08,
   "PoB did not return the correct search link": (l) => l.mb8ddc14d08,
   "PoB не найден. Выберите папку с приложением.": (l) => l.m62db50eb37,
@@ -97,10 +89,6 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "PoB did not return the builds folder path.": (l) => l.m917bb579d9,
   "PoB подтвердил совместимость": (l) => l.m4489788af8,
   "PoB confirmed compatibility": (l) => l.m4489788af8,
-  "PoB уже открыт без связи с мостом. Перезапустите его один раз.": (l) =>
-      l.maaaf9e5923,
-  "PoB is open without a bridge connection. Restart it once.": (l) =>
-      l.maaaf9e5923,
   "PoB2Engine не подключён": (l) => l.mcc15d998ab,
   "PoB2Engine disconnected": (l) => l.mcc15d998ab,
   "XML больше 16 МБ": (l) => l.m3127345008,
@@ -261,8 +249,6 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Select class": (l) => l.m2ac910bfb3,
   "Выберите неназначенный узел с доступным путём.": (l) => l.maf17ce8a37,
   "Select an unassigned node with an accessible path.": (l) => l.maf17ce8a37,
-  "Выберите папку с приложением PoB для PoE 2": (l) => l.m25511c66c8,
-  "Choose the PoB application folder for PoE 2": (l) => l.m25511c66c8,
   "Выберите папку сборок Path of Building.": (l) => l.m4a02239801,
   "Select the Path of Building build folder.": (l) => l.m4a02239801,
   "Выберите сборку": (l) => l.m956c346c46,
@@ -337,6 +323,11 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
       l.mf68d71e67c,
   "Движок не вернул изменённые узлы": (l) => l.mb6dc5488ee,
   "The engine did not return the changed nodes": (l) => l.mb6dc5488ee,
+  "Движок не предоставляет отчёт общей сессии": (l) => l.md544c22a4f,
+  "This engine does not provide a shared session report": (l) => l.md544c22a4f,
+  "Движок не предоставляет создание сборок общей сессии": (l) => l.ma19696672d,
+  "This engine cannot create builds in the shared session": (l) =>
+      l.ma19696672d,
   "Движок не сообщил параметры подключения": (l) => l.m61f92fb847,
   "The engine did not report connection parameters": (l) => l.m61f92fb847,
   "Движок недоступен": (l) => l.md3339c001c,
@@ -391,10 +382,6 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Update the engine to change class.": (l) => l.mf7dd91f91b,
   "Для сравнения подготовьте PoB и MCP": (l) => l.m10db96c5ff,
   "Set up PoB and MCP to compare builds": (l) => l.m10db96c5ff,
-  "Для управления окном PoB через Wine нужен X11 или XWayland.": (l) =>
-      l.mbd97478bba,
-  "Managing the PoB window through Wine requires X11 or XWayland.": (l) =>
-      l.mbd97478bba,
   "Для частей, которых нет в этапе, используются данные текущей сборки.": (l) =>
       l.m34279a696f,
   "Missing milestone parts use data from the current build.": (l) =>
@@ -425,6 +412,8 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Add a gem group to calculate a skill.": (l) => l.mbc10505bdf,
   "Добавятся": (l) => l.mea8da7a1c0,
   "Added": (l) => l.mea8da7a1c0,
+  "Дождитесь восстановления отчёта общей сессии.": (l) => l.m54458b90ef,
+  "Wait for the shared session report to be restored.": (l) => l.m54458b90ef,
   "Дождитесь завершения текущей операции": (l) => l.mab04eae138,
   "Wait for the current operation to complete": (l) => l.mab04eae138,
   "Дополнительные ячейки": (l) => l.mf0216281b8,
@@ -467,8 +456,6 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Milestone tasks": (l) => l.m3ac5ed5a45,
   "Закрепить показатели": (l) => l.m540fb030a9,
   "Pin stats": (l) => l.m540fb030a9,
-  "Закройте выбранный PoB вручную и повторите запуск.": (l) => l.m7ab4920661,
-  "Close the selected PoB manually and try again.": (l) => l.m7ab4920661,
   "Закройте другие экземпляры PoB II и повторите очистку.": (l) =>
       l.m37326b558a,
   "Close other PoB II instances and repeat the cleanup.": (l) => l.m37326b558a,
@@ -718,10 +705,6 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Failed to enable edits via MCP. Check that the updated MCP is installed.": (
     l,
   ) => l.ma2cd5e5b0a,
-  "Не удалось закрыть PoB.": (l) => l.m6f37ba2ab7,
-  "Could not close PoB.": (l) => l.m6f37ba2ab7,
-  "Не удалось запустить PoB.": (l) => l.m46ed8403b7,
-  "Could not start PoB.": (l) => l.m46ed8403b7,
   "Не удалось защитить каталог подключения MCP": (l) => l.m6dc7d664a3,
   "Failed to protect connection directory MCP": (l) => l.m6dc7d664a3,
   "Не удалось открыть браузер. Откройте ссылку вручную.": (l) => l.m8f403e0fea,
@@ -833,6 +816,8 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Нет перевода — показываем оригинал": (l) => l.m323494c6da,
   "Original text is shown when a translation is unavailable": (l) =>
       l.m323494c6da,
+  "Нет подтверждения правки от движка": (l) => l.m039b9675a9,
+  "The engine has not confirmed the change": (l) => l.m039b9675a9,
   "Нет предыдущей установки PoB": (l) => l.md6c5445cf8,
   "No previous PoB installation": (l) => l.md6c5445cf8,
   "Нет соединения с общей сессией": (l) => l.m8a210e3e2e,
@@ -887,6 +872,10 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Update MCP for item comparison": (l) => l.md708edb156,
   "Обновите MCP для удаления умения": (l) => l.m124cd4a205,
   "Update MCP to remove skill": (l) => l.m124cd4a205,
+  "Обновите PoB2Engine для создания сборки в общей сессии.": (l) =>
+      l.m35e6427435,
+  "Update PoB2Engine to create a build in the shared session.": (l) =>
+      l.m35e6427435,
   "Обновить PoB2Engine": (l) => l.m3ec99cd760,
   "Update PoB2Engine": (l) => l.m3ec99cd760,
   "Обновить данные PoB": (l) => l.maddc4848e6,
@@ -922,6 +911,8 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "General session": (l) => l.m3b30fa7276,
   "Общая сессия Go": (l) => l.mc1330cb96d,
   "General Go session": (l) => l.mc1330cb96d,
+  "Общая сессия восстановлена": (l) => l.m21f62c19fa,
+  "Shared session restored": (l) => l.m21f62c19fa,
   "Общая сессия не подключена": (l) => l.m4964128d55,
   "General session not connected": (l) => l.m4964128d55,
   "Общие пассивы": (l) => l.m484c9330fa,
@@ -989,6 +980,8 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Cancel": (l) => l.m8fbe9b75cb,
   "Отменить действие": (l) => l.mb9b86803ad,
   "Undo": (l) => l.mb9b86803ad,
+  "Отчёт устарел": (l) => l.m8fb07b1e93,
+  "Report is out of date": (l) => l.m8fb07b1e93,
   "Оформление": (l) => l.m1731619efa,
   "Appearance": (l) => l.m1731619efa,
   "Оформление карточки": (l) => l.mde891dbc66,
@@ -1091,6 +1084,8 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Default PoB folder connected": (l) => l.m54ab473017,
   "Подключение Lua": (l) => l.mce1dabc47f,
   "Connecting to Lua": (l) => l.mce1dabc47f,
+  "Подключение к общей сессии изменилось": (l) => l.m9c7a3cf223,
+  "The shared session connection changed": (l) => l.m9c7a3cf223,
   "Подключение…": (l) => l.me2449ea8e4,
   "Connecting…": (l) => l.me2449ea8e4,
   "Подключите Lua": (l) => l.m67f5d8880e,
@@ -1405,6 +1400,8 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Связь с PoB подтверждена. Откройте сборку для импорта.": (l) =>
       l.mfc68d94f44,
   "PoB connection verified. Open a build to import it.": (l) => l.mfc68d94f44,
+  "Связь с PoB2Engine прервана. Переподключение…": (l) => l.m716ee5c9a2,
+  "Connection to PoB2Engine lost. Reconnecting…": (l) => l.m716ee5c9a2,
   "Связь с движком потеряна. Повторно откройте сборку.": (l) => l.ma44e570b5e,
   "Connection to the engine was lost. Reopen the build.": (l) => l.ma44e570b5e,
   "Сдвинуть влево": (l) => l.m7434b2e81b,
@@ -1602,11 +1599,6 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Remove skill": (l) => l.m1c89558239,
   "Удалить этап": (l) => l.md9dc2e9ec2,
   "Delete milestone": (l) => l.md9dc2e9ec2,
-  "Уже открыта другая установка PoB. Подключите её в разделе «Компоненты».": (
-    l,
-  ) => l.m2748676635,
-  "Another PoB installation is already open. Connect it in Components.": (l) =>
-      l.m2748676635,
   "Узел": (l) => l.me77a383ee5,
   "Node": (l) => l.me77a383ee5,
   "Узел не изменит показатели.": (l) => l.m8cf5c33b30,

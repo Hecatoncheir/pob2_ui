@@ -179,16 +179,6 @@
     "description": "PoB вернул неверный список персонажей.",
     "placeholders": {}
   },
-  "m5a8756b562": "PoB is still open. Save the build and finish closing PoB.",
-  "@m5a8756b562": {
-    "description": "PoB ещё открыт. Сохраните сборку и завершите закрытие в PoB.",
-    "placeholders": {}
-  },
-  "m16298d522f": "PoB started, but the bridge has not responded yet. Check the connection again.",
-  "@m16298d522f": {
-    "description": "PoB запущен, но мост пока не отвечает. Проверьте связь ещё раз.",
-    "placeholders": {}
-  },
   "mb8ddc14d08": "PoB did not return the correct search link",
   "@mb8ddc14d08": {
     "description": "PoB не вернул корректную ссылку поиска",
@@ -217,11 +207,6 @@
   "m4489788af8": "PoB confirmed compatibility",
   "@m4489788af8": {
     "description": "PoB подтвердил совместимость",
-    "placeholders": {}
-  },
-  "maaaf9e5923": "PoB is open without a bridge connection. Restart it once.",
-  "@maaaf9e5923": {
-    "description": "PoB уже открыт без связи с мостом. Перезапустите его один раз.",
     "placeholders": {}
   },
   "mcc15d998ab": "PoB2Engine disconnected",
@@ -710,11 +695,6 @@
     "description": "Выберите неназначенный узел с доступным путём.",
     "placeholders": {}
   },
-  "m25511c66c8": "Choose the PoB application folder for PoE 2",
-  "@m25511c66c8": {
-    "description": "Выберите папку с приложением PoB для PoE 2",
-    "placeholders": {}
-  },
   "m4a02239801": "Select the Path of Building build folder.",
   "@m4a02239801": {
     "description": "Выберите папку сборок Path of Building.",
@@ -922,6 +902,16 @@
     "description": "Движок не вернул изменённые узлы",
     "placeholders": {}
   },
+  "md544c22a4f": "This engine does not provide a shared session report",
+  "@md544c22a4f": {
+    "description": "Движок не предоставляет отчёт общей сессии",
+    "placeholders": {}
+  },
+  "ma19696672d": "This engine cannot create builds in the shared session",
+  "@ma19696672d": {
+    "description": "Движок не предоставляет создание сборок общей сессии",
+    "placeholders": {}
+  },
   "m61f92fb847": "The engine did not report connection parameters",
   "@m61f92fb847": {
     "description": "Движок не сообщил параметры подключения",
@@ -1051,11 +1041,6 @@
     "description": "Для сравнения подготовьте PoB и MCP",
     "placeholders": {}
   },
-  "mbd97478bba": "Managing the PoB window through Wine requires X11 or XWayland.",
-  "@mbd97478bba": {
-    "description": "Для управления окном PoB через Wine нужен X11 или XWayland.",
-    "placeholders": {}
-  },
   "m34279a696f": "Missing milestone parts use data from the current build.",
   "@m34279a696f": {
     "description": "Для частей, которых нет в этапе, используются данные текущей сборки.",
@@ -1133,6 +1118,11 @@
   "mea8da7a1c0": "Added",
   "@mea8da7a1c0": {
     "description": "Добавятся",
+    "placeholders": {}
+  },
+  "m54458b90ef": "Wait for the shared session report to be restored.",
+  "@m54458b90ef": {
+    "description": "Дождитесь восстановления отчёта общей сессии.",
     "placeholders": {}
   },
   "mab04eae138": "Wait for the current operation to complete",
@@ -1282,11 +1272,6 @@
   "m540fb030a9": "Pin stats",
   "@m540fb030a9": {
     "description": "Закрепить показатели",
-    "placeholders": {}
-  },
-  "m7ab4920661": "Close the selected PoB manually and try again.",
-  "@m7ab4920661": {
-    "description": "Закройте выбранный PoB вручную и повторите запуск.",
     "placeholders": {}
   },
   "m37326b558a": "Close other PoB II instances and repeat the cleanup.",
@@ -1959,11 +1944,6 @@
       }
     }
   },
-  "m6f37ba2ab7": "Could not close PoB.",
-  "@m6f37ba2ab7": {
-    "description": "Не удалось закрыть PoB.",
-    "placeholders": {}
-  },
   "m8f6df28a92": "Could not close the Lua session: {p0}",
   "@m8f6df28a92": {
     "description": "Не удалось закрыть сессию Lua: {p0}",
@@ -1972,11 +1952,6 @@
         "type": "String"
       }
     }
-  },
-  "m46ed8403b7": "Could not start PoB.",
-  "@m46ed8403b7": {
-    "description": "Не удалось запустить PoB.",
-    "placeholders": {}
   },
   "m6dc7d664a3": "Failed to protect connection directory MCP",
   "@m6dc7d664a3": {
@@ -2406,6 +2381,11 @@
     "description": "Нет перевода — показываем оригинал",
     "placeholders": {}
   },
+  "m039b9675a9": "The engine has not confirmed the change",
+  "@m039b9675a9": {
+    "description": "Нет подтверждения правки от движка",
+    "placeholders": {}
+  },
   "md6c5445cf8": "No previous PoB installation",
   "@md6c5445cf8": {
     "description": "Нет предыдущей установки PoB",
@@ -2536,6 +2516,11 @@
     "description": "Обновите MCP для удаления умения",
     "placeholders": {}
   },
+  "m35e6427435": "Update PoB2Engine to create a build in the shared session.",
+  "@m35e6427435": {
+    "description": "Обновите PoB2Engine для создания сборки в общей сессии.",
+    "placeholders": {}
+  },
   "m3ec99cd760": "Update PoB2Engine",
   "@m3ec99cd760": {
     "description": "Обновить PoB2Engine",
@@ -2629,6 +2614,11 @@
         "type": "String"
       }
     }
+  },
+  "m21f62c19fa": "Shared session restored",
+  "@m21f62c19fa": {
+    "description": "Общая сессия восстановлена",
+    "placeholders": {}
   },
   "m4964128d55": "General session not connected",
   "@m4964128d55": {
@@ -2793,6 +2783,11 @@
   "mb9b86803ad": "Undo",
   "@mb9b86803ad": {
     "description": "Отменить действие",
+    "placeholders": {}
+  },
+  "m8fb07b1e93": "Report is out of date",
+  "@m8fb07b1e93": {
+    "description": "Отчёт устарел",
     "placeholders": {}
   },
   "m1731619efa": "Appearance",
@@ -3083,6 +3078,11 @@
   "mce1dabc47f": "Connecting to Lua",
   "@mce1dabc47f": {
     "description": "Подключение Lua",
+    "placeholders": {}
+  },
+  "m9c7a3cf223": "The shared session connection changed",
+  "@m9c7a3cf223": {
+    "description": "Подключение к общей сессии изменилось",
     "placeholders": {}
   },
   "me2449ea8e4": "Connecting…",
@@ -3979,6 +3979,11 @@
     "description": "Связь с PoB подтверждена. Откройте сборку для импорта.",
     "placeholders": {}
   },
+  "m716ee5c9a2": "Connection to PoB2Engine lost. Reconnecting…",
+  "@m716ee5c9a2": {
+    "description": "Связь с PoB2Engine прервана. Переподключение…",
+    "placeholders": {}
+  },
   "ma44e570b5e": "Connection to the engine was lost. Reopen the build.",
   "@ma44e570b5e": {
     "description": "Связь с движком потеряна. Повторно откройте сборку.",
@@ -4459,11 +4464,6 @@
   "md9dc2e9ec2": "Delete milestone",
   "@md9dc2e9ec2": {
     "description": "Удалить этап",
-    "placeholders": {}
-  },
-  "m2748676635": "Another PoB installation is already open. Connect it in Components.",
-  "@m2748676635": {
-    "description": "Уже открыта другая установка PoB. Подключите её в разделе «Компоненты».",
     "placeholders": {}
   },
   "me77a383ee5": "Node",

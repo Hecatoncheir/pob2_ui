@@ -124,14 +124,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m16a6aabd6a => 'PoB retornou uma lista de caracteres incorreta.';
 
   @override
-  String get m5a8756b562 =>
-      'O PoB ainda está aberto. Salve a build e conclua o fechamento do PoB.';
-
-  @override
-  String get m16298d522f =>
-      'O PoB foi iniciado, mas a ponte ainda não responde. Verifique a conexão novamente.';
-
-  @override
   String get mb8ddc14d08 => 'PoB não retornou o link de pesquisa correto';
 
   @override
@@ -149,10 +141,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m4489788af8 => 'O PoB confirmou a compatibilidade';
-
-  @override
-  String get maaaf9e5923 =>
-      'O PoB está aberto sem conexão com a ponte. Reinicie-o uma vez.';
 
   @override
   String get mcc15d998ab => 'PoB2Engine desconectado';
@@ -438,9 +426,6 @@ class AppLocalizationsPt extends AppLocalizations {
       'Selecione um nó não atribuído com um caminho acessível.';
 
   @override
-  String get m25511c66c8 => 'Escolha a pasta do PoB para PoE 2';
-
-  @override
   String get m4a02239801 => 'Selecione a pasta de construção Path of Building.';
 
   @override
@@ -569,6 +554,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mb6dc5488ee => 'O motor não retornou os nós alterados';
 
   @override
+  String get md544c22a4f =>
+      'Este motor não fornece o relatório da sessão compartilhada';
+
+  @override
+  String get ma19696672d =>
+      'Este motor não permite criar builds na sessão compartilhada';
+
+  @override
   String get m61f92fb847 => 'O mecanismo não relatou parâmetros de conexão';
 
   @override
@@ -652,10 +645,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m10db96c5ff => 'Configure PoB e MCP para comparar builds';
 
   @override
-  String get mbd97478bba =>
-      'Para controlar a janela do PoB pelo Wine, é necessário X11 ou XWayland.';
-
-  @override
   String get m34279a696f => 'As partes ausentes usam os dados da build atual.';
 
   @override
@@ -702,6 +691,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mea8da7a1c0 => 'Adicionados';
+
+  @override
+  String get m54458b90ef =>
+      'Aguarde a restauração do relatório da sessão compartilhada.';
 
   @override
   String get mab04eae138 => 'Aguarde a conclusão da operação atual';
@@ -791,10 +784,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m540fb030a9 => 'Fixar indicadores';
-
-  @override
-  String get m7ab4920661 =>
-      'Feche o PoB selecionado manualmente e tente novamente.';
 
   @override
   String get m37326b558a =>
@@ -1203,15 +1192,9 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get m6f37ba2ab7 => 'Não foi possível fechar o PoB.';
-
-  @override
   String m8f6df28a92(String p0) {
     return 'Não foi possível fechar a sessão do Lua: $p0';
   }
-
-  @override
-  String get m46ed8403b7 => 'Não foi possível iniciar o PoB.';
 
   @override
   String get m6dc7d664a3 => 'Falha ao proteger o diretório de conexão MCP';
@@ -1467,6 +1450,9 @@ class AppLocalizationsPt extends AppLocalizations {
       'O texto original é mostrado quando uma tradução não está disponível';
 
   @override
+  String get m039b9675a9 => 'O motor ainda não confirmou a alteração';
+
+  @override
   String get md6c5445cf8 => 'Nenhuma instalação anterior do PoB';
 
   @override
@@ -1549,6 +1535,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m124cd4a205 => 'Atualização MCP para remover habilidade';
 
   @override
+  String get m35e6427435 =>
+      'Atualize o PoB2Engine para criar uma build na sessão compartilhada.';
+
+  @override
   String get m3ec99cd760 => 'Atualizar PoB2Engine';
 
   @override
@@ -1602,6 +1592,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String m5e16506fb5(String p0, String p1, String p2) {
     return 'Sessão geral $p0, revisão $p1: nome \"$p2\"';
   }
+
+  @override
+  String get m21f62c19fa => 'Sessão compartilhada restaurada';
 
   @override
   String get m4964128d55 => 'Sessão geral não conectada';
@@ -1703,6 +1696,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mb9b86803ad => 'Desfazer';
+
+  @override
+  String get m8fb07b1e93 => 'O relatório está desatualizado';
 
   @override
   String get m1731619efa => 'Projeto';
@@ -1883,6 +1879,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mce1dabc47f => 'Conectando ao Lua';
+
+  @override
+  String get m9c7a3cf223 => 'A conexão com a sessão compartilhada mudou';
 
   @override
   String get me2449ea8e4 => 'Conectando…';
@@ -2428,6 +2427,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Conexão com o PoB confirmada. Abra uma build para importá-la.';
 
   @override
+  String get m716ee5c9a2 =>
+      'A conexão com o PoB2Engine foi perdida. Reconectando…';
+
+  @override
   String get ma44e570b5e =>
       'A conexão com o motor foi perdida. Reabra a build.';
 
@@ -2726,10 +2729,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get md9dc2e9ec2 => 'Excluir etapa';
-
-  @override
-  String get m2748676635 =>
-      'Outra instalação do PoB já está aberta. Conecte-a em “Componentes”.';
 
   @override
   String get me77a383ee5 => 'Nó';
@@ -3152,14 +3151,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m16a6aabd6a => 'PoB retornou uma lista de caracteres incorreta.';
 
   @override
-  String get m5a8756b562 =>
-      'O PoB ainda está aberto. Salve a build e conclua o fechamento do PoB.';
-
-  @override
-  String get m16298d522f =>
-      'O PoB foi iniciado, mas a ponte ainda não responde. Verifique a conexão novamente.';
-
-  @override
   String get mb8ddc14d08 => 'PoB não retornou o link de pesquisa correto';
 
   @override
@@ -3177,10 +3168,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m4489788af8 => 'O PoB confirmou a compatibilidade';
-
-  @override
-  String get maaaf9e5923 =>
-      'O PoB está aberto sem conexão com a ponte. Reinicie-o uma vez.';
 
   @override
   String get mcc15d998ab => 'PoB2Engine desconectado';
@@ -3466,9 +3453,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Selecione um nó não atribuído com um caminho acessível.';
 
   @override
-  String get m25511c66c8 => 'Escolha a pasta do PoB para PoE 2';
-
-  @override
   String get m4a02239801 => 'Selecione a pasta de construção Path of Building.';
 
   @override
@@ -3597,6 +3581,14 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mb6dc5488ee => 'O motor não retornou os nós alterados';
 
   @override
+  String get md544c22a4f =>
+      'Este motor não fornece o relatório da sessão compartilhada';
+
+  @override
+  String get ma19696672d =>
+      'Este motor não permite criar builds na sessão compartilhada';
+
+  @override
   String get m61f92fb847 => 'O mecanismo não relatou parâmetros de conexão';
 
   @override
@@ -3680,10 +3672,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m10db96c5ff => 'Configure PoB e MCP para comparar builds';
 
   @override
-  String get mbd97478bba =>
-      'Para controlar a janela do PoB pelo Wine, é necessário X11 ou XWayland.';
-
-  @override
   String get m34279a696f => 'As partes ausentes usam os dados da build atual.';
 
   @override
@@ -3730,6 +3718,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get mea8da7a1c0 => 'Adicionados';
+
+  @override
+  String get m54458b90ef =>
+      'Aguarde a restauração do relatório da sessão compartilhada.';
 
   @override
   String get mab04eae138 => 'Aguarde a conclusão da operação atual';
@@ -3819,10 +3811,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m540fb030a9 => 'Fixar indicadores';
-
-  @override
-  String get m7ab4920661 =>
-      'Feche o PoB selecionado manualmente e tente novamente.';
 
   @override
   String get m37326b558a =>
@@ -4231,15 +4219,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
-  String get m6f37ba2ab7 => 'Não foi possível fechar o PoB.';
-
-  @override
   String m8f6df28a92(String p0) {
     return 'Não foi possível fechar a sessão do Lua: $p0';
   }
-
-  @override
-  String get m46ed8403b7 => 'Não foi possível iniciar o PoB.';
 
   @override
   String get m6dc7d664a3 => 'Falha ao proteger o diretório de conexão MCP';
@@ -4495,6 +4477,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'O texto original é mostrado quando uma tradução não está disponível';
 
   @override
+  String get m039b9675a9 => 'O motor ainda não confirmou a alteração';
+
+  @override
   String get md6c5445cf8 => 'Nenhuma instalação anterior do PoB';
 
   @override
@@ -4577,6 +4562,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m124cd4a205 => 'Atualização MCP para remover habilidade';
 
   @override
+  String get m35e6427435 =>
+      'Atualize o PoB2Engine para criar uma build na sessão compartilhada.';
+
+  @override
   String get m3ec99cd760 => 'Atualizar PoB2Engine';
 
   @override
@@ -4630,6 +4619,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String m5e16506fb5(String p0, String p1, String p2) {
     return 'Sessão geral $p0, revisão $p1: nome \"$p2\"';
   }
+
+  @override
+  String get m21f62c19fa => 'Sessão compartilhada restaurada';
 
   @override
   String get m4964128d55 => 'Sessão geral não conectada';
@@ -4731,6 +4723,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get mb9b86803ad => 'Desfazer';
+
+  @override
+  String get m8fb07b1e93 => 'O relatório está desatualizado';
 
   @override
   String get m1731619efa => 'Projeto';
@@ -4911,6 +4906,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get mce1dabc47f => 'Conectando ao Lua';
+
+  @override
+  String get m9c7a3cf223 => 'A conexão com a sessão compartilhada mudou';
 
   @override
   String get me2449ea8e4 => 'Conectando…';
@@ -5456,6 +5454,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Conexão com o PoB confirmada. Abra uma build para importá-la.';
 
   @override
+  String get m716ee5c9a2 =>
+      'A conexão com o PoB2Engine foi perdida. Reconectando…';
+
+  @override
   String get ma44e570b5e =>
       'A conexão com o motor foi perdida. Reabra a build.';
 
@@ -5754,10 +5756,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get md9dc2e9ec2 => 'Excluir etapa';
-
-  @override
-  String get m2748676635 =>
-      'Outra instalação do PoB já está aberta. Conecte-a em “Componentes”.';
 
   @override
   String get me77a383ee5 => 'Nó';

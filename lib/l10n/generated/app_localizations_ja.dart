@@ -122,12 +122,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m16a6aabd6a => 'PoB が間違った文字リストを返しました。';
 
   @override
-  String get m5a8756b562 => 'PoBはまだ開いています。ビルドを保存してPoBを閉じてください。';
-
-  @override
-  String get m16298d522f => 'PoBは起動しましたが、ブリッジがまだ応答していません。接続を再確認してください。';
-
-  @override
   String get mb8ddc14d08 => 'PoB が正しい検索リンクを返しませんでした';
 
   @override
@@ -144,9 +138,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m4489788af8 => 'PoB が互換性を確認しました';
-
-  @override
-  String get maaaf9e5923 => 'PoB がブリッジに接続せずに起動しています。一度再起動してください。';
 
   @override
   String get mcc15d998ab => 'PoB2Engine に未接続';
@@ -429,9 +420,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get maf17ce8a37 => 'アクセス可能なパスを持つ未割り当てのノードを選択します。';
 
   @override
-  String get m25511c66c8 => 'PoE 2用のPoBフォルダーを選択してください';
-
-  @override
   String get m4a02239801 => 'ビルド フォルダーのパスを選択します。';
 
   @override
@@ -555,6 +543,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mb6dc5488ee => '変更したノードが返されませんでした';
 
   @override
+  String get md544c22a4f => 'このエンジンは共有セッションのレポートに対応していません';
+
+  @override
+  String get ma19696672d => 'このエンジンは共有セッション内でビルドを作成できません';
+
+  @override
   String get m61f92fb847 => 'エンジンは接続パラメータを報告しませんでした';
 
   @override
@@ -633,9 +627,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m10db96c5ff => '比較するには PoB と MCP をセットアップしてください';
 
   @override
-  String get mbd97478bba => 'Wine で PoB のウィンドウを操作するには X11 または XWayland が必要です。';
-
-  @override
   String get m34279a696f => 'ステージにない項目は現在のビルドのデータを使用します。';
 
   @override
@@ -681,6 +672,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mea8da7a1c0 => '追加';
+
+  @override
+  String get m54458b90ef => '共有セッションのレポートが復元されるまでお待ちください。';
 
   @override
   String get mab04eae138 => '現在の操作が完了するまで待ちます';
@@ -768,9 +762,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m540fb030a9 => 'インジケーターを締める';
-
-  @override
-  String get m7ab4920661 => '選択したPoBを手動で閉じてから、もう一度起動してください。';
 
   @override
   String get m37326b558a => '他の PoB II インスタンスを閉じて、クリーンアップを繰り返します。';
@@ -1173,15 +1164,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get m6f37ba2ab7 => 'PoB を閉じられませんでした。';
-
-  @override
   String m8f6df28a92(String p0) {
     return 'Lua セッションを閉じられませんでした: $p0';
   }
-
-  @override
-  String get m46ed8403b7 => 'PoB を起動できませんでした。';
 
   @override
   String get m6dc7d664a3 => '接続ディレクトリ MCP を保護できませんでした';
@@ -1434,6 +1419,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m323494c6da => '翻訳が利用できない場合は元のテキストが表示されます';
 
   @override
+  String get m039b9675a9 => 'エンジンが変更をまだ確認していません';
+
+  @override
   String get md6c5445cf8 => '以前の PoB インストールはありません';
 
   @override
@@ -1512,6 +1500,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m124cd4a205 => 'MCP を更新してスキルを削除します';
 
   @override
+  String get m35e6427435 => '共有セッションでビルドを作成するには PoB2Engine を更新してください。';
+
+  @override
   String get m3ec99cd760 => 'PoB2Engine のアップデート';
 
   @override
@@ -1563,6 +1554,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String m5e16506fb5(String p0, String p1, String p2) {
     return '一般セッション $p0、リビジョン $p1: 名前 \"$p2\"';
   }
+
+  @override
+  String get m21f62c19fa => '共有セッションが復元されました';
 
   @override
   String get m4964128d55 => '一般セッションが接続されていません';
@@ -1663,6 +1657,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mb9b86803ad => '元に戻す';
+
+  @override
+  String get m8fb07b1e93 => 'レポートは最新ではありません';
 
   @override
   String get m1731619efa => 'デザイン';
@@ -1835,6 +1832,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mce1dabc47f => 'Lua に接続中';
+
+  @override
+  String get m9c7a3cf223 => '共有セッションへの接続が変わりました';
 
   @override
   String get me2449ea8e4 => '接続中…';
@@ -2367,6 +2367,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mfc68d94f44 => 'PoBへの接続を確認しました。インポートするビルドを開いてください。';
 
   @override
+  String get m716ee5c9a2 => 'PoB2Engine との接続が切れました。再接続中…';
+
+  @override
   String get ma44e570b5e => 'エンジンとの接続が切れました。ビルドを開き直してください。';
 
   @override
@@ -2656,9 +2659,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get md9dc2e9ec2 => '段階を削除';
-
-  @override
-  String get m2748676635 => '別の PoB が開いています。「コンポーネント」で接続してください。';
 
   @override
   String get me77a383ee5 => 'ノード';
