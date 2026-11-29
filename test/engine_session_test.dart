@@ -68,9 +68,9 @@ class _EquipmentConnection extends FakeEngineConnection {
   }
 }
 
-class _SkillChoiceConnection extends FakeEngineConnection
+class _CalculationConflictConnection extends FakeEngineConnection
     implements EngineSkillChoiceWriter {
-  _SkillChoiceConnection(EngineBuild original, this.freshBuild)
+  _CalculationConflictConnection(EngineBuild original, this.freshBuild)
     : super(EngineSnapshot('main', 'Начальная', 1, build: original));
 
   final EngineBuild freshBuild;
@@ -85,7 +85,16 @@ class _SkillChoiceConnection extends FakeEngineConnection
     String control,
     int id,
     String requestId,
-  ) async {
+  ) => _write(snapshot);
+
+  @override
+  Future<EngineSnapshot> replaceBuild(
+    EngineSnapshot snapshot,
+    String xml,
+    String requestId,
+  ) => _write(snapshot);
+
+  Future<EngineSnapshot> _write(EngineSnapshot snapshot) async {
     attemptedRevisions.add(snapshot.revision);
     if (attemptedRevisions.length == 1) {
       current = EngineSnapshot('main', 'Начальная', 2, build: freshBuild);
@@ -132,7 +141,7 @@ void main() {
     ),
   ]) {
     test(name, () async {
-      final connection = _SkillChoiceConnection(original, fresh);
+      final connection = _CalculationConflictConnection(original, fresh);
       final cubit = EngineSessionCubit(open: (_) async => connection);
       addTearDown(connection.events.close);
       addTearDown(cubit.close);
@@ -146,6 +155,40 @@ void main() {
       }
       expect(connection.attemptedRevisions, retry ? [1, 2] : [1]);
     });
+  }
+
+  for (final changeXml in [false, true]) {
+    test(
+      changeXml
+          ? 'Внешняя правка XML отклоняет сохранение заметки'
+          : 'Расчёт не отклоняет сохранение заметки к прежнему XML',
+      () async {
+        final fresh = changeXml
+            ? const EngineBuild(
+                xml: '<Build level="2"/>',
+                level: 2,
+                inputRevision: 1,
+              )
+            : original;
+        final connection = _CalculationConflictConnection(original, fresh);
+        final cubit = EngineSessionCubit(open: (_) async => connection);
+        addTearDown(connection.events.close);
+        addTearDown(cubit.close);
+        await cubit.connect(const EngineOptions());
+
+        final save = cubit.replaceBuild(
+          cubit.state.snapshot!,
+          '<Build><Notes>План</Notes></Build>',
+          retryAfterCalculation: true,
+        );
+        if (changeXml) {
+          await expectLater(save, throwsStateError);
+        } else {
+          expect((await save).revision, 2);
+        }
+        expect(connection.attemptedRevisions, changeXml ? [1] : [1, 2]);
+      },
+    );
   }
 
   test('После переподключения та же ревизия требует новой примерки', () async {

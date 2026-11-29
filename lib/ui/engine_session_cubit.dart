@@ -568,29 +568,38 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
     EngineSnapshot current,
     String control,
     int id,
+  ) => _writeWithUnchangedXmlRetry(
+    current,
+    (connection, snapshot, requestId) => (connection as EngineSkillChoiceWriter)
+        .chooseSkill(snapshot, control, id, requestId),
+  );
+
+  Future<EngineSnapshot> _writeWithUnchangedXmlRetry(
+    EngineSnapshot current,
+    Future<EngineSnapshot> Function(EngineConnection, EngineSnapshot, String)
+    send,
   ) async {
     final connection = _connectedTo(current);
     final connectionId = _connectionId;
-    Future<EngineSnapshot> choose(EngineSnapshot snapshot) => _confirmWrite(
+    Future<EngineSnapshot> write(EngineSnapshot snapshot) => _confirmWrite(
       snapshot,
-      (connection, requestId) => (connection as EngineSkillChoiceWriter)
-          .chooseSkill(snapshot, control, id, requestId),
+      (connection, requestId) => send(connection, snapshot, requestId),
     );
     try {
       try {
-        return await choose(current);
+        return await write(current);
       } on GrpcError catch (error) {
         if (error.code != StatusCode.aborted) rethrow;
         final fresh = await connection.snapshot(current.sessionId);
-        if (!_canRetrySkillChoice(current, fresh, connectionId)) rethrow;
-        return await choose(fresh);
+        if (!_canRetryUnchangedXml(current, fresh, connectionId)) rethrow;
+        return await write(fresh);
       }
     } on GrpcError catch (error) {
       throw StateError(engineError(error));
     }
   }
 
-  bool _canRetrySkillChoice(
+  bool _canRetryUnchangedXml(
     EngineSnapshot previous,
     EngineSnapshot fresh,
     int connectionId,
@@ -606,11 +615,23 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
         fresh.build?.xml == build.xml;
   }
 
-  Future<EngineSnapshot> replaceBuild(EngineSnapshot current, String xml) =>
-      _write(
+  Future<EngineSnapshot> replaceBuild(
+    EngineSnapshot current,
+    String xml, {
+    bool retryAfterCalculation = false,
+  }) {
+    if (retryAfterCalculation) {
+      return _writeWithUnchangedXmlRetry(
         current,
-        (connection, id) => connection.replaceBuild(current, xml, id),
+        (connection, snapshot, id) =>
+            connection.replaceBuild(snapshot, xml, id),
       );
+    }
+    return _write(
+      current,
+      (connection, id) => connection.replaceBuild(current, xml, id),
+    );
+  }
 
   Future<Future<void> Function()?> openEditorBridge(
     McpEditorRequest execute,

@@ -775,6 +775,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
           return engineSession.replaceBuild(
             current,
             attachTreeProgression(base, plan),
+            retryAfterCalculation: true,
           );
         },
       );
@@ -1626,6 +1627,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       return engineSession.replaceBuild(
         current,
         attachTreeProgression(changed, progression),
+        retryAfterCalculation: true,
       );
     },
   );
