@@ -14,7 +14,7 @@ class PobCharacterImportButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => OutlinedButton(
-    onPressed: model.state.busy || !model.engine.connected
+    onPressed: model.state.busy || !model.workspaceConnected
         ? null
         : () => showPobCharacterImport(context, model),
     child: const AppText('Импортировать персонажа'),

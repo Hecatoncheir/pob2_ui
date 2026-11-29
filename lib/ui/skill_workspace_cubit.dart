@@ -55,20 +55,29 @@ class SkillWorkspaceCubit extends Cubit<SkillWorkspaceState> {
   Future<void> _replace(int id) async {
     final group = _group(id);
     final initial = groupGemDrafts(group);
-    final query = editor?.groupId == id ? editor!.state.query : '';
+    final previous = editor?.groupId == id ? editor!.state : null;
+    final target = previous?.supportTarget;
     unawaited(_draftSubscription?.cancel());
     unawaited(editor?.close());
     editor = SkillGroupCubit(
       model.catalogs,
-      (label, gems) => model.updateSkillGroup(id, label, gems),
+      model.skillGroupEditor(id),
       groupId: id,
       group: group,
-      contextVersion: () => model.state.report,
       initial: initial,
       label: group['customLabel'] as String? ?? '',
+      readSkillSupports: model.supportsForSkillEditor,
+      supportTargetKey: initial
+          .where(
+            (gem) =>
+                gem.sourceIndex == target?.sourceIndex &&
+                gem.gem.id == target?.gem.id,
+          )
+          .firstOrNull
+          ?.key,
     );
     editor!.chooseSupports(true);
-    editor!.search(query);
+    editor!.search(previous?.query ?? '');
     _draftSubscription = editor!.stream.listen((_) => _publish());
     _publish();
     await editor!.load();
@@ -111,7 +120,8 @@ class SkillWorkspaceCubit extends Cubit<SkillWorkspaceState> {
   });
 
   Future<void> delete(int id) => _run(() async {
-    if (!model.engine.tools.contains('pob_delete_skill_group'))
+    if (!model.hasSharedSkillGroups &&
+        !model.engine.tools.contains('pob_delete_skill_group'))
       throw const FormatException('Обновите MCP для удаления умения');
     final result = await model.deleteSkillGroup(id);
     if (!result.committed)
@@ -168,12 +178,16 @@ class SkillWorkspaceCubit extends Cubit<SkillWorkspaceState> {
         error: error is FormatException ? error.message : '$error',
       );
     }
+    _reportChanged(model.state);
   }
 
   void _reportChanged(WorkshopState state) {
-    if (state.busy || state.report == _lastReport) return;
+    if (state.busy ||
+        this.state.busy ||
+        _closing ||
+        state.report == _lastReport)
+      return;
     _lastReport = state.report;
-    if (this.state.busy || _closing) return;
     final groups = state.report?.skillGroups ?? const <JsonMap>[];
     final group =
         groups.where((group) => group['id'] == editor?.groupId).firstOrNull ??

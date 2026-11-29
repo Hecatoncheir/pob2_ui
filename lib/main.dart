@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'data/appearance_repository.dart';
+import 'data/bundled_engine.dart';
+import 'domain/engine_session.dart';
 import 'installer_check.dart';
 import 'ui/appearance_bloc.dart';
 
@@ -9,10 +11,15 @@ import 'package:material_ui/material_ui.dart';
 import 'data/startup_health.dart';
 import 'ui/app_update_cubit.dart';
 
-import 'data/component_repository.dart';
+import 'data/engine_components.dart';
+import 'data/engine_session_client.dart';
 import 'data/installation_store.dart';
-import 'data/mcp_client.dart';
+import 'data/process_service.dart';
+import 'data/proxy_http_overrides.dart';
+import 'data/proxy_preferences.dart';
+import 'data/workbench_client.dart';
 import 'data/pob_build_library.dart';
+import 'data/pob_window_repository.dart';
 import 'data/profile_use.dart';
 import 'ui/app.dart';
 import 'ui/workshop_cubit.dart';
@@ -24,6 +31,7 @@ import 'ui/interface_scale_bloc.dart';
 import 'data/workspace_preferences_repository.dart';
 import 'ui/workspace_preferences_bloc.dart';
 import 'ui/exit_protection.dart';
+import 'ui/proxy_cubit.dart';
 
 Future<void> main(List<String> arguments) async {
   final check = _installerCheckStage();
@@ -31,17 +39,11 @@ Future<void> main(List<String> arguments) async {
   final progress = check == null ? null : InstallerCheckProgress(root, check);
   progress?.record('startup');
   WidgetsFlutterBinding.ensureInitialized();
-  if (check == 'restore' || check == 'cleanup') {
-    HttpOverrides.global = OfflineInstallerCheck();
-  }
-  final model = WorkshopCubit(
-    ComponentRepository(
-      store: InstallationStore(root),
-      profileUse: await ProfileUse.open(root),
-    ),
-    McpClient(),
-    library: PobBuildLibrary(root),
-  );
+  if (!await checkUpdateEngine(arguments)) exit(1);
+  final proxy = await _configureProxy(root, check);
+  Map<String, String> engineEnvironment() =>
+      check == null ? proxy.state.engineEnvironment : const {};
+  final model = await _openWorkshop(root, check, engineEnvironment);
   final updates = AppUpdateCubit(root: model.components.store.root);
   final preferences = AppearanceRepository(model.components.store.root);
   final appearance = AppearanceBloc(
@@ -79,6 +81,7 @@ Future<void> main(List<String> arguments) async {
         language: language,
         interfaceScale: interfaceScale,
         workspacePreferences: workspacePreferences,
+        proxy: proxy,
         initialization: check == null ? initialization : null,
       ),
     ),
@@ -91,11 +94,63 @@ Future<void> main(List<String> arguments) async {
     }
     if (arguments.contains('--mcp-editor')) {
       await initialization;
+      await model.waitForPrimarySession();
       await model.mcpEditor.enable();
     }
     await updates.initialize();
   });
   if (check == null) language.add(const LanguageLoadRequested());
+}
+
+Future<ProxyCubit> _configureProxy(Directory root, String? check) async {
+  final preferences = ProxyPreferences(root);
+  final proxy = ProxyCubit(preferences, initial: await preferences.load());
+  HttpOverrides.global = switch (check) {
+    'restore' || 'cleanup' => OfflineInstallerCheck(),
+    _ => ProxyHttpOverrides(() => proxy.state),
+  };
+  return proxy;
+}
+
+Future<WorkshopCubit> _openWorkshop(
+  Directory root,
+  String? check,
+  Map<String, String> Function() engineEnvironment,
+) async {
+  final executable = defaultEngineExecutable();
+  final components = EngineComponents(
+    store: InstallationStore(root),
+    profileUse: await ProfileUse.open(root),
+    executable: executable,
+    processes: ProcessService(environment: engineEnvironment),
+  );
+  WorkbenchClient createWorkbench() =>
+      WorkbenchClient(executable, engineEnvironment);
+  return WorkshopCubit(
+    components,
+    createWorkbench(),
+    createEngine: createWorkbench,
+    openEngineSession: (options) =>
+        EngineSessionClient.open(options, environment: engineEnvironment()),
+    pobWindow: PobWindowRepository(engineExecutable: executable),
+    library: PobBuildLibrary(root),
+    primaryEngine: _primaryEngineOptions(root, check, executable),
+    deferTree: true,
+  );
+}
+
+EngineOptions? _primaryEngineOptions(
+  Directory root,
+  String? installerCheck,
+  String executable,
+) {
+  if (installerCheck == 'cleanup' || installerCheck == 'link') return null;
+  return EngineOptions(
+    executable: executable,
+    profile: 'pob2-ui',
+    runtimeDirectory: Directory.fromUri(root.uri.resolve('engine-run/')).path,
+    dataDirectory: Directory.fromUri(root.uri.resolve('engine-data/')).path,
+  );
 }
 
 String? _installerCheckStage() {

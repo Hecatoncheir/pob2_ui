@@ -52,8 +52,12 @@ import 'mcp_editor_ui.dart';
 import 'mcp_ui_driver.dart';
 import 'core/ui_translation.dart';
 import 'core/tree_glass.dart';
+import 'engine_session_view.dart';
+import 'engine_session_dialog.dart';
 import 'tree_view.dart';
 import 'tree_progression_bloc.dart';
+import 'proxy_cubit.dart';
+import 'proxy_settings_dialog.dart';
 
 class PobApp extends StatelessWidget {
   const PobApp({
@@ -64,6 +68,7 @@ class PobApp extends StatelessWidget {
     this.language,
     this.interfaceScale,
     this.workspacePreferences,
+    this.proxy,
     this.initialization,
   });
   final WorkshopCubit model;
@@ -72,12 +77,15 @@ class PobApp extends StatelessWidget {
   final LanguageBloc? language;
   final InterfaceScaleBloc? interfaceScale;
   final WorkspacePreferencesBloc? workspacePreferences;
+  final ProxyCubit? proxy;
   final Future<void>? initialization;
   @override
   Widget build(BuildContext context) => MultiBlocProvider(
     providers: [
       BlocProvider<WorkshopCubit>.value(value: model),
       BlocProvider(create: (_) => ShellBloc()),
+      if (proxy case final settings?)
+        BlocProvider<ProxyCubit>.value(value: settings),
       if (workspacePreferences case final preferences?)
         BlocProvider<WorkspacePreferencesBloc>.value(value: preferences)
       else
@@ -259,76 +267,75 @@ class _Shell extends StatelessWidget {
           builder: (context, state) {
             final shell = context.read<ShellBloc>();
             final narrow = MediaQuery.sizeOf(context).width < 650;
-            return _withTree(
-              context,
-              state,
-              Scaffold(
-                backgroundColor: _treeActive(state) ? Colors.transparent : null,
-                body: SafeArea(
-                  child: ScrollableWorkspace(
-                    child: Row(
-                      children: [
-                        if (!narrow) _Sidebar(model, updates),
-                        Expanded(
-                          child: Column(
-                            children: [
-                              if (narrow) _CompactActions(model, updates),
-                              if (model.state.busy)
-                                LinearProgressIndicator(
-                                  minHeight: 2,
-                                  color: Spark.of(context).green,
-                                  backgroundColor: Spark.of(context).sage,
-                                ),
-                              if (model.state.error != null)
-                                _ErrorNotice(model.state.error!),
-                              Expanded(
-                                child: ClipRect(
-                                  child: SoftSwitch(
-                                    child: KeyedSubtree(
-                                      key: ValueKey(state.page),
-                                      child: _page(state.page, model, shell),
-                                    ),
+            final glass =
+                model.state.document?.tree != null &&
+                state.page == AppPage.workspace &&
+                state.tab == WorkshopTab.tree;
+            final foreground = Scaffold(
+              backgroundColor: glass ? Colors.transparent : null,
+              body: SafeArea(
+                child: ScrollableWorkspace(
+                  child: Row(
+                    children: [
+                      if (!narrow) _Sidebar(model, updates),
+                      Expanded(
+                        child: Column(
+                          children: [
+                            if (narrow) _CompactActions(model, updates),
+                            if (model.state.busy)
+                              LinearProgressIndicator(
+                                minHeight: 2,
+                                color: Spark.of(context).green,
+                                backgroundColor: Spark.of(context).sage,
+                              ),
+                            if (model.state.error != null)
+                              _ErrorNotice(model.state.error!),
+                            Expanded(
+                              child: ClipRect(
+                                child: SoftSwitch(
+                                  child: KeyedSubtree(
+                                    key: ValueKey(state.page),
+                                    child: _page(state.page, model, shell),
                                   ),
                                 ),
                               ),
-                              _StatusBar(model),
-                            ],
-                          ),
+                            ),
+                            _StatusBar(model),
+                          ],
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
-                bottomNavigationBar: narrow
-                    ? _BottomNav(state.page, shell)
-                    : null,
               ),
+              bottomNavigationBar: narrow
+                  ? _BottomNav(state.page, shell)
+                  : null,
             );
+            return _withTree(context, glass, foreground);
           },
         ),
       );
-  bool _treeActive(ShellState state) =>
-      model.state.document?.tree != null &&
-      state.page == AppPage.workspace &&
-      state.tab == WorkshopTab.tree;
 
-  Widget _withTree(BuildContext context, ShellState state, Widget foreground) {
+  Widget _withTree(BuildContext context, bool glass, Widget foreground) {
     final tree = model.state.document?.tree;
     if (tree == null) return foreground;
-    final active = _treeActive(state);
     final theme = Theme.of(context);
-    final input = theme.inputDecorationTheme.copyWith(
-      fillColor: Spark.of(context).surface.withValues(alpha: .30),
-    );
     final content = TreeGlassScope(
-      active: active,
+      active: glass,
       child: Theme(
-        data: active ? theme.copyWith(inputDecorationTheme: input) : theme,
+        data: glass
+            ? theme.copyWith(
+                inputDecorationTheme: theme.inputDecorationTheme.copyWith(
+                  fillColor: Spark.of(context).surface.withValues(alpha: .30),
+                ),
+              )
+            : theme,
         child: TreeView(
           key: ObjectKey(model.engine),
           model: model,
           tree: tree,
-          active: active,
+          active: glass,
           foreground: foreground,
         ),
       ),
@@ -348,7 +355,7 @@ class _Shell extends StatelessWidget {
       switch (page) {
         AppPage.library => LibraryView(model: model, shell: shell),
         AppPage.workspace => WorkspaceView(model: model, shell: shell),
-        AppPage.components => ComponentsView(model: model),
+        AppPage.components => ComponentsView(model: model, appUpdates: updates),
       };
 }
 
@@ -453,7 +460,7 @@ class _KeyboardActionsState extends State<_KeyboardActions> {
   }
 
   void _import(BuildContext context) {
-    if (model.engine.connected && model.buildFolderReady && !model.state.busy)
+    if (model.workspaceConnected && model.buildFolderReady && !model.state.busy)
       showXmlImport(context, model);
   }
 
@@ -569,9 +576,20 @@ class _SidebarTools extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 6, 8, 12),
             child: Center(
-              child: DotLabel(
-                model.engine.connected ? 'Lua подключён' : 'Lua не подключён',
-                active: model.engine.connected,
+              key: const Key('engine-connection-status'),
+              child: Semantics(
+                label: model.workspaceConnected
+                    ? translateUi(context, 'Подключён PoB2Engine')
+                    : null,
+                excludeSemantics: model.workspaceConnected,
+                child: DotLabel(
+                  model.workspaceConnected
+                      ? 'PoB2Engine'
+                      : 'PoB2Engine не подключён',
+                  active: model.workspaceConnected,
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
+                ),
               ),
             ),
           ),
@@ -734,7 +752,7 @@ class _Recents extends StatelessWidget {
             .take(3)
             .map(
               (entry) => TextButton(
-                onPressed: model.state.busy || !model.engine.connected
+                onPressed: model.state.busy || !model.workspaceConnected
                     ? null
                     : () {
                         model.openBuild(entry.id);
@@ -847,11 +865,12 @@ class _StatusBar extends StatelessWidget {
     child: Row(
       children: [
         Expanded(
-          child: AppText(
-            model.state.busy ? 'Выполняем операцию…' : model.state.status,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: Spark.of(context).muted, fontSize: 10),
+          child: EngineSessionBar(
+            cubit: model.engineSession,
+            configure: () => showEngineSession(context, model),
+            fallback: model.state.busy
+                ? 'Выполняем операцию…'
+                : model.state.status,
           ),
         ),
         if (MediaQuery.sizeOf(context).width > 700)
@@ -922,6 +941,7 @@ class _SettingsButton extends StatelessWidget {
   Future<void> _show(BuildContext context) async {
     final shell = context.read<ShellBloc>();
     final model = context.read<WorkshopCubit>();
+    final proxy = context.read<ProxyCubit?>();
     final openSetup = await sparkDialog<bool>(
       context,
       AlertDialog(
@@ -940,6 +960,10 @@ class _SettingsButton extends StatelessWidget {
                   const SizedBox(height: 20),
                   const InterfaceScalePicker(),
                   const SizedBox(height: 20),
+                  if (proxy != null) ...[
+                    ProxySettingsButton(proxy: proxy),
+                    const SizedBox(height: 20),
+                  ],
                   const ShortcutSettings(),
                   const SizedBox(height: 20),
                   SwitchListTile(

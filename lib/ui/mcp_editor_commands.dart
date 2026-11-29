@@ -267,9 +267,10 @@ class McpEditorCommands {
     final key = model.progressionKey;
     if (key == null)
       throw const McpEditorFault('NO_BUILD', 'Нет дерева текущей сборки.');
+    final revision = model.progressionSourceRevision;
     final repository = model.progressionRepository(key);
     final steps = [...await repository.load()];
-    await _editProgression(key, steps, args);
+    await _editProgression(key, steps, args, revision);
     if ({'capture', 'apply'}.contains(args['action'])) _checkError();
     if (!{'list', 'apply'}.contains(args['action']))
       await repository.save(steps);
@@ -293,6 +294,7 @@ class McpEditorCommands {
     TreeProgressionKey key,
     List<TreeProgressionStep> steps,
     JsonMap args,
+    ProgressionSourceRevision revision,
   ) async {
     if (args['action'] == 'list') return;
     if (args['action'] == 'capture') {
@@ -320,7 +322,12 @@ class McpEditorCommands {
         if (!step.parts.containsAll(parts) ||
             model.state.document?.stale == true)
           _invalid();
-        await model.applyProgression(key, step, parts: parts);
+        await model.applyProgression(
+          key,
+          step,
+          parts: parts,
+          revision: revision,
+        );
       default:
         _invalid();
     }

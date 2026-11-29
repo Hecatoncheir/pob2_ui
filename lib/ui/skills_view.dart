@@ -9,6 +9,7 @@ import 'core/panels.dart';
 import 'core/spark_theme.dart';
 import 'skill_group_dialog.dart';
 import 'skill_group_list_row.dart';
+import 'skill_support_comparison_dialog.dart';
 import 'skill_workspace_cubit.dart';
 import 'workshop_cubit.dart';
 
@@ -121,7 +122,7 @@ class _SkillsViewState extends State<SkillsView> {
   bool get _busy =>
       workspace.state.busy ||
       widget.model.state.busy ||
-      !widget.model.engine.connected;
+      !widget.model.workspaceConnected;
 
   Widget _groups(SkillWorkspaceState state) {
     final groups = widget.model.state.report!.skillGroups.toList();
@@ -131,6 +132,7 @@ class _SkillsViewState extends State<SkillsView> {
         message: 'Добавьте группу камней, чтобы получить расчёт умения.',
         art: 'gem',
       );
+    final choose = widget.model.mainSkillEditor();
     return ListView.separated(
       key: const Key('skill-groups-list'),
       itemCount: groups.length,
@@ -147,7 +149,7 @@ class _SkillsViewState extends State<SkillsView> {
           busy: _busy,
           select: () => workspace.select(id),
           edit: () => _edit(group),
-          chooseMain: () => _chooseMain(id),
+          chooseMain: () => _chooseMain(id, choose),
           add: (data) => workspace.add(id, data),
           remove: () => workspace.delete(id),
         );
@@ -161,9 +163,12 @@ class _SkillsViewState extends State<SkillsView> {
       await showSkillGroupEditor(context, widget.model, group: group);
   }
 
-  Future<void> _chooseMain(int id) async {
+  Future<void> _chooseMain(
+    int id,
+    Future<void> Function(String, int) choose,
+  ) async {
     await workspace.select(id);
-    await widget.model.selectMain('groups', id);
+    await choose('groups', id);
   }
 
   Widget _library(SkillWorkspaceState state) {
@@ -207,6 +212,13 @@ class _SkillsViewState extends State<SkillsView> {
                   sourceIndex: null,
                 )),
                 onReturn: workspace.remove,
+                compare: widget.model.skillSupportSource != null
+                    ? () => showSkillSupportComparison(
+                        context,
+                        widget.model,
+                        editor,
+                      )
+                    : null,
               ),
             ),
           ),

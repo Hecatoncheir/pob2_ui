@@ -13,6 +13,10 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
+  String get mf070207e99 =>
+      'CLI, MCP, 앱이 세션을 공유합니다. 연결하면 공유 XML을 열고 캐릭터 레벨을 변경할 수 있습니다.';
+
+  @override
   String get m8c9a654b8c => '추가 전 DPS';
 
   @override
@@ -32,6 +36,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m9ec0f47b47 => '히트 DPS';
+
+  @override
+  String get mf5593e021c => '스킬 DPS';
+
+  @override
+  String get m90c737452b => 'HTTP 프록시';
 
   @override
   String get m0c63e733f9 => 'Lua이 모든 아이콘을 반환하지 않았습니다.';
@@ -70,28 +80,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m5bf96935c9 => 'Lua은 이 계산에 대해 경고를 반환하지 않았습니다.';
 
   @override
-  String get m1be4cd345c => 'Lua이 소켓 정보를 반환하지 않았습니다.';
-
-  @override
   String get m1f463483a4 => 'Lua이 노드 정보를 반환하지 않았습니다.';
 
   @override
   String get m35f86d9c5e => 'Lua이 스톤 호환성을 반환하지 않았습니다.';
 
   @override
-  String get m8becf2b23a => 'Lua이 지원 비교를 반환하지 않았습니다.';
-
-  @override
   String get m1810485f55 => 'Lua가 트리 포인트 수를 반환하지 않았습니다.';
 
   @override
   String get mecc0fe5cd1 => 'Lua이 특성을 반환하지 않았습니다.';
-
-  @override
-  String get mddf65e8cca => 'Lua 연결되지 않음';
-
-  @override
-  String get m43ddb3a975 => 'Lua 확인 실패';
 
   @override
   String get m4358fa9bda => 'Lua에서 이 단계를 적용하지 못했습니다';
@@ -102,23 +100,10 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String md9540a4b84(String p0) {
-    return 'Lua 답변입니다. 카탈로그의 클래스: $p0';
-  }
-
-  @override
   String get m79df86397e => 'Lua 비활성화됨';
 
   @override
-  String get mbf7bbb22e3 => 'Lua 연결됨';
-
-  @override
   String get m3717fab485 => 'Lua가 서로 다른 계산 조건을 적용했습니다';
-
-  @override
-  String m12e8f27f62(String p0) {
-    return 'MCP이 종료되었습니다. $p0';
-  }
 
   @override
   String get m9f82e876bd =>
@@ -137,12 +122,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m16a6aabd6a => 'PoB가 잘못된 문자 목록을 반환했습니다.';
 
   @override
-  String get m5a8756b562 => 'PoB가 아직 열려 있습니다. 빌드를 저장하고 PoB를 닫으세요.';
-
-  @override
-  String get m16298d522f => 'PoB가 시작됐지만 브리지가 아직 응답하지 않습니다. 연결을 다시 확인하세요.';
-
-  @override
   String get mb8ddc14d08 => 'PoB가 올바른 검색 링크를 반환하지 않았습니다.';
 
   @override
@@ -152,13 +131,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m7610c788c5 => 'PoB가 이 노드로 가는 경로를 찾지 못했습니다';
 
   @override
+  String get m35a791a827 => 'PoB가 보조 젬의 호환성을 확인하지 못했습니다';
+
+  @override
   String get mef355f9087 => 'PoB에서는 이 스킬에 사용 가능한 소켓 수를 제공하지 않습니다.';
 
   @override
   String get m917bb579d9 => 'PoB가 어셈블리 폴더 경로를 보고하지 않았습니다.';
 
   @override
-  String get maaaf9e5923 => 'PoB가 브리지에 연결되지 않은 상태로 열려 있습니다. 한 번 다시 시작하세요.';
+  String get m4489788af8 => 'PoB가 호환성을 확인했습니다';
+
+  @override
+  String get mcc15d998ab => 'PoB2Engine 연결 끊김';
 
   @override
   String get m3127345008 => 'XML 16MB 이상';
@@ -170,16 +155,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get me72be74923 => '빌드 XML';
 
   @override
+  String get mcdc9b98a1e => '빌드 XML이 업데이트되었습니다';
+
+  @override
   String get me097dcd9f8 => 'XML 저장됨';
-
-  @override
-  String get m0aefd8ac88 =>
-      'import sys, struct; sys.version_info >= (3,11) 및 struct.calcsize(\"P\") == 8, \"64비트 Python 3.11+ 필요\"를 주장합니다.';
-
-  @override
-  String mad59a0d2ab(String p0, String p1, String p2) {
-    return '$p0 $p1 다운로드 완료. Git: $p2';
-  }
 
   @override
   String m613198439d(String p0) {
@@ -189,6 +168,11 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String m2fb8d3ac27(String p0) {
     return '$p0 · PoB II 편집 내용';
+  }
+
+  @override
+  String m6e6c42ad66(String p0, String p1, String p2) {
+    return '$p0 · 개정판 $p1 · $p2';
   }
 
   @override
@@ -202,9 +186,20 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String m6bfd5c5a8f(String p0) {
+    return '$p0. 다시 연결하는 중...';
+  }
+
+  @override
   String mb7b217c429(String p0, String p1, String p2) {
     return '$p0: $p2 포인트 중 $p1 포인트 사용';
   }
+
+  @override
+  String get m353cf589e9 => '자동';
+
+  @override
+  String get mfdee5c1897 => '주소 및 포트';
 
   @override
   String m607c57804e(String p0) {
@@ -213,6 +208,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m63141a77bf => '부적';
+
+  @override
+  String get m4b70491e0e => '패시브 능력치';
 
   @override
   String get mc11be494c0 => '아이템 베이스';
@@ -224,10 +222,25 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m0792a052a1 => '제한 없음';
 
   @override
+  String get m312fc0deca => '강조 색상 없음';
+
+  @override
+  String get m2f8bfdf88b => '프록시 사용 안 함';
+
+  @override
+  String get m1174a37a5a => '청록색';
+
+  @override
   String get mfc52cf98ef => '차단';
 
   @override
   String get mb1ff29da2c => '방어구';
+
+  @override
+  String get m0b6f02a8f4 => '할당 예정';
+
+  @override
+  String get mcdb0f6d11c => '반환 예정';
 
   @override
   String m968f778255(String p0) {
@@ -241,11 +254,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m84e960d40a => '예산';
 
   @override
-  String m7daed90e2c(String p0, String p1) {
-    return '$p0에 $p1이 없습니다. 0.4.0 이상이 필요합니다.';
-  }
-
-  @override
   String get m2b96f1cb20 => '계정에 사용 가능한 캐릭터가 없습니다.';
 
   @override
@@ -255,12 +263,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mfd96d5c7e6 => '그룹에 활성 스킬이 없습니다';
 
   @override
-  String m1163ee245e(String p0) {
-    return '구성요소에 $p0이(가) 없습니다. 작업 버전이 저장되었습니다.';
-  }
+  String get m08a1e12711 => 'DPS 증가량이 높은 순';
 
   @override
-  String get m9bb974d2c9 => 'MCP 패키지에 Python이 없습니다';
+  String get meccb4de0ee => '공유 세션에 빌드 XML이 없습니다';
+
+  @override
+  String get m5e7ae30512 => '젬을 선택한 순서';
 
   @override
   String get m3e8bb03d9a => '중요 지표';
@@ -276,6 +285,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m65d05ab17f => '다음 빌드';
+
+  @override
+  String get mda2dced409 => 'HTTP 프록시 주소를 호스트:포트 형식으로 입력하세요.';
 
   @override
   String get mfc903d7f16 => '유효한 번호를 입력하세요.';
@@ -308,10 +320,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m73cac6c239 => '복귀 지점';
 
   @override
-  String get mea2c4cbc02 => '이전 쌍 반환';
+  String get m25b7d02ad2 => '이전 PoB 버전 복원';
 
   @override
   String get m495763fa3e => '반환 노드';
+
+  @override
+  String get m07200fa94e => '최신 상태';
+
+  @override
+  String get m7a228e0249 =>
+      'PoB 데이터 버전이 변경되었습니다. 모든 세션을 업데이트하려면 PoB II을 다시 시작하세요.';
 
   @override
   String get m4d1d43042e => '활성화됨';
@@ -386,10 +405,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m6bf3b12df4 => 'XML 어셈블리를 삽입합니다. 이는 확인되고 계산됩니다.Lua';
 
   @override
-  String get m5b1968a662 => '업무를 위한 모든 것';
+  String get m99068c6fe4 => '두 번째 빌드';
 
   @override
-  String get m99068c6fe4 => '두 번째 빌드';
+  String get mea642413c7 => '능력치 선택';
 
   @override
   String get m27c00630ba => '두 개의 서로 다른 노드를 선택합니다.';
@@ -416,13 +435,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get maf17ce8a37 => '접근 가능한 경로가 있는 할당되지 않은 노드를 선택합니다.';
 
   @override
-  String get m25511c66c8 => 'PoE 2용 PoB 폴더를 선택하세요';
-
-  @override
   String get m4a02239801 => '빌드 빌드 폴더 경로를 선택합니다.';
 
   @override
-  String get m276c753964 => '비교할 지원을 선택하세요. 빌드는 변경되지 않습니다.';
+  String get m907fc4683f => '비교할 보조 젬 선택';
 
   @override
   String get m956c346c46 => '빌드를 선택하세요';
@@ -452,10 +468,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m8d6db8b168 => '이 노드 할당으로 인해 변경된 사항은 없습니다.';
 
   @override
-  String get m9cf249e2a8 => '선택됨';
+  String get m8046886f10 => '선택한 스킬이 변경되었습니다';
 
   @override
-  String get m05bf0a5b7f => '선택된 지원:';
+  String get m9cf249e2a8 => '선택됨';
 
   @override
   String get m19a610ab93 => '선택됨';
@@ -467,16 +483,25 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m0b27387ff0 => 'XML 파일 선택';
 
   @override
+  String get mf0fa40444a => '엔진 선택';
+
+  @override
   String get m88d4b06d56 => '폴더 선택';
 
   @override
   String get md22f8aaed2 => 'PoB 빌드 폴더 선택';
 
   @override
+  String get m572cfed3aa => '프로그램 선택';
+
+  @override
   String get m4cb6a01a0e => '경로 선택';
 
   @override
   String get m20494f41ab => '끄기';
+
+  @override
+  String get mba092edc71 => '현재 리비전을 미리 확인하세요';
 
   @override
   String get m903bd09e68 => '작업을 수행하는 중...';
@@ -499,16 +524,71 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mef05d57959 => '완료';
 
   @override
+  String mbf5a9b9dee(String p0) {
+    return '그룹 $p0';
+  }
+
+  @override
   String get m8eb6bbb41e => '그룹이 더 이상 존재하지 않습니다.';
+
+  @override
+  String get md5de6f9928 => '그룹이 변경되었습니다. 편집기를 다시 여세요.';
 
   @override
   String get m1adc0797f0 => '그룹을 편집할 수 없습니다.';
 
   @override
+  String get m39750d6b95 => '스킬 그룹이 변경되었습니다';
+
+  @override
   String get mcd8c587351 => '그룹';
 
   @override
-  String get ma755f360c2 => '두 가지 구성요소. 컴퓨터에서의 계산.';
+  String get md05c31a479 => '빌딩 데이터 경로';
+
+  @override
+  String get m5ecb894ab9 => 'PoB 데이터가 업데이트되었습니다.';
+
+  @override
+  String get m30423a9ce2 => '엔진';
+
+  @override
+  String get m03be18c368 => '엔진이 아틀라스의 모든 레이어를 반환하지 않았습니다';
+
+  @override
+  String get m2206bb2615 => '엔진이 잘못된 연결 매개변수를 반환했습니다.';
+
+  @override
+  String get mf68d71e67c => '엔진이 호환되지 않는 연결 매개변수를 반환했습니다.';
+
+  @override
+  String get mb2b47556c2 => '엔진이 다른 스킬의 호환성을 확인했습니다';
+
+  @override
+  String get m0e86b10f11 => '엔진에서 다른 리비전의 비교 결과를 반환했습니다';
+
+  @override
+  String m1e48341f0d(String p0) {
+    return '엔진이 종료되었습니다. $p0';
+  }
+
+  @override
+  String get mb6dc5488ee => '엔진이 변경된 노드를 반환하지 않았습니다';
+
+  @override
+  String get md544c22a4f => '이 엔진은 공유 세션 보고서를 제공하지 않습니다';
+
+  @override
+  String get ma19696672d => '이 엔진은 공유 세션에서 빌드를 생성할 수 없습니다';
+
+  @override
+  String get m61f92fb847 => '엔진이 연결 매개변수를 보고하지 않았습니다.';
+
+  @override
+  String get md3339c001c => '엔진을 사용할 수 없음';
+
+  @override
+  String get ma7cb5ed831 => '엔진이 업데이트되었습니다. PoB II을 다시 시작하세요.';
 
   @override
   String get md27019b2d6 => '작업 또는 해당 매개변수를 사용할 수 없습니다.';
@@ -517,7 +597,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get me3c3ea3a85 => '사용할 수 없는 작업';
 
   @override
+  String get m062c95654b => '초당 행동 횟수';
+
+  @override
   String get me1daa9e250 => '트리';
+
+  @override
+  String get m4c84b5ae39 => '패시브 트리를 사용할 수 없습니다';
 
   @override
   String m0e1306f92c(String p0) {
@@ -525,7 +611,13 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get mb7363b6692 => '패시브 트리';
+
+  @override
   String get m57d9f5cb7c => '아직 사용할 수 없는 나무';
+
+  @override
+  String get mc9da1721e6 => 'PoB2Engine 진단';
 
   @override
   String get m748d0b0dbd => '진단 정보를 복사했습니다';
@@ -534,7 +626,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mff23476c58 => '대화 MCP이 열려 있지 않습니다. 다른 대화 상자에서는 입력을 완료해야 합니다.';
 
   @override
-  String get mff31635225 => '압축 파일에 고정된 리비전이 필요합니다';
+  String get m7152adf5d3 => '능력치를 선택하려면 엔진을 업데이트하세요.';
+
+  @override
+  String get m0b5173c45c => '빌드의 아이템을 선택하려면 엔진을 업데이트하세요.';
 
   @override
   String get m7c2e51e000 => '완성된 PoB 트리의 경우 MCP을 0.7.0으로 업데이트하세요.';
@@ -553,13 +648,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m6f9519e788 => '특성으로 검색하려면 구성 요소 섹션에서 MCP을 0.9.0으로 업데이트하세요.';
 
   @override
+  String get mbeaac9e727 => '주얼 소켓을 편집하려면 엔진을 업데이트하세요.';
+
+  @override
   String get m9a923fd47c => '다음 단계에 구매할 항목이 없습니다';
 
   @override
-  String get m10db96c5ff => '비교하려면 PoB와 MCP를 설정하세요';
+  String get mf7dd91f91b => '클래스를 변경하려면 엔진을 업데이트하세요.';
 
   @override
-  String get mbd97478bba => 'Wine에서 PoB 창을 제어하려면 X11 또는 XWayland가 필요합니다.';
+  String get m10db96c5ff => '비교하려면 PoB와 MCP를 설정하세요';
 
   @override
   String get m34279a696f => '단계에 없는 부분은 현재 빌드의 데이터를 사용합니다.';
@@ -572,6 +670,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mc0259d55bc => '이 플랫폼에 대한 설치 프로그램이 아직 없습니다.';
+
+  @override
+  String get m4b77800e7b => '이 리비전의 계산 결과가 아직 없습니다';
+
+  @override
+  String get mcd80d82ab1 => '추가 전';
 
   @override
   String get m08afe540b9 => '노드로';
@@ -591,6 +695,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get me598ae02b1 => '핵심 노드 추가';
 
   @override
+  String get maf42afbd5f => '보조 젬 추가';
+
+  @override
   String get m9cef26392f => '아이템 추가';
 
   @override
@@ -598,6 +705,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mea8da7a1c0 => '추가';
+
+  @override
+  String get m54458b90ef => '공유 세션 보고서가 복원될 때까지 기다려 주세요.';
 
   @override
   String get mab04eae138 => '현재 작업이 완료될 때까지 기다립니다.';
@@ -624,6 +734,9 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get m0983ea89cf => '업데이트 가능';
+
+  @override
   String get m41a4fa8b6a => '정신력';
 
   @override
@@ -634,6 +747,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m2071fb9905 => '더보기';
+
+  @override
+  String get m399abce26a => '생명력';
+
+  @override
+  String m2e046fa26a(String p0) {
+    return '생명력: $p0';
+  }
 
   @override
   String get mf9a38201c0 => '로그 및 세부정보';
@@ -651,29 +772,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m230ebdecca => '자동으로 업데이트 다운로드';
 
   @override
-  String m65a1b960c7(String p0) {
-    return '$p0에 대한 LuaJIT 및 lua-utf8 로드 중...';
-  }
-
-  @override
   String get m4f87fe4ac6 => 'Path of Building 다운로드 중';
 
   @override
   String get ma3d462aeec => 'PoB MCP 다운로드 중';
 
   @override
-  String maafcfa710b(String p0, String p1) {
-    return '$p0 $p1 로드 중...';
-  }
-
-  @override
   String m912da5cc75(String p0) {
     return '로드가 완료되지 않았습니다: $p0';
-  }
-
-  @override
-  String m35c7d57c9f(String p0, String p1) {
-    return '원본 PoB 트리 로드 중 $p0 / $p1';
   }
 
   @override
@@ -691,13 +797,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m540fb030a9 => '표시기를 고정하세요';
 
   @override
-  String get m7ab4920661 => '선택한 PoB를 직접 닫고 다시 실행하세요.';
-
-  @override
   String get m37326b558a => '다른 PoB II 인스턴스를 닫고 정리를 반복합니다.';
 
   @override
   String get ma7a4033657 => '닫기';
+
+  @override
+  String get m6ea0e6ef03 => '열린 빌드를 세션 스냅샷으로 교체';
 
   @override
   String get mbfc7b67eb5 => '아이템 교체';
@@ -706,10 +812,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get md4bac1da57 => '단계 메모';
 
   @override
+  String get me00429e1a8 => '메모가 변경되었습니다. 다시 여세요.';
+
+  @override
   String get mdc4baf32ac => '빌드 노트';
 
   @override
   String get mbdb05f34ee => '메모가 자동으로 저장됩니다.';
+
+  @override
+  String get m5f5979b1b0 => '진단 실행 중…';
+
+  @override
+  String get m44d5f03bb0 => '달려라 의사';
 
   @override
   String get ma2d2d73bb5 => '설정 시작';
@@ -727,16 +842,25 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m0cc21de8b8 => '생명력';
 
   @override
+  String get ma4bb19e143 => '초록색';
+
+  @override
   String get mf869293c62 => '값';
 
   @override
   String get mf6a527732e => '현재 Lua PoB 보고서의 값입니다.';
 
   @override
+  String get mb039d623c2 => '금색';
+
+  @override
   String get ma9f9d23dcb => '게임 번역 로드 중…';
 
   @override
   String get m5cb66ce618 => '돌아가고 싶은 아이디어';
+
+  @override
+  String get mc88f7b9ebc => '세션 ID';
 
   @override
   String get ma48353b7b1 => '근접공격은 기회를 피한다';
@@ -754,6 +878,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m3c043ffe87 => '장비 변경';
 
   @override
+  String get m3e6dfc9e9d => '레벨 변경';
+
+  @override
   String get med931b5f06 => '단계 편집';
 
   @override
@@ -761,6 +888,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m1ccb8777b8 => '스톤 이미지를 사용할 수 없습니다.';
+
+  @override
+  String get ma3bb99f458 => '아이콘';
 
   @override
   String get medafd2f9d8 => 'PoB에서 캐릭터 가져오기';
@@ -775,10 +905,20 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mdb8bc611c3 => 'PoB에서 가져오기';
 
   @override
+  String get m71d80e4773 => '열린 빌드 가져오기';
+
+  @override
   String get mcaa43cf432 => '캐릭터 가져오기';
 
   @override
   String get m4376254217 => '링크를 통해 가져오기';
+
+  @override
+  String get md9d1b9437e => '패시브 이름 또는 ID';
+
+  @override
+  String get me95acf38f2 =>
+      '공유 세션 이름은 열린 어셈블리에 저장됩니다. 어셈블리를 변경하면 바인딩이 비활성화됩니다.';
 
   @override
   String get ma8f8e11f0c => '지능';
@@ -790,16 +930,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mb1f4f27181 => '시장 검색';
 
   @override
-  String ma8584a8e11(String p0) {
-    return '검증된 아카이브 $p0 사용 중';
-  }
+  String get m86da26d649 => 'PoB 데이터의 로컬 복사본 사용';
 
   @override
   String get m56e46960c1 => '소스';
 
   @override
-  String m8b48ab31e9(String p0) {
-    return '소스 Lua 연결됨 · $p0 클래스';
+  String md979a7de14(String p0) {
+    return '기준 DPS: $p0';
   }
 
   @override
@@ -815,13 +953,27 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mfc105fdc07 => 'Gem 활성화됨';
 
   @override
+  String get m49bbce4771 => '보조 젬';
+
+  @override
   String get m05b721e615 => '돌이 발견되지 않았습니다';
 
   @override
   String get m566d4d32d7 => '보조 젬';
 
   @override
+  String m8bfc4312d8(String p0) {
+    return 'PoB II 창 연결: $p0';
+  }
+
+  @override
   String get md0ef3540b0 => '카탈로그';
+
+  @override
+  String get mbda80aa454 => 'PoB 목록의 트리 버전이 다릅니다';
+
+  @override
+  String get m43c6960012 => '퀄리티';
 
   @override
   String get m74189f93c7 => '품질, %';
@@ -848,13 +1000,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m4d1b5babac => '이 명령은 PoB II 편집기에서 사용할 수 없습니다.';
 
   @override
-  String get m1e8466ebeb => '구성요소';
+  String get m0e73d7c8d1 => '번들 엔진은 PoB II';
 
   @override
   String get m9c01f77f07 => '구성요소가 설치되었습니다. Lua에 연결할 수 있습니다.';
 
   @override
   String get mcf9fbc3f41 => '전송 체크섬이 일치하지 않습니다.';
+
+  @override
+  String get m21b4d916f3 => '빨간색';
 
   @override
   String get m6916d088f3 => '치명타. 기회';
@@ -872,10 +1027,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m609fc60c74 => '민첩';
 
   @override
+  String get m78692a3041 => '로컬 진단이 통과되었습니다.';
+
+  @override
   String get m5da5bd2f47 => '계산을 통한 로컬 인터페이스 연결';
 
   @override
   String get mba18ba5922 => 'PoB 로컬 브리지';
+
+  @override
+  String get m3a1df08aa5 =>
+      '로컬 브리지는 PoB II를 원본 Path of Building 창에 연결합니다. PoB2Engine은 이 연결을 통해 열린 빌드나 캐릭터를 가져오거나 원본 PoB 설정에서 빌드 폴더를 확인할 수 있습니다.';
 
   @override
   String get mab7d96eb1a => '모든 베이스';
@@ -902,13 +1064,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mbe517dba6c => '인터페이스 규모';
 
   @override
+  String get mbf2ab0ec3e => '검';
+
+  @override
   String get m10808f1297 => '최소';
 
   @override
   String get m22e1e2c7ad => '치명타 승수';
-
-  @override
-  String get mf889a95ade => '최대 8개의 지지대를 비교할 수 있습니다.';
 
   @override
   String get m13e9f80144 => '내 빌드';
@@ -952,10 +1114,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String get md45e66ab55 => '그룹 이름';
 
   @override
+  String get m8edeba72b2 => '이름 또는 ID';
+
+  @override
   String get m51233393a5 => '빌드 이름';
 
   @override
   String get m378e9ed8fc => '단계 이름';
+
+  @override
+  String mfe4c378fa6(String p0, String p1) {
+    return '제목: \"$p0\" → \"$p1\"';
+  }
 
   @override
   String get m0bf71e1c90 => 'PoB 폴더가 여러 개 발견되었습니다. 사용하는 폴더를 선택하세요.';
@@ -975,6 +1145,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m85b24dddaa => 'PoB 폴더 찾기';
 
   @override
+  String get m9d38ea8f9e => '보조 젬 검색';
+
+  @override
   String get m302605cf87 => '빌드 검색';
 
   @override
@@ -991,11 +1164,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m985b5e0f2c => '설정';
-
-  @override
-  String m5ffb2fa414(String p0) {
-    return '기본 출시 MCP: HTTP $p0';
-  }
 
   @override
   String get m28997f7565 => '선택되지 않음';
@@ -1037,23 +1205,12 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get m6f37ba2ab7 => 'PoB를 닫을 수 없습니다.';
-
-  @override
   String m8f6df28a92(String p0) {
     return 'Lua 세션을 닫지 못했습니다: $p0';
   }
 
   @override
-  String get m46ed8403b7 => 'PoB를 시작할 수 없습니다.';
-
-  @override
   String get m6dc7d664a3 => '연결 디렉터리를 보호하지 못했습니다. MCP';
-
-  @override
-  String ma33f1f1a50(String p0) {
-    return '연결 명령 MCP을(를) 업데이트하지 못했습니다: $p0';
-  }
 
   @override
   String m8644bfa547(String p0) {
@@ -1116,6 +1273,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m57d96c50f4 => '아이템 적용 실패';
 
   @override
+  String m7a15f7eafb(String p0) {
+    return '스냅샷을 적용할 수 없습니다: $p0';
+  }
+
+  @override
+  String get md005a7dc93 => '버전을 확인할 수 없습니다';
+
+  @override
   String m4d1a8400d5(String p0) {
     return '업데이트 확인 실패: $p0';
   }
@@ -1154,6 +1319,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mef9d01550d => '스케일을 저장하지 못했습니다.';
 
   @override
+  String get m3b051f718e => '프록시 설정을 저장하지 못했습니다';
+
+  @override
   String get mdc2f51b827 => '레벨링 계획을 저장할 수 없습니다';
 
   @override
@@ -1183,12 +1351,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m5426ce4a91 => '잘못된 릴리스 파일 소스';
 
   @override
-  String get mead5c633d1 => '압축 파일의 경로가 잘못되었습니다';
-
-  @override
-  String get m153634f023 => '압축 파일의 파일 유형이 잘못되었습니다';
-
-  @override
   String get m34f418bb26 => '알 수 없는 설정 버전';
 
   @override
@@ -1201,9 +1363,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m4b8f0df7bc => '알 수 없는 애플리케이션 작업입니다.';
 
   @override
+  String m51629e8867(String p0) {
+    return '알 수 없는 패시브 능력치: $p0';
+  }
+
+  @override
   String m88bb56b333(String p0) {
     return '알 수 없는 PoB 장면 모드: $p0';
   }
+
+  @override
+  String get m520286c8d7 => '알 수 없는 상태';
 
   @override
   String get me6b70e080e => '알 수 없는 설치 유형';
@@ -1239,6 +1409,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m571195d148 => '잘못된 PoB 좌표';
 
   @override
+  String get md50501d05c => '엔진 작업 영역 주소가 올바르지 않습니다';
+
+  @override
   String get mec07f569e3 => '잘못된 노트 ID';
 
   @override
@@ -1257,9 +1430,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mbfa40c4fb1 => 'PoB 어셈블리 경로가 잘못되었습니다.';
 
   @override
-  String get m4e15785017 => '잘못된 크기의 Lua 런타임';
-
-  @override
   String get m6ddcbfade2 => '잘못된 파일 크기';
 
   @override
@@ -1269,22 +1439,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mf6d959d4c7 => '선택 사항';
 
   @override
-  String get m5f5263f78b => '모호한 체크섬 Lua 런타임';
-
-  @override
-  String get m14889e0664 => '예상치 못한 소스 Lua 런타임';
-
-  @override
   String get mab1d20e880 => '지원되지 않는 릴리스 태그 형식';
 
   @override
   String get m7b3c2887b7 => '불완전한 PoB 렌더링 명령';
-
-  @override
-  String get m03d3822674 => '지원 ID 누락';
-
-  @override
-  String get m6f381f6aed => '이 아키텍처에는 Lua 런타임이 없습니다.';
 
   @override
   String get m41d413ec96 => '지울 데이터가 없습니다.';
@@ -1296,16 +1454,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ma76f928c09 => '단일 패킷 체크섬 없음';
 
   @override
-  String get mb71873c826 => '체크섬 Lua 런타임 없음';
-
-  @override
   String get mad247478cb => '답변이 없습니다 Lua';
 
   @override
-  String get m0497e1e404 => '답변이 없습니다 MCP. 세션이 닫힙니다. 다시 가져옵니다.';
+  String get m323494c6da => '번역을 사용할 수 없는 경우 원본 텍스트가 표시됩니다.';
 
   @override
-  String get m323494c6da => '번역을 사용할 수 없는 경우 원본 텍스트가 표시됩니다.';
+  String get m039b9675a9 => '엔진에서 변경 사항을 확인하지 않았습니다';
+
+  @override
+  String get md6c5445cf8 => '이전 PoB 설치가 없습니다';
+
+  @override
+  String get m8a210e3e2e => '공유 세션에 연결되지 않았습니다.';
 
   @override
   String get m443c49da2a => '아래로 이동';
@@ -1347,6 +1508,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m4a1afe7893 => '호신부 III';
 
   @override
+  String get m6920e9bb20 => '발견된 문제';
+
+  @override
   String get md65eeeeaab => '구성요소 섹션에서 MCP를 업데이트하세요.';
 
   @override
@@ -1377,7 +1541,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m124cd4a205 => '스킬을 제거하려면 MCP을 업데이트하세요.';
 
   @override
-  String get m74e1571298 => 'PoB 및 MCP 업데이트';
+  String get m35e6427435 => '공유 세션에서 빌드를 만들려면 PoB2Engine을 업데이트하세요.';
+
+  @override
+  String get m3ec99cd760 => 'PoB2Engine 업데이트';
+
+  @override
+  String get maddc4848e6 => 'PoB 데이터 업데이트';
 
   @override
   String get m3d7df93803 => '빌드 목록 업데이트';
@@ -1407,10 +1577,33 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m1eb91e3a52 => '애플리케이션 업데이트';
 
   @override
+  String get m2cabe451c6 => 'PoB2Engine 업데이트 중…';
+
+  @override
   String get m9e0611bf9b => '신발';
 
   @override
   String get mc006d459af => '일반 데미지 및 방어 맵입니다. 목록의 경우 개별 측정항목을 선택하세요.';
+
+  @override
+  String get m3b30fa7276 => '일반 세션';
+
+  @override
+  String get mc1330cb96d => '일반 Go 세션';
+
+  @override
+  String m5e16506fb5(String p0, String p1, String p2) {
+    return '일반 세션 $p0, 개정판 $p1: 이름 \"$p2\"';
+  }
+
+  @override
+  String get m21f62c19fa => '공유 세션이 복원되었습니다';
+
+  @override
+  String get m4964128d55 => '일반 세션이 연결되지 않았습니다';
+
+  @override
+  String get m484c9330fa => '공용 패시브';
 
   @override
   String get m8cb7d50be2 => '불';
@@ -1434,7 +1627,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mab5f9b4d06 => 'PoB 거래 카탈로그가 예상되었습니다.';
 
   @override
-  String get mb3f794d1cf => '아직 작업이 없습니다';
+  String get m57fd4800f7 => '최신 빌드 리비전을 기다리는 중';
 
   @override
   String get m47cd7c0de1 => '출시 설명 없음';
@@ -1467,8 +1660,20 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m3e95800065 => '비활성화';
 
   @override
+  String get mbb5bdd176c => '비활성화';
+
+  @override
+  String get ma3fbed9442 => '비활성화';
+
+  @override
   String get m654046a00d =>
       'poe.ninja에서 캐릭터를 열고 Copy PoB code를 선택한 다음 PoB II에 코드를 붙여넣으세요.';
+
+  @override
+  String get m54df7b22c7 => '공유 세션에 가져올 빌드를 여세요';
+
+  @override
+  String get mfcbe3ccb7f => '다른 빌드가 열려 있습니다';
 
   @override
   String get mea1f408246 => '열기';
@@ -1489,6 +1694,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m5ba3edc059 => '빌드 열기 또는 만들기';
 
   @override
+  String get me005edfdd2 => '공유 빌드 열기';
+
+  @override
   String get mcfc22a4611 => '검색 열기';
 
   @override
@@ -1498,7 +1706,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mb9b86803ad => '실행 취소';
 
   @override
+  String get m8fb07b1e93 => '보고서가 오래되었습니다';
+
+  @override
   String get m1731619efa => '디자인';
+
+  @override
+  String get mde891dbc66 => '카드 모양';
 
   @override
   String get m28af538cbc => '보조 젬 평가';
@@ -1616,10 +1830,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m48d5bea474 => '레벨링 계획';
 
   @override
+  String get m9d28683954 => '레벨링 계획이 변경되었습니다. 다시 여세요.';
+
+  @override
   String get m1474fac529 => '계획, 아이템, 개발 옵션...';
 
   @override
   String get mfd0560ebbf => '기본값';
+
+  @override
+  String get m9fd15a00ec => '빌드와 엔진의 연결 정보가 손상되었습니다';
 
   @override
   String get m5189135a61 => '다시 시도';
@@ -1637,9 +1857,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m3c320d7fe3 => '다시 저장하세요';
 
   @override
-  String get m8b614efa1f => '압축 파일에 중복 경로가 있습니다';
-
-  @override
   String get mbcc0fdbe14 => '주문 억제 확률';
 
   @override
@@ -1649,7 +1866,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mc1b2f9e3a6 => 'PoB II 설정';
 
   @override
-  String get m52d7142d18 => 'Windows x64, Linux x64, macOS arm64 지원';
+  String get m413fa4fd39 => '내장 엔진으로 원본 PoB Lua를 준비하는 중';
+
+  @override
+  String get m8ba2618d75 => '보조 젬을 찾을 수 없습니다';
 
   @override
   String get mc2fd54cfce => '이 장비 슬롯의 스킬은 보조 젬을 공유합니다';
@@ -1661,22 +1881,34 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mce1dabc47f => 'Lua에 연결 중';
 
   @override
+  String get m9c7a3cf223 => '공유 세션 연결이 변경되었습니다';
+
+  @override
+  String get me2449ea8e4 => '연결 중…';
+
+  @override
   String get m67f5d8880e => '연결 Lua';
 
   @override
   String get ma33d11be60 => 'pob_editor_app을 통해 Lua에 연결하세요.';
 
   @override
-  String get m0d8b14b475 => '브리지를 다시 연결하고 PoB를 다시 시작하세요.';
+  String get m3af435b32e => '연결';
 
   @override
   String get m538d913ee0 => '연결 Lua';
+
+  @override
+  String get m2465d97173 => '엔진에 연결하세요';
 
   @override
   String get m80cc1bdb9b => '브리지 연결';
 
   @override
   String get m929d292c0e => '빌드 폴더 연결';
+
+  @override
+  String get mda6427ff8a => 'PoB2Engine 연결됨';
 
   @override
   String get m6287090984 => '청소 확인';
@@ -1712,7 +1944,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m21a6bb1840 => '전체 트리 표시';
 
   @override
+  String get mc6826c7837 => '더 보기';
+
+  @override
   String get m233d77b731 => '전체 DPS';
+
+  @override
+  String get mfc913f923a => '전체 보고서';
 
   @override
   String get m56f7dfa459 => 'Taken Lightning dmg';
@@ -1730,13 +1968,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m2ffaee13bd => 'Taken Phys dmg';
 
   @override
+  String get ma25a5c7093 => '세션 스냅샷 수신됨';
+
+  @override
   String get m8c0ef0f511 => '맞춤 수정자';
 
   @override
-  String get md90da4d82c => '어셈블리를 다시 계산해 보세요.';
+  String get mce98e63b90 => '핵심 노드 순서';
 
   @override
-  String get mce98e63b90 => '핵심 노드 순서';
+  String get m8e807c5b72 => '추가 후';
 
   @override
   String m032a431609(String p0) {
@@ -1745,6 +1986,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m0f80007ec0 => 'DoT DPS';
+
+  @override
+  String get me5e5204ccf => '변경 스레드가 닫혔습니다.';
 
   @override
   String get mb4fd967719 => '당겨서 패널 너비 변경';
@@ -1784,7 +2028,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m10e4fefa12 => '아이템';
 
   @override
+  String get m32060a34f5 => '미리 보기';
+
+  @override
+  String get m7ece05214c => '할당 미리 보기';
+
+  @override
   String get mad582b726d => '프로필 정리 미리보기';
+
+  @override
+  String get m93f8a89eb5 => '능력치 변경 미리 보기';
+
+  @override
+  String get m665711d6eb => '반환 미리 보기';
 
   @override
   String get md6155fcb9b => '경고';
@@ -1803,10 +2059,12 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get mb45f78d483 => '이전 쌍이 Lua을(를) 통해 복원 및 확인되었습니다.';
+  String ma27300a22c(String p0) {
+    return '이전 버전: $p0';
+  }
 
   @override
-  String get mf969e13b83 => '아직 이전의 완전한 구성요소 쌍이 없습니다.';
+  String get mb45f78d483 => '이전 쌍이 Lua을(를) 통해 복원 및 확인되었습니다.';
 
   @override
   String get mec5dbc31fc => '이전 결과 · 재계산 Lua';
@@ -1847,6 +2105,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ma000cd3129 => 'DPS 변화량';
 
   @override
+  String get m1678dcfc2b => '소환수';
+
+  @override
   String m0680c9d188(String p0) {
     return '미니언 $p0';
   }
@@ -1865,14 +2126,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m87cb1172f2 => '연결 확인';
-
-  @override
-  String get mfa4af9bbe7 => '호환성 확인';
-
-  @override
-  String mcb69e5c81f(String p0) {
-    return '$p0의 SHA-256 확인 중';
-  }
 
   @override
   String mfeb5830ec9(String p0) {
@@ -1895,27 +2148,36 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m908d1b1e7c => 'Lua 호환성 확인 중';
 
   @override
-  String get m9353cfd5f6 => '호환성 확인: 원본 Lua 실행...';
-
-  @override
-  String me498367e06(String p0) {
-    return '$p0 파일 확인 중';
-  }
-
-  @override
-  String get md8164e1acb => '네트워크 및 요청 제한을 확인하세요.';
-
-  @override
   String get m21d9ad659d => '설명 및 호환성을 보려면 텍스트를 확인하세요.';
 
   @override
   String get m1ea3791d9d => '릴리스 확인 중...';
 
   @override
+  String get m0a597163f4 => 'PoB 데이터 및 오픈 빌드 확인 중…';
+
+  @override
   String get m1d1347fc69 => '프로필 확인 중...';
 
   @override
   String get m62ed32eb22 => '확인 중...';
+
+  @override
+  String get mce86d859e2 => 'pob2 엔진 프로그램';
+
+  @override
+  String get ma567776c79 => '프록시';
+
+  @override
+  String m748bd43447(String p0) {
+    return '프로토콜: $p0';
+  }
+
+  @override
+  String get m359497aff5 => '프로필';
+
+  @override
+  String get me881a16f50 => '서버 프로필';
 
   @override
   String get m006f803f7b => '프로필이 이미 사용 중입니다.';
@@ -1939,12 +2201,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m913b373c85 => '응용프로그램 창에서 작업합니다. 변경하려면 조합을 클릭하세요.';
 
   @override
+  String get m6ce42ad925 => '작업 복사본이 닫혔습니다';
+
+  @override
   String m0964e41783(String p0) {
     return '작업 어셈블리가 저장되었습니다. Lua 복원 실패: $p0';
   }
 
   @override
   String get m9aaa2d503d => '빛의 반경';
+
+  @override
+  String get mdd644df5f1 => '반경, m';
 
   @override
   String get mf66e719066 => '패널 확장';
@@ -1965,27 +2233,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m13601ffe54 => 'MCP을 통한 편집 허용';
 
   @override
-  String get m0449346093 => '압축을 푼 구성 요소가 너무 큽니다';
-
-  @override
-  String get m221310ed98 => '압축을 푼 파일 크기가 일치하지 않습니다';
-
-  @override
-  String ma1af9f3f0e(String p0) {
-    return '$p0 압축 해제 중';
-  }
-
-  @override
   String get mde6527a5fe => '노드까지의 거리';
 
   @override
   String get m7846ddb858 => 'Lua PoB로 계산됨';
 
   @override
+  String get m81ad452265 => '계산';
+
+  @override
   String get m6fa4aff83a => '경로 계산';
 
   @override
-  String get m1bd14f9320 => '비교 계산';
+  String get m3307cc53d4 => '마나 소모';
 
   @override
   String m33a38de9ff(String p0) {
@@ -1993,7 +2253,10 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get m024e700eef => '지원 계산 중…';
+  String get m113fcbe1d4 => '지원되지 않는 계산입니다';
+
+  @override
+  String get mf59bc90ee5 => '계산 결과가 저장되었습니다';
 
   @override
   String get m30a07ea432 => '비교 계산 중…';
@@ -2005,8 +2268,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m1e135b51f1 => '계산 중…';
 
   @override
-  String m7fce31d207(String p0, String p1, String p2, String p3) {
-    return '$p0 $p1 리비전 불일치: 예상 $p2, 실제 $p3.';
+  String md6e28957de(String p0) {
+    return '리비전 $p0';
   }
 
   @override
@@ -2031,10 +2294,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m3826292e79 => '희귀한 아이템 발견';
 
   @override
-  String get mcc5183e960 => '계획 따라가기';
+  String get m8abb4db975 => '할당 모드';
 
   @override
-  String get m24735a7161 => '결과';
+  String get mcc5183e960 => '계획 따라가기';
 
   @override
   String get meba267d9f8 => '리소스';
@@ -2054,6 +2317,9 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get mc3da8e80c2 => '주얼';
+
+  @override
   String get m49db3482db => '주얼';
 
   @override
@@ -2063,12 +2329,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m15d7545f05 => 'PoB 빌드를 더 이상 사용할 수 없습니다. 빌드 목록을 업데이트합니다.';
 
   @override
+  String get m5b78f6ab13 => '개발 빌드';
+
+  @override
   String mee1bd6d18c(String p0) {
     return 'PoB에서 빌드가 변경되었습니다. PoB II 편집 내용을 별도로 저장했습니다: $p0';
   }
 
   @override
   String get m7806bb3683 => '디스크의 빌드가 변경되었습니다. PoB에서 업데이트될 때까지 기다리세요.';
+
+  @override
+  String get m66d08814d9 => '빌드가 변경되었습니다. 새 리비전을 기다린 후 다시 시도하세요.';
+
+  @override
+  String get m5cab61bd8f => '빌드가 변경되었습니다. 조건 편집기를 다시 여세요.';
 
   @override
   String get m1aee4fe817 => '빌드가 변경되었습니다. 단계를 다시 여세요.';
@@ -2080,10 +2355,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m544bec7909 => '\"적용\"을 클릭하면 빌드가 변경됩니다.';
 
   @override
-  String get mf4309857da => '빌드나 스킬그룹이 변경되었습니다. 비교를 다시 엽니다.';
+  String get maec22a5cb3 => '빌드 또는 연결이 변경되었습니다. 패시브 트리를 불러오려면 빌드를 새로 고치세요.';
 
   @override
   String get m5c8bb47697 => '어셈블리를 찾을 수 없습니다.';
+
+  @override
+  String get m460924c692 => '빌드가 업데이트되었습니다';
 
   @override
   String get ma8f340d211 => 'Path of Building에서 빌드를 업데이트했습니다';
@@ -2130,10 +2408,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ma50190234a => '나만의...';
 
   @override
+  String get m4adb0d6692 => '어셈블리 열기 링크';
+
+  @override
   String get m02578f2b24 => 'PoB 연결 확인됨';
 
   @override
   String get mfc68d94f44 => 'PoB 연결을 확인했습니다. 가져올 빌드를 여세요.';
+
+  @override
+  String get m716ee5c9a2 => 'PoB2Engine 연결이 끊겼습니다. 다시 연결하는 중…';
+
+  @override
+  String get ma44e570b5e => '엔진 연결이 끊겼습니다. 빌드를 다시 여세요.';
 
   @override
   String get m7434b2e81b => '왼쪽으로 이동';
@@ -2142,10 +2429,28 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m63a2484f1c => '오른쪽으로 이동';
 
   @override
-  String get m32bb1c680f => '세션이 종료되었습니다.';
+  String get m57ac031b0e => '서버가 이전 세션을 반환했습니다. 다시 연결해 보세요';
+
+  @override
+  String get mf0ca78d984 => '서버가 공유 세션 구독을 지원하지 않습니다.';
+
+  @override
+  String get m4bd93e3298 => '서버에서 PoB II 창 연결을 확인하지 못했습니다.';
+
+  @override
+  String get mff4d880370 => '세션을 찾을 수 없습니다. 명시적으로 생성';
+
+  @override
+  String get ma9e16d992f => '세션이 생성되었습니다';
+
+  @override
+  String get m122d76b9ee => '세션이 이미 존재합니다. 생성하지 않고 연결';
 
   @override
   String get m69c1590a47 => '힘';
+
+  @override
+  String get m66d12fb992 => '파란색';
 
   @override
   String get m3860f59770 => '시스템';
@@ -2208,9 +2513,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mba5ec4071c => '클래스 또는 전직 변경';
 
   @override
-  String get mde2ce6f05b => '먼저 두 구성 요소의 버전을 모두 선택하세요';
-
-  @override
   String get m93e0cd3908 => '먼저 어셈블리를 엽니다.';
 
   @override
@@ -2223,16 +2525,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m59b50cc146 => '받침돌을 먼저 제거하세요';
 
   @override
-  String get ma386719073 => '먼저 두 구성 요소를 모두 설치합니다.';
-
-  @override
   String get m5ebbc9d7a5 => '제거';
 
   @override
   String get md4b51f7a04 => '장착 해제';
 
   @override
+  String get mcf5e71cc14 => '패시브 반환';
+
+  @override
   String get mf3f1d96087 => '자신의 속성';
+
+  @override
+  String get m2cdbcd559d => '연결이 복원되었습니다.';
 
   @override
   String get m7d3f9a98b5 =>
@@ -2256,6 +2561,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mc42ccf5a81 => '사본 만들기';
 
   @override
+  String get m9da159743e => '새 세션 만들기';
+
+  @override
   String get md79906423b => '빌드 생성';
 
   @override
@@ -2277,6 +2585,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mb4d30cae52 => '저장';
 
   @override
+  String get mf86539cea6 => 'XML 저장';
+
+  @override
   String get m9af7509a85 => '저장 및 계산';
 
   @override
@@ -2288,10 +2599,15 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String mf534a9d6b4(String p0) {
+    return '트리 구성 $p0';
+  }
+
+  @override
   String get m651f75da98 => '구매 목록';
 
   @override
-  String get macf3060cc3 => '지원 비교';
+  String get macf3060cc3 => '보조 젬 비교';
 
   @override
   String get me953a11402 => '경로 비교';
@@ -2300,13 +2616,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m55e18d4647 => '빌드 비교';
 
   @override
-  String get m4640b319c7 => '현재는 비교할 수 없습니다.';
-
-  @override
   String get m868f6bf490 => '단계 비교';
 
   @override
-  String get m18a29a98fa => '비교 지원';
+  String get m18a29a98fa => '보조 젬 비교';
 
   @override
   String get m043dd5eab1 => '경로 비교';
@@ -2337,6 +2650,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mf7eaffec2f => '릴리스 페이지';
+
+  @override
+  String get m4a4e112cd2 => '활쏘기';
 
   @override
   String get m4ef88e033d => '요약 속성';
@@ -2401,12 +2717,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get md9dc2e9ec2 => '단계 삭제';
 
   @override
-  String get m97ac4c501c => '이미 설치가 진행 중입니다.';
-
-  @override
-  String get m2748676635 => '다른 PoB 설치가 이미 열려 있습니다. ‘구성 요소’에서 연결하세요.';
-
-  @override
   String get me77a383ee5 => '노드';
 
   @override
@@ -2451,6 +2761,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m7eac5d04d3 => '인터페이스를 더 작게 만드세요';
 
   @override
+  String m39a93dd212(String p0, String p1) {
+    return '레벨 $p0 · $p1%';
+  }
+
+  @override
   String get m7f67af3d6c => '레벨';
 
   @override
@@ -2470,7 +2785,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mbb0ceac2d1 => '레벨과 품질은 정수여야 합니다.';
 
   @override
-  String get mf63eaa58ef => '지원은 품질이 0인 레벨 1입니다. 비교는 DPS만을 기준으로 합니다.';
+  String get m6b99447edb => '캐릭터 레벨';
+
+  @override
+  String maa52e33902(String p0) {
+    return '캐릭터 레벨: $p0';
+  }
 
   @override
   String get mecb350422f => '적 레벨';
@@ -2500,10 +2820,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m4d9acf3506 => '구성 요소를 설치하여 어셈블리를 열고 실제 계산을 수행합니다.';
 
   @override
+  String get m750e822c58 => 'PoB 데이터 설치';
+
+  @override
   String get mfdeaa71380 => '구성 요소 설치';
 
   @override
   String get mfcb7c67f91 => '현재 버전이 설치됨';
+
+  @override
+  String get m3a77f812b1 => '엔진이 최신입니다';
 
   @override
   String m44150e69ff(String p0) {
@@ -2531,7 +2857,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m64bd568b72 => '업데이트 파일에 확인 가능한 체크섬이 없습니다.';
 
   @override
+  String get m0ae0be6b7f => '빌드 파일이 변경되었습니다. 다시 연결하기 전에 두 버전을 확인하세요.';
+
+  @override
   String get ma6b9ff9cd6 => '파일이 존재합니다. 바꾸려면 overwrite=true를 지정합니다.';
+
+  @override
+  String get m4aed2cd288 => '보라색';
 
   @override
   String get md8a38f5bc2 => '생명력 플라스크';
@@ -2552,7 +2884,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m8295a5b3a5 => '추워요';
 
   @override
+  String get m06984c12fe => '강조 색상';
+
+  @override
   String get mb88cddfeb4 => '숫자 및 규칙 · LUA POB';
+
+  @override
+  String get mf381d2d571 => '부분 계산';
 
   @override
   String get m9c8371b55d => '일부 데이터가 사용 중이거나 사용할 수 없습니다.';
@@ -2564,6 +2902,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mdab05cc16d => '스킬 구성 요소';
+
+  @override
+  String get m3eaf0b57cf => '엔진 버전을 읽는 중…';
 
   @override
   String get me24055fecd => '다음 단계까지 무엇이 남았나요?';
@@ -2600,6 +2941,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get me43836c564 => '저항 패널티';
+
+  @override
+  String get mf2518d913d => '방패';
 
   @override
   String get m0b5051e1b2 => '장비';

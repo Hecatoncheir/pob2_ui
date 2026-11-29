@@ -30,6 +30,8 @@ typedef GemDraft = ({
   int? sourceIndex,
 });
 
+typedef SkillSupportOptions = ({Set<String> ids, List<String> warnings});
+
 typedef SupportDps = ({num? before, num? after, num? delta});
 
 bool isGrantedSkillGroup(JsonMap? group) =>
@@ -50,6 +52,15 @@ JsonMap gemRequest(GemDraft draft) {
     'enabled': draft.enabled,
     if (draft.sourceIndex != null) 'sourceIndex': draft.sourceIndex,
   };
+}
+
+List<JsonMap> groupGemRequests(List<GemDraft> gems, JsonMap? group) {
+  if (!isGrantedSkillGroup(group)) return gems.map(gemRequest).toList();
+  final primary = jsonRows(group!['gems']).first;
+  return [
+    {'id': primary['skillId'] ?? primary['id'], 'sourceIndex': 1},
+    ...gems.skip(1).map(gemRequest),
+  ];
 }
 
 List<GemDraft> groupGemDrafts(JsonMap group) {

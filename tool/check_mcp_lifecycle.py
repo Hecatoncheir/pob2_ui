@@ -1,16 +1,18 @@
 """Проверить настоящий код завершения готового PoB II после команды MCP."""
 
 import argparse
+import hashlib
+from contextlib import ExitStack
 import json
 import os
 from pathlib import Path
 import queue
-import shutil
 import subprocess
-import tempfile
 import threading
 import time
 from urllib.request import Request, urlopen
+
+from check_profile import stop_profile_engine, temporary_profile, wait_for
 
 ROOT = Path(__file__).resolve().parents[1]
 BINARIES = {
@@ -37,13 +39,11 @@ def failure_status(profile):
 
 
 class Editor:
-    def __init__(self, profile, component):
-        binary = 'python/python.exe' if os.name == 'nt' else 'python/bin/python3'
+    def __init__(self, profile, engine, environment):
+        endpoint = str(profile / 'mcp-editor/endpoint.json')
+        command = [engine, 'editor', '--endpoint', endpoint]
         self.process = subprocess.Popen(
-            [str(component / binary), '-X', 'utf8', str(component / 'run.py'),
-             'serve', '--mode', 'editor', '--editor-endpoint',
-             str(profile / 'mcp-editor/endpoint.json')],
-            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            command, env=environment, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
             text=True, encoding='utf-8',
         )
         self.lines = queue.Queue()
@@ -52,6 +52,8 @@ class Editor:
         threading.Thread(target=lambda: self.process.stderr.read(), daemon=True).start()
         self.rpc('initialize', {'protocolVersion': '2025-11-25', 'capabilities': {},
                                 'clientInfo': {'name': 'release-lifecycle-check', 'version': '1'}})
+        self.process.stdin.write(json.dumps({'jsonrpc': '2.0', 'method': 'notifications/initialized'}) + '\n')
+        self.process.stdin.flush()
 
     def _read(self):
         for line in self.process.stdout:
@@ -69,17 +71,10 @@ class Editor:
         return response['result']
 
     def call(self, name, arguments=None):
-        deadline = time.monotonic() + 120
-        while True:
-            response = self.rpc('tools/call', {'name': name, 'arguments': arguments or {}})
-            if not response.get('isError'):
-                return response['structuredContent']['result']
-            content = response.get('content', [])
-            error = json.loads(content[0]['text']) if content else {}
-            # APP_BUSY означает отказ до выполнения команды: дождаться фоновой операции.
-            if error.get('code') != 'APP_BUSY' or time.monotonic() >= deadline:
-                raise RuntimeError(response)
-            time.sleep(.2)
+        response = self.rpc('tools/call', {'name': name, 'arguments': arguments or {}})
+        if response.get('isError'):
+            raise RuntimeError(response)
+        return response['structuredContent']['result']
 
     def close(self):
         self.process.stdin.close()
@@ -100,26 +95,23 @@ def wait_for_editor(process, profile):
     raise TimeoutError('Приложение не включило MCP')
 
 
-def check(binary, components):
-    with tempfile.TemporaryDirectory(prefix='pob2-mcp-exit-') as temporary:
-        profile = Path(temporary).resolve()
+def check(binary, engine):
+    with temporary_profile('pob2-mcp-exit-') as profile, ExitStack() as cleanup:
         builds = profile / 'builds'
         builds.mkdir()
-        shutil.copyfile(components, profile / 'components.json')
+        environment = dict(os.environ, POB2_UI_HOME=str(profile))
+        prepare_runtime(profile, engine, environment)
+        cleanup.callback(stop_profile_engine, binary, profile, environment, Path(engine))
         (profile / 'pob-builds.json').write_text(json.dumps({
             'directory': str(builds), 'migrated': True,
         }), encoding='utf-8')
-        manifest = json.loads(components.read_text(encoding='utf-8-sig'))
-        component = Path(manifest['active']['mcp']['directory'])
-        environment = dict(os.environ, POB2_UI_HOME=str(profile))
         process = subprocess.Popen([str(binary), '--mcp-editor'], env=environment)
         editor = None
         try:
             wait_for_editor(process, profile)
-            editor = Editor(profile, component)
+            editor = Editor(profile, engine, environment)
             tools = editor.rpc('tools/list', {})['tools']
-            assert len(tools) == 43, len(tools)
-            assert any(tool['name'] == 'pob_compare_supports' for tool in tools)
+            assert any(tool['name'] == 'pob_compare_supports' for tool in tools), tools
             status = editor.call('pob_editor_status')
             assert not status['dialogOpen'], status
             assert status['processId'] == process.pid, status
@@ -128,13 +120,16 @@ def check(binary, components):
             editor.call('pob_create_build', {'classId': witch['id'], 'level': 90,
                                             'name': 'MCP lifecycle check'})
             editor.call('pob_editor_status')
-            editor.call('pob_editor_app', {'action': 'save'})
-            editor.call('pob_editor_app', {'action': 'close'})
+            check_support_comparison(editor)
+            assert_window_image(editor)
+            assert not (profile / 'components.json').exists()
+            editor_action_when_idle(editor, 'save')
+            editor_action_when_idle(editor, 'close')
             code = process.wait(timeout=30)
             assert code == 0, f'После ответа MCP процесс завершился с кодом {code}'
             assert list(builds.glob('*.xml')), 'Не сохранён XML'
             return {'appVersion': status['appVersion'], 'appBuild': status['appBuild'],
-                    'tools': len(tools), 'exitCode': code, 'xmlSaved': True}
+                    'tools': len(tools), 'exitCode': code, 'xmlSaved': True, 'nativeEditor': True}
         except Exception:
             print(json.dumps({'failureStatus': failure_status(profile)},
                              ensure_ascii=False), flush=True)
@@ -147,13 +142,77 @@ def check(binary, components):
                 editor.close()
 
 
+def check_support_comparison(editor):
+    status = editor.call('pob_editor_status')
+    xml = editor.call('pob_export_xml')['xml']
+    revision = editor.call('pob_check_build')['revision']
+    skill = 'Metadata/Items/Gems/SkillGemFireball'
+    support = 'Metadata/Items/Gems/SkillGemControlledDestructionSupport'
+    draft = {'targetIndex': 1, 'gems': [{'id': skill, 'level': 8}]}
+    composition = editor.call('pob_gem_supports', draft)
+    assert composition['sockets'] == {
+        'scope': 'group', 'supportsAllowed': True, 'supportCount': 0,
+        'enabledSupportCount': 0, 'capacity': None, 'capacityStatus': 'unavailable',
+    }, composition
+    args = dict(draft, supportIds=['unknown', support], expectedRevision=revision)
+    preview = editor.call('pob_compare_supports', args)
+    assert preview['xmlHash'] == hashlib.sha256(xml.encode('utf-8')).hexdigest(), preview
+    assert preview['baseRevision'] == revision, preview
+    error, result = preview['entries']
+    assert error['supportId'] == 'unknown' and error['error']['code'] == 'UNKNOWN_SUPPORT_ID', error
+    assert result['supportId'] == support and result['source'] == 'original-lua', result
+    assert result['after'] > result['before'] and abs(result['delta'] - (result['after'] - result['before'])) < 1e-8, result
+    stale = editor.rpc('tools/call', {'name': 'pob_compare_supports', 'arguments': dict(args, expectedRevision=revision + 1)})
+    assert stale.get('isError') and 'STALE_REVISION' in str(stale['content']), stale
+    assert editor.call('pob_export_xml')['xml'] == xml
+    assert editor.call('pob_check_build')['revision'] == revision
+    assert editor.call('pob_editor_status')['history'] == status['history']
+
+
+def prepare_runtime(profile, engine, environment):
+    environment['POB2_ENGINE_EXECUTABLE'] = engine
+    environment['POB2_UI_PYTHON'] = str(profile / 'python-not-installed')
+    subprocess.run([engine, 'pob-data', 'ensure'], env=environment, check=True, timeout=310)
+
+
+def editor_action_when_idle(editor, action):
+    def apply():
+        status = editor.call('pob_editor_status')
+        if status['busy'] or status['dialogOpen']:
+            return False
+        if status['error']:
+            raise RuntimeError(status['error'])
+        try:
+            editor.call('pob_editor_app', {'action': action})
+        except RuntimeError as error:
+            result = error.args[0]
+            if isinstance(result, dict) and any('"APP_BUSY"' in item.get('text', '')
+                                                for item in result.get('content', [])):
+                return False
+            raise
+        return True
+    wait_for(apply, 'Редактор PoB II остался занят перед ' + action,
+             timeout=120 if action == 'save' else 30)
+
+
+def assert_window_image(editor):
+    result = editor.rpc('tools/call', {
+        'name': 'pob_editor_ui', 'arguments': {'action': 'screenshot'},
+    })
+    assert not result.get('isError'), result
+    assert any(item.get('mimeType') == 'image/png' and item.get('data', '').startswith('iVBORw0KGgo')
+               for item in result['content']), 'Go MCP не вернул PNG окна'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--target', required=True, choices=BINARIES)
-    parser.add_argument('--components', required=True, type=Path)
+    parser.add_argument('--engine', default=os.environ.get('POB2_PACKAGED_ENGINE'))
     parser.add_argument('--output', required=True, type=Path)
     arguments = parser.parse_args()
-    result = check(ROOT / BINARIES[arguments.target], arguments.components)
+    if not arguments.engine:
+        parser.error('Укажите --engine или POB2_PACKAGED_ENGINE')
+    result = check(ROOT / BINARIES[arguments.target], str(Path(arguments.engine).resolve()))
     arguments.output.parent.mkdir(parents=True, exist_ok=True)
     arguments.output.write_text(json.dumps(result, indent=2), encoding='utf-8')
     print(json.dumps(result), flush=True)

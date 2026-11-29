@@ -128,16 +128,55 @@ def macos(number, output):
         run('/usr/bin/hdiutil', 'create', '-volname', 'PoB II', '-srcfolder', staging, '-format', 'UDZO', output / filename(number, 'macos-arm64'))
 
 
+def verify_engine(binary, tag):
+    info = json.loads(subprocess.check_output([binary, '--version'], timeout=10))
+    if not isinstance(info, dict) or info.get('version') != tag:
+        raise ValueError(f'Бинарник PoB2Engine не подтвердил версию {tag}')
+
+
+def stage_engine(target, binary=None, tag=None, root=ROOT):
+    folders = {
+        'windows-x64': 'build/windows/x64/runner/Release',
+        'linux-x64': 'build/linux/x64/release/bundle',
+        'macos-arm64': 'build/macos/Build/Products/Release/PoB II.app/Contents/MacOS',
+    }
+    name = 'pob2-engine.exe' if target == 'windows-x64' else 'pob2-engine'
+    destination = root / folders[target] / name
+    manifest_dir = destination.parent.parent / 'Resources' if target == 'macos-arm64' else destination.parent
+    manifest = manifest_dir / 'pob2-engine.version'
+    if tag is None:
+        tag = (root / 'tool/engine-release.txt').read_text(encoding='ascii').strip()
+    if not re.fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+(?:-rc\.[0-9]+)?', tag):
+        raise ValueError('Для включённого движка нужен тег выпуска')
+    if binary is None:
+        if not destination.is_file() or not manifest.is_file():
+            raise ValueError('В сборке нет комплектного движка. Укажите --engine-binary.')
+        if manifest.read_text(encoding='utf-8').strip() != tag:
+            raise ValueError('Версия в pob2-engine.version расходится с ожидаемой. Укажите --engine-binary.')
+        verify_engine(destination, tag)
+        return
+    with tempfile.TemporaryDirectory(dir=destination.parent) as temporary:
+        staged = Path(temporary) / name
+        shutil.copy2(binary, staged)
+        staged.chmod(0o755)
+        verify_engine(staged, tag)
+        staged.replace(destination)
+    manifest.write_text(tag + '\n', encoding='utf-8')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tag')
     parser.add_argument('--check-only', action='store_true')
     parser.add_argument('--package', choices=TARGETS)
+    parser.add_argument('--engine-binary', type=Path)
+    parser.add_argument('--engine-version')
     parser.add_argument('--artifacts', type=Path, default=ROOT / 'build/packages')
     args = parser.parse_args()
     if args.check_only:
         validate(args.tag or 'v' + version())
     elif args.package:
+        stage_engine(args.package, args.engine_binary, args.engine_version)
         args.artifacts.mkdir(parents=True, exist_ok=True)
         {'windows-x64': windows, 'linux-x64': linux, 'macos-arm64': macos}[args.package](version(), args.artifacts.resolve())
     else:
@@ -147,5 +186,5 @@ def main():
 if __name__ == '__main__':
     try:
         main()
-    except (OSError, ValueError, subprocess.CalledProcessError) as failure:
+    except (OSError, ValueError, subprocess.SubprocessError) as failure:
         raise SystemExit(f'Ошибка выпуска: {failure}')

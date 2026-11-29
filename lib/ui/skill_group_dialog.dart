@@ -9,14 +9,13 @@ import 'core/app_text.dart';
 import 'core/language_scope.dart';
 import 'core/motion.dart';
 import 'core/spark_theme.dart';
-import 'core/ui_translation.dart';
 import 'skill_group_cubit.dart';
+import 'skill_socket_summary.dart';
 import 'skill_gem_catalog_tile.dart';
 import 'skill_group_composer.dart';
 import 'skill_support_preview.dart';
+import 'skill_support_comparison_dialog.dart';
 import 'skill_support_target_picker.dart';
-import 'skill_socket_summary.dart';
-import 'support_comparison_dialog.dart';
 import 'gem_drag.dart';
 import 'workshop_cubit.dart';
 
@@ -61,25 +60,20 @@ class _SkillGroupDialog extends StatefulWidget {
 
 class _SkillGroupDialogState extends State<_SkillGroupDialog> {
   late final AppLifecycleListener exitListener;
+  late final WorkshopSkillSource? draftSource;
   late final editor = SkillGroupCubit(
     widget.model.catalogs,
-    widget.group == null
-        ? widget.model.addSkillGroup
-        : (label, gems) => widget.model.updateSkillGroup(
-            widget.group!['id'] as int,
-            label,
-            gems,
-          ),
+    widget.model.skillGroupEditor(widget.group?['id'] as int?),
     groupId: widget.group?['id'] as int?,
     group: widget.group,
-    contextVersion: () => widget.model.state.report,
-    contextChanges: widget.model.stream.map((state) => state.report).distinct(),
     initial: widget.initial,
     label: widget.group?['customLabel'] as String? ?? '',
+    readSkillSupports: widget.model.supportsForSkillEditor,
   );
   @override
   void initState() {
     super.initState();
+    draftSource = widget.model.skillSupportSource;
     exitListener = AppLifecycleListener(
       onExitRequested: () async =>
           editor.mayExit() ? AppExitResponse.exit : AppExitResponse.cancel,
@@ -121,7 +115,15 @@ class _SkillGroupDialogState extends State<_SkillGroupDialog> {
                     ),
                     const SizedBox(height: 16),
                   ],
-                  Expanded(child: _GemPanes(editor, state)),
+                  Expanded(
+                    child: _GemPanes(
+                      editor,
+                      state,
+                      compare: widget.model.skillSupportSource == null
+                          ? null
+                          : _compare,
+                    ),
+                  ),
                   if (state.error != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 12),
@@ -158,6 +160,18 @@ class _SkillGroupDialogState extends State<_SkillGroupDialog> {
     if (await editor.save() && mounted) Navigator.pop(context);
   }
 
+  Future<void> _compare() async {
+    if (await showSkillSupportComparison(
+          context,
+          widget.model,
+          editor,
+          draftSource: draftSource,
+        ) &&
+        mounted) {
+      Navigator.pop(context);
+    }
+  }
+
   String get _title =>
       widget.group == null ? 'Новая группа умений' : 'Редактор группы умений';
   String _saveLabel(SkillGroupState state) {
@@ -169,13 +183,14 @@ class _SkillGroupDialogState extends State<_SkillGroupDialog> {
 }
 
 class _GemPanes extends StatelessWidget {
-  const _GemPanes(this.editor, this.state);
+  const _GemPanes(this.editor, this.state, {this.compare});
   final SkillGroupCubit editor;
   final SkillGroupState state;
+  final VoidCallback? compare;
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
-      final catalog = SkillGemCatalog(editor, state);
+      final catalog = SkillGemCatalog(editor, state, compare: compare);
       final chosen = SkillGroupComposer(editor: editor, state: state);
       if (constraints.maxWidth >= 620) {
         return Row(
@@ -214,6 +229,7 @@ class SkillGemCatalog extends StatelessWidget {
     this.supportsOnly = false,
     this.onAdd,
     this.onReturn,
+    this.compare,
     this.searchKey = const Key('gem-search'),
   });
   final SkillGroupCubit editor;
@@ -222,6 +238,7 @@ class SkillGemCatalog extends StatelessWidget {
   final Key searchKey;
   final void Function(SkillGem gem)? onAdd;
   final void Function(GemDrag data)? onReturn;
+  final VoidCallback? compare;
   bool get supportMode => supportsOnly || state.showSupports;
   @override
   Widget build(BuildContext context) => DragTarget<GemDrag>(
@@ -307,12 +324,8 @@ class SkillGemCatalog extends StatelessWidget {
                   ],
                 ),
               const SizedBox(height: 10),
-              if (supportMode &&
-                  !state.support.loading &&
-                  state.supportTarget != null) ...[
+              if (supportMode && state.supportTarget != null)
                 SkillSocketSummary(state),
-                const SizedBox(height: 8),
-              ],
               KeyedSubtree(
                 key: ValueKey(state.showSupports),
                 child: TextFormField(
@@ -320,14 +333,20 @@ class SkillGemCatalog extends StatelessWidget {
                   initialValue: state.query,
                   enabled: !state.saving,
                   onChanged: editor.search,
-                  decoration: InputDecoration(
-                    hint: const AppText('Найти камень'),
-                    prefixIcon: const Icon(Icons.search, size: 19),
-                    suffixIcon: _comparisonButton(context),
+                  decoration: const InputDecoration(
+                    hint: AppText('Найти камень'),
+                    prefixIcon: Icon(Icons.search, size: 19),
                   ),
                 ),
               ),
               const SizedBox(height: 8),
+              if (supportMode && compare != null)
+                OutlinedButton.icon(
+                  key: const Key('compare-supports'),
+                  onPressed: _canCompare ? compare : null,
+                  icon: const Icon(Icons.bar_chart, size: 18),
+                  label: const AppText('Сравнить поддержки'),
+                ),
             ],
           ),
         ),
@@ -336,17 +355,13 @@ class SkillGemCatalog extends StatelessWidget {
     );
   }
 
-  Widget? _comparisonButton(BuildContext context) {
-    if (!supportMode || !editor.repository.hasSupportComparison) return null;
-    return IconButton(
-      key: const Key('compare-supports'),
-      tooltip: translateUi(context, 'Сравнить поддержки'),
-      onPressed: editor.canCompareSupports
-          ? () => showSupportComparison(context, editor)
-          : null,
-      icon: const Icon(Icons.compare_arrows, size: 18),
-    );
-  }
+  bool get _canCompare =>
+      !state.saving &&
+      !state.loading &&
+      !state.support.loading &&
+      state.support.error == null &&
+      state.gems.length < 12 &&
+      state.supportTarget?.enabled == true;
 
   bool _visible(SkillGem gem) {
     if (!supportMode) return !gem.support;
@@ -420,7 +435,7 @@ class SkillGemCatalog extends StatelessWidget {
         saving: state.saving,
         repository: editor.repository,
         compact: compact,
-        preview: editor.canPreviewSupport(gem)
+        preview: compare == null && editor.canPreviewSupport(gem)
             ? () => showSkillSupportPreview(
                 context,
                 gem,

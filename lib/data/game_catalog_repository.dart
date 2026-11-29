@@ -5,12 +5,16 @@ import '../domain/gem_icon.dart';
 import '../domain/build_report.dart';
 import '../domain/condition_definition.dart';
 import '../domain/skill_gem.dart';
-import '../domain/support_comparison.dart';
-import 'mcp_client.dart';
+import 'workbench_client.dart';
 
 class GameCatalogRepository {
-  GameCatalogRepository(this.engine);
-  final McpClient engine;
+  GameCatalogRepository(this.engine, {this.withPreview});
+  final WorkbenchClient engine;
+  final WorkbenchPreview? withPreview;
+
+  Future<JsonMap> _preview(String name, JsonMap arguments) =>
+      withPreview?.call((client) => client.call(name, arguments)) ??
+      engine.call(name, arguments);
   final Map<String, Future<List<JsonMap>>> _cache = {};
   final Map<String, Future<GemIcon>> _icons = {};
   final Map<String, Completer<GemIcon>> _queuedIcons = {};
@@ -20,8 +24,6 @@ class GameCatalogRepository {
       engine.tools.containsAll({'pob_gem_icons', 'pob_gem_supports'});
 
   bool get hasSupportPreview => engine.tools.contains('pob_preview_support');
-  bool get hasSupportComparison =>
-      engine.tools.contains('pob_compare_supports');
 
   Future<List<JsonMap>> gemTooltip({
     required String id,
@@ -36,7 +38,7 @@ class GameCatalogRepository {
     final arguments = groupId != null && sourceIndex != null
         ? <String, dynamic>{'groupId': groupId, 'sourceIndex': sourceIndex}
         : <String, dynamic>{'id': id, 'level': level, 'quality': quality};
-    final result = await engine.call('pob_gem_tooltip', arguments);
+    final result = await _preview('pob_gem_tooltip', arguments);
     if (result case {
       'source': 'original-lua',
       'lines': final List<dynamic> _,
@@ -51,7 +53,7 @@ class GameCatalogRepository {
     _icons.clear();
   }
 
-  Future<SupportCompatibility> supportCompatibility(
+  Future<SkillSupportOptions> supports(
     List<JsonMap> gems, {
     int? groupId,
     int? targetIndex,
@@ -60,54 +62,22 @@ class GameCatalogRepository {
       throw const FormatException(
         'Обновите MCP для каталога камней и совместимости',
       );
-    final result = await engine.call('pob_gem_supports', {
+    final result = await _preview('pob_gem_supports', {
       'gems': gems,
       if (groupId != null) 'groupId': groupId,
       if (targetIndex != null) 'targetIndex': targetIndex,
     });
     return switch (result) {
       {'source': 'original-lua', 'supportIds': final List<dynamic> ids} => (
-        ids: Set.unmodifiable(ids.cast<String>()),
-        sockets: result['sockets'] is JsonMap
-            ? SupportSockets.fromJson(result['sockets'] as JsonMap)
-            : null,
-        warnings: List<String>.unmodifiable(jsonStrings(result['warnings'])),
+        ids: Set<String>.unmodifiable([
+          ...ids.cast<String>(),
+          ...?((result['existingSupportIds'] as List<dynamic>?)
+              ?.cast<String>()),
+        ]),
+        warnings: jsonStrings(result['warnings']).toList(),
       ),
       _ => throw const FormatException('Lua не вернул совместимость камней'),
     };
-  }
-
-  Future<SupportComparison> compareSupports(
-    List<JsonMap> gems, {
-    required int targetIndex,
-    required List<String> supportIds,
-    int? groupId,
-  }) async {
-    final result = await engine.call('pob_compare_supports', {
-      'gems': gems,
-      'targetIndex': targetIndex,
-      'supportIds': supportIds,
-      if (groupId != null) 'groupId': groupId,
-    });
-    if (result case {
-      'source': 'original-lua',
-      'xmlHash': final String hash,
-      'baseRevision': final int revision,
-      'entries': final List<dynamic> _,
-    }) {
-      final entries = jsonRows(result['entries'])
-          .map(SupportComparisonEntry.fromJson)
-          .toList();
-      final ids = entries.map((entry) => entry.id).toSet();
-      if (RegExp(r'^[0-9a-f]{64}$').hasMatch(hash) &&
-          revision >= 0 &&
-          entries.length == supportIds.length &&
-          ids.length == entries.length &&
-          ids.containsAll(supportIds)) {
-        return SupportComparison(hash, revision, entries);
-      }
-    }
-    throw const FormatException('Lua не вернул сравнение поддержек');
   }
 
   Future<SupportDps> previewSupport(
@@ -116,7 +86,7 @@ class GameCatalogRepository {
     required String supportId,
     int? groupId,
   }) async {
-    final result = await engine.call('pob_preview_support', {
+    final result = await _preview('pob_preview_support', {
       'gems': gems,
       'targetIndex': targetIndex,
       'supportId': supportId,
@@ -164,7 +134,7 @@ class GameCatalogRepository {
         throw const FormatException(
           'Обновите MCP для оригинальных иконок камней',
         );
-      final result = await engine.call('pob_gem_icons', {
+      final result = await _preview('pob_gem_icons', {
         'ids': pending.keys.toList(),
       });
       final rows = {
@@ -219,18 +189,19 @@ class GameCatalogRepository {
   Future<List<JsonMap>> _load(String kind) =>
       _cache.putIfAbsent(kind, () async {
         try {
-          return await _pages(kind);
+          return await (withPreview?.call((client) => _pages(client, kind)) ??
+              _pages(engine, kind));
         } catch (_) {
           _cache.remove(kind);
           rethrow;
         }
       });
 
-  Future<List<JsonMap>> _pages(String kind) async {
+  Future<List<JsonMap>> _pages(WorkbenchClient client, String kind) async {
     final rows = <JsonMap>[];
     var total = 1;
     while (rows.length < total) {
-      final page = await engine.call('pob_catalog', {
+      final page = await client.call('pob_catalog', {
         'kind': kind,
         'offset': rows.length,
         'limit': 200,

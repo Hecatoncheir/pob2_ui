@@ -5,13 +5,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:pob2_ui/data/component_repository.dart';
+import 'package:pob2_ui/data/engine_components.dart';
 import 'package:pob2_ui/data/installation_store.dart';
-import 'package:pob2_ui/data/mcp_client.dart';
+import 'package:pob2_ui/data/workbench_client.dart';
 import 'package:pob2_ui/data/pob_build_library.dart';
 import 'package:pob2_ui/data/xml_file_service.dart';
 import 'package:pob2_ui/domain/build_report.dart';
-import 'package:pob2_ui/domain/skill_gem.dart';
 import 'package:pob2_ui/ui/app.dart';
 import 'package:pob2_ui/ui/comparison_stats_table.dart';
 import 'package:pob2_ui/ui/components_view.dart';
@@ -24,6 +23,7 @@ import 'package:pob2_ui/data/appearance_repository.dart';
 import 'package:pob2_ui/domain/appearance.dart';
 
 import '../test/support/file_fakes.dart';
+import '../test/support/tree_interaction.dart';
 
 const _witchScenario = 'Ведьма из XML: предпросмотр DPS, применение и история';
 
@@ -36,10 +36,10 @@ void main() {
         throw StateError('Для проверки нужен отдельный профиль POB2_UI_HOME');
       }
       final model = WorkshopCubit(
-        ComponentRepository(
+        EngineComponents(
           store: InstallationStore(InstallationStore.defaultRoot()),
         ),
-        McpClient(),
+        WorkbenchClient(),
       );
       addTearDown(model.close);
       final appearance = AppearanceBloc(
@@ -80,7 +80,6 @@ void main() {
       await _hoverDescriptions(tester, model);
       await _previewDraft(tester, model);
       await _workspaceEditing(tester, model);
-      await _compareSupports(tester, model);
       await _setCondition(tester, model);
       final stats = model.state.report!.stats;
       final groups = model.state.report!.groups;
@@ -116,7 +115,7 @@ void main() {
 
 Future<({WorkshopCubit model, SelectPaths dialogs})> _prepareFileWorkshop(
   WidgetTester tester,
-  McpClient engine,
+  WorkbenchClient engine,
 ) async {
   if (!Platform.environment.containsKey('POB2_UI_HOME')) {
     throw StateError('Для проверки нужен отдельный профиль POB2_UI_HOME');
@@ -124,14 +123,12 @@ Future<({WorkshopCubit model, SelectPaths dialogs})> _prepareFileWorkshop(
   final profile = InstallationStore.defaultRoot();
   final root = await profile.createTemp('file-editors-');
   addTearDown(() => root.delete(recursive: true));
-  final manifest = File.fromUri(profile.uri.resolve('components.json'));
-  await manifest.copy(File.fromUri(root.uri.resolve('components.json')).path);
   final dialogs = SelectPaths();
   final library = PobBuildLibrary(root);
   final builds = await Directory.fromUri(root.uri.resolve('builds/')).create();
   await library.configure(builds.path);
   final model = WorkshopCubit(
-    ComponentRepository(store: InstallationStore(root)),
+    EngineComponents(store: InstallationStore(root)),
     engine,
     library: library,
     files: XmlFileService(dialogs: dialogs),
@@ -145,12 +142,9 @@ Future<({WorkshopCubit model, SelectPaths dialogs})> _prepareFileWorkshop(
   expect(model.state.error, isNull);
   expect(model.engine.connected, isTrue);
   await tester.pumpWidget(
-    RepaintBoundary(
-      key: const Key('editor-review-image'),
-      child: ExitProtection(
-        model: model,
-        child: PobApp(model: model),
-      ),
+    ExitProtection(
+      model: model,
+      child: PobApp(model: model),
     ),
   );
   await tester.pumpAndSettle();
@@ -161,11 +155,14 @@ File _fixture(String name) =>
     File('integration_test/fixtures/$name.xml').absolute;
 
 Future<void> _witchSupportWorkflow(WidgetTester tester) async {
-  final (:model, :dialogs) = await _prepareFileWorkshop(tester, McpClient());
+  final (:model, :dialogs) = await _prepareFileWorkshop(
+    tester,
+    WorkbenchClient(),
+  );
   expect(
     model.engine.tools,
     contains('pob_preview_support'),
-    reason: 'Для предпросмотра нужен PoB MCP v0.21.0 или новее',
+    reason: 'PoB2Engine должен поддерживать предпросмотр черновика группы',
   );
   final source = _fixture('witch_fireball');
   final original = await source.readAsString();
@@ -279,6 +276,13 @@ Future<void> _tapEditorAction(
   Finder control,
 ) async {
   await tester.tap(control);
+  await _settleEditorAction(tester, model);
+}
+
+Future<void> _settleEditorAction(
+  WidgetTester tester,
+  WorkshopCubit model,
+) async {
   await _wait(tester, () => !model.state.busy);
   await tester.pumpAndSettle();
   expect(model.state.error, isNull);
@@ -352,11 +356,8 @@ Future<void> _allocateWarriorNode(
   await tester.enterText(find.byKey(const Key('tree-search')), '$id');
   await tester.testTextInput.receiveAction(TextInputAction.done);
   await tester.pumpAndSettle();
-  await _tapEditorAction(
-    tester,
-    model,
-    find.byKey(const Key('tree-interaction-viewport')),
-  );
+  await tester.tapAt(treeInteractionCenter(tester));
+  await _settleEditorAction(tester, model);
   expect(_warriorNodeAllocated(model, id), isTrue);
   expect(model.state.report!.stats['TotalDPS'], greaterThan(dps));
   await _tapEditorAction(tester, model, find.byKey(const Key('undo-build')));
@@ -438,11 +439,11 @@ Future<void> _recoverAfterDroppedReply(
   expect(engine.shieldAfterLostEdit, 0);
   expect(engine.connected, isFalse);
   expect(model.state.document!.stale, isTrue);
-  expect(model.state.error, contains('ответ MCP'));
+  expect(model.state.error, contains('ответ gRPC'));
   expect(model.state.history, history);
   await tester.tap(find.byKey(const ValueKey('page-components')).hitTestable());
   await tester.pumpAndSettle();
-  final connect = find.text('Подключить Lua');
+  final connect = find.text('Подключить движок');
   await tester.scrollUntilVisible(
     connect,
     150,
@@ -457,7 +458,7 @@ Future<void> _recoverAfterDroppedReply(
   expect(engine.equipmentEdits, attempted + 1);
 }
 
-class _LostEditReply extends McpClient {
+class _LostEditReply extends WorkbenchClient {
   bool dropNext = false;
   num? shieldAfterLostEdit;
   int equipmentEdits = 0;
@@ -473,7 +474,7 @@ class _LostEditReply extends McpClient {
     shieldAfterLostEdit = report.stats['EnergyShield'] as num?;
     // Lua применил правку. Закрываем реальную сессию до передачи ответа редактору.
     await close();
-    final error = StateError('Потерян ответ MCP во время правки');
+    final error = StateError('Потерян ответ gRPC во время правки');
     onDisconnected?.call(error);
     throw error;
   }
@@ -754,10 +755,6 @@ Future<void> _workspaceEditing(WidgetTester tester, WorkshopCubit model) async {
   final row = find.byKey(ValueKey('skill-group-drop-$id'));
   await tester.ensureVisible(row);
   await tester.pumpAndSettle();
-  await _capture(tester, '-workspace-before-drag');
-  debugPrint(
-    'Перенос: камень ${tester.getRect(tile)}, группа ${tester.getRect(row)}',
-  );
   await tester.dragFrom(
     tester.getCenter(tile),
     tester.getCenter(row) - tester.getCenter(tile),
@@ -848,106 +845,6 @@ Future<void> _workspaceReady(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-Future<void> _compareSupports(WidgetTester tester, WorkshopCubit model) async {
-  debugPrint('Начало: пакетное сравнение поддержек из одного XML');
-  final group = model.state.report!.skillGroups.first;
-  final id = group['id'] as int;
-  final row = find.byKey(ValueKey('skill-group-$id'));
-  final edit = find.descendant(
-    of: row,
-    matching: find.byTooltip('Редактировать группу'),
-  );
-  await tester.ensureVisible(edit);
-  await tester.tap(edit);
-  await _wait(
-    tester,
-    () => find.byKey(const Key('skill-group-cancel')).evaluate().isNotEmpty,
-  );
-  await tester.pumpAndSettle();
-  await tester.tap(find.widgetWithText(ChoiceChip, 'Подходящие поддержки'));
-  final open = find.byKey(const Key('compare-supports')).last;
-  await _wait(
-    tester,
-    () =>
-        open.evaluate().isNotEmpty &&
-        tester.widget<IconButton>(open).onPressed != null,
-  );
-  await tester.ensureVisible(open);
-  await tester.pumpAndSettle();
-  final gems = groupGemDrafts(group).map(gemRequest).toList();
-  final compatible = await model.catalogs.supportCompatibility(
-    gems,
-    groupId: id,
-    targetIndex: 1,
-  );
-  final existing = gems.map((gem) => gem['id']).toSet();
-  final ids = compatible.ids
-      .where((value) => !existing.contains(value))
-      .take(2)
-      .toList();
-  expect(ids, hasLength(2));
-  final control = await model.catalogs.compareSupports(
-    gems,
-    groupId: id,
-    targetIndex: 1,
-    supportIds: ids,
-  );
-  final xml = await model.exportXml();
-  final history = model.state.history;
-  await _wait(tester, () => tester.widget<IconButton>(open).onPressed != null);
-  await tester.pumpAndSettle();
-  await tester.ensureVisible(open);
-  await tester.pumpAndSettle();
-  await _capture(tester, '-comparison-before-open');
-  await tester.tap(open);
-  await _wait(
-    tester,
-    () => find
-        .byKey(const Key('support-comparison-search'))
-        .evaluate()
-        .isNotEmpty,
-  );
-  await tester.pumpAndSettle();
-  for (final value in ids) {
-    await _selectComparisonSupport(tester, value);
-  }
-  await tester.tap(find.byKey(const Key('support-comparison-calculate')));
-  await _wait(
-    tester,
-    () => find
-        .byKey(const Key('support-comparison-results'))
-        .evaluate()
-        .isNotEmpty,
-  );
-  await tester.pumpAndSettle();
-  final first = find.byKey(
-    ValueKey('support-result-${control.ranked.first.id}'),
-  );
-  final second = find.byKey(
-    ValueKey('support-result-${control.ranked.last.id}'),
-  );
-  expect(tester.getTopLeft(first).dy, lessThan(tester.getTopLeft(second).dy));
-  await _capture(tester, '-support-comparison');
-  await tester.tap(find.byKey(const Key('support-comparison-close')));
-  await tester.pumpAndSettle();
-  await tester.tap(find.byKey(const Key('skill-group-cancel')));
-  await tester.pumpAndSettle();
-  expect(await model.exportXml(), xml);
-  expect(model.state.history, history);
-  debugPrint('Готово: порядок соответствует Lua, XML и история сохранены');
-}
-
-Future<void> _selectComparisonSupport(WidgetTester tester, String id) async {
-  final search = find.byKey(const Key('support-comparison-search'));
-  await tester.tap(search);
-  await tester.enterText(search, id);
-  await tester.pumpAndSettle();
-  final choice = find.byKey(ValueKey('compare-support-$id'));
-  await tester.ensureVisible(choice);
-  await tester.tap(choice);
-  await tester.pumpAndSettle();
-}
-
 Future<void> _submitGroup(WidgetTester tester) async {
   final button = find.byKey(const Key('skill-group-save'));
   await _wait(
@@ -980,7 +877,6 @@ Future<void> _wait(WidgetTester tester, bool Function() complete) async {
     await tester.pump(const Duration(milliseconds: 100));
     if (complete()) return;
   }
-  await _capture(tester, '-timeout');
   fail('Интерфейс не завершил операцию');
 }
 

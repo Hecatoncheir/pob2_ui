@@ -4,6 +4,7 @@ import 'core/app_text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
+import '../domain/build_report.dart';
 import 'core/motion.dart';
 import 'core/spark_art.dart';
 import 'core/spark_theme.dart';
@@ -11,8 +12,13 @@ import 'core/ui_translation.dart';
 import 'workshop_cubit.dart';
 import 'pob_link_dialog.dart';
 
-Future<void> showNewBuild(BuildContext context, WorkshopCubit model) =>
-    sparkDialog<void>(context, _NewBuildDialog(model));
+Future<void> showNewBuild(BuildContext context, WorkshopCubit model) async {
+  final classes = await model.loadNewBuildClasses();
+  if (classes.isNotEmpty && context.mounted) {
+    await sparkDialog<void>(context, _NewBuildDialog(model, classes));
+  }
+}
+
 Future<void> showXmlImport(BuildContext context, WorkshopCubit model) =>
     model.openXmlFile();
 Future<void> showXmlPaste(BuildContext context, WorkshopCubit model) =>
@@ -43,8 +49,9 @@ Future<void> showPobLinkImport(
 }
 
 class _NewBuildDialog extends StatefulWidget {
-  const _NewBuildDialog(this.model);
+  const _NewBuildDialog(this.model, this.classes);
   final WorkshopCubit model;
+  final List<JsonMap> classes;
   @override
   State<_NewBuildDialog> createState() => _NewBuildDialogState();
 }
@@ -126,7 +133,7 @@ class _NewBuildDialogState extends State<_NewBuildDialog> {
         spacing: 8,
         runSpacing: 4,
         children: [
-          for (final entry in widget.model.state.classes)
+          for (final entry in widget.classes)
             _classChoice(field, entry['id'] as int, '${entry['name']}'),
         ],
       ),
@@ -265,28 +272,27 @@ Future<void> showXmlCopy(BuildContext context, WorkshopCubit model) async {
 }
 
 Future<void> renameBuild(BuildContext context, WorkshopCubit model) async {
-  final field = TextEditingController(
-    text: model.state.library.active?.title ?? model.state.report?.name,
-  );
+  var title =
+      model.state.library.active?.title ?? model.state.report?.name ?? '';
   final result = await sparkDialog<String>(
     context,
     AlertDialog(
       title: const AppText('Название сборки'),
-      content: TextField(
-        controller: field,
+      content: TextFormField(
+        initialValue: title,
         autofocus: true,
         maxLength: 80,
-        onSubmitted: (value) => Navigator.pop(context, value),
+        onChanged: (value) => title = value,
+        onFieldSubmitted: (value) => Navigator.pop(context, value),
       ),
       actions: [
         const DialogCloseButton(label: 'Отмена'),
         FilledButton(
-          onPressed: () => Navigator.pop(context, field.text),
+          onPressed: () => Navigator.pop(context, title),
           child: const AppText('Сохранить'),
         ),
       ],
     ),
   );
-  field.dispose();
   if (result != null) await model.renameBuild(result);
 }

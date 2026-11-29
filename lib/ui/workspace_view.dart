@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'core/app_text.dart';
 import 'core/language_scope.dart';
 import 'core/ui_translation.dart';
@@ -208,15 +210,18 @@ class _WorkspaceHeading extends StatelessWidget {
                   style: const TextStyle(fontSize: 10),
                 ),
               ),
-            if (MediaQuery.sizeOf(context).width >= 650)
-              DotLabel(
-                model.state.document!.stale ? 'Ожидает расчёта' : 'Сохранено',
-                active: !model.state.document!.stale,
-              ),
+            if (model.restoringEngineReport ||
+                MediaQuery.sizeOf(context).width >= 650)
+              DotLabel(_reportStatus, active: !model.state.document!.stale),
           ],
         ),
       ],
     );
+  }
+
+  String get _reportStatus {
+    if (model.restoringEngineReport) return 'Отчёт устарел';
+    return model.state.document!.stale ? 'Ожидает расчёта' : 'Сохранено';
   }
 }
 
@@ -226,7 +231,10 @@ Widget _historyButtons(BuildContext context, WorkshopCubit model) => Row(
     IconButton(
       key: const Key('undo-build'),
       tooltip: translateUi(context, 'Отменить действие'),
-      onPressed: model.state.busy || model.state.undoCount == 0
+      onPressed:
+          model.state.busy ||
+              model.restoringEngineReport ||
+              model.state.undoCount == 0
           ? null
           : model.undo,
       icon: const Icon(Icons.undo_rounded, size: 20),
@@ -234,7 +242,10 @@ Widget _historyButtons(BuildContext context, WorkshopCubit model) => Row(
     IconButton(
       key: const Key('redo-build'),
       tooltip: translateUi(context, 'Повторить действие'),
-      onPressed: model.state.busy || model.state.redoCount == 0
+      onPressed:
+          model.state.busy ||
+              model.restoringEngineReport ||
+              model.state.redoCount == 0
           ? null
           : model.redo,
       icon: const Icon(Icons.redo_rounded, size: 20),
@@ -255,13 +266,13 @@ class _BuildMenu extends StatelessWidget {
       if (model.pobWindow.supported)
         PopupMenuItem(
           key: const Key('import-from-pob'),
-          enabled: model.engine.connected,
+          enabled: model.workspaceConnected,
           value: 'import-pob',
           child: const AppText('Импортировать из PoB'),
         ),
       if (model.pobWindow.supported)
         PopupMenuItem(
-          enabled: model.engine.connected,
+          enabled: model.workspaceConnected,
           value: 'import-character',
           child: const AppText('Импортировать персонажа'),
         ),
@@ -464,20 +475,30 @@ class _EditorStageState extends State<_EditorStage>
     },
     builder: (context, state) {
       final document = widget.model.state.document!;
+      if (state.tab == WorkshopTab.tree &&
+          document.tree == null &&
+          document.treeError == null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && widget.shell.state.tab == WorkshopTab.tree) {
+            unawaited(widget.model.requestTree());
+          }
+        });
+      }
       return FadeTransition(
         opacity: CurvedAnimation(parent: animation, curve: Spark.curve),
         child: IndexedStack(
           index: state.tab.index,
           children: [
-            document.tree == null
-                ? EmptyPanel(
-                    title: 'Дерево пока недоступно',
-                    message:
-                        document.treeError ?? 'Попробуйте пересчитать сборку.',
-                  )
-                : TreeWindowScope.maybeOf(context) != null
-                ? const TreeWindowChrome()
-                : TreeView(model: widget.model, tree: document.tree!),
+            switch ((document.tree, document.treeError)) {
+              (_?, _) when TreeWindowScope.maybeOf(context) != null =>
+                const TreeWindowChrome(),
+              (final tree?, _) => TreeView(model: widget.model, tree: tree),
+              (_, final error?) => EmptyPanel(
+                title: 'Дерево пока недоступно',
+                message: error,
+              ),
+              _ => const Center(child: CircularProgressIndicator()),
+            },
             ItemsView(model: widget.model),
             SkillsView(model: widget.model),
             ConditionsView(model: widget.model),

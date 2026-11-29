@@ -7,14 +7,23 @@ import '../data/game_catalog_repository.dart';
 import '../data/mcp_error_message.dart';
 import '../domain/build_report.dart';
 import '../domain/build_edit_result.dart';
+import '../domain/engine_session.dart';
 import '../domain/skill_gem.dart';
-import '../domain/support_comparison.dart';
 
 typedef SaveSkillGroup = Future<BuildEditResult> Function(
   String label,
   List<JsonMap> gems,
 );
-typedef SupportSelection = ({bool loading, Set<String> ids, String? error});
+typedef SupportSelection = ({
+  bool loading,
+  Set<String> ids,
+  List<String> warnings,
+  String? error,
+});
+typedef ReadSkillSupports = Future<SkillSupportOptions>? Function(
+  EngineSupportDraft Function() draft,
+  bool saved,
+);
 
 class SkillGroupState {
   SkillGroupState({
@@ -27,10 +36,14 @@ class SkillGroupState {
     this.error,
     this.showSupports = false,
     this.locksPrimary = false,
-    this.support = (loading: false, ids: const {}, error: null),
+    this.support = (
+      loading: false,
+      ids: const {},
+      warnings: const [],
+      error: null,
+    ),
     this.selectedKey,
     this.supportTargetKey,
-    this.compatibility,
   }) : catalog = List.unmodifiable(catalog),
        gems = List.unmodifiable(gems);
   final List<SkillGem> catalog;
@@ -40,7 +53,6 @@ class SkillGroupState {
   final String? error;
   final bool showSupports, locksPrimary;
   final SupportSelection support;
-  final SupportCompatibility? compatibility;
   final int? selectedKey, supportTargetKey;
   late final List<GemDraft> activeGems = List.unmodifiable(
     gems.where((gem) => !gem.gem.support),
@@ -75,8 +87,6 @@ class SkillGroupState {
     SupportSelection? support,
     int? selectedKey,
     int? supportTargetKey,
-    SupportCompatibility? compatibility,
-    bool clearCompatibility = false,
   }) => SkillGroupState(
     catalog: catalog ?? this.catalog,
     gems: gems ?? this.gems,
@@ -90,13 +100,7 @@ class SkillGroupState {
     support: support ?? this.support,
     selectedKey: selectedKey ?? this.selectedKey,
     supportTargetKey: supportTargetKey ?? this.supportTargetKey,
-    compatibility: _nextCompatibility(compatibility, clearCompatibility),
   );
-
-  SupportCompatibility? _nextCompatibility(
-    SupportCompatibility? next,
-    bool clear,
-  ) => clear ? null : next ?? compatibility;
 }
 
 class SkillGroupCubit extends Cubit<SkillGroupState> {
@@ -107,8 +111,8 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
     String label = '',
     this.groupId,
     this.group,
-    this.contextVersion,
-    Stream<Object?>? contextChanges,
+    this.readSkillSupports,
+    int? supportTargetKey,
   }) : super(
          SkillGroupState(
            gems: initial,
@@ -116,6 +120,7 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
            showSupports: isGrantedSkillGroup(group),
            locksPrimary: isGrantedSkillGroup(group),
            selectedKey: initial.firstOrNull?.key,
+           supportTargetKey: supportTargetKey,
          ),
        ) {
     _nextKey = initial.fold(
@@ -123,27 +128,12 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
       (next, gem) => gem.key >= next ? gem.key + 1 : next,
     );
     _original = _signature();
-    _initialContext = contextVersion?.call();
-    _contextSubscription = contextChanges?.listen((_) {
-      if (contextVersion?.call() != _initialContext && !isClosed) {
-        _timer?.cancel();
-        _generation++;
-        emit(
-          state.copyWith(
-            error: 'Сборка или группа изменились. Откройте сравнение заново.',
-          ),
-        );
-      }
-    });
   }
   final GameCatalogRepository repository;
   final SaveSkillGroup commit;
   final int? groupId;
   final JsonMap? group;
-  final Object? Function()? contextVersion;
-  Object? _initialContext;
-  StreamSubscription<Object?>? _contextSubscription;
-  int get comparisonGeneration => _generation;
+  final ReadSkillSupports? readSkillSupports;
   bool get locksPrimary => state.locksPrimary;
   String? get supportScope => group?['supportScope'] as String?;
   late String _original;
@@ -170,7 +160,9 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
       _checkEditorAvailable();
       final entries = await repository.gems();
       if (!isClosed) emit(state.copyWith(catalog: entries, loading: false));
-      if (!isClosed && state.supportTarget != null) refreshSupports();
+      if (!isClosed && state.supportTarget != null) {
+        refreshSupports(immediately: true);
+      }
     } catch (error) {
       if (!isClosed)
         emit(state.copyWith(loading: false, error: mcpErrorMessage(error)));
@@ -277,7 +269,6 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
     final draft = gems.removeAt(index);
     gems.insert(destination.clamp(0, gems.length), draft);
     emit(state.copyWith(gems: gems));
-    refreshSupports();
   }
 
   bool canMoveSupport(int key, int destination) {
@@ -331,22 +322,29 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
     refreshSupports();
   }
 
-  void refreshSupports() {
+  void refreshSupports({bool immediately = false}) {
     if (supportScope == 'none') return;
     _timer?.cancel();
     final generation = ++_generation;
     emit(
       state.copyWith(
-        clearCompatibility: true,
         support: (
           loading: state.supportTarget != null,
           ids: const {},
+          warnings: const [],
           error: null,
         ),
       ),
     );
     if (state.supportTarget == null) return;
-    _timer = Timer(const Duration(milliseconds: 300), () => _check(generation));
+    if (immediately) {
+      unawaited(_check(generation));
+    } else {
+      _timer = Timer(
+        const Duration(milliseconds: 300),
+        () => _check(generation),
+      );
+    }
   }
 
   Future<void> _check(int generation) async {
@@ -354,25 +352,18 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
     _checking = true;
     _checkedGeneration = generation;
     try {
-      final compatibility = await repository.supportCompatibility(
-        _supportRequests(),
-        groupId: groupId,
-        targetIndex: repository.hasSupportComparison
-            ? state.gems.indexOf(state.supportTarget!) + 1
-            : null,
-      );
-      if (!isClosed && generation == _generation) {
-        emit(
-          state.copyWith(
-            support: (loading: false, ids: compatibility.ids, error: null),
-            compatibility: compatibility,
-          ),
-        );
-      }
+      final options = await _readSupports();
+      _applySupport(generation, (
+        loading: false,
+        ids: options.ids,
+        warnings: options.warnings,
+        error: null,
+      ));
     } catch (error) {
       _applySupport(generation, (
         loading: false,
         ids: const {},
+        warnings: const [],
         error: mcpErrorMessage(error),
       ));
     } finally {
@@ -380,6 +371,21 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
       _checkLatest(generation);
     }
   }
+
+  Future<SkillSupportOptions> _readSupports() {
+    final selected = state.supportTarget!;
+    if (readSkillSupports != null && selected.enabled) {
+      final result = readSkillSupports!(() => supportDraft, !dirty);
+      if (result != null) return result;
+    }
+    return repository.supports(_supportRequests(), groupId: groupId);
+  }
+
+  EngineSupportDraft get supportDraft => (
+    groupId: groupId,
+    gems: _gemRequests(),
+    targetIndex: state.gems.indexOf(state.supportTarget!) + 1,
+  );
 
   void _applySupport(int generation, SupportSelection support) {
     if (!isClosed && generation == _generation)
@@ -413,14 +419,7 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
     }
   }
 
-  List<JsonMap> _gemRequests() {
-    if (!locksPrimary) return state.gems.map(gemRequest).toList();
-    final primary = jsonRows(group!['gems']).first;
-    return [
-      {'id': primary['skillId'] ?? primary['id'], 'sourceIndex': 1},
-      ...state.gems.skip(1).map(gemRequest),
-    ];
-  }
+  List<JsonMap> _gemRequests() => groupGemRequests(state.gems, group);
 
   bool canPreviewSupport(SkillGem gem) =>
       repository.hasSupportPreview &&
@@ -428,64 +427,15 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
       state.supportTarget?.enabled == true &&
       accepts(gem, state.gems.length);
 
-  Future<SupportDps> previewSupport(SkillGem gem) async {
-    final generation = _generation;
-    _checkPreviewContext(generation);
-    final result = await repository.previewSupport(
-      _gemRequests(),
-      targetIndex: state.gems.indexOf(state.supportTarget!) + 1,
-      supportId: gem.id,
-      groupId: groupId,
-    );
-    _checkPreviewContext(generation);
-    return result;
-  }
-
-  bool get canCompareSupports =>
-      repository.hasSupportComparison &&
-      !state.loading &&
-      !state.saving &&
-      state.error == null &&
-      !state.support.loading &&
-      state.support.error == null &&
-      state.supportTarget?.enabled == true &&
-      state.gems.length < 12;
-
-  Future<SupportComparison> compareSupports(List<String> ids) async {
-    final generation = _generation;
-    _checkPreviewContext(generation);
-    if (!canCompareSupports)
-      throw const FormatException('Сравнение сейчас недоступно');
-    final result = await repository.compareSupports(
-      _gemRequests(),
-      targetIndex: state.gems.indexOf(state.supportTarget!) + 1,
-      supportIds: List.unmodifiable(ids),
-      groupId: groupId,
-    );
-    _checkPreviewContext(generation);
-    return result;
-  }
-
-  void _checkPreviewContext(int generation) {
-    if (isClosed ||
-        generation != _generation ||
-        contextVersion?.call() != _initialContext) {
-      throw const FormatException(
-        'Сборка или группа изменились. Откройте сравнение заново.',
+  Future<SupportDps> previewSupport(SkillGem gem) async =>
+      repository.previewSupport(
+        _gemRequests(),
+        targetIndex: state.gems.indexOf(state.supportTarget!) + 1,
+        supportId: gem.id,
+        groupId: groupId,
       );
-    }
-  }
 
   List<JsonMap> _supportRequests() {
-    if (repository.hasSupportComparison) {
-      return _gemRequests().indexed
-          .map(
-            (entry) => entry.$1 == state.gems.indexOf(state.supportTarget!)
-                ? {...entry.$2, 'enabled': true}
-                : entry.$2,
-          )
-          .toList();
-    }
     if (locksPrimary) return _gemRequests();
     // MCP принимает один активный камень для проверки в пробной сессии.
     return [
@@ -498,7 +448,6 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
   Future<void> close() async {
     _timer?.cancel();
     _generation++;
-    await _contextSubscription?.cancel();
     await super.close();
   }
 
@@ -518,7 +467,6 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
   });
 
   void _acknowledge() {
-    _initialContext = contextVersion?.call();
     if (groupId != null) {
       final gems = state.gems.indexed
           .map(

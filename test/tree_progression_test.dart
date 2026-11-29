@@ -5,10 +5,12 @@ import 'dart:ui' show PointerDeviceKind;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pob2_ui/data/component_repository.dart';
+
+import 'support/legacy/component_repository.dart';
+
 import 'package:pob2_ui/data/installation_store.dart';
 import 'package:pob2_ui/data/item_art_catalog.dart';
-import 'package:pob2_ui/data/mcp_client.dart';
+import 'package:pob2_ui/data/workbench_client.dart';
 import 'package:pob2_ui/data/pob_build_document.dart';
 import 'package:pob2_ui/data/tree_progression_repository.dart';
 import 'package:pob2_ui/data/tree_progression_exchange.dart';
@@ -605,18 +607,22 @@ void main() {
               enabled: true,
               onFocus: (id) => focused = id,
               onCapture: () async => TreeProgressionStep(90, []),
-              createComparison: (_, {baseline}) => ProgressionComparisonBloc(
-                (_) async => (
-                  before: fixture.fixture,
-                  after: fixture.fixture,
-                  nodes: (added: {2}, removed: <int>{}),
+              createComparison: (_, {baseline}) =>
+                  throw StateError('Неожиданное сравнение'),
+              createApplication: (step) => (
+                comparison: ProgressionComparisonBloc(
+                  (_) async => (
+                    before: fixture.fixture,
+                    after: fixture.fixture,
+                    nodes: (added: {2}, removed: <int>{}),
+                  ),
+                  () async {},
                 ),
-                () async {},
+                apply: (parts) async {
+                  expect(parts, {ProgressionPart.tree});
+                  applied = step;
+                },
               ),
-              onApply: (step, parts) async {
-                expect(parts, {ProgressionPart.tree});
-                applied = step;
-              },
             ),
           ),
         ),
@@ -683,7 +689,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     final model = WorkshopCubit(
       ComponentRepository(store: InstallationStore(Directory.systemTemp)),
-      McpClient(),
+      WorkbenchClient(),
       initialState: WorkshopState(
         document: (
           report: fixture.fixture,
@@ -717,6 +723,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('open-statistics')));
     await tester.pumpAndSettle();
+    final switcher = tester.getRect(find.byType(SegmentedButton<bool>));
+    final header = tester.getRect(find.byKey(const Key('statistics-header')));
+    expect(header.top - switcher.bottom, 12);
     await tester.tap(find.byKey(const Key('inspector-plan')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Уровень 12'));
@@ -788,7 +797,7 @@ Future<void> _mountPlan(
             enabled: true,
             onFocus: (_) {},
             onCapture: () async => capture,
-            onApply: (_, _) async => fail('Сборка не должна измениться'),
+            createApplication: (_) => fail('Сборка не должна измениться'),
             createComparison:
                 create ??
                 (_, {baseline}) => throw StateError('Неожиданное сравнение'),

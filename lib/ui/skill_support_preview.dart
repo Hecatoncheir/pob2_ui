@@ -45,7 +45,7 @@ class _SkillSupportPreviewState extends State<_SkillSupportPreview> {
                 return AppText(mcpErrorMessage(snapshot.error!));
               }
               if (snapshot.data case final result?) {
-                return SupportDpsValues(result);
+                return _SupportDpsValues(result);
               }
               return const LinearProgressIndicator();
             },
@@ -62,8 +62,8 @@ class _SkillSupportPreviewState extends State<_SkillSupportPreview> {
   );
 }
 
-class SupportDpsValues extends StatelessWidget {
-  const SupportDpsValues(this.result, {super.key});
+class _SupportDpsValues extends StatelessWidget {
+  const _SupportDpsValues(this.result);
   final SupportDps result;
 
   @override

@@ -3,9 +3,9 @@ import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pob2_ui/data/component_repository.dart';
+import 'package:pob2_ui/data/engine_components.dart';
 import 'package:pob2_ui/data/installation_store.dart';
-import 'package:pob2_ui/data/mcp_client.dart';
+import 'package:pob2_ui/data/workbench_client.dart';
 import 'package:pob2_ui/data/interface_scale_repository.dart';
 import 'package:pob2_ui/ui/app.dart';
 import 'package:pob2_ui/ui/core/tree_glass.dart';
@@ -32,10 +32,10 @@ void main() {
         await tester.binding.setSurfaceSize(size);
         addTearDown(() => tester.binding.setSurfaceSize(null));
         final model = WorkshopCubit(
-          ComponentRepository(
+          EngineComponents(
             store: InstallationStore(Directory('unused-tree-window')),
           ),
-          McpClient(),
+          WorkbenchClient(),
           initialState: WorkshopState(
             document: (
               report: fixture,

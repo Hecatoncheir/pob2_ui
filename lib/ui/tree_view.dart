@@ -15,6 +15,7 @@ import 'tree_hover_card.dart';
 import 'package:flutter/foundation.dart' show mapEquals, setEquals;
 
 import '../domain/build_report.dart';
+import '../domain/engine_session.dart';
 import '../domain/tree_progression.dart';
 import '../domain/tree_geometry.dart';
 import 'core/motion.dart';
@@ -41,6 +42,8 @@ import 'core/language_scope.dart';
 import 'tree_progression_bloc.dart';
 import 'tree_window_scope.dart';
 import 'core/tree_glass.dart';
+import 'workshop_tree_preview_dialog.dart';
+import 'workshop_jewel_dialog.dart';
 
 typedef _ProgressionCanvasState = ({
   List<TreeProgressionStep> steps,
@@ -70,6 +73,7 @@ class _TreeViewState extends State<TreeView>
   final transform = TransformationController();
   late TreeScene scene = TreeScene(widget.tree);
   int? selected;
+  Future<void> Function(int)? _chooseTreeSpec;
   List<int> _planPath = const [];
   String query = '';
   Size? viewport;
@@ -100,37 +104,55 @@ class _TreeViewState extends State<TreeView>
   late final powerModel = NodePowerCubit(
     widget.model.engine,
     widget.model.loadTreeSceneImages,
+    sharedMetrics: widget.model.readSharedPowerMetrics,
+    sharedPower: widget.model.watchSharedPower,
+    withPreview: widget.model.withWorkbenchPreview,
+    loadPreviewImages: widget.model.loadPreviewTreeSceneImages,
   );
   late final pathModel = TreePathCubit(widget.model);
   @override
   void initState() {
     super.initState();
     powerBuildId = widget.model.state.library.activeId;
+    transform.addListener(_reportViewport);
     _loadIcons();
   }
 
   @override
   void didUpdateWidget(TreeView old) {
     super.didUpdateWidget(old);
-    _updateWindowActivity(old);
+    _clearHoverWhenHidden(old);
     if (old.tree == widget.tree) return;
+    if (identical(old.tree.nodes, widget.tree.nodes) &&
+        identical(old.tree.original, widget.tree.original)) {
+      _updateArtwork(old.tree);
+      return;
+    }
     _planPath = const [];
     WidgetsBinding.instance.addPostFrameCallback((_) => _refreshPower());
-    scene = TreeScene(widget.tree);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) hoverModel.clear();
-    });
+    final previous = scene;
+    final next = scene = TreeScene(widget.tree);
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _refreshScene(previous, next),
+    );
     _updateArtwork(old.tree);
     if (_root(old.tree) != _root(widget.tree) ||
         old.tree.version != widget.tree.version)
       _scheduleFocus();
   }
 
-  void _updateWindowActivity(TreeView old) {
-    if (old.active && !widget.active) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && !widget.active) hoverModel.clear();
-      });
+  void _clearHoverWhenHidden(TreeView old) {
+    if (!old.active || widget.active) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !widget.active) hoverModel.clear();
+    });
+  }
+
+  void _refreshScene(TreeScene previous, TreeScene next) {
+    if (!mounted || scene != next) return;
+    hoverModel.clear();
+    if (identical(previous.tree.nodes, next.tree.nodes)) {
+      _keepViewport(previous, next);
     }
   }
 
@@ -215,7 +237,9 @@ class _TreeViewState extends State<TreeView>
   void _recordArtwork() {
     artwork?.dispose();
     final original = widget.tree.original;
-    artwork = original == null ? null : OriginalTreeArtwork(original, icons);
+    artwork = original == null || icons.isEmpty
+        ? null
+        : OriginalTreeArtwork(original, icons);
   }
 
   @override
@@ -322,9 +346,8 @@ class _TreeViewState extends State<TreeView>
     });
   }
 
-  bool _treeScrolled(ScrollNotification notification) {
-    final box = _viewportBox;
-    if (box != null) _viewportPainted(box);
+  bool _treeScrolled(ScrollNotification _) {
+    if (_viewportBox case final box?) _viewportPainted(box);
     return false;
   }
 
@@ -343,17 +366,30 @@ class _TreeViewState extends State<TreeView>
       ..multiply(transform.value);
   }
 
-  Offset get _viewportCenter =>
-      _windowViewport?.center ??
-      Offset(viewport!.width / 2, viewport!.height / 2);
+  Rect? get _visibleViewport =>
+      _windowViewport ?? (viewport == null ? null : Offset.zero & viewport!);
 
-  Widget _body() => Padding(
+  bool get _treeInputBlocked =>
+      widget.model.treeGeometryPending ||
+      widget.model.state.document?.treeError != null;
+
+  Widget _body() => ExcludeFocus(
+    excluding: _treeInputBlocked,
+    child: AbsorbPointer(absorbing: _treeInputBlocked, child: _controls()),
+  );
+
+  Widget _controls() => Padding(
     padding: const EdgeInsets.fromLTRB(0, 0, 0, 2),
     child: Column(
       children: [
         _toolbar(),
         const SizedBox(height: 12),
         Expanded(child: _treeArea()),
+        if (widget.model.state.document?.treeError case final error?)
+          AppText(
+            error,
+            style: TextStyle(color: Spark.of(context).danger, fontSize: 11),
+          ),
         if (decodeError case final error?)
           AppText(
             error,
@@ -500,69 +536,72 @@ class _TreeViewState extends State<TreeView>
       !setEquals(before?.nodes, after?.nodes);
 
   Widget _treeCanvas([TreeProgressionChange? progression, int? planHovered]) {
-    final canvas = ColoredBox(
-      color: Spark.of(context).treeBackground,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final size = Size(constraints.maxWidth, constraints.maxHeight);
-          _recordCanvasSize(size);
-          return MouseRegion(
-            onHover: (event) => _hover(event.localPosition, event.position),
-            onExit: (_) => hoverModel.clear(),
-            child: GestureDetector(
-              onTapUp: _select,
-              onLongPressStart: (event) => _detailsAt(event.localPosition),
-              child: InteractiveViewer(
-                key: const Key('passive-tree'),
-                transformationController: transform,
-                onInteractionStart: (_) {
-                  editorFocus.requestFocus();
-                  zoomAnimation.stop();
-                  hoverModel.clear();
-                },
-                constrained: false,
-                minScale: .08,
-                maxScale: 12,
-                boundaryMargin: const EdgeInsets.all(500),
-                child: TreeJewelArtwork(
-                  scene: scene,
-                  report: widget.model.state.report!,
-                  child: CustomPaint(
-                    size: const Size(1800, 1800),
-                    isComplex: true,
-                    painter: TreePainter(
-                      scene,
-                      selected,
-                      hovered,
-                      query,
-                      icons,
-                      transform,
-                      size,
-                      powerArtwork?.artwork.picture ?? artwork?.picture,
-                      hoverArtwork?.picture,
-                      matches: _matchedIds(),
-                      progression: progression,
-                      planHovered: planHovered,
-                      planPath: _planPath,
-                      comparisonPaths: _comparisonPaths(),
+    final canvas = IgnorePointer(
+      ignoring: _treeInputBlocked,
+      child: ColoredBox(
+        color: Spark.of(context).treeBackground,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final size = Size(constraints.maxWidth, constraints.maxHeight);
+            if (widget.foreground == null) {
+              if (viewport == null) _scheduleFocus();
+              viewport = size;
+            }
+            return MouseRegion(
+              onHover: (event) => _hover(event.localPosition, event.position),
+              onExit: (_) => hoverModel.clear(),
+              child: GestureDetector(
+                onTapUp: _select,
+                onSecondaryTapUp: (event) => _detailsAt(event.localPosition),
+                onLongPressStart: (event) => _detailsAt(event.localPosition),
+                child: InteractiveViewer(
+                  key: const Key('passive-tree'),
+                  transformationController: transform,
+                  onInteractionStart: (_) {
+                    editorFocus.requestFocus();
+                    zoomAnimation.stop();
+                    hoverModel.clear();
+                  },
+                  constrained: false,
+                  minScale: .08,
+                  maxScale: 12,
+                  boundaryMargin: const EdgeInsets.all(500),
+                  child: TreeJewelArtwork(
+                    scene: scene,
+                    report: widget.model.state.report!,
+                    child: CustomPaint(
+                      size: const Size(1800, 1800),
+                      isComplex: true,
+                      painter: TreePainter(
+                        scene,
+                        selected,
+                        hovered,
+                        query,
+                        icons,
+                        transform,
+                        size,
+                        powerArtwork?.artwork.picture ?? artwork?.picture,
+                        hoverArtwork?.picture,
+                        partialArtwork:
+                            powerArtwork == null && widget.tree.partialArtwork,
+                        matches: _matchedIds(),
+                        progression: progression,
+                        planHovered: planHovered,
+                        planPath: _planPath,
+                        comparisonPaths: _comparisonPaths(),
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
     return widget.foreground == null
         ? ClipRRect(borderRadius: BorderRadius.circular(18), child: canvas)
         : canvas;
-  }
-
-  void _recordCanvasSize(Size size) {
-    if (widget.foreground != null) return;
-    if (viewport == null) _scheduleFocus();
-    viewport = size;
   }
 
   Widget _pointCounters() => TreePointCounters(
@@ -643,8 +682,16 @@ class _TreeViewState extends State<TreeView>
             child: Text(_specTitle(spec)),
           ),
       ],
-      onSelected: widget.model.selectTreeSpec,
+      onOpened: () => _chooseTreeSpec = widget.model.treeSpecSelection(),
+      onCanceled: () => _chooseTreeSpec = null,
+      onSelected: _selectTreeSpecFromMenu,
     );
+  }
+
+  void _selectTreeSpecFromMenu(int id) {
+    final select = _chooseTreeSpec;
+    _chooseTreeSpec = null;
+    select?.call(id);
   }
 
   String _specTitle(({int id, String title}) spec) => spec.title.trim().isEmpty
@@ -761,8 +808,9 @@ class _TreeViewState extends State<TreeView>
   }
 
   void _zoom(double factor) {
-    if (viewport == null) return;
-    final center = _viewportCenter;
+    final rect = _visibleViewport;
+    if (rect == null) return;
+    final center = rect.center;
     final value = transform.value;
     final scale = (value.getMaxScaleOnAxis() * factor).clamp(.08, 12.0);
     final point = transform.toScene(center);
@@ -794,8 +842,41 @@ class _TreeViewState extends State<TreeView>
     zoomAnimation.forward(from: 0);
   }
 
+  void _reportViewport() {
+    final rect = _visibleViewport;
+    final anchor = widget.tree.nodes.firstOrNull;
+    if (rect == null || anchor == null) return;
+    final origin = scene.points[anchor.id];
+    if (origin == null) return;
+    final a = (transform.toScene(rect.topLeft) - origin) / scene.scale;
+    final b = (transform.toScene(rect.bottomRight) - origin) / scene.scale;
+    widget.model.updateTreeViewport(
+      widget.tree,
+      math.Rectangle(
+        anchor.x + a.dx,
+        anchor.y + a.dy,
+        b.dx - a.dx,
+        b.dy - a.dy,
+      ),
+    );
+  }
+
+  void _keepViewport(TreeScene previous, TreeScene next) {
+    final rect = _visibleViewport;
+    if (rect == null) return;
+    final anchor = next.tree.nodes.first.id;
+    final center = transform.toScene(rect.center);
+    final ratio = next.scale / previous.scale;
+    final point =
+        next.points[anchor]! + (center - previous.points[anchor]!) * ratio;
+    final zoom = (transform.value.getMaxScaleOnAxis() / ratio).clamp(.08, 12.0);
+    zoomAnimation.stop();
+    _center(point, zoom, animate: false);
+  }
+
   void _focusAllocated() {
-    if (viewport == null) return;
+    final size = viewport;
+    if (size == null) return;
     final root = _root(widget.tree);
     final node = widget.tree.nodes.where((node) => node.id == root).firstOrNull;
     if (node == null) {
@@ -806,7 +887,7 @@ class _TreeViewState extends State<TreeView>
       scene.points[node.id]!,
       widget.tree.original == null
           ? 3.2
-          : (viewport!.shortestSide / 130).clamp(2.0, 5.0),
+          : (size.shortestSide / 130).clamp(2.0, 5.0),
       animate: false,
     );
   }
@@ -847,12 +928,12 @@ class _TreeViewState extends State<TreeView>
       : widget.tree.nodes.where(_matches).map((node) => node.id).toSet();
 
   void _center(Offset point, double scale, {bool animate = true}) {
-    if (viewport == null) return;
-    final center = _viewportCenter;
+    final rect = _visibleViewport;
+    if (rect == null) return;
     final target = Matrix4.diagonal3Values(scale, scale, 1)
       ..setTranslationRaw(
-        center.dx - point.dx * scale,
-        center.dy - point.dy * scale,
+        rect.center.dx - point.dx * scale,
+        rect.center.dy - point.dy * scale,
         0,
       );
     if (animate)
@@ -887,6 +968,8 @@ class _TreeViewState extends State<TreeView>
       if (!mounted || widget.model.state.busy) return;
       if (attribute) {
         sparkDialog<void>(context, _NodeDialog(widget.model, node));
+      } else if (_usesSharedTree(widget.model, node)) {
+        await showWorkshopTreePreview(context, widget.model, node);
       } else {
         widget.model.treeAction(node.id, node.allocated);
       }
@@ -1000,6 +1083,10 @@ class _TreeViewState extends State<TreeView>
   }
 }
 
+bool _usesSharedTree(WorkshopCubit model, TreeNode node) =>
+    model.hasSharedTree &&
+    const {'Normal', 'Notable', 'Keystone', 'Socket'}.contains(node.kind);
+
 class _NodeDialog extends StatefulWidget {
   const _NodeDialog(this.model, this.node);
   final WorkshopCubit model;
@@ -1012,10 +1099,7 @@ class _NodeDialogState extends State<_NodeDialog> {
   late final details = _load();
   int? attribute;
   Future<({List<String> lines, List<JsonMap> attributes})> _load() async {
-    final tooltip = await widget.model.engine.call('pob_node_tooltip', {
-      'id': widget.node.id,
-      'compare': false,
-    });
+    final tooltip = await widget.model.nodeTooltip(widget.node.id);
     final node = await widget.model.readTreeNode(widget.node.id);
     final attributes = jsonRows(node['attributeOptions']);
     final index = attributes.indexWhere(
@@ -1043,6 +1127,12 @@ class _NodeDialogState extends State<_NodeDialog> {
           ),
           actions: [
             const DialogCloseButton(label: 'Закрыть'),
+            if (_canEditJewel)
+              TextButton(
+                key: const Key('tree-open-jewel'),
+                onPressed: _editJewel,
+                child: const AppText('Самоцвет'),
+              ),
             if (widget.node.allocated &&
                 snapshot.data?.attributes.isNotEmpty == true)
               TextButton(
@@ -1052,7 +1142,9 @@ class _NodeDialogState extends State<_NodeDialog> {
             if (snapshot.hasData &&
                 !{'ClassStart', 'AscendClassStart'}.contains(widget.node.kind))
               FilledButton(
-                onPressed: _canApply(snapshot.data!.attributes) ? _apply : null,
+                onPressed: _canApply(snapshot.data!.attributes)
+                    ? () => _apply(snapshot.data!.attributes)
+                    : null,
                 child: AppText(_actionLabel(snapshot.data!.attributes)),
               ),
           ],
@@ -1089,26 +1181,77 @@ class _NodeDialogState extends State<_NodeDialog> {
     );
   }
 
+  bool get _canEditJewel =>
+      widget.node.allocated &&
+      widget.node.kind == 'Socket' &&
+      widget.model.canEditSharedJewel;
+
+  Future<void> _editJewel() async {
+    final applied = await showWorkshopJewelDialog(
+      context,
+      widget.model,
+      widget.node,
+    );
+    if (mounted && applied == true) Navigator.pop(context);
+  }
+
+  bool get _usesSharedSession => _usesSharedTree(widget.model, widget.node);
+
   bool _canApply(List<JsonMap> attributes) =>
-      !widget.model.state.busy &&
-      (widget.node.allocated || attributes.isEmpty || attribute != null);
+      !widget.model.state.busy && (attributes.isEmpty || attribute != null);
 
   String _actionLabel(List<JsonMap> attributes) {
+    if (_usesSharedSession) return 'Предпросмотр';
     if (!widget.node.allocated) return 'Выбрать путь';
     return attributes.isEmpty ? 'Вернуть узел' : 'Применить';
   }
 
-  void _refund() {
+  Future<void> _refund() async {
+    if (_usesSharedSession) {
+      await _previewSharedEdit(action: EngineTreeAction.refund);
+      return;
+    }
     widget.model.treeAction(widget.node.id, true);
     Navigator.pop(context);
   }
 
-  void _apply() {
+  Future<void> _apply(List<JsonMap> attributes) async {
+    if (_usesSharedSession) {
+      await _previewSelection(attributes);
+      return;
+    }
     widget.model.treeAction(
       widget.node.id,
       widget.node.allocated,
       attribute: attribute,
     );
     Navigator.pop(context);
+  }
+
+  Future<void> _previewSelection(List<JsonMap> options) async {
+    if (options.isEmpty) {
+      await _previewSharedEdit();
+      return;
+    }
+    final name = options[attribute! - 1]['name'] as String;
+    final selected = EnginePassiveAttribute.parse(name.toLowerCase());
+    final action = widget.node.allocated
+        ? EngineTreeAction.setAttribute
+        : EngineTreeAction.allocate;
+    await _previewSharedEdit(action: action, attribute: selected);
+  }
+
+  Future<void> _previewSharedEdit({
+    EngineTreeAction? action,
+    EnginePassiveAttribute? attribute,
+  }) async {
+    final applied = await showWorkshopTreePreview(
+      context,
+      widget.model,
+      widget.node,
+      action: action,
+      attribute: attribute,
+    );
+    if (mounted && applied == true) Navigator.pop(context);
   }
 }

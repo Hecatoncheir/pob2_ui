@@ -1,7 +1,7 @@
 name: pob2_ui
 description: "Независимый интерфейс PoB PoE2 с исходными расчётами Lua"
 publish_to: 'none'
-version: 0.13.0+50
+version: 1.0.15+64
 
 environment:
   sdk: ^3.14.0
@@ -16,11 +16,20 @@ dependencies:
   flutter_bloc: 9.1.1
   flutter_localizations:
     sdk: flutter
+  fixnum: 1.1.1
+  grpc: 5.2.0
   intl: ^0.20.3
   material_ui: ^1.11.1
   path: 1.9.1
+  pob2_engine_api:
+    path: packages/pob2_engine_api
   posix: ^6.5.2
   xml: 7.1.0
+
+dependency_overrides:
+  # http2 3.2.0 освобождает очереди при завершении с непрочитанными кадрами.
+  # Убрать переопределение, когда grpc разрешит http2 3.2.0.
+  http2: 3.2.0
 
 dev_dependencies:
   integration_test:

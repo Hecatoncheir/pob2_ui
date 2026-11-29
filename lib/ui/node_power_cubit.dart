@@ -1,26 +1,44 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../data/mcp_client.dart';
+import '../data/workbench_client.dart';
 import '../domain/build_report.dart';
 import '../domain/node_power.dart';
 import '../domain/original_tree_scene.dart';
 
+typedef _WorkbenchJob = ({WorkbenchClient client, int id});
+
 class NodePowerCubit extends Cubit<NodePowerState> {
-  NodePowerCubit(this.engine, this.loadImages)
-    : super((
-        metrics: const [],
-        options: (stat: 'Evasion', distance: 10, allocation: 'unallocated'),
-        progress: null,
-        report: null,
-        error: null,
-        stale: false,
-      ));
-  final McpClient engine;
+  NodePowerCubit(
+    this.engine,
+    this.loadImages, {
+    this.sharedMetrics,
+    this.sharedPower,
+    this.withPreview,
+    this.loadPreviewImages,
+  }) : super((
+         metrics: const [],
+         options: (stat: 'Evasion', distance: 10, allocation: 'unallocated'),
+         progress: null,
+         report: null,
+         error: null,
+         stale: false,
+       ));
+  final WorkbenchClient engine;
   final Future<Map<String, Uint8List>> Function(OriginalTreeScene) loadImages;
+  final Future<List<JsonMap>>? Function()? sharedMetrics;
+  final Stream<NodePowerUpdate>? Function(NodePowerOptions)? sharedPower;
+  final WorkbenchPreview? withPreview;
+  final Future<Map<String, Uint8List>> Function(
+    OriginalTreeScene,
+    WorkbenchClient,
+  )?
+  loadPreviewImages;
   int _generation = 0;
-  int? _job;
+  _WorkbenchJob? _job;
+  StreamIterator<NodePowerUpdate>? _sharedJob;
 
   void _publish({
     List<JsonMap>? metrics,
@@ -44,12 +62,7 @@ class NodePowerCubit extends Cubit<NodePowerState> {
 
   Future<void> load() async {
     try {
-      if (!engine.tools.contains('pob_node_power')) {
-        throw StateError(
-          'Для поиска по характеристике обновите MCP до 0.9.0 в разделе «Компоненты».',
-        );
-      }
-      final metrics = jsonRows((await _call({'action': 'catalog'}))['entries']);
+      final metrics = await (sharedMetrics?.call() ?? _legacyMetrics());
       if (metrics.isEmpty)
         throw const FormatException('Lua не вернул характеристики');
       final stat = metrics.any((metric) => metric['id'] == state.options.stat)
@@ -68,8 +81,19 @@ class NodePowerCubit extends Cubit<NodePowerState> {
     }
   }
 
-  Future<JsonMap> _call(JsonMap arguments) =>
-      engine.call('pob_node_power', arguments);
+  Future<List<JsonMap>> _legacyMetrics() async {
+    if (!engine.tools.contains('pob_node_power')) {
+      throw StateError(
+        'Для поиска по характеристике обновите MCP до 0.9.0 в разделе «Компоненты».',
+      );
+    }
+    Future<JsonMap> read(WorkbenchClient client) =>
+        client.call('pob_node_power', {'action': 'catalog'});
+    return jsonRows(
+      (await (withPreview?.call(read) ?? read(engine)))['entries'],
+    );
+  }
+
   bool _current(int generation) => !isClosed && generation == _generation;
 
   Future<void> configure(NodePowerOptions options) async {
@@ -86,39 +110,109 @@ class NodePowerCubit extends Cubit<NodePowerState> {
     try {
       await pending;
       if (!_current(generation)) return;
-      final start = await _call({
-        'action': 'start',
-        'stat': options.stat,
-        if (options.distance != null) 'maxDistance': options.distance,
-      });
-      final job = start['job'] as int;
-      if (!_current(generation)) {
-        await _cancelJob(job);
+      final stream = sharedPower?.call(options);
+      if (stream != null) {
+        await _readSharedPower(stream, generation);
         return;
       }
-      _job = job;
-      await _poll(job, generation, options);
+      await _readWorkbenchPower(options, generation);
     } catch (error) {
       if (_current(generation))
         _publish(error: '$error', preserveReport: true, stale: state.stale);
     }
   }
 
-  Future<void> _poll(int job, int generation, NodePowerOptions options) async {
+  Future<void> _readWorkbenchPower(
+    NodePowerOptions options,
+    int generation,
+  ) async {
+    Future<NodePowerReport?> calculate(WorkbenchClient client) =>
+        _startLegacyPower(client, options, generation);
+    final report = await (withPreview?.call(calculate) ?? calculate(engine));
+    if (_current(generation) && report != null) _publish(report: report);
+  }
+
+  Future<NodePowerReport?> _startLegacyPower(
+    WorkbenchClient client,
+    NodePowerOptions options,
+    int generation,
+  ) async {
+    if (!_current(generation)) return null;
+    final start = await client.call('pob_node_power', {
+      'action': 'start',
+      'stat': options.stat,
+      if (options.distance != null) 'maxDistance': options.distance,
+    });
+    final job = (client: client, id: start['job'] as int);
+    if (!_current(generation)) {
+      await _cancelJob(job);
+      return null;
+    }
+    _job = job;
+    return _poll(job, generation, options);
+  }
+
+  Future<void> _readSharedPower(
+    Stream<NodePowerUpdate> stream,
+    int generation,
+  ) async {
+    final job = StreamIterator(stream);
+    _sharedJob = job;
+    try {
+      while (_current(generation) && await job.moveNext()) {
+        if (!_current(generation)) return;
+        await _acceptSharedUpdate(job.current, generation);
+      }
+    } finally {
+      if (identical(_sharedJob, job)) _sharedJob = null;
+      await job.cancel();
+    }
+  }
+
+  Future<void> _acceptSharedUpdate(
+    NodePowerUpdate update,
+    int generation,
+  ) async {
+    final report = update.report;
+    if (report == null) {
+      _publish(
+        progress: update.progress,
+        preserveReport: true,
+        stale: state.stale,
+      );
+      return;
+    }
+    final images = await loadImages(report.scene);
+    if (_current(generation)) {
+      _publish(
+        report: NodePowerReport(
+          entries: report.entries,
+          scene: report.scene,
+          images: images,
+        ),
+      );
+    }
+  }
+
+  Future<NodePowerReport?> _poll(
+    _WorkbenchJob job,
+    int generation,
+    NodePowerOptions options,
+  ) async {
     while (_current(generation)) {
-      final result = await _call({
+      final result = await job.client.call('pob_node_power', {
         'action': 'poll',
-        'job': job,
+        'job': job.id,
         'allocation': options.allocation,
         'includeScene': true,
       });
-      if (!_current(generation)) return;
+      if (!_current(generation)) return null;
       if (result['complete'] == true) {
         final scene = OriginalTreeScene.fromJson(jsonMap(result['scene']));
-        final images = await loadImages(scene);
-        if (_current(generation))
-          _publish(report: NodePowerReport.fromJson(result, images));
-        return;
+        final images =
+            await (loadPreviewImages?.call(scene, job.client) ??
+                loadImages(scene));
+        return NodePowerReport.fromJson(result, images);
       }
       _publish(
         progress: (result['progress'] as num).toDouble() / 100,
@@ -127,12 +221,16 @@ class NodePowerCubit extends Cubit<NodePowerState> {
       );
       await Future<void>.delayed(const Duration(milliseconds: 16));
     }
+    return null;
   }
 
-  Future<void> _cancelJob(int? job) async {
+  Future<void> _cancelJob(_WorkbenchJob? job) async {
     if (job == null) return;
     try {
-      await _call({'action': 'cancel', 'job': job});
+      await job.client.call('pob_node_power', {
+        'action': 'cancel',
+        'job': job.id,
+      });
     } catch (_) {
       /* Сессия могла уже закрыться или сменить сборку. */
     }
@@ -142,10 +240,13 @@ class NodePowerCubit extends Cubit<NodePowerState> {
     _generation++;
     final job = _job;
     _job = null;
+    final shared = _sharedJob;
+    _sharedJob = null;
     _publish(
       preserveReport: preserveReport,
       stale: preserveReport && state.report != null,
     );
+    await shared?.cancel();
     await _cancelJob(job);
   }
 
@@ -162,6 +263,7 @@ class NodePowerCubit extends Cubit<NodePowerState> {
   @override
   Future<void> close() async {
     _generation++;
+    await _sharedJob?.cancel();
     await _cancelJob(_job);
     return super.close();
   }

@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from release import TARGETS, entry, filename, prepare, validate, version
+from release import TARGETS, entry, filename, prepare, stage_engine, validate, version
 
 
 class ReleaseTests(unittest.TestCase):
@@ -20,6 +20,53 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(entry(text, '1.2.3'), '- Нужно\n')
         with self.assertRaises(ValueError):
             entry('## [1.2.3] - 2026-11-05\n', '1.2.3')
+
+    @patch('release.subprocess.check_output', return_value=b'{"version":"v0.0.13-rc.2"}')
+    def test_stages_engine_by_native_executable(self, command):
+        folders = {
+            'windows-x64': ('build/windows/x64/runner/Release', 'pob2-engine.exe'),
+            'linux-x64': ('build/linux/x64/release/bundle', 'pob2-engine'),
+            'macos-arm64': ('build/macos/Build/Products/Release/PoB II.app/Contents/MacOS', 'pob2-engine'),
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            binary = root / 'verified'
+            binary.write_bytes(b'engine')
+            (root / 'tool').mkdir()
+            (root / 'tool/engine-release.txt').write_text('v0.0.13-rc.2\n')
+            for target, (folder, name) in folders.items():
+                with self.subTest(target=target):
+                    (root / folder).mkdir(parents=True)
+                    directory = root / folder
+                    manifest_dir = directory.parent / 'Resources' if target == 'macos-arm64' else directory
+                    manifest_dir.mkdir(exist_ok=True)
+                    stage_engine(target, binary, 'v0.0.13-rc.2', root=root)
+                    self.assertEqual((directory / name).read_bytes(), b'engine')
+                    self.assertEqual((manifest_dir / 'pob2-engine.version').read_text().strip(), 'v0.0.13-rc.2')
+                    stage_engine(target, root=root)
+                    self.assertEqual(command.call_args.args[0], [directory / name, '--version'])
+
+    def test_refuses_missing_or_mismatched_engine(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            directory = root / 'build/linux/x64/release/bundle'
+            directory.mkdir(parents=True)
+            tag = 'v0.0.20'
+            with self.assertRaisesRegex(ValueError, 'нет комплектного движка'):
+                stage_engine('linux-x64', tag=tag, root=root)
+            engine = directory / 'pob2-engine'
+            manifest = directory / 'pob2-engine.version'
+            engine.write_bytes(b'previous')
+            manifest.write_text('v0.0.19\n')
+            with self.assertRaisesRegex(ValueError, 'pob2-engine.version'):
+                stage_engine('linux-x64', tag=tag, root=root)
+            candidate = root / 'candidate'
+            candidate.write_bytes(b'candidate')
+            with patch('release.subprocess.check_output', return_value=b'{"version":"dev"}'):
+                with self.assertRaisesRegex(ValueError, 'не подтвердил версию'):
+                    stage_engine('linux-x64', candidate, tag, root=root)
+            self.assertEqual(engine.read_bytes(), b'previous')
+            self.assertEqual(manifest.read_text(), 'v0.0.19\n')
 
     def test_all_three_installers_are_required(self):
         with tempfile.TemporaryDirectory() as temporary, patch('release.validate', return_value='Описание\n'):

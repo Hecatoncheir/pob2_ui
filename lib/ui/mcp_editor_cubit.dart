@@ -1,13 +1,12 @@
+import '../data/bundled_engine.dart';
+
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../data/mcp_editor_gateway.dart';
-import '../data/process_service.dart';
 import '../domain/build_report.dart';
-import '../domain/component.dart';
 import '../domain/app_info.dart';
 import 'shell_bloc.dart';
 import 'workshop_cubit.dart';
@@ -67,6 +66,10 @@ class McpEditorCubit extends Cubit<McpEditorState> {
   final WorkshopCubit model;
   final McpEditorGateway _gateway;
   Future<void>? _starting;
+  int _bridgeGeneration = 0;
+  Future<void>? _bridgeUpdates;
+  StreamSubscription<String?>? _bridgeWatch;
+  Future<void> Function()? _closeBridge;
   bool _closing = false;
   bool _creating = false;
   bool remoteChanging = false;
@@ -86,7 +89,7 @@ class McpEditorCubit extends Cubit<McpEditorState> {
   int _revision = 0;
 
   bool get enabled => state.command != null;
-  bool get canEnable => model.components.active[Component.mcp] != null;
+  bool get canEnable => model.ready;
 
   Future<void> enable() async {
     if (enabled || state.busy || _closing) return;
@@ -101,7 +104,7 @@ class McpEditorCubit extends Cubit<McpEditorState> {
 
   Future<void> _start(String? id) async {
     try {
-      final command = await _connectionCommand();
+      final command = _connectionCommand();
       if (_closing || !_matches(id)) {
         if (!_closing) emit(_off);
         return;
@@ -115,6 +118,8 @@ class McpEditorCubit extends Cubit<McpEditorState> {
       _report = model.state.report;
       _revision = 0;
       emit((busy: false, command: command, error: null, change: null));
+      _watchBridge();
+      await _refreshBridge();
     } catch (_) {
       if (!_closing) {
         emit((
@@ -127,6 +132,48 @@ class McpEditorCubit extends Cubit<McpEditorState> {
     }
   }
 
+  void _watchBridge() {
+    _bridgeWatch = model.engineSession.stream
+        .map((state) => state.connected ? state.snapshot?.sessionId : null)
+        .distinct()
+        .listen((_) => unawaited(_refreshBridge()));
+  }
+
+  Future<void> _refreshBridge() {
+    final generation = ++_bridgeGeneration;
+    final pending = _bridgeUpdates;
+    return _bridgeUpdates = pending == null
+        ? _replaceBridge(generation)
+        : pending.then((_) => _replaceBridge(generation));
+  }
+
+  Future<void> _replaceBridge(int generation) async {
+    try {
+      final previous = _closeBridge;
+      _closeBridge = null;
+      await previous?.call();
+      if (!_canBridge(generation)) return;
+      final close = await model.engineSession.openEditorBridge(
+        _execute,
+        _afterReply,
+      );
+      if (_canBridge(generation)) {
+        _closeBridge = close;
+      } else {
+        await close?.call();
+      }
+    } catch (error) {
+      if (_canBridge(generation)) model.addLog('Канал окна PoB II: $error');
+    }
+  }
+
+  bool _canBridge(int generation) =>
+      generation == _bridgeGeneration &&
+      !_closing &&
+      enabled &&
+      model.hasSharedTree &&
+      _matches(_buildId);
+
   bool _matches(String? id) => canEnable && model.state.library.activeId == id;
 
   void checkBuild() {
@@ -137,45 +184,32 @@ class McpEditorCubit extends Cubit<McpEditorState> {
 
   Future<void> disable() async {
     _buildId = null;
-    final stopping = _gateway.stop();
+    _bridgeGeneration++;
     if (!_closing) emit((busy: true, command: null, error: null, change: null));
+    final stopping = _gateway.stop();
+    if (_bridgeUpdates != null) await _stopEditorBridge();
     await stopping;
     if (!_closing) emit(_off);
   }
 
-  Future<String> _connectionCommand() async {
-    final mcp = model.components.active[Component.mcp]!;
-    final process = ProcessService();
-    final python = await process.runtimePython(mcp);
-    final script = File.fromUri(
-      Directory(mcp.directory).absolute.uri.resolve('run.py'),
-    ).path;
-    final config = await process.run(python, [
-      '-X',
-      'utf8',
-      script,
-      'config',
-      '--mode',
-      'editor',
-      '--editor-endpoint',
-      _gateway.endpoint.path,
-    ], timeout: const Duration(seconds: 15));
-    if (jsonDecode(config) case {
-      'mcpServers': {
-        'pob2-editor': {
-          'command': final String command,
-          'args': final List<Object?> args,
-        },
-      },
-    }) {
-      final invocation = [
-        command,
-        ...args.cast<String>(),
-      ].map(_quote).join(' ');
-      return 'codex mcp add pob2-editor -- $invocation';
-    }
-    throw const FormatException();
+  Future<void> _stopEditorBridge() async {
+    await _bridgeWatch?.cancel();
+    _bridgeWatch = null;
+    await _bridgeUpdates;
+    _bridgeUpdates = null;
+    await _closeBridge?.call();
+    _closeBridge = null;
   }
+
+  String _connectionCommand() => _command([
+    model.components.engineExecutable ?? defaultEngineExecutable(),
+    'editor',
+    '--endpoint',
+    _gateway.endpoint.path,
+  ]);
+
+  String _command(List<String> arguments) =>
+      'codex mcp add pob2-editor -- ${arguments.map(_quote).join(' ')}';
 
   String _quote(String argument) {
     if (Platform.isWindows) return "'${argument.replaceAll("'", "''")}'";
@@ -232,12 +266,10 @@ class McpEditorCubit extends Cubit<McpEditorState> {
   Future<JsonMap> _uiTool(String tool, JsonMap args, int? revision) async {
     final read = mcpApplicationRead(tool, args);
     if (!read) _checkRevision(revision, args['expectedRevision']);
-    final previousMcp = model.components.active[Component.mcp]?.directory;
     if (!read) _uiChanges++;
     try {
       final result = await _application(tool, args);
       if (!read) {
-        await _refreshConnectionCommand(previousMcp);
         _buildId = model.state.library.activeId;
         _revision++;
       }
@@ -257,7 +289,6 @@ class McpEditorCubit extends Cubit<McpEditorState> {
   }
 
   JsonMap _startJob(String tool, JsonMap args) {
-    final previousMcp = model.components.active[Component.mcp]?.directory;
     _executing = true;
     remoteChanging = true;
     final id = ++_jobId;
@@ -270,7 +301,6 @@ class McpEditorCubit extends Cubit<McpEditorState> {
     _jobFuture = Future<void>(() async {
       try {
         final result = await _application(tool, args);
-        await _refreshConnectionCommand(previousMcp);
         _buildId = model.state.library.activeId;
         _syncRevision();
         _revision++;
@@ -290,18 +320,6 @@ class McpEditorCubit extends Cubit<McpEditorState> {
       }
     });
     return _reply(_job);
-  }
-
-  Future<void> _refreshConnectionCommand(String? previousMcp) async {
-    if (model.components.active[Component.mcp]?.directory == previousMcp)
-      return;
-    try {
-      final command = await _connectionCommand();
-      if (!enabled || _closing) return;
-      emit((busy: false, command: command, error: null, change: state.change));
-    } catch (error) {
-      model.addLog('Не удалось обновить команду подключения MCP: $error');
-    }
   }
 
   Future<JsonMap> _appTool(
@@ -326,7 +344,7 @@ class McpEditorCubit extends Cubit<McpEditorState> {
     'processId': pid,
     'enabled': enabled,
     'connectionCommand': state.command,
-    'connected': model.engine.connected,
+    'connected': model.workspaceConnected,
     'busy': model.state.busy || _executing || _uiChanges > 0,
     'dialogOpen': model.modalOpen?.call() ?? false,
     'canCloseDialog': model.modalOpen?.call() ?? false,
@@ -436,7 +454,7 @@ class McpEditorCubit extends Cubit<McpEditorState> {
     JsonMap arguments,
     int? revision,
   ) async {
-    if (!model.engine.connected)
+    if (!model.workspaceConnected)
       throw const McpEditorFault(
         'ENGINE_DISCONNECTED',
         'Подключите Lua через pob_editor_app.',
@@ -446,6 +464,9 @@ class McpEditorCubit extends Cubit<McpEditorState> {
         'NO_BUILD',
         'Сначала создайте или откройте сборку.',
       );
+    }
+    if (tool == 'pob_compare_supports') {
+      return _reply(await model.compareEditorSupports(arguments));
     }
     final tab = _editorTab(tool, arguments['control']);
     if (tab == null && !_reads.contains(tool)) {

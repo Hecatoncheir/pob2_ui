@@ -2,13 +2,15 @@
 
 import ctypes as C
 import argparse
+from contextlib import ExitStack
 from ctypes import wintypes as W
 import os
 from pathlib import Path
 import subprocess
 import stat
-import tempfile
 import time
+
+from check_profile import stop_profile_engine, temporary_profile
 
 ROOT = Path(__file__).resolve().parents[1]
 USER = C.WinDLL('user32', use_last_error=True)
@@ -127,6 +129,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--binary', type=Path, default=ROOT / 'build/windows/x64/runner/Release/pob2_ui.exe')
     arguments = parser.parse_args()
-    with tempfile.TemporaryDirectory(prefix='pob2-window-test-') as temporary:
-        check(arguments.binary, Path(temporary))
-        check_close_guard(arguments.binary, Path(temporary) / 'close-guard')
+    executable = os.environ.get('POB2_ENGINE_EXECUTABLE')
+    engine = Path(executable) if executable else None
+    with temporary_profile('pob2-window-test-') as root, ExitStack() as cleanup:
+        guarded = root / 'close-guard'
+        for profile in (root, guarded):
+            cleanup.callback(stop_profile_engine, arguments.binary, profile, os.environ, engine)
+        check(arguments.binary, root)
+        check_close_guard(arguments.binary, guarded)

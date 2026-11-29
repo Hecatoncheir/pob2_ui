@@ -1,12 +1,18 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pob2_ui/data/component_repository.dart';
+
+import 'support/legacy/component_repository.dart';
+
 import 'package:pob2_ui/data/installation_store.dart';
-import 'package:pob2_ui/data/mcp_client.dart';
+import 'package:pob2_ui/data/workbench_client.dart';
 import 'package:pob2_ui/data/pob_build_document.dart';
 import 'package:pob2_ui/data/pob_build_library.dart';
+import 'package:pob2_ui/data/profile_cleanup.dart';
+import 'package:pob2_ui/data/profile_use.dart';
 import 'package:pob2_ui/domain/build_report.dart';
 import 'package:pob2_ui/domain/component.dart';
 import 'package:pob2_ui/ui/workshop_cubit.dart';
@@ -27,7 +33,10 @@ Installations _pair(String tag) => {
   for (final component in Component.values)
     component: Installation(
       tag: tag,
-      commit: '${component.name}-$tag',
+      commit: sha256
+          .convert(utf8.encode('${component.name}-$tag'))
+          .toString()
+          .substring(0, 40),
       directory: '${component.name}-$tag',
     ),
 };
@@ -37,7 +46,16 @@ List<String> _tags(Installations pair) => [
 ];
 
 class _ComponentUpdates extends ComponentRepository {
-  _ComponentUpdates(InstallationStore store) : super(store: store);
+  _ComponentUpdates(InstallationStore store, {super.profileUse})
+    : super(store: store);
+
+  int cleanupScans = 0;
+
+  @override
+  ProfileCleanup get profileCleanup {
+    cleanupScans++;
+    return super.profileCleanup;
+  }
 
   @override
   Map<Component, Release> availableReleases() => {
@@ -78,7 +96,7 @@ class _ComponentUpdates extends ComponentRepository {
   }
 }
 
-class _Engine extends McpClient {
+class _Engine extends WorkbenchClient {
   _Engine({this.importStarted, this.allowImport, this.rejectImport = false});
 
   final Completer<void>? importStarted, allowImport;
@@ -175,6 +193,52 @@ class _Engine extends McpClient {
   }
 }
 
+class _SlowArtworkEngine extends _Engine {
+  final started = Completer<void>();
+  final release = Completer<void>();
+  final textures = <String>[];
+  int _sceneVersion = 0;
+
+  @override
+  Future<JsonMap> call(String name, [JsonMap arguments = const {}]) async {
+    if (name == 'pob_tree_textures') {
+      final token = arguments['token'] as String;
+      textures.add(token);
+      if (!started.isCompleted) {
+        started.complete();
+        await release.future;
+      }
+      return {
+        'token': token,
+        'png': 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aCpYAAAAASUVORK5CYII=',
+      };
+    }
+    final result = await super.call(name, arguments);
+    if (name != 'pob_get_tree' || arguments['includeScene'] != true) {
+      return result;
+    }
+    final first = ++_sceneVersion * 2 - 1;
+    return {
+      ...result,
+      'scene': {
+        'scale': 1,
+        'offsetX': 0,
+        'offsetY': 0,
+        'commands': [_draw(first), _draw(first + 1)],
+      },
+    };
+  }
+
+  static JsonMap _draw(int id) => {
+    'texture': '$id' * 64,
+    'positions': List<int>.filled(8, 0),
+    'uv': List<int>.filled(8, 0),
+    'color': List<int>.filled(4, 1),
+    'blend': 'ALPHA',
+    'clamp': true,
+  };
+}
+
 void main() {
   late Directory root;
   late File buildFile;
@@ -223,6 +287,82 @@ void main() {
     expect(_tags(await reopened.load()), [active, active]);
     expect(_tags(reopened.previous), [previous, previous]);
   }
+
+  test(
+    'MCP подтверждает создание сборки во время загрузки оформления',
+    () async {
+      final slow = _SlowArtworkEngine();
+      working = slow;
+      final model = await openWorkshop([]);
+      slow.tools = {...slow.tools, 'pob_tree_textures'};
+      const limit = Duration(seconds: 5);
+      try {
+        final first = await model
+            .createMcpBuild({'name': 'Первая', 'classId': 1, 'level': 1})
+            .timeout(limit);
+        await slow.started.future.timeout(limit);
+        expect(first['id'], model.state.library.activeId);
+        expect(model.state.busy, isFalse);
+        expect(model.state.document!.tree!.nodes, isNotEmpty);
+        expect(model.state.document!.tree!.icons, isEmpty);
+        final second = await model
+            .createMcpBuild({'name': 'Вторая', 'classId': 1, 'level': 1})
+            .timeout(limit);
+        expect(second['id'], isNot(first['id']));
+        expect(
+          await library.read(second['id'] as String),
+          contains('level="1"'),
+        );
+      } finally {
+        slow.release.complete();
+      }
+      await model.waitForTreeArtwork().timeout(limit);
+      expect(model.state.document!.tree!.icons.keys, ['3' * 64, '4' * 64]);
+      expect(slow.textures, ['1' * 64, '3' * 64, '4' * 64]);
+    },
+  );
+
+  test('Предпросмотр очистки ждёт записи кеша дерева', () async {
+    final use = await ProfileUse.open(root);
+    if (use == null) fail('Не удалось открыть профиль');
+    components = _ComponentUpdates(components.store, profileUse: use);
+    final slow = _SlowArtworkEngine();
+    working = slow;
+    final model = await openWorkshop([]);
+    final source = Component.values
+        .map((component) => components.active[component]!.commit)
+        .join('-');
+    final cache = Directory.fromUri(
+      root.uri.resolve('tree-cache/$source/0_5/'),
+    );
+    await cache.create(recursive: true);
+    await File.fromUri(cache.uri.resolve('${'9' * 64}.png'))
+        .writeAsString('cache');
+    final old = await components.profileCleanup.preview();
+    const limit = Duration(seconds: 5);
+    try {
+      slow.tools = {...slow.tools, 'pob_tree_textures'};
+      await model.createMcpBuild({'name': 'Первая', 'classId': 1, 'level': 1});
+      await slow.started.future.timeout(limit);
+      final scans = components.cleanupScans;
+      final pending = model.previewProfileCleanup();
+      expect(components.cleanupScans, scans);
+      slow.release.complete();
+      final fresh = await pending.timeout(limit);
+      expect(fresh.single.bytes, greaterThan(old.single.bytes));
+      final changed = await model.cleanProfile(old.toSet());
+      expect(
+        changed.skipped[old.single.relativePath],
+        'Файл или папка изменились после предпросмотра.',
+      );
+      final result = await model.cleanProfile(fresh.toSet());
+      expect(result.skipped, isEmpty);
+      expect(result.bytes, fresh.single.bytes);
+      expect(await cache.exists(), isFalse);
+    } finally {
+      if (!slow.release.isCompleted) slow.release.complete();
+    }
+  });
 
   test('Отказ кандидата оставляет открытый XML, движок и историю', () async {
     final started = Completer<void>();

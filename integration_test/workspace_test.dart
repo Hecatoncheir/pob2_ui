@@ -9,9 +9,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:path/path.dart' as path;
 import 'package:xml/xml.dart';
-import 'package:pob2_ui/data/component_repository.dart';
+import 'package:pob2_ui/data/engine_components.dart';
 import 'package:pob2_ui/data/installation_store.dart';
-import 'package:pob2_ui/data/mcp_client.dart';
+import 'package:pob2_ui/data/workbench_client.dart';
 import 'package:pob2_ui/data/pob_build_library.dart';
 import 'package:pob2_ui/data/tree_progression_exchange.dart';
 import 'package:pob2_ui/data/appearance_repository.dart';
@@ -33,7 +33,6 @@ import 'package:pob2_ui/data/game_dictionary_repository.dart';
 import 'package:pob2_ui/domain/app_language.dart';
 import 'package:pob2_ui/ui/language_bloc.dart';
 import 'package:pob2_ui/ui/core/spark_art.dart';
-import 'package:pob2_ui/ui/core/tree_glass.dart';
 import 'package:pob2_ui/data/interface_scale_repository.dart';
 import 'package:pob2_ui/ui/interface_scale_bloc.dart';
 import 'package:pob2_ui/domain/tree_allocation_mode.dart';
@@ -41,22 +40,14 @@ import 'package:pob2_ui/data/xml_file_service.dart';
 import 'package:pob2_ui/ui/exit_protection.dart';
 import 'package:pob2_ui/ui/library_view.dart';
 
+import '../test/support/tree_interaction.dart';
+
 class SelectedXmlFiles implements XmlFileDialogs {
   String? path;
   @override
   Future<String?> open() async => path;
   @override
   Future<String?> save(String suggestedName) async => path;
-}
-
-Finder get _treeViewport => find.byKey(const Key('tree-interaction-viewport'));
-
-Offset _treeCenter(WidgetTester tester) {
-  final viewport = tester.widget<TreeFrost>(find.byType(TreeFrost)).viewport!;
-  final canvas = tester.renderObject<RenderBox>(
-    find.byKey(const Key('passive-tree')),
-  );
-  return canvas.localToGlobal(viewport.center);
 }
 
 Duration get _workspaceTestLimit => switch (Platform.operatingSystem) {
@@ -83,8 +74,8 @@ void main() {
     final library = PobBuildLibrary(root);
     await library.configure(builds.path);
     final model = WorkshopCubit(
-      ComponentRepository(store: InstallationStore(root)),
-      McpClient(),
+      EngineComponents(store: InstallationStore(root)),
+      WorkbenchClient(),
       library: library,
       files: XmlFileService(dialogs: dialogs),
     );
@@ -111,9 +102,13 @@ void main() {
     );
     final originalId = model.state.library.activeId!;
     await _addRealSkill(model);
+    expect(model.state.error, isNull);
+    expect(model.state.document?.stale, isFalse);
+    expect(model.state.document?.tree?.original?.commands, isNotEmpty);
     final life = model.state.report!.stats['Life'];
     expect(life, greaterThan(0));
     expect(model.state.document!.tree!.nodes.length, greaterThan(1000));
+    await model.waitForTreeArtwork();
     expect(model.state.document!.tree!.iconError, isNull);
     expect(model.state.document!.tree!.icons.length, greaterThan(100));
     await tester.pumpWidget(
@@ -615,11 +610,11 @@ Future<void> _reviewScale(WidgetTester tester, InterfaceScaleBloc scale) async {
   await tester.pump();
   await tester.testTextInput.receiveAction(TextInputAction.done);
   await tester.pumpAndSettle();
-  await tester.ensureVisible(_treeViewport);
+  await tester.ensureVisible(treeInteractionViewport());
   await tester.pumpAndSettle();
   final mouse = await tester.createGesture(kind: ui.PointerDeviceKind.mouse);
   await mouse.addPointer(location: Offset.zero);
-  await mouse.moveTo(_treeCenter(tester));
+  await mouse.moveTo(treeInteractionCenter(tester));
   await _waitForHover(tester);
   final tooltip = tester.getRect(find.byType(TreeHoverCard));
   final bounds = tester.getRect(find.byKey(const Key('review-image')));
@@ -657,7 +652,7 @@ Future<void> _switchTheme(WidgetTester tester) async {
   await _capture(tester, suffix: '-dark');
   final mouse = await tester.createGesture(kind: ui.PointerDeviceKind.mouse);
   await mouse.addPointer(location: Offset.zero);
-  await mouse.moveTo(_treeCenter(tester));
+  await mouse.moveTo(treeInteractionCenter(tester));
   await _waitForHover(tester);
   await _capture(tester, suffix: '-dark-hover');
   await mouse.moveTo(const Offset(4, 4));
@@ -760,7 +755,7 @@ Future<void> _localizeTree(
   expect(painter.scene.nodes[painter.selected]!.name, 'Intelligence');
   final mouse = await tester.createGesture(kind: ui.PointerDeviceKind.mouse);
   await mouse.addPointer(location: Offset.zero);
-  await mouse.moveTo(_treeCenter(tester));
+  await mouse.moveTo(treeInteractionCenter(tester));
   await _waitForHover(tester);
   expect(
     find.descendant(
@@ -829,7 +824,7 @@ Future<void> _selectAttribute(WidgetTester tester, WorkshopCubit model) async {
   expect(tester.widget<EditableText>(input).controller.text, '$target');
   await tester.testTextInput.receiveAction(TextInputAction.done);
   await tester.pumpAndSettle();
-  await tester.tapAt(_treeCenter(tester));
+  await tester.tapAt(treeInteractionCenter(tester));
   for (
     var attempt = 0;
     attempt < 100 && find.byKey(const Key('attribute-2')).evaluate().isEmpty;
@@ -855,7 +850,7 @@ Future<void> _selectAttribute(WidgetTester tester, WorkshopCubit model) async {
   await tester.pumpAndSettle();
   final nodes = model.state.report!.raw['allocatedNodes'];
   final points = model.state.report!.points;
-  await tester.tapAt(_treeCenter(tester));
+  await tester.tapAt(treeInteractionCenter(tester));
   await _waitForAttributePicker(tester);
   await tester.tap(find.byKey(const Key('attribute-3')));
   await tester.tap(find.text('Применить'));
@@ -868,7 +863,7 @@ Future<void> _selectAttribute(WidgetTester tester, WorkshopCubit model) async {
   expect(changed.name, 'Intelligence');
   expect(model.state.report!.raw['allocatedNodes'], nodes);
   expect(model.state.report!.points, points);
-  await tester.tapAt(_treeCenter(tester));
+  await tester.tapAt(treeInteractionCenter(tester));
   await _waitForAttributePicker(tester);
   await tester.tap(find.text('Вернуть очко'));
   await _waitForIdle(tester, model);
@@ -954,10 +949,9 @@ Future<int> _allocateWeaponNode(
   await tester.pump();
   await tester.testTextInput.receiveAction(TextInputAction.done);
   await tester.pumpAndSettle();
-  final tree = _treeViewport;
-  await tester.ensureVisible(tree);
+  await tester.ensureVisible(treeInteractionViewport());
   await tester.pumpAndSettle();
-  await tester.tapAt(_treeCenter(tester));
+  await tester.tapAt(treeInteractionCenter(tester));
   await _waitForIdle(tester, model);
   await tester.pumpAndSettle();
   await _capture(tester, suffix: '-weapon-${mode.luaValue}');
@@ -1019,7 +1013,7 @@ Future<void> _searchAndAllocate(
   await tester.enterText(find.byKey(const Key('tree-search')), '${node.id}');
   await tester.testTextInput.receiveAction(TextInputAction.done);
   await tester.pumpAndSettle();
-  final center = _treeCenter(tester);
+  final center = treeInteractionCenter(tester);
   final mouse = await tester.createGesture(kind: ui.PointerDeviceKind.mouse);
   await mouse.addPointer(location: Offset.zero);
   await mouse.moveTo(center);

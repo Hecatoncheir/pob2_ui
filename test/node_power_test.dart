@@ -3,9 +3,11 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pob2_ui/data/component_repository.dart';
+
+import 'support/legacy/component_repository.dart';
+
 import 'package:pob2_ui/data/installation_store.dart';
-import 'package:pob2_ui/data/mcp_client.dart';
+import 'package:pob2_ui/data/workbench_client.dart';
 import 'package:pob2_ui/domain/build_report.dart';
 import 'package:pob2_ui/domain/component.dart';
 import 'package:pob2_ui/ui/app.dart';
@@ -17,7 +19,7 @@ import 'package:pob2_ui/ui/workshop_state.dart';
 
 import 'support/workshop_fixture.dart';
 
-class PowerEngine extends McpClient {
+class PowerEngine extends WorkbenchClient {
   PowerEngine() {
     tools = {'pob_node_power'};
   }
@@ -68,6 +70,28 @@ JsonMap _report() => {
 };
 
 void main() {
+  test('Резервный поиск использует одну копию на весь расчёт', () async {
+    final engine = PowerEngine();
+    final copies = <PowerEngine>[];
+    Future<T> preview<T>(Future<T> Function(WorkbenchClient) action) {
+      final copy = PowerEngine();
+      copies.add(copy);
+      return action(copy);
+    }
+
+    final model = NodePowerCubit(engine, (_) async => {}, withPreview: preview);
+    addTearDown(model.close);
+    await model.load();
+    await model.calculate();
+
+    expect(model.state.report, isNotNull);
+    expect(engine.requests, isEmpty);
+    expect(copies[0].requests.map((request) => request['action']), ['catalog']);
+    expect(copies[1].requests.map((request) => request['action']), [
+      'start',
+      'poll',
+    ]);
+  });
   test('Назначение убирает только выбранный узел; остальные строки остаются до нового отчёта Lua', () async {
     final engine = PowerEngine();
     engine.result['entries'] = [
@@ -264,8 +288,8 @@ void main() {
     addTearDown(model.close);
     await tester.pumpWidget(PobApp(model: model));
     await tester.pumpAndSettle();
-    final treeCanvas = find.byKey(const Key('tree-interaction-viewport'));
-    final originalHeight = tester.getSize(treeCanvas).height;
+    final treeViewport = find.byKey(const Key('tree-interaction-viewport'));
+    final originalHeight = tester.getSize(treeViewport).height;
     expect(find.byIcon(Icons.manage_search_rounded), findsOneWidget);
     expect(find.byIcon(Icons.leaderboard_outlined), findsOneWidget);
     await tester.tap(find.byKey(const Key('node-power-toggle')));
@@ -283,7 +307,10 @@ void main() {
     );
     expect(find.byKey(const ValueKey('power-node-1')), findsOneWidget);
     expect(tester.getSize(panel).height, lessThanOrEqualTo(210));
-    expect(tester.getSize(treeCanvas).height, greaterThan(originalHeight * .4));
+    expect(
+      tester.getSize(treeViewport).height,
+      greaterThan(originalHeight * .4),
+    );
     await tester.drag(
       find.byKey(const ValueKey('power-node-1')),
       const Offset(0, -80),
@@ -297,10 +324,10 @@ void main() {
       find.byKey(const Key('node-power-stat')).hitTestable(),
       findsOneWidget,
     );
-    final expandedHeight = tester.getSize(treeCanvas).height;
+    final expandedHeight = tester.getSize(treeViewport).height;
     await tester.tap(find.byKey(const Key('node-power-collapse')));
     await tester.pumpAndSettle();
-    expect(tester.getSize(treeCanvas).height, greaterThan(expandedHeight));
+    expect(tester.getSize(treeViewport).height, greaterThan(expandedHeight));
     await tester.tap(find.byKey(const ValueKey('tab-conditions')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('open-statistics')));

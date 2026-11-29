@@ -1,5 +1,10 @@
 {
   "@@locale": "en",
+  "mf070207e99": "CLI, MCP and the app share a session. Connect to open the shared XML and change the character level.",
+  "@mf070207e99": {
+    "description": "CLI, MCP и приложение видят одну сессию. После подключения можно открыть общий XML и изменить уровень персонажа.",
+    "placeholders": {}
+  },
   "m8c9a654b8c": "DPS before",
   "@m8c9a654b8c": {
     "description": "DPS до",
@@ -33,6 +38,16 @@
   "m9ec0f47b47": "Hit DPS",
   "@m9ec0f47b47": {
     "description": "DPS ударов",
+    "placeholders": {}
+  },
+  "mf5593e021c": "Skill DPS",
+  "@mf5593e021c": {
+    "description": "DPS умения",
+    "placeholders": {}
+  },
+  "m90c737452b": "HTTP proxy",
+  "@m90c737452b": {
+    "description": "HTTP-прокси",
     "placeholders": {}
   },
   "m0c63e733f9": "Lua did not return all icons",
@@ -95,11 +110,6 @@
     "description": "Lua не вернул предупреждений для этого расчёта.",
     "placeholders": {}
   },
-  "m1be4cd345c": "Lua did not return socket information",
-  "@m1be4cd345c": {
-    "description": "Lua не вернул сведения о ячейках",
-    "placeholders": {}
-  },
   "m1f463483a4": "Lua did not return node information",
   "@m1f463483a4": {
     "description": "Lua не вернул сведения об узле",
@@ -110,11 +120,6 @@
     "description": "Lua не вернул совместимость камней",
     "placeholders": {}
   },
-  "m8becf2b23a": "Lua did not return the support comparison",
-  "@m8becf2b23a": {
-    "description": "Lua не вернул сравнение поддержек",
-    "placeholders": {}
-  },
   "m1810485f55": "Lua did not return tree point counters.",
   "@m1810485f55": {
     "description": "Lua не вернул счётчики очков дерева.",
@@ -123,16 +128,6 @@
   "mecc0fe5cd1": "Lua did not return stats",
   "@mecc0fe5cd1": {
     "description": "Lua не вернул характеристики",
-    "placeholders": {}
-  },
-  "mddf65e8cca": "Lua not connected",
-  "@mddf65e8cca": {
-    "description": "Lua не подключён",
-    "placeholders": {}
-  },
-  "m43ddb3a975": "Lua failed verification",
-  "@m43ddb3a975": {
-    "description": "Lua не прошёл проверку",
     "placeholders": {}
   },
   "m4358fa9bda": "Lua could not apply this milestone",
@@ -149,38 +144,15 @@
       }
     }
   },
-  "md9540a4b84": "Lua responding. Classes in the catalog: {p0}",
-  "@md9540a4b84": {
-    "description": "Lua отвечает. Классов в каталоге: {p0}",
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      }
-    }
-  },
   "m79df86397e": "Lua disconnected",
   "@m79df86397e": {
     "description": "Lua отключён",
-    "placeholders": {}
-  },
-  "mbf7bbb22e3": "Lua connected",
-  "@mbf7bbb22e3": {
-    "description": "Lua подключён",
     "placeholders": {}
   },
   "m3717fab485": "Lua applied different calculation settings",
   "@m3717fab485": {
     "description": "Lua применил разные условия расчёта",
     "placeholders": {}
-  },
-  "m12e8f27f62": "MCP has ended. {p0}",
-  "@m12e8f27f62": {
-    "description": "MCP завершился. {p0}",
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      }
-    }
   },
   "m9f82e876bd": "MCP can edit builds and manage the library, files, components and application. Switching builds manually disables access.",
   "@m9f82e876bd": {
@@ -207,16 +179,6 @@
     "description": "PoB вернул неверный список персонажей.",
     "placeholders": {}
   },
-  "m5a8756b562": "PoB is still open. Save the build and finish closing PoB.",
-  "@m5a8756b562": {
-    "description": "PoB ещё открыт. Сохраните сборку и завершите закрытие в PoB.",
-    "placeholders": {}
-  },
-  "m16298d522f": "PoB started, but the bridge has not responded yet. Check the connection again.",
-  "@m16298d522f": {
-    "description": "PoB запущен, но мост пока не отвечает. Проверьте связь ещё раз.",
-    "placeholders": {}
-  },
   "mb8ddc14d08": "PoB did not return the correct search link",
   "@mb8ddc14d08": {
     "description": "PoB не вернул корректную ссылку поиска",
@@ -232,6 +194,11 @@
     "description": "PoB не нашёл путь к узлу",
     "placeholders": {}
   },
+  "m35a791a827": "PoB did not confirm support compatibility",
+  "@m35a791a827": {
+    "description": "PoB не подтвердил совместимость поддержки",
+    "placeholders": {}
+  },
   "mef355f9087": "PoB does not provide the number of available sockets for this skill",
   "@mef355f9087": {
     "description": "PoB не предоставляет число доступных ячеек этого умения",
@@ -242,9 +209,14 @@
     "description": "PoB не сообщил путь к папке сборок.",
     "placeholders": {}
   },
-  "maaaf9e5923": "PoB is open without a bridge connection. Restart it once.",
-  "@maaaf9e5923": {
-    "description": "PoB уже открыт без связи с мостом. Перезапустите его один раз.",
+  "m4489788af8": "PoB confirmed compatibility",
+  "@m4489788af8": {
+    "description": "PoB подтвердил совместимость",
+    "placeholders": {}
+  },
+  "mcc15d998ab": "PoB2Engine disconnected",
+  "@mcc15d998ab": {
+    "description": "PoB2Engine не подключён",
     "placeholders": {}
   },
   "m3127345008": "XML more than 16 MB",
@@ -262,30 +234,15 @@
     "description": "XML сборки",
     "placeholders": {}
   },
+  "mcdc9b98a1e": "Build XML updated",
+  "@mcdc9b98a1e": {
+    "description": "XML сборки обновлён",
+    "placeholders": {}
+  },
   "me097dcd9f8": "XML saved",
   "@me097dcd9f8": {
     "description": "XML сохранён",
     "placeholders": {}
-  },
-  "m0aefd8ac88": "import sys, struct; assert sys.version_info >= (3,11) and struct.calcsize(\"P\") == 8, \"Need 64-bit Python 3.11+\"",
-  "@m0aefd8ac88": {
-    "description": "import sys, struct; assert sys.version_info >= (3,11) and struct.calcsize(\"P\") == 8, \"Нужен 64-битный Python 3.11+\"",
-    "placeholders": {}
-  },
-  "mad59a0d2ab": "Downloaded {p0} {p1}. Git: {p2}",
-  "@mad59a0d2ab": {
-    "description": "{p0} {p1} загружен. Git: {p2}",
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      },
-      "p1": {
-        "type": "String"
-      },
-      "p2": {
-        "type": "String"
-      }
-    }
   },
   "m613198439d": "{p0} · copy",
   "@m613198439d": {
@@ -301,6 +258,21 @@
     "description": "{p0} · правки PoB II",
     "placeholders": {
       "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m6e6c42ad66": "{p0} · revision {p1} · {p2}",
+  "@m6e6c42ad66": {
+    "description": "{p0} · ревизия {p1} · {p2}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
         "type": "String"
       }
     }
@@ -326,6 +298,15 @@
       }
     }
   },
+  "m6bfd5c5a8f": "{p0}. Reconnecting...",
+  "@m6bfd5c5a8f": {
+    "description": "{p0}. Переподключение…",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "mb7b217c429": "{p0}: {p1} of {p2} points spent",
   "@mb7b217c429": {
     "description": "{p0}: потрачено {p1} из {p2} очков",
@@ -341,6 +322,16 @@
       }
     }
   },
+  "m353cf589e9": "Automatic",
+  "@m353cf589e9": {
+    "description": "Автоматически",
+    "placeholders": {}
+  },
+  "mfdee5c1897": "Address and port",
+  "@mfdee5c1897": {
+    "description": "Адрес и порт",
+    "placeholders": {}
+  },
   "m607c57804e": "Active weapon · {p0}",
   "@m607c57804e": {
     "description": "Активное оружие · {p0}",
@@ -353,6 +344,11 @@
   "m63141a77bf": "Amulet",
   "@m63141a77bf": {
     "description": "Амулет",
+    "placeholders": {}
+  },
+  "m4b70491e0e": "Passive attribute",
+  "@m4b70491e0e": {
+    "description": "Атрибут пассива",
     "placeholders": {}
   },
   "mc11be494c0": "Item base",
@@ -370,6 +366,21 @@
     "description": "Без ограничения",
     "placeholders": {}
   },
+  "m312fc0deca": "No accent",
+  "@m312fc0deca": {
+    "description": "Без подсветки",
+    "placeholders": {}
+  },
+  "m2f8bfdf88b": "No proxy",
+  "@m2f8bfdf88b": {
+    "description": "Без прокси",
+    "placeholders": {}
+  },
+  "m1174a37a5a": "Teal",
+  "@m1174a37a5a": {
+    "description": "Бирюзовый",
+    "placeholders": {}
+  },
   "mfc52cf98ef": "Block",
   "@mfc52cf98ef": {
     "description": "Блок",
@@ -378,6 +389,16 @@
   "mb1ff29da2c": "Armour",
   "@mb1ff29da2c": {
     "description": "Броня",
+    "placeholders": {}
+  },
+  "m0b6f02a8f4": "To be allocated",
+  "@m0b6f02a8f4": {
+    "description": "Будут назначены",
+    "placeholders": {}
+  },
+  "mcdb0f6d11c": "To be refunded",
+  "@mcdb0f6d11c": {
+    "description": "Будут сняты",
     "placeholders": {}
   },
   "m968f778255": "Selected files of {p0} bytes will be deleted.",
@@ -399,18 +420,6 @@
     "description": "Бюджет",
     "placeholders": {}
   },
-  "m7daed90e2c": "There is no {p1} in {p0}; requires MCP 0.4.0 or later",
-  "@m7daed90e2c": {
-    "description": "В {p0} нет {p1}; требуется MCP 0.4.0 или новее",
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      },
-      "p1": {
-        "type": "String"
-      }
-    }
-  },
   "m2b96f1cb20": "There are no characters available on the account.",
   "@m2b96f1cb20": {
     "description": "В аккаунте нет доступных персонажей.",
@@ -426,18 +435,19 @@
     "description": "В группе нет активных умений",
     "placeholders": {}
   },
-  "m1163ee245e": "The component is missing {p0}. The working version has been saved.",
-  "@m1163ee245e": {
-    "description": "В компоненте отсутствует {p0}. Рабочая версия сохранена.",
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      }
-    }
+  "m08a1e12711": "Highest DPS gain first",
+  "@m08a1e12711": {
+    "description": "В начале — наибольший прирост DPS",
+    "placeholders": {}
   },
-  "m9bb974d2c9": "The MCP package is missing Python",
-  "@m9bb974d2c9": {
-    "description": "В пакете MCP отсутствует Python",
+  "meccb4de0ee": "The shared session has no build XML",
+  "@meccb4de0ee": {
+    "description": "В общей сессии нет XML сборки",
+    "placeholders": {}
+  },
+  "m5e7ae30512": "In gem selection order",
+  "@m5e7ae30512": {
+    "description": "В порядке выбора камней",
     "placeholders": {}
   },
   "m3e8bb03d9a": "Important indicators",
@@ -463,6 +473,11 @@
   "m65d05ab17f": "Your next build",
   "@m65d05ab17f": {
     "description": "Ваша следующая сборка",
+    "placeholders": {}
+  },
+  "mda2dced409": "Enter the HTTP proxy address in host:port format.",
+  "@mda2dced409": {
+    "description": "Введите адрес HTTP-прокси в формате хост:порт.",
     "placeholders": {}
   },
   "mfc903d7f16": "Enter a valid number",
@@ -515,14 +530,24 @@
     "description": "Вернуть очко",
     "placeholders": {}
   },
-  "mea2c4cbc02": "Return previous pair",
-  "@mea2c4cbc02": {
-    "description": "Вернуть предыдущую пару",
+  "m25b7d02ad2": "Restore the previous PoB version",
+  "@m25b7d02ad2": {
+    "description": "Вернуть предыдущую версию PoB",
     "placeholders": {}
   },
   "m495763fa3e": "Return node",
   "@m495763fa3e": {
     "description": "Вернуть узел",
+    "placeholders": {}
+  },
+  "m07200fa94e": "Up to date",
+  "@m07200fa94e": {
+    "description": "Версия актуальна",
+    "placeholders": {}
+  },
+  "m7a228e0249": "The PoB data version changed. Restart PoB II to update all sessions.",
+  "@m7a228e0249": {
+    "description": "Версия данных PoB изменена. Перезапустите PoB II для обновления всех сессий.",
     "placeholders": {}
   },
   "m4d1d43042e": "Enabled",
@@ -645,14 +670,14 @@
     "description": "Вставьте XML сборки. Она будет проверена и рассчитана в Lua.",
     "placeholders": {}
   },
-  "m5b1968a662": "Everything for work",
-  "@m5b1968a662": {
-    "description": "Всё для работы",
-    "placeholders": {}
-  },
   "m99068c6fe4": "Second build",
   "@m99068c6fe4": {
     "description": "Вторая сборка",
+    "placeholders": {}
+  },
+  "mea642413c7": "Choose an attribute",
+  "@mea642413c7": {
+    "description": "Выберите атрибут",
     "placeholders": {}
   },
   "m27c00630ba": "Select two different nodes.",
@@ -695,19 +720,14 @@
     "description": "Выберите неназначенный узел с доступным путём.",
     "placeholders": {}
   },
-  "m25511c66c8": "Choose the PoB application folder for PoE 2",
-  "@m25511c66c8": {
-    "description": "Выберите папку с приложением PoB для PoE 2",
-    "placeholders": {}
-  },
   "m4a02239801": "Select the Path of Building build folder.",
   "@m4a02239801": {
     "description": "Выберите папку сборок Path of Building.",
     "placeholders": {}
   },
-  "m276c753964": "Select supports to compare. Your build will remain unchanged.",
-  "@m276c753964": {
-    "description": "Выберите поддержки для сравнения. Сборка не изменится.",
+  "m907fc4683f": "Choose supports to compare",
+  "@m907fc4683f": {
+    "description": "Выберите поддержки для сравнения",
     "placeholders": {}
   },
   "m956c346c46": "Choose a build",
@@ -755,14 +775,14 @@
     "description": "Выбор этого узла не изменит показатели.",
     "placeholders": {}
   },
+  "m8046886f10": "The selected skill changed",
+  "@m8046886f10": {
+    "description": "Выбранное умение изменилось",
+    "placeholders": {}
+  },
   "m9cf249e2a8": "Selected",
   "@m9cf249e2a8": {
     "description": "Выбрано",
-    "placeholders": {}
-  },
-  "m05bf0a5b7f": "Selected supports:",
-  "@m05bf0a5b7f": {
-    "description": "Выбрано поддержек:",
     "placeholders": {}
   },
   "m19a610ab93": "Selected",
@@ -780,6 +800,11 @@
     "description": "Выбрать XML-файл",
     "placeholders": {}
   },
+  "mf0fa40444a": "Select engine",
+  "@mf0fa40444a": {
+    "description": "Выбрать движок",
+    "placeholders": {}
+  },
   "m88d4b06d56": "Choose folder",
   "@m88d4b06d56": {
     "description": "Выбрать папку",
@@ -790,6 +815,11 @@
     "description": "Выбрать папку сборок PoB",
     "placeholders": {}
   },
+  "m572cfed3aa": "Select program",
+  "@m572cfed3aa": {
+    "description": "Выбрать программу",
+    "placeholders": {}
+  },
   "m4cb6a01a0e": "Choose a path",
   "@m4cb6a01a0e": {
     "description": "Выбрать путь",
@@ -798,6 +828,11 @@
   "m20494f41ab": "Off",
   "@m20494f41ab": {
     "description": "Выключено",
+    "placeholders": {}
+  },
+  "mba092edc71": "Preview the current revision",
+  "@mba092edc71": {
+    "description": "Выполните предпросмотр для текущей ревизии",
     "placeholders": {}
   },
   "m903bd09e68": "Performing the operation...",
@@ -834,9 +869,23 @@
     "description": "Готово",
     "placeholders": {}
   },
+  "mbf5a9b9dee": "Group {p0}",
+  "@mbf5a9b9dee": {
+    "description": "Группа {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "m8eb6bbb41e": "The group no longer exists",
   "@m8eb6bbb41e": {
     "description": "Группа больше не существует",
+    "placeholders": {}
+  },
+  "md5de6f9928": "The group changed. Reopen its editor.",
+  "@md5de6f9928": {
+    "description": "Группа изменилась. Откройте её редактор заново",
     "placeholders": {}
   },
   "m1adc0797f0": "Group is not editable",
@@ -844,14 +893,93 @@
     "description": "Группа недоступна для редактирования",
     "placeholders": {}
   },
+  "m39750d6b95": "The skill group changed",
+  "@m39750d6b95": {
+    "description": "Группа умения изменилась",
+    "placeholders": {}
+  },
   "mcd8c587351": "Groups",
   "@mcd8c587351": {
     "description": "Группы",
     "placeholders": {}
   },
-  "ma755f360c2": "Two components. Calculations on your computer.",
-  "@ma755f360c2": {
-    "description": "Два компонента. Расчёты на вашем компьютере.",
+  "md05c31a479": "Path of Building data",
+  "@md05c31a479": {
+    "description": "Данные Path of Building",
+    "placeholders": {}
+  },
+  "m5ecb894ab9": "PoB data updated",
+  "@m5ecb894ab9": {
+    "description": "Данные PoB обновлены",
+    "placeholders": {}
+  },
+  "m30423a9ce2": "Engine",
+  "@m30423a9ce2": {
+    "description": "Движок",
+    "placeholders": {}
+  },
+  "m03be18c368": "The engine did not return all atlas layers",
+  "@m03be18c368": {
+    "description": "Движок вернул не все слои атласа",
+    "placeholders": {}
+  },
+  "m2206bb2615": "The engine returned incorrect connection parameters",
+  "@m2206bb2615": {
+    "description": "Движок вернул некорректные параметры подключения",
+    "placeholders": {}
+  },
+  "mf68d71e67c": "The engine returned incompatible connection parameters",
+  "@mf68d71e67c": {
+    "description": "Движок вернул несовместимые параметры подключения",
+    "placeholders": {}
+  },
+  "mb2b47556c2": "The engine checked compatibility for a different skill",
+  "@mb2b47556c2": {
+    "description": "Движок вернул совместимость другого умения",
+    "placeholders": {}
+  },
+  "m0e86b10f11": "The engine returned a comparison for a different revision",
+  "@m0e86b10f11": {
+    "description": "Движок вернул сравнение другой ревизии",
+    "placeholders": {}
+  },
+  "m1e48341f0d": "The engine has stopped. {p0}",
+  "@m1e48341f0d": {
+    "description": "Движок завершился. {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "mb6dc5488ee": "The engine did not return the changed nodes",
+  "@mb6dc5488ee": {
+    "description": "Движок не вернул изменённые узлы",
+    "placeholders": {}
+  },
+  "md544c22a4f": "This engine does not provide a shared session report",
+  "@md544c22a4f": {
+    "description": "Движок не предоставляет отчёт общей сессии",
+    "placeholders": {}
+  },
+  "ma19696672d": "This engine cannot create builds in the shared session",
+  "@ma19696672d": {
+    "description": "Движок не предоставляет создание сборок общей сессии",
+    "placeholders": {}
+  },
+  "m61f92fb847": "The engine did not report connection parameters",
+  "@m61f92fb847": {
+    "description": "Движок не сообщил параметры подключения",
+    "placeholders": {}
+  },
+  "md3339c001c": "Engine unavailable",
+  "@md3339c001c": {
+    "description": "Движок недоступен",
+    "placeholders": {}
+  },
+  "ma7cb5ed831": "Engine updated. Restart PoB II.",
+  "@ma7cb5ed831": {
+    "description": "Движок обновлён. Перезапустите PoB II.",
     "placeholders": {}
   },
   "md27019b2d6": "The action or its parameters are not available.",
@@ -864,9 +992,19 @@
     "description": "Действие недоступно",
     "placeholders": {}
   },
+  "m062c95654b": "Actions per second",
+  "@m062c95654b": {
+    "description": "Действий в секунду",
+    "placeholders": {}
+  },
   "me1daa9e250": "Tree",
   "@me1daa9e250": {
     "description": "Дерево",
+    "placeholders": {}
+  },
+  "m4c84b5ae39": "Tree unavailable",
+  "@m4c84b5ae39": {
+    "description": "Дерево недоступно",
     "placeholders": {}
   },
   "m0e1306f92c": "Tree unavailable: {p0}",
@@ -878,9 +1016,19 @@
       }
     }
   },
+  "mb7363b6692": "Passive tree",
+  "@mb7363b6692": {
+    "description": "Дерево пассивов",
+    "placeholders": {}
+  },
   "m57d9f5cb7c": "Tree not yet available",
   "@m57d9f5cb7c": {
     "description": "Дерево пока недоступно",
+    "placeholders": {}
+  },
+  "mc9da1721e6": "PoB2Engine diagnostics",
+  "@mc9da1721e6": {
+    "description": "Диагностика PoB2Engine",
     "placeholders": {}
   },
   "m748d0b0dbd": "Diagnostics copied",
@@ -893,9 +1041,14 @@
     "description": "Диалог MCP не открыт; другие диалоги требуют завершения ввода.",
     "placeholders": {}
   },
-  "mff31635225": "The archive requires a pinned revision",
-  "@mff31635225": {
-    "description": "Для архива нужна закреплённая ревизия",
+  "m7152adf5d3": "Update the engine to select an attribute.",
+  "@m7152adf5d3": {
+    "description": "Для выбора атрибута обновите движок.",
+    "placeholders": {}
+  },
+  "m0b5173c45c": "Update the engine to select an item from the build.",
+  "@m0b5173c45c": {
+    "description": "Для выбора предмета из сборки обновите движок.",
     "placeholders": {}
   },
   "m7c2e51e000": "For a finished PoB tree, update MCP to 0.7.0.",
@@ -923,19 +1076,24 @@
     "description": "Для поиска по характеристике обновите MCP до 0.9.0 в разделе «Компоненты».",
     "placeholders": {}
   },
+  "mbeaac9e727": "Update the engine to edit jewel sockets.",
+  "@mbeaac9e727": {
+    "description": "Для правки гнёзд самоцветов обновите движок.",
+    "placeholders": {}
+  },
   "m9a923fd47c": "No purchases needed for upcoming stages",
   "@m9a923fd47c": {
     "description": "Для следующих этапов покупки не нужны",
     "placeholders": {}
   },
+  "mf7dd91f91b": "Update the engine to change class.",
+  "@mf7dd91f91b": {
+    "description": "Для смены класса обновите движок.",
+    "placeholders": {}
+  },
   "m10db96c5ff": "Set up PoB and MCP to compare builds",
   "@m10db96c5ff": {
     "description": "Для сравнения подготовьте PoB и MCP",
-    "placeholders": {}
-  },
-  "mbd97478bba": "Managing the PoB window through Wine requires X11 or XWayland.",
-  "@mbd97478bba": {
-    "description": "Для управления окном PoB через Wine нужен X11 или XWayland.",
     "placeholders": {}
   },
   "m34279a696f": "Missing milestone parts use data from the current build.",
@@ -956,6 +1114,16 @@
   "mc0259d55bc": "There is no installer for this platform yet",
   "@mc0259d55bc": {
     "description": "Для этой платформы пока нет установщика",
+    "placeholders": {}
+  },
+  "m4b77800e7b": "No calculation for this revision yet",
+  "@m4b77800e7b": {
+    "description": "Для этой ревизии расчёта ещё нет",
+    "placeholders": {}
+  },
+  "mcd80d82ab1": "Before adding",
+  "@mcd80d82ab1": {
+    "description": "До добавления",
     "placeholders": {}
   },
   "m08afe540b9": "To node",
@@ -987,6 +1155,11 @@
     "description": "Добавить ключевой узел",
     "placeholders": {}
   },
+  "maf42afbd5f": "Add support",
+  "@maf42afbd5f": {
+    "description": "Добавить поддержку",
+    "placeholders": {}
+  },
   "m9cef26392f": "Add item",
   "@m9cef26392f": {
     "description": "Добавить предмет",
@@ -1000,6 +1173,11 @@
   "mea8da7a1c0": "Added",
   "@mea8da7a1c0": {
     "description": "Добавятся",
+    "placeholders": {}
+  },
+  "m54458b90ef": "Wait for the shared session report to be restored.",
+  "@m54458b90ef": {
+    "description": "Дождитесь восстановления отчёта общей сессии.",
     "placeholders": {}
   },
   "mab04eae138": "Wait for the current operation to complete",
@@ -1044,6 +1222,11 @@
       }
     }
   },
+  "m0983ea89cf": "Update available",
+  "@m0983ea89cf": {
+    "description": "Доступно обновление",
+    "placeholders": {}
+  },
   "m41a4fa8b6a": "Spirit",
   "@m41a4fa8b6a": {
     "description": "Дух",
@@ -1063,6 +1246,20 @@
   "@m2071fb9905": {
     "description": "Ещё",
     "placeholders": {}
+  },
+  "m399abce26a": "Life",
+  "@m399abce26a": {
+    "description": "Жизнь",
+    "placeholders": {}
+  },
+  "m2e046fa26a": "Life: {p0}",
+  "@m2e046fa26a": {
+    "description": "Жизнь: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "mf9a38201c0": "Log and details",
   "@mf9a38201c0": {
@@ -1089,15 +1286,6 @@
     "description": "Загружать обновления автоматически",
     "placeholders": {}
   },
-  "m65a1b960c7": "Loading LuaJIT and lua-utf8 for {p0}...",
-  "@m65a1b960c7": {
-    "description": "Загрузка LuaJIT и lua-utf8 для {p0}…",
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      }
-    }
-  },
   "m4f87fe4ac6": "Downloading Path of Building",
   "@m4f87fe4ac6": {
     "description": "Загрузка Path of Building",
@@ -1108,35 +1296,11 @@
     "description": "Загрузка PoB MCP",
     "placeholders": {}
   },
-  "maafcfa710b": "Loading {p0} {p1}…",
-  "@maafcfa710b": {
-    "description": "Загрузка {p0} {p1}…",
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      },
-      "p1": {
-        "type": "String"
-      }
-    }
-  },
   "m912da5cc75": "Loading incomplete: {p0}",
   "@m912da5cc75": {
     "description": "Загрузка не завершена: {p0}",
     "placeholders": {
       "p0": {
-        "type": "String"
-      }
-    }
-  },
-  "m35c7d57c9f": "Loading original PoB tree {p0} / {p1}",
-  "@m35c7d57c9f": {
-    "description": "Загрузка оригинального дерева PoB · {p0} / {p1}",
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      },
-      "p1": {
         "type": "String"
       }
     }
@@ -1165,11 +1329,6 @@
     "description": "Закрепить показатели",
     "placeholders": {}
   },
-  "m7ab4920661": "Close the selected PoB manually and try again.",
-  "@m7ab4920661": {
-    "description": "Закройте выбранный PoB вручную и повторите запуск.",
-    "placeholders": {}
-  },
   "m37326b558a": "Close other PoB II instances and repeat the cleanup.",
   "@m37326b558a": {
     "description": "Закройте другие экземпляры PoB II и повторите очистку.",
@@ -1178,6 +1337,11 @@
   "ma7a4033657": "Close",
   "@ma7a4033657": {
     "description": "Закрыть",
+    "placeholders": {}
+  },
+  "m6ea0e6ef03": "Replace the open build with the session snapshot",
+  "@m6ea0e6ef03": {
+    "description": "Заменить открытую сборку снимком сессии",
     "placeholders": {}
   },
   "mbfc7b67eb5": "Replace item",
@@ -1190,6 +1354,11 @@
     "description": "Заметка к этапу",
     "placeholders": {}
   },
+  "me00429e1a8": "The notes have changed. Open them again.",
+  "@me00429e1a8": {
+    "description": "Заметки изменились. Откройте их заново.",
+    "placeholders": {}
+  },
   "mdc4baf32ac": "Build notes",
   "@mdc4baf32ac": {
     "description": "Заметки к сборке",
@@ -1198,6 +1367,16 @@
   "mbdb05f34ee": "Notes are saved automatically",
   "@mbdb05f34ee": {
     "description": "Заметки сохраняются автоматически",
+    "placeholders": {}
+  },
+  "m5f5979b1b0": "Running diagnostics…",
+  "@m5f5979b1b0": {
+    "description": "Запускаем диагностику…",
+    "placeholders": {}
+  },
+  "m44d5f03bb0": "Run doctor",
+  "@m44d5f03bb0": {
+    "description": "Запустить doctor",
     "placeholders": {}
   },
   "ma2d2d73bb5": "Start setup",
@@ -1225,6 +1404,11 @@
     "description": "Здоровье",
     "placeholders": {}
   },
+  "ma4bb19e143": "Green",
+  "@ma4bb19e143": {
+    "description": "Зелёный",
+    "placeholders": {}
+  },
   "mf869293c62": "Value",
   "@mf869293c62": {
     "description": "Значение",
@@ -1235,6 +1419,11 @@
     "description": "Значение из текущего отчёта Lua PoB.",
     "placeholders": {}
   },
+  "mb039d623c2": "Gold",
+  "@mb039d623c2": {
+    "description": "Золотой",
+    "placeholders": {}
+  },
   "ma9f9d23dcb": "Loading game translations…",
   "@ma9f9d23dcb": {
     "description": "Игровые переводы загружаются…",
@@ -1243,6 +1432,11 @@
   "m5cb66ce618": "Ideas that you want to return to",
   "@m5cb66ce618": {
     "description": "Идеи, к которым хочется вернуться",
+    "placeholders": {}
+  },
+  "mc88f7b9ebc": "Session ID",
+  "@mc88f7b9ebc": {
+    "description": "Идентификатор сессии",
     "placeholders": {}
   },
   "ma48353b7b1": "Melee avoid chance",
@@ -1270,6 +1464,11 @@
     "description": "Изменения экипировки",
     "placeholders": {}
   },
+  "m3e6dfc9e9d": "Change level",
+  "@m3e6dfc9e9d": {
+    "description": "Изменить уровень",
+    "placeholders": {}
+  },
   "med931b5f06": "Edit milestone",
   "@med931b5f06": {
     "description": "Изменить этап",
@@ -1283,6 +1482,11 @@
   "m1ccb8777b8": "Gem image unavailable",
   "@m1ccb8777b8": {
     "description": "Изображение камня недоступно",
+    "placeholders": {}
+  },
+  "ma3bb99f458": "Icon",
+  "@ma3bb99f458": {
+    "description": "Иконка",
     "placeholders": {}
   },
   "medafd2f9d8": "Importing a character from PoB",
@@ -1305,6 +1509,11 @@
     "description": "Импортировать из PoB",
     "placeholders": {}
   },
+  "m71d80e4773": "Import the open build",
+  "@m71d80e4773": {
+    "description": "Импортировать открытую сборку",
+    "placeholders": {}
+  },
   "mcaa43cf432": "Import character",
   "@mcaa43cf432": {
     "description": "Импортировать персонажа",
@@ -1313,6 +1522,16 @@
   "m4376254217": "Import via link",
   "@m4376254217": {
     "description": "Импортировать по ссылке",
+    "placeholders": {}
+  },
+  "md9d1b9437e": "Passive name or ID",
+  "@md9d1b9437e": {
+    "description": "Имя или ID пассива",
+    "placeholders": {}
+  },
+  "me95acf38f2": "The shared session name will be saved in the open assembly. When you change the assembly, the binding will be disabled.",
+  "@me95acf38f2": {
+    "description": "Имя общей сессии будет сохранено в открытой сборке. При смене сборки привязка отключится.",
     "placeholders": {}
   },
   "ma8f8e11f0c": "Intelligence",
@@ -1330,23 +1549,19 @@
     "description": "Искать на рынке",
     "placeholders": {}
   },
-  "ma8584a8e11": "Using verified archive {p0}",
-  "@ma8584a8e11": {
-    "description": "Используется проверенный архив {p0}",
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      }
-    }
+  "m86da26d649": "Using a local copy of the PoB data",
+  "@m86da26d649": {
+    "description": "Используется локальная копия данных PoB",
+    "placeholders": {}
   },
   "m56e46960c1": "Source",
   "@m56e46960c1": {
     "description": "Источник",
     "placeholders": {}
   },
-  "m8b48ab31e9": "Source Lua connected · {p0} classes",
-  "@m8b48ab31e9": {
-    "description": "Исходный Lua подключён · {p0} классов",
+  "md979a7de14": "Baseline DPS: {p0}",
+  "@md979a7de14": {
+    "description": "Исходный DPS: {p0}",
     "placeholders": {
       "p0": {
         "type": "String"
@@ -1373,6 +1588,11 @@
     "description": "Камень включён",
     "placeholders": {}
   },
+  "m49bbce4771": "Support gem",
+  "@m49bbce4771": {
+    "description": "Камень поддержки",
+    "placeholders": {}
+  },
   "m05b721e615": "No gems found",
   "@m05b721e615": {
     "description": "Камни не найдены",
@@ -1383,9 +1603,28 @@
     "description": "Камни поддержки",
     "placeholders": {}
   },
+  "m8bfc4312d8": "PoB II window connection: {p0}",
+  "@m8bfc4312d8": {
+    "description": "Канал окна PoB II: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "md0ef3540b0": "Catalog",
   "@md0ef3540b0": {
     "description": "Каталог",
+    "placeholders": {}
+  },
+  "mbda80aa454": "The PoB catalog uses a different tree version",
+  "@mbda80aa454": {
+    "description": "Каталог PoB относится к другой версии дерева",
+    "placeholders": {}
+  },
+  "m43c6960012": "Quality",
+  "@m43c6960012": {
+    "description": "Качество",
     "placeholders": {}
   },
   "m74189f93c7": "Quality, %",
@@ -1428,9 +1667,9 @@
     "description": "Команда недоступна в редакторе PoB II.",
     "placeholders": {}
   },
-  "m1e8466ebeb": "Components",
-  "@m1e8466ebeb": {
-    "description": "Компоненты",
+  "m0e73d7c8d1": "The bundled engine updates with PoB II",
+  "@m0e73d7c8d1": {
+    "description": "Комплектный движок обновляется вместе с PoB II",
     "placeholders": {}
   },
   "m9c01f77f07": "Components are installed. You can connect Lua.",
@@ -1441,6 +1680,11 @@
   "mcf9fbc3f41": "Translation checksum mismatch",
   "@mcf9fbc3f41": {
     "description": "Контрольная сумма перевода не совпала",
+    "placeholders": {}
+  },
+  "m21b4d916f3": "Red",
+  "@m21b4d916f3": {
+    "description": "Красный",
     "placeholders": {}
   },
   "m6916d088f3": "Crit. chance",
@@ -1468,6 +1712,11 @@
     "description": "Ловкость",
     "placeholders": {}
   },
+  "m78692a3041": "Local diagnostics passed",
+  "@m78692a3041": {
+    "description": "Локальная проверка пройдена",
+    "placeholders": {}
+  },
   "m5da5bd2f47": "Local interface connection with calculations",
   "@m5da5bd2f47": {
     "description": "Локальная связь интерфейса с расчётами",
@@ -1476,6 +1725,11 @@
   "mba18ba5922": "Local PoB bridge",
   "@mba18ba5922": {
     "description": "Локальный мост PoB",
+    "placeholders": {}
+  },
+  "m3a1df08aa5": "The local bridge connects PoB II to the original Path of Building window. PoB2Engine can use it to import the build open there, import a character, or read the builds folder from the original PoB settings.",
+  "@m3a1df08aa5": {
+    "description": "Локальный мост нужен для связи PoB II с окном оригинального Path of Building. Через него PoB2Engine может забрать открытую там сборку, импортировать персонажа или узнать папку сборок из настроек оригинального PoB.",
     "placeholders": {}
   },
   "mab7d96eb1a": "Any base",
@@ -1518,6 +1772,11 @@
     "description": "Масштаб интерфейса",
     "placeholders": {}
   },
+  "mbf2ab0ec3e": "Sword",
+  "@mbf2ab0ec3e": {
+    "description": "Меч",
+    "placeholders": {}
+  },
   "m10808f1297": "Minimum",
   "@m10808f1297": {
     "description": "Минимум",
@@ -1526,11 +1785,6 @@
   "m22e1e2c7ad": "Crit Multiplier",
   "@m22e1e2c7ad": {
     "description": "Множитель критического удара",
-    "placeholders": {}
-  },
-  "mf889a95ade": "You can compare up to 8 supports",
-  "@mf889a95ade": {
-    "description": "Можно сравнить не более 8 поддержек",
     "placeholders": {}
   },
   "m13e9f80144": "My builds",
@@ -1602,6 +1856,11 @@
     "description": "Название группы",
     "placeholders": {}
   },
+  "m8edeba72b2": "Name or ID",
+  "@m8edeba72b2": {
+    "description": "Название или ID",
+    "placeholders": {}
+  },
   "m51233393a5": "Build name",
   "@m51233393a5": {
     "description": "Название сборки",
@@ -1611,6 +1870,18 @@
   "@m378e9ed8fc": {
     "description": "Название этапа",
     "placeholders": {}
+  },
+  "mfe4c378fa6": "Title: \"{p0}\" → \"{p1}\"",
+  "@mfe4c378fa6": {
+    "description": "Название: «{p0}» → «{p1}»",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
   },
   "m0bf71e1c90": "Several PoB folders were found. Choose the one you use.",
   "@m0bf71e1c90": {
@@ -1639,6 +1910,11 @@
   "m85b24dddaa": "Find PoB folder",
   "@m85b24dddaa": {
     "description": "Найти папку PoB",
+    "placeholders": {}
+  },
+  "m9d38ea8f9e": "Search supports",
+  "@m9d38ea8f9e": {
+    "description": "Найти поддержку",
     "placeholders": {}
   },
   "m302605cf87": "Find build",
@@ -1670,15 +1946,6 @@
   "@m985b5e0f2c": {
     "description": "Настройки",
     "placeholders": {}
-  },
-  "m5ffb2fa414": "Native release MCP: HTTP {p0}",
-  "@m5ffb2fa414": {
-    "description": "Нативный выпуск MCP: HTTP {p0}",
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      }
-    }
   },
   "m28997f7565": "Not selected",
   "@m28997f7565": {
@@ -1746,11 +2013,6 @@
       }
     }
   },
-  "m6f37ba2ab7": "Could not close PoB.",
-  "@m6f37ba2ab7": {
-    "description": "Не удалось закрыть PoB.",
-    "placeholders": {}
-  },
   "m8f6df28a92": "Could not close the Lua session: {p0}",
   "@m8f6df28a92": {
     "description": "Не удалось закрыть сессию Lua: {p0}",
@@ -1760,24 +2022,10 @@
       }
     }
   },
-  "m46ed8403b7": "Could not start PoB.",
-  "@m46ed8403b7": {
-    "description": "Не удалось запустить PoB.",
-    "placeholders": {}
-  },
   "m6dc7d664a3": "Failed to protect connection directory MCP",
   "@m6dc7d664a3": {
     "description": "Не удалось защитить каталог подключения MCP",
     "placeholders": {}
-  },
-  "ma33f1f1a50": "Failed to update connection command MCP: {p0}",
-  "@ma33f1f1a50": {
-    "description": "Не удалось обновить команду подключения MCP: {p0}",
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      }
-    }
   },
   "m8644bfa547": "Could not disable the previous MCP editor: {p0}",
   "@m8644bfa547": {
@@ -1885,6 +2133,20 @@
     "description": "Не удалось применить предмет",
     "placeholders": {}
   },
+  "m7a15f7eafb": "Could not apply snapshot: {p0}",
+  "@m7a15f7eafb": {
+    "description": "Не удалось применить снимок: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "md005a7dc93": "Could not check the version",
+  "@md005a7dc93": {
+    "description": "Не удалось проверить версию",
+    "placeholders": {}
+  },
   "m4d1a8400d5": "Failed to check for updates: {p0}",
   "@m4d1a8400d5": {
     "description": "Не удалось проверить обновления: {p0}",
@@ -1951,6 +2213,11 @@
     "description": "Не удалось сохранить масштаб.",
     "placeholders": {}
   },
+  "m3b051f718e": "Could not save proxy settings",
+  "@m3b051f718e": {
+    "description": "Не удалось сохранить настройки прокси",
+    "placeholders": {}
+  },
   "mdc2f51b827": "Could not save the leveling plan",
   "@mdc2f51b827": {
     "description": "Не удалось сохранить план прокачки",
@@ -2000,16 +2267,6 @@
     "description": "Неверный источник файла выпуска",
     "placeholders": {}
   },
-  "mead5c633d1": "Invalid path in archive",
-  "@mead5c633d1": {
-    "description": "Недопустимый путь в архиве",
-    "placeholders": {}
-  },
-  "m153634f023": "Invalid file type in archive",
-  "@m153634f023": {
-    "description": "Недопустимый тип файла в архиве",
-    "placeholders": {}
-  },
   "m34f418bb26": "Unknown settings version",
   "@m34f418bb26": {
     "description": "Неизвестная версия настроек",
@@ -2030,6 +2287,15 @@
     "description": "Неизвестное действие приложения.",
     "placeholders": {}
   },
+  "m51629e8867": "Unknown passive attribute: {p0}",
+  "@m51629e8867": {
+    "description": "Неизвестный атрибут пассива: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "m88bb56b333": "Unknown PoB scene mode: {p0}",
   "@m88bb56b333": {
     "description": "Неизвестный режим сцены PoB: {p0}",
@@ -2038,6 +2304,11 @@
         "type": "String"
       }
     }
+  },
+  "m520286c8d7": "Unknown status",
+  "@m520286c8d7": {
+    "description": "Неизвестный статус",
+    "placeholders": {}
   },
   "me6b70e080e": "Unknown installation type",
   "@me6b70e080e": {
@@ -2094,6 +2365,11 @@
     "description": "Некорректные координаты PoB",
     "placeholders": {}
   },
+  "md50501d05c": "Invalid engine workspace address",
+  "@md50501d05c": {
+    "description": "Некорректный адрес рабочей копии движка",
+    "placeholders": {}
+  },
   "mec07f569e3": "Incorrect note ID",
   "@mec07f569e3": {
     "description": "Некорректный идентификатор заметок",
@@ -2124,11 +2400,6 @@
     "description": "Некорректный путь к сборке PoB.",
     "placeholders": {}
   },
-  "m4e15785017": "Incorrect size Lua runtime",
-  "@m4e15785017": {
-    "description": "Некорректный размер Lua runtime",
-    "placeholders": {}
-  },
   "m6ddcbfade2": "Incorrect file size",
   "@m6ddcbfade2": {
     "description": "Некорректный размер файла",
@@ -2144,16 +2415,6 @@
     "description": "Необязательно",
     "placeholders": {}
   },
-  "m5f5263f78b": "Ambiguous checksum Lua runtime",
-  "@m5f5263f78b": {
-    "description": "Неоднозначная контрольная сумма Lua runtime",
-    "placeholders": {}
-  },
-  "m14889e0664": "Unexpected source Lua runtime",
-  "@m14889e0664": {
-    "description": "Неожиданный источник Lua runtime",
-    "placeholders": {}
-  },
   "mab1d20e880": "Unsupported release tag format",
   "@mab1d20e880": {
     "description": "Неподдерживаемый формат тега выпуска",
@@ -2162,16 +2423,6 @@
   "m7b3c2887b7": "Incomplete PoB render command",
   "@m7b3c2887b7": {
     "description": "Неполная команда отрисовки PoB",
-    "placeholders": {}
-  },
-  "m03d3822674": "Missing support ID",
-  "@m03d3822674": {
-    "description": "Нет ID поддержки",
-    "placeholders": {}
-  },
-  "m6f381f6aed": "No Lua runtime for this architecture",
-  "@m6f381f6aed": {
-    "description": "Нет Lua runtime для этой архитектуры",
     "placeholders": {}
   },
   "m41d413ec96": "No data to clear.",
@@ -2189,24 +2440,29 @@
     "description": "Нет единственной контрольной суммы пакета",
     "placeholders": {}
   },
-  "mb71873c826": "No checksum Lua runtime",
-  "@mb71873c826": {
-    "description": "Нет контрольной суммы Lua runtime",
-    "placeholders": {}
-  },
   "mad247478cb": "No answer Lua",
   "@mad247478cb": {
     "description": "Нет ответа Lua",
     "placeholders": {}
   },
-  "m0497e1e404": "No answer MCP. The session is closed; re-import XML.",
-  "@m0497e1e404": {
-    "description": "Нет ответа MCP. Сессия закрыта; повторно импортируйте XML.",
-    "placeholders": {}
-  },
   "m323494c6da": "Original text is shown when a translation is unavailable",
   "@m323494c6da": {
     "description": "Нет перевода — показываем оригинал",
+    "placeholders": {}
+  },
+  "m039b9675a9": "The engine has not confirmed the change",
+  "@m039b9675a9": {
+    "description": "Нет подтверждения правки от движка",
+    "placeholders": {}
+  },
+  "md6c5445cf8": "No previous PoB installation",
+  "@md6c5445cf8": {
+    "description": "Нет предыдущей установки PoB",
+    "placeholders": {}
+  },
+  "m8a210e3e2e": "No connection to shared session",
+  "@m8a210e3e2e": {
+    "description": "Нет соединения с общей сессией",
     "placeholders": {}
   },
   "m443c49da2a": "Move down",
@@ -2274,6 +2530,11 @@
     "description": "Оберег III",
     "placeholders": {}
   },
+  "m6920e9bb20": "Issues found",
+  "@m6920e9bb20": {
+    "description": "Обнаружены проблемы",
+    "placeholders": {}
+  },
   "md65eeeeaab": "Update MCP in the Components section.",
   "@md65eeeeaab": {
     "description": "Обновите MCP в разделе «Компоненты».",
@@ -2324,9 +2585,19 @@
     "description": "Обновите MCP для удаления умения",
     "placeholders": {}
   },
-  "m74e1571298": "Update PoB and MCP",
-  "@m74e1571298": {
-    "description": "Обновить PoB и MCP",
+  "m35e6427435": "Update PoB2Engine to create a build in the shared session.",
+  "@m35e6427435": {
+    "description": "Обновите PoB2Engine для создания сборки в общей сессии.",
+    "placeholders": {}
+  },
+  "m3ec99cd760": "Update PoB2Engine",
+  "@m3ec99cd760": {
+    "description": "Обновить PoB2Engine",
+    "placeholders": {}
+  },
+  "maddc4848e6": "Update PoB data",
+  "@maddc4848e6": {
+    "description": "Обновить данные PoB",
     "placeholders": {}
   },
   "m3d7df93803": "Update build list",
@@ -2373,6 +2644,11 @@
     "description": "Обновления приложения",
     "placeholders": {}
   },
+  "m2cabe451c6": "Updating PoB2Engine…",
+  "@m2cabe451c6": {
+    "description": "Обновляем PoB2Engine…",
+    "placeholders": {}
+  },
   "m9e0611bf9b": "Shoes",
   "@m9e0611bf9b": {
     "description": "Обувь",
@@ -2381,6 +2657,46 @@
   "mc006d459af": "General damage and defense map. For the list, select an individual metric.",
   "@mc006d459af": {
     "description": "Общая карта урона и защиты. Для списка выберите отдельный показатель.",
+    "placeholders": {}
+  },
+  "m3b30fa7276": "General session",
+  "@m3b30fa7276": {
+    "description": "Общая сессия",
+    "placeholders": {}
+  },
+  "mc1330cb96d": "General Go session",
+  "@mc1330cb96d": {
+    "description": "Общая сессия Go",
+    "placeholders": {}
+  },
+  "m5e16506fb5": "General session {p0}, revision {p1}: name \"{p2}\"",
+  "@m5e16506fb5": {
+    "description": "Общая сессия {p0}, ревизия {p1}: название «{p2}»",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "m21f62c19fa": "Shared session restored",
+  "@m21f62c19fa": {
+    "description": "Общая сессия восстановлена",
+    "placeholders": {}
+  },
+  "m4964128d55": "General session not connected",
+  "@m4964128d55": {
+    "description": "Общая сессия не подключена",
+    "placeholders": {}
+  },
+  "m484c9330fa": "Shared passives",
+  "@m484c9330fa": {
+    "description": "Общие пассивы",
     "placeholders": {}
   },
   "m8cb7d50be2": "Fire",
@@ -2418,9 +2734,9 @@
     "description": "Ожидался торговый каталог PoB",
     "placeholders": {}
   },
-  "mb3f794d1cf": "No operations yet",
-  "@mb3f794d1cf": {
-    "description": "Операций пока нет",
+  "m57fd4800f7": "Waiting for the latest build revision",
+  "@m57fd4800f7": {
+    "description": "Ожидание актуальной ревизии сборки",
     "placeholders": {}
   },
   "m47cd7c0de1": "No release description",
@@ -2473,9 +2789,29 @@
     "description": "Отключено",
     "placeholders": {}
   },
+  "mbb5bdd176c": "Disable",
+  "@mbb5bdd176c": {
+    "description": "Отключить",
+    "placeholders": {}
+  },
+  "ma3fbed9442": "Disabled",
+  "@ma3fbed9442": {
+    "description": "Отключён",
+    "placeholders": {}
+  },
   "m654046a00d": "Open the character on poe.ninja, select Copy PoB code, then paste the code into PoB II.",
   "@m654046a00d": {
     "description": "Откройте персонажа на poe.ninja, нажмите Copy PoB code и вставьте код в PoB II.",
+    "placeholders": {}
+  },
+  "m54df7b22c7": "Open a build to import into the shared session",
+  "@m54df7b22c7": {
+    "description": "Откройте сборку для импорта в общую сессию",
+    "placeholders": {}
+  },
+  "mfcbe3ccb7f": "A different build is open",
+  "@mfcbe3ccb7f": {
+    "description": "Открыта другая сборка",
     "placeholders": {}
   },
   "mea1f408246": "Open",
@@ -2508,6 +2844,11 @@
     "description": "Открыть или создать сборку",
     "placeholders": {}
   },
+  "me005edfdd2": "Open shared build",
+  "@me005edfdd2": {
+    "description": "Открыть общую сборку",
+    "placeholders": {}
+  },
   "mcfc22a4611": "Open search",
   "@mcfc22a4611": {
     "description": "Открыть поиск",
@@ -2523,9 +2864,19 @@
     "description": "Отменить действие",
     "placeholders": {}
   },
+  "m8fb07b1e93": "Report is out of date",
+  "@m8fb07b1e93": {
+    "description": "Отчёт устарел",
+    "placeholders": {}
+  },
   "m1731619efa": "Appearance",
   "@m1731619efa": {
     "description": "Оформление",
+    "placeholders": {}
+  },
+  "mde891dbc66": "Card appearance",
+  "@mde891dbc66": {
+    "description": "Оформление карточки",
     "placeholders": {}
   },
   "m28af538cbc": "Preview support",
@@ -2723,6 +3074,11 @@
     "description": "План прокачки",
     "placeholders": {}
   },
+  "m9d28683954": "The leveling plan has changed. Open it again.",
+  "@m9d28683954": {
+    "description": "План прокачки изменился. Откройте его заново.",
+    "placeholders": {}
+  },
   "m1474fac529": "Plans, items, development options...",
   "@m1474fac529": {
     "description": "Планы, предметы, варианты развития…",
@@ -2731,6 +3087,11 @@
   "mfd0560ebbf": "Default",
   "@mfd0560ebbf": {
     "description": "По умолчанию",
+    "placeholders": {}
+  },
+  "m9fd15a00ec": "The build''s engine binding is corrupted",
+  "@m9fd15a00ec": {
+    "description": "Повреждена привязка сборки к движку",
     "placeholders": {}
   },
   "m5189135a61": "Retry",
@@ -2758,11 +3119,6 @@
     "description": "Повторить сохранение",
     "placeholders": {}
   },
-  "m8b614efa1f": "Duplicate path in archive",
-  "@m8b614efa1f": {
-    "description": "Повторяющийся путь в архиве",
-    "placeholders": {}
-  },
   "mbcc0fdbe14": "Spell Suppression Chance",
   "@mbcc0fdbe14": {
     "description": "Подавление урона чар",
@@ -2778,9 +3134,14 @@
     "description": "Подготовка PoB II",
     "placeholders": {}
   },
-  "m52d7142d18": "Windows x64, Linux x64 and macOS arm64 supported",
-  "@m52d7142d18": {
-    "description": "Поддерживаются Windows x64, Linux x64 и macOS arm64",
+  "m413fa4fd39": "Preparing the original PoB Lua with the bundled engine",
+  "@m413fa4fd39": {
+    "description": "Подготовка исходного Lua PoB через комплектный движок",
+    "placeholders": {}
+  },
+  "m8ba2618d75": "No support gems found",
+  "@m8ba2618d75": {
+    "description": "Поддержки не найдены",
     "placeholders": {}
   },
   "mc2fd54cfce": "Skills in this equipment slot share supports",
@@ -2798,6 +3159,16 @@
     "description": "Подключение Lua",
     "placeholders": {}
   },
+  "m9c7a3cf223": "The shared session connection changed",
+  "@m9c7a3cf223": {
+    "description": "Подключение к общей сессии изменилось",
+    "placeholders": {}
+  },
+  "me2449ea8e4": "Connecting…",
+  "@me2449ea8e4": {
+    "description": "Подключение…",
+    "placeholders": {}
+  },
   "m67f5d8880e": "Connect Lua",
   "@m67f5d8880e": {
     "description": "Подключите Lua",
@@ -2808,14 +3179,19 @@
     "description": "Подключите Lua через pob_editor_app.",
     "placeholders": {}
   },
-  "m0d8b14b475": "Reconnect the bridge and restart PoB.",
-  "@m0d8b14b475": {
-    "description": "Подключите мост заново и перезапустите PoB.",
+  "m3af435b32e": "Connect",
+  "@m3af435b32e": {
+    "description": "Подключить",
     "placeholders": {}
   },
   "m538d913ee0": "Connect Lua",
   "@m538d913ee0": {
     "description": "Подключить Lua",
+    "placeholders": {}
+  },
+  "m2465d97173": "Connect to the engine",
+  "@m2465d97173": {
+    "description": "Подключить движок",
     "placeholders": {}
   },
   "m80cc1bdb9b": "Connect bridge",
@@ -2826,6 +3202,11 @@
   "m929d292c0e": "Connect builds folder",
   "@m929d292c0e": {
     "description": "Подключить папку сборок",
+    "placeholders": {}
+  },
+  "mda6427ff8a": "PoB2Engine connected",
+  "@mda6427ff8a": {
+    "description": "Подключён PoB2Engine",
     "placeholders": {}
   },
   "m6287090984": "Confirm cleaning",
@@ -2883,9 +3264,19 @@
     "description": "Показать всё дерево",
     "placeholders": {}
   },
+  "mc6826c7837": "Show more",
+  "@mc6826c7837": {
+    "description": "Показать ещё",
+    "placeholders": {}
+  },
   "m233d77b731": "Full DPS",
   "@m233d77b731": {
     "description": "Полный DPS",
+    "placeholders": {}
+  },
+  "mfc913f923a": "Full report",
+  "@mfc913f923a": {
+    "description": "Полный отчёт",
     "placeholders": {}
   },
   "m56f7dfa459": "Taken Lightning dmg",
@@ -2913,19 +3304,24 @@
     "description": "Получаемый физический урон",
     "placeholders": {}
   },
+  "ma25a5c7093": "Session snapshot received",
+  "@ma25a5c7093": {
+    "description": "Получен снимок сессии",
+    "placeholders": {}
+  },
   "m8c0ef0f511": "Custom modifiers",
   "@m8c0ef0f511": {
     "description": "Пользовательские модификаторы",
     "placeholders": {}
   },
-  "md90da4d82c": "Try recalculating the build.",
-  "@md90da4d82c": {
-    "description": "Попробуйте пересчитать сборку.",
-    "placeholders": {}
-  },
   "mce98e63b90": "Key node order",
   "@mce98e63b90": {
     "description": "Порядок ключевых узлов",
+    "placeholders": {}
+  },
+  "m8e807c5b72": "After adding",
+  "@m8e807c5b72": {
+    "description": "После добавления",
     "placeholders": {}
   },
   "m032a431609": "Last: {p0}",
@@ -2940,6 +3336,11 @@
   "m0f80007ec0": "DoT DPS",
   "@m0f80007ec0": {
     "description": "Постепенный DPS",
+    "placeholders": {}
+  },
+  "me5e5204ccf": "Change thread closed",
+  "@me5e5204ccf": {
+    "description": "Поток изменений закрыт",
     "placeholders": {}
   },
   "mb4fd967719": "Pull to change panel width",
@@ -3005,9 +3406,29 @@
     "description": "Предметы",
     "placeholders": {}
   },
+  "m32060a34f5": "Preview",
+  "@m32060a34f5": {
+    "description": "Предпросмотр",
+    "placeholders": {}
+  },
+  "m7ece05214c": "Preview allocation",
+  "@m7ece05214c": {
+    "description": "Предпросмотр назначения",
+    "placeholders": {}
+  },
   "mad582b726d": "Preview of profile cleaning",
   "@mad582b726d": {
     "description": "Предпросмотр очистки профиля",
+    "placeholders": {}
+  },
+  "m93f8a89eb5": "Preview attribute change",
+  "@m93f8a89eb5": {
+    "description": "Предпросмотр смены атрибута",
+    "placeholders": {}
+  },
+  "m665711d6eb": "Preview refund",
+  "@m665711d6eb": {
+    "description": "Предпросмотр снятия",
     "placeholders": {}
   },
   "md6155fcb9b": "Warnings",
@@ -3038,14 +3459,18 @@
       }
     }
   },
+  "ma27300a22c": "Previous version: {p0}",
+  "@ma27300a22c": {
+    "description": "Предыдущая версия: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "mb45f78d483": "Previous pair restored and verified through Lua",
   "@mb45f78d483": {
     "description": "Предыдущая пара восстановлена и проверена через Lua",
-    "placeholders": {}
-  },
-  "mf969e13b83": "There is no previous complete pair of components yet",
-  "@mf969e13b83": {
-    "description": "Предыдущей полной пары компонентов пока нет",
     "placeholders": {}
   },
   "mec5dbc31fc": "Previous results · recalculation Lua",
@@ -3112,6 +3537,11 @@
     "description": "Прирост DPS",
     "placeholders": {}
   },
+  "m1678dcfc2b": "Minion",
+  "@m1678dcfc2b": {
+    "description": "Приспешник",
+    "placeholders": {}
+  },
   "m0680c9d188": "Minion {p0}",
   "@m0680c9d188": {
     "description": "Приспешник · {p0}",
@@ -3145,20 +3575,6 @@
   "@m87cb1172f2": {
     "description": "Проверить связь",
     "placeholders": {}
-  },
-  "mfa4af9bbe7": "Check compatibility",
-  "@mfa4af9bbe7": {
-    "description": "Проверить совместимость",
-    "placeholders": {}
-  },
-  "mcb69e5c81f": "Checking SHA-256 of {p0}",
-  "@mcb69e5c81f": {
-    "description": "Проверка SHA-256 архива {p0}",
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      }
-    }
   },
   "mfeb5830ec9": "Release check: HTTP {p0}",
   "@mfeb5830ec9": {
@@ -3194,25 +3610,6 @@
     "description": "Проверка совместимости Lua",
     "placeholders": {}
   },
-  "m9353cfd5f6": "Compatibility check: running original Lua...",
-  "@m9353cfd5f6": {
-    "description": "Проверка совместимости: запуск исходного Lua…",
-    "placeholders": {}
-  },
-  "me498367e06": "Checking {p0} files",
-  "@me498367e06": {
-    "description": "Проверка файлов {p0}",
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      }
-    }
-  },
-  "md8164e1acb": "Check your network and request limit.",
-  "@md8164e1acb": {
-    "description": "Проверьте сеть и лимит запросов.",
-    "placeholders": {}
-  },
   "m21d9ad659d": "Check text to see description and compatibility",
   "@m21d9ad659d": {
     "description": "Проверьте текст, чтобы увидеть описание и совместимость",
@@ -3223,6 +3620,11 @@
     "description": "Проверяем выпуски…",
     "placeholders": {}
   },
+  "m0a597163f4": "Checking PoB data and the open build…",
+  "@m0a597163f4": {
+    "description": "Проверяем данные PoB и открытую сборку…",
+    "placeholders": {}
+  },
   "m1d1347fc69": "Checking the profile...",
   "@m1d1347fc69": {
     "description": "Проверяем профиль…",
@@ -3231,6 +3633,35 @@
   "m62ed32eb22": "Checking...",
   "@m62ed32eb22": {
     "description": "Проверяем…",
+    "placeholders": {}
+  },
+  "mce86d859e2": "pob2-engine program",
+  "@mce86d859e2": {
+    "description": "Программа pob2-engine",
+    "placeholders": {}
+  },
+  "ma567776c79": "Proxy",
+  "@ma567776c79": {
+    "description": "Прокси",
+    "placeholders": {}
+  },
+  "m748bd43447": "Protocol: {p0}",
+  "@m748bd43447": {
+    "description": "Протокол: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m359497aff5": "Profile",
+  "@m359497aff5": {
+    "description": "Профиль",
+    "placeholders": {}
+  },
+  "me881a16f50": "Server profile",
+  "@me881a16f50": {
+    "description": "Профиль сервера",
     "placeholders": {}
   },
   "m006f803f7b": "The profile is already in use.",
@@ -3268,6 +3699,11 @@
     "description": "Работают в окне приложения. Нажмите на сочетание, чтобы изменить его.",
     "placeholders": {}
   },
+  "m6ce42ad925": "The working copy is closed",
+  "@m6ce42ad925": {
+    "description": "Рабочая копия закрыта",
+    "placeholders": {}
+  },
   "m0964e41783": "The working build was saved; could not restore Lua: {p0}",
   "@m0964e41783": {
     "description": "Рабочая сборка сохранена; не удалось восстановить Lua: {p0}",
@@ -3280,6 +3716,11 @@
   "m9aaa2d503d": "Light Radius",
   "@m9aaa2d503d": {
     "description": "Радиус освещения",
+    "placeholders": {}
+  },
+  "mdd644df5f1": "Radius, m",
+  "@mdd644df5f1": {
+    "description": "Радиус, м",
     "placeholders": {}
   },
   "mf66e719066": "Expand panel",
@@ -3312,25 +3753,6 @@
     "description": "Разрешить правки через MCP",
     "placeholders": {}
   },
-  "m0449346093": "The extracted component is too large",
-  "@m0449346093": {
-    "description": "Распакованный компонент слишком велик",
-    "placeholders": {}
-  },
-  "m221310ed98": "The extracted file size does not match",
-  "@m221310ed98": {
-    "description": "Распакованный размер файла не совпал",
-    "placeholders": {}
-  },
-  "ma1af9f3f0e": "Extracting {p0}",
-  "@ma1af9f3f0e": {
-    "description": "Распаковка архива {p0}",
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      }
-    }
-  },
   "mde6527a5fe": "Distance to node",
   "@mde6527a5fe": {
     "description": "Расстояние до узла",
@@ -3341,14 +3763,19 @@
     "description": "Рассчитано в Lua PoB",
     "placeholders": {}
   },
+  "m81ad452265": "Calculate",
+  "@m81ad452265": {
+    "description": "Рассчитать",
+    "placeholders": {}
+  },
   "m6fa4aff83a": "Calculate paths",
   "@m6fa4aff83a": {
     "description": "Рассчитать пути",
     "placeholders": {}
   },
-  "m1bd14f9320": "Calculate comparison",
-  "@m1bd14f9320": {
-    "description": "Рассчитать сравнение",
+  "m3307cc53d4": "Mana cost",
+  "@m3307cc53d4": {
+    "description": "Расход маны",
     "placeholders": {}
   },
   "m33a38de9ff": "Calculation Lua · {p0}%",
@@ -3360,9 +3787,14 @@
       }
     }
   },
-  "m024e700eef": "Calculating supports…",
-  "@m024e700eef": {
-    "description": "Расчёт поддержек…",
+  "m113fcbe1d4": "Calculation not supported",
+  "@m113fcbe1d4": {
+    "description": "Расчёт не поддерживается",
+    "placeholders": {}
+  },
+  "mf59bc90ee5": "Calculation saved",
+  "@mf59bc90ee5": {
+    "description": "Расчёт сохранён",
     "placeholders": {}
   },
   "m30a07ea432": "Calculating comparison…",
@@ -3380,20 +3812,11 @@
     "description": "Расчёт…",
     "placeholders": {}
   },
-  "m7fce31d207": "Revision mismatch for {p0} {p1}: expected {p2}, got {p3}.",
-  "@m7fce31d207": {
-    "description": "Ревизия {p0} {p1} не совпадает: ожидалась {p2}, получена {p3}.",
+  "md6e28957de": "Revision {p0}",
+  "@md6e28957de": {
+    "description": "Ревизия {p0}",
     "placeholders": {
       "p0": {
-        "type": "String"
-      },
-      "p1": {
-        "type": "String"
-      },
-      "p2": {
-        "type": "String"
-      },
-      "p3": {
         "type": "String"
       }
     }
@@ -3433,14 +3856,14 @@
     "description": "Редкость найденных предметов",
     "placeholders": {}
   },
+  "m8abb4db975": "Allocation mode",
+  "@m8abb4db975": {
+    "description": "Режим назначения",
+    "placeholders": {}
+  },
   "mcc5183e960": "Follow plan",
   "@mcc5183e960": {
     "description": "Режим прохождения",
-    "placeholders": {}
-  },
-  "m24735a7161": "Results",
-  "@m24735a7161": {
-    "description": "Результаты",
     "placeholders": {}
   },
   "meba267d9f8": "Resources",
@@ -3472,6 +3895,11 @@
       }
     }
   },
+  "mc3da8e80c2": "Jewel",
+  "@mc3da8e80c2": {
+    "description": "Самоцвет",
+    "placeholders": {}
+  },
   "m49db3482db": "Jewels",
   "@m49db3482db": {
     "description": "Самоцветы",
@@ -3487,6 +3915,11 @@
     "description": "Сборка PoB больше недоступна. Обновите список сборок.",
     "placeholders": {}
   },
+  "m5b78f6ab13": "Development build",
+  "@m5b78f6ab13": {
+    "description": "Сборка для разработки",
+    "placeholders": {}
+  },
   "mee1bd6d18c": "The build changed in PoB. PoB II edits saved separately: {p0}",
   "@mee1bd6d18c": {
     "description": "Сборка изменена в PoB. Правки PoB II сохранены отдельно: {p0}",
@@ -3499,6 +3932,16 @@
   "m7806bb3683": "The build changed on disk. Wait for the update from PoB.",
   "@m7806bb3683": {
     "description": "Сборка изменилась на диске. Дождитесь обновления из PoB.",
+    "placeholders": {}
+  },
+  "m66d08814d9": "The build changed. Wait for the new revision and try again.",
+  "@m66d08814d9": {
+    "description": "Сборка изменилась. Дождитесь новой ревизии и повторите действие",
+    "placeholders": {}
+  },
+  "m5cab61bd8f": "The build has changed. Reopen the condition editor.",
+  "@m5cab61bd8f": {
+    "description": "Сборка изменилась. Откройте условие заново.",
     "placeholders": {}
   },
   "m1aee4fe817": "The build changed. Open the stage again.",
@@ -3516,14 +3959,19 @@
     "description": "Сборка изменится после нажатия «Применить»",
     "placeholders": {}
   },
-  "mf4309857da": "The build or skill group changed. Reopen the comparison.",
-  "@mf4309857da": {
-    "description": "Сборка или группа изменились. Откройте сравнение заново.",
+  "maec22a5cb3": "The build or connection has changed. Refresh the build to load the tree.",
+  "@maec22a5cb3": {
+    "description": "Сборка или подключение изменились. Обновите сборку, чтобы загрузить дерево.",
     "placeholders": {}
   },
   "m5c8bb47697": "Build not found",
   "@m5c8bb47697": {
     "description": "Сборка не найдена",
+    "placeholders": {}
+  },
+  "m460924c692": "Build updated",
+  "@m460924c692": {
+    "description": "Сборка обновлена",
     "placeholders": {}
   },
   "ma8f340d211": "Build updated from Path of Building",
@@ -3600,6 +4048,11 @@
     "description": "Свои…",
     "placeholders": {}
   },
+  "m4adb0d6692": "Link to open assembly",
+  "@m4adb0d6692": {
+    "description": "Связать с открытой сборкой",
+    "placeholders": {}
+  },
   "m02578f2b24": "PoB connection confirmed",
   "@m02578f2b24": {
     "description": "Связь с PoB подтверждена",
@@ -3608,6 +4061,16 @@
   "mfc68d94f44": "PoB connection verified. Open a build to import it.",
   "@mfc68d94f44": {
     "description": "Связь с PoB подтверждена. Откройте сборку для импорта.",
+    "placeholders": {}
+  },
+  "m716ee5c9a2": "Connection to PoB2Engine lost. Reconnecting…",
+  "@m716ee5c9a2": {
+    "description": "Связь с PoB2Engine прервана. Переподключение…",
+    "placeholders": {}
+  },
+  "ma44e570b5e": "Connection to the engine was lost. Reopen the build.",
+  "@ma44e570b5e": {
+    "description": "Связь с движком потеряна. Повторно откройте сборку.",
     "placeholders": {}
   },
   "m7434b2e81b": "Move left",
@@ -3620,14 +4083,44 @@
     "description": "Сдвинуть вправо",
     "placeholders": {}
   },
-  "m32bb1c680f": "Session closed",
-  "@m32bb1c680f": {
-    "description": "Сессия закрыта",
+  "m57ac031b0e": "Server returned older session; reconnect it",
+  "@m57ac031b0e": {
+    "description": "Сервер вернул более старую сессию; подключите её заново",
+    "placeholders": {}
+  },
+  "mf0ca78d984": "Server does not support shared session subscriptions",
+  "@mf0ca78d984": {
+    "description": "Сервер не поддерживает подписки общей сессии",
+    "placeholders": {}
+  },
+  "m4bd93e3298": "The server did not confirm the PoB II window connection.",
+  "@m4bd93e3298": {
+    "description": "Сервер не подтвердил подключение окна PoB II.",
+    "placeholders": {}
+  },
+  "mff4d880370": "Session not found. Create it explicitly",
+  "@mff4d880370": {
+    "description": "Сессия не найдена. Создайте её явно",
+    "placeholders": {}
+  },
+  "ma9e16d992f": "Session created",
+  "@ma9e16d992f": {
+    "description": "Сессия создана",
+    "placeholders": {}
+  },
+  "m122d76b9ee": "Session already exists. Connect without creation",
+  "@m122d76b9ee": {
+    "description": "Сессия уже существует. Подключитесь без создания",
     "placeholders": {}
   },
   "m69c1590a47": "Strength",
   "@m69c1590a47": {
     "description": "Сила",
+    "placeholders": {}
+  },
+  "m66d12fb992": "Blue",
+  "@m66d12fb992": {
+    "description": "Синий",
     "placeholders": {}
   },
   "m3860f59770": "System",
@@ -3730,11 +4223,6 @@
     "description": "Сменить класс или восхождение",
     "placeholders": {}
   },
-  "mde2ce6f05b": "Select versions for both components first",
-  "@mde2ce6f05b": {
-    "description": "Сначала выберите версии обоих компонентов",
-    "placeholders": {}
-  },
   "m93e0cd3908": "Open a build first.",
   "@m93e0cd3908": {
     "description": "Сначала откройте сборку.",
@@ -3755,11 +4243,6 @@
     "description": "Сначала уберите камни поддержки",
     "placeholders": {}
   },
-  "ma386719073": "Install both components first",
-  "@ma386719073": {
-    "description": "Сначала установите оба компонента",
-    "placeholders": {}
-  },
   "m5ebbc9d7a5": "Removed",
   "@m5ebbc9d7a5": {
     "description": "Снимутся",
@@ -3770,9 +4253,19 @@
     "description": "Снять",
     "placeholders": {}
   },
+  "mcf5e71cc14": "Refund passive",
+  "@mcf5e71cc14": {
+    "description": "Снять пассив",
+    "placeholders": {}
+  },
   "mf3f1d96087": "Own properties",
   "@mf3f1d96087": {
     "description": "Собственные свойства",
+    "placeholders": {}
+  },
+  "m2cdbcd559d": "Connection restored",
+  "@m2cdbcd559d": {
+    "description": "Соединение восстановлено",
     "placeholders": {}
   },
   "m7d3f9a98b5": "Connecting may spend passive points. Resetting removes all allocated nodes in the current tree.",
@@ -3803,6 +4296,11 @@
   "mc42ccf5a81": "Create a copy",
   "@mc42ccf5a81": {
     "description": "Создать копию",
+    "placeholders": {}
+  },
+  "m9da159743e": "Create a new session",
+  "@m9da159743e": {
+    "description": "Создать новую сессию",
     "placeholders": {}
   },
   "md79906423b": "Create build",
@@ -3840,6 +4338,11 @@
     "description": "Сохранить",
     "placeholders": {}
   },
+  "mf86539cea6": "Save XML",
+  "@mf86539cea6": {
+    "description": "Сохранить XML",
+    "placeholders": {}
+  },
   "m9af7509a85": "Save and calculate",
   "@m9af7509a85": {
     "description": "Сохранить и рассчитать",
@@ -3853,6 +4356,15 @@
   "md7dfb40adb": "Combination already in use: {p0}",
   "@md7dfb40adb": {
     "description": "Сочетание уже используется: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "mf534a9d6b4": "Tree setup {p0}",
+  "@mf534a9d6b4": {
+    "description": "Спецификация дерева {p0}",
     "placeholders": {
       "p0": {
         "type": "String"
@@ -3877,11 +4389,6 @@
   "m55e18d4647": "Build comparison",
   "@m55e18d4647": {
     "description": "Сравнение сборок",
-    "placeholders": {}
-  },
-  "m4640b319c7": "Comparison is currently unavailable",
-  "@m4640b319c7": {
-    "description": "Сравнение сейчас недоступно",
     "placeholders": {}
   },
   "m868f6bf490": "Compare milestones",
@@ -3942,6 +4449,11 @@
   "mf7eaffec2f": "Releases page",
   "@mf7eaffec2f": {
     "description": "Страница выпусков",
+    "placeholders": {}
+  },
+  "m4a4e112cd2": "Archery",
+  "@m4a4e112cd2": {
+    "description": "Стрельба",
     "placeholders": {}
   },
   "m4ef88e033d": "Summary properties",
@@ -4048,16 +4560,6 @@
     "description": "Удалить этап",
     "placeholders": {}
   },
-  "m97ac4c501c": "Installation already in progress",
-  "@m97ac4c501c": {
-    "description": "Уже выполняется установка",
-    "placeholders": {}
-  },
-  "m2748676635": "Another PoB installation is already open. Connect it in Components.",
-  "@m2748676635": {
-    "description": "Уже открыта другая установка PoB. Подключите её в разделе «Компоненты».",
-    "placeholders": {}
-  },
   "me77a383ee5": "Node",
   "@me77a383ee5": {
     "description": "Узел",
@@ -4132,6 +4634,18 @@
     "description": "Уменьшить интерфейс",
     "placeholders": {}
   },
+  "m39a93dd212": "Lv. {p0} · {p1}%",
+  "@m39a93dd212": {
+    "description": "Ур. {p0} · {p1}%",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
   "m7f67af3d6c": "Level",
   "@m7f67af3d6c": {
     "description": "Уровень",
@@ -4168,10 +4682,19 @@
     "description": "Уровень и качество должны быть целыми числами",
     "placeholders": {}
   },
-  "mf63eaa58ef": "Supports are level 1 with 0 quality. Comparison is based on DPS only.",
-  "@mf63eaa58ef": {
-    "description": "Уровень поддержек — 1, качество — 0. Сравнение только по DPS.",
+  "m6b99447edb": "Character level",
+  "@m6b99447edb": {
+    "description": "Уровень персонажа",
     "placeholders": {}
+  },
+  "maa52e33902": "Character level: {p0}",
+  "@maa52e33902": {
+    "description": "Уровень персонажа: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "mecb350422f": "Enemy level",
   "@mecb350422f": {
@@ -4218,6 +4741,11 @@
     "description": "Установите компоненты, чтобы открыть сборку и получить настоящий расчёт.",
     "placeholders": {}
   },
+  "m750e822c58": "Install PoB data",
+  "@m750e822c58": {
+    "description": "Установить данные PoB",
+    "placeholders": {}
+  },
   "mfdeaa71380": "Install components",
   "@mfdeaa71380": {
     "description": "Установить компоненты",
@@ -4226,6 +4754,11 @@
   "mfcb7c67f91": "Current version installed",
   "@mfcb7c67f91": {
     "description": "Установлена актуальная версия",
+    "placeholders": {}
+  },
+  "m3a77f812b1": "The engine is up to date",
+  "@m3a77f812b1": {
+    "description": "Установлена актуальная версия движка",
     "placeholders": {}
   },
   "m44150e69ff": "Version {p0} installed",
@@ -4271,9 +4804,19 @@
     "description": "Файл обновления не имеет проверяемой контрольной суммы",
     "placeholders": {}
   },
+  "m0ae0be6b7f": "The build file has changed. Check both versions before reconnecting.",
+  "@m0ae0be6b7f": {
+    "description": "Файл сборки изменился. Проверьте версии перед переподключением.",
+    "placeholders": {}
+  },
   "ma6b9ff9cd6": "The file exists. To replace, specify overwrite=true.",
   "@ma6b9ff9cd6": {
     "description": "Файл существует. Для замены укажите overwrite=true.",
+    "placeholders": {}
+  },
+  "m4aed2cd288": "Purple",
+  "@m4aed2cd288": {
+    "description": "Фиолетовый",
     "placeholders": {}
   },
   "md8a38f5bc2": "Life flask",
@@ -4306,9 +4849,19 @@
     "description": "Холод",
     "placeholders": {}
   },
+  "m06984c12fe": "Accent color",
+  "@m06984c12fe": {
+    "description": "Цвет подсветки",
+    "placeholders": {}
+  },
   "mb88cddfeb4": "NUMBERS AND RULES · LUA POB",
   "@mb88cddfeb4": {
     "description": "ЧИСЛА И ПРАВИЛА · LUA POB",
+    "placeholders": {}
+  },
+  "mf381d2d571": "Partial calculation",
+  "@mf381d2d571": {
+    "description": "Частичный расчёт",
     "placeholders": {}
   },
   "m9c8371b55d": "Some of the data is busy or unavailable.",
@@ -4328,6 +4881,11 @@
   "mdab05cc16d": "Skill part",
   "@mdab05cc16d": {
     "description": "Часть умения",
+    "placeholders": {}
+  },
+  "m3eaf0b57cf": "Reading engine version…",
+  "@m3eaf0b57cf": {
+    "description": "Читаем версию движка…",
     "placeholders": {}
   },
   "me24055fecd": "What remains before the next stage?",
@@ -4388,6 +4946,11 @@
   "me43836c564": "Resistance penalty",
   "@me43836c564": {
     "description": "Штраф сопротивлений",
+    "placeholders": {}
+  },
+  "mf2518d913d": "Shield",
+  "@mf2518d913d": {
+    "description": "Щит",
     "placeholders": {}
   },
   "m0b5051e1b2": "Equipment",

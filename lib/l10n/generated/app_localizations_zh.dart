@@ -13,6 +13,9 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
+  String get mf070207e99 => 'CLI、MCP 和應用程式共用同一個工作階段。連線後即可開啟共用 XML 並變更角色等級。';
+
+  @override
   String get m8c9a654b8c => '加入前 DPS';
 
   @override
@@ -32,6 +35,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m9ec0f47b47 => '點選 DPS';
+
+  @override
+  String get mf5593e021c => '技能 DPS';
+
+  @override
+  String get m90c737452b => 'HTTP 代理伺服器';
 
   @override
   String get m0c63e733f9 => 'Lua 未傳回所有圖標';
@@ -70,28 +79,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m5bf96935c9 => 'Lua 沒有針對此計算回傳任何警告。';
 
   @override
-  String get m1be4cd345c => 'Lua 未回傳套接字訊息';
-
-  @override
   String get m1f463483a4 => 'Lua 未回傳節點資訊';
 
   @override
   String get m35f86d9c5e => 'Lua 未回傳石頭相容性';
 
   @override
-  String get m8becf2b23a => 'Lua 未回傳支援比較';
-
-  @override
   String get m1810485f55 => 'Lua 未傳回天賦樹點數。';
 
   @override
   String get mecc0fe5cd1 => 'Lua 未回傳特徵';
-
-  @override
-  String get mddf65e8cca => 'Lua 未連接';
-
-  @override
-  String get m43ddb3a975 => 'Lua 驗證失敗';
 
   @override
   String get m4358fa9bda => 'Lua 無法套用這個階段';
@@ -102,23 +99,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String md9540a4b84(String p0) {
-    return 'Lua 個答案。目錄中的類別：$p0';
-  }
-
-  @override
   String get m79df86397e => 'Lua 已停用';
 
   @override
-  String get mbf7bbb22e3 => 'Lua 已連接';
-
-  @override
   String get m3717fab485 => 'Lua 套用了不同的計算條件';
-
-  @override
-  String m12e8f27f62(String p0) {
-    return 'MCP 已結束。 $p0';
-  }
 
   @override
   String get m9f82e876bd => 'MCP 可以編輯組件、管理庫、檔案、元件和應用程式。如果您手動變更版本，存取將被停用。';
@@ -136,12 +120,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m16a6aabd6a => 'PoB 傳回了錯誤的字元清單。';
 
   @override
-  String get m5a8756b562 => 'PoB 仍然開啟。請儲存流派並完成關閉 PoB。';
-
-  @override
-  String get m16298d522f => 'PoB 已啟動，但橋接尚未回應。請再檢查一次連線。';
-
-  @override
   String get mb8ddc14d08 => 'PoB 未返回正確的搜尋鏈接';
 
   @override
@@ -151,13 +129,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m7610c788c5 => 'PoB 找不到通往此天賦節點的路徑';
 
   @override
+  String get m35a791a827 => 'PoB 未確認輔助寶石的相容性';
+
+  @override
   String get mef355f9087 => 'PoB沒有提供此技能的可用套接字數量';
 
   @override
   String get m917bb579d9 => 'PoB 未報告組件資料夾的路徑。';
 
   @override
-  String get maaaf9e5923 => 'PoB 已開啟，但尚未連接橋接器。請重新啟動一次。';
+  String get m4489788af8 => 'PoB 已確認相容性';
+
+  @override
+  String get mcc15d998ab => '尚未連線至 PoB2Engine';
 
   @override
   String get m3127345008 => 'XML 超過 16 MB';
@@ -169,16 +153,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get me72be74923 => '配置 XML';
 
   @override
+  String get mcdc9b98a1e => '已更新流派 XML';
+
+  @override
   String get me097dcd9f8 => 'XML 已儲存';
-
-  @override
-  String get m0aefd8ac88 =>
-      '導入系統，結構；斷言 sys.version_info >= (3,11) 且 struct.calcsize(\"P\") == 8, \"需要 64 位元 Python 3.11+\"';
-
-  @override
-  String mad59a0d2ab(String p0, String p1, String p2) {
-    return '已下載 $p0 $p1。Git：$p2';
-  }
 
   @override
   String m613198439d(String p0) {
@@ -188,6 +166,11 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String m2fb8d3ac27(String p0) {
     return '$p0 · PoB II 的編輯';
+  }
+
+  @override
+  String m6e6c42ad66(String p0, String p1, String p2) {
+    return '$p0 · 修訂版 $p1 · $p2';
   }
 
   @override
@@ -201,9 +184,20 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String m6bfd5c5a8f(String p0) {
+    return '$p0。正在重新連接...';
+  }
+
+  @override
   String mb7b217c429(String p0, String p1, String p2) {
     return '$p0：花了 $p1 點，共 $p2 點';
   }
+
+  @override
+  String get m353cf589e9 => '自動';
+
+  @override
+  String get mfdee5c1897 => '位址和連接埠';
 
   @override
   String m607c57804e(String p0) {
@@ -212,6 +206,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m63141a77bf => '護身符';
+
+  @override
+  String get m4b70491e0e => '天賦屬性';
 
   @override
   String get mc11be494c0 => '物品基礎';
@@ -223,10 +220,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m0792a052a1 => '無限制';
 
   @override
+  String get m312fc0deca => '不使用強調色';
+
+  @override
+  String get m2f8bfdf88b => '不使用代理伺服器';
+
+  @override
+  String get m1174a37a5a => '藍綠色';
+
+  @override
   String get mfc52cf98ef => '塊';
 
   @override
   String get mb1ff29da2c => '盔甲';
+
+  @override
+  String get m0b6f02a8f4 => '將配置';
+
+  @override
+  String get mcdb0f6d11c => '將重置';
 
   @override
   String m968f778255(String p0) {
@@ -240,11 +252,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m84e960d40a => '預算';
 
   @override
-  String m7daed90e2c(String p0, String p1) {
-    return '$p0 中沒有 $p1；需要 MCP 0.4.0 或更高版本';
-  }
-
-  @override
   String get m2b96f1cb20 => '帳戶上沒有可用的字元。';
 
   @override
@@ -254,12 +261,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mfd96d5c7e6 => '此組別沒有主動技能';
 
   @override
-  String m1163ee245e(String p0) {
-    return '元件缺少 $p0。工作版本已儲存。';
-  }
+  String get m08a1e12711 => 'DPS 增幅最高優先';
 
   @override
-  String get m9bb974d2c9 => 'MCP 套件缺少 Python';
+  String get meccb4de0ee => '共用工作階段沒有流派 XML';
+
+  @override
+  String get m5e7ae30512 => '依寶石選取順序';
 
   @override
   String get m3e8bb03d9a => '重要指標';
@@ -275,6 +283,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m65d05ab17f => '你的下一個版本';
+
+  @override
+  String get mda2dced409 => '請以主機:連接埠格式輸入 HTTP 代理伺服器位址。';
 
   @override
   String get mfc903d7f16 => '輸入有效號碼';
@@ -307,10 +318,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m73cac6c239 => '返回點';
 
   @override
-  String get mea2c4cbc02 => '返回前一對';
+  String get m25b7d02ad2 => '恢復先前的 PoB 版本';
 
   @override
   String get m495763fa3e => '返回節點';
+
+  @override
+  String get m07200fa94e => '已更新';
+
+  @override
+  String get m7a228e0249 => 'PoB資料版本已更改。重新啟動 PoB II 以更新所有會話。';
 
   @override
   String get m4d1d43042e => '已啟用';
@@ -385,10 +402,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m6bf3b12df4 => '插入 XML 程序集。將在Lua中進行檢查和計算。';
 
   @override
-  String get m5b1968a662 => '一切為了工作';
+  String get m99068c6fe4 => '第二個流派';
 
   @override
-  String get m99068c6fe4 => '第二個流派';
+  String get mea642413c7 => '選擇屬性';
 
   @override
   String get m27c00630ba => '選擇兩個不同的節點。';
@@ -415,13 +432,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get maf17ce8a37 => '選擇具有可存取路徑的未指派節點。';
 
   @override
-  String get m25511c66c8 => '請選擇 PoE 2 的 PoB 應用程式資料夾';
-
-  @override
   String get m4a02239801 => '選擇建置建置資料夾的路徑。';
 
   @override
-  String get m276c753964 => '選擇支援進行比較。您的建置將保持不變。';
+  String get m907fc4683f => '選擇要比較的輔助寶石';
 
   @override
   String get m956c346c46 => '選擇一個流派';
@@ -451,10 +465,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m8d6db8b168 => '指派此節點後沒有任何變更。';
 
   @override
-  String get m9cf249e2a8 => '已選擇';
+  String get m8046886f10 => '所選技能已變更';
 
   @override
-  String get m05bf0a5b7f => '選定的支持：';
+  String get m9cf249e2a8 => '已選擇';
 
   @override
   String get m19a610ab93 => '已選擇';
@@ -466,16 +480,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m0b27387ff0 => '選擇 XML 檔案';
 
   @override
+  String get mf0fa40444a => '選擇引擎';
+
+  @override
   String get m88d4b06d56 => '選擇資料夾';
 
   @override
   String get md22f8aaed2 => '選擇 PoB 建置資料夾';
 
   @override
+  String get m572cfed3aa => '選擇程序';
+
+  @override
   String get m4cb6a01a0e => '選擇路徑';
 
   @override
   String get m20494f41ab => '關閉';
+
+  @override
+  String get mba092edc71 => '請預覽目前的修訂';
 
   @override
   String get m903bd09e68 => '正在執行操作...';
@@ -498,16 +521,71 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mef05d57959 => '完成';
 
   @override
+  String mbf5a9b9dee(String p0) {
+    return '群組 $p0';
+  }
+
+  @override
   String get m8eb6bbb41e => '該組不再存在';
+
+  @override
+  String get md5de6f9928 => '群組已變更。請重新開啟編輯器。';
 
   @override
   String get m1adc0797f0 => '群組不可編輯';
 
   @override
+  String get m39750d6b95 => '技能群組已變更';
+
+  @override
   String get mcd8c587351 => '組';
 
   @override
-  String get ma755f360c2 => '兩個組件。在您的計算機上進行計算。';
+  String get md05c31a479 => '建構資料的路徑';
+
+  @override
+  String get m5ecb894ab9 => 'PoB資料已更新';
+
+  @override
+  String get m30423a9ce2 => '發動機';
+
+  @override
+  String get m03be18c368 => '引擎未傳回圖集的所有圖層';
+
+  @override
+  String get m2206bb2615 => '引擎回傳了錯誤的連接參數';
+
+  @override
+  String get mf68d71e67c => '引擎返回不兼容的连接参数';
+
+  @override
+  String get mb2b47556c2 => '引擎檢查了其他技能的相容性';
+
+  @override
+  String get m0e86b10f11 => '引擎回傳了其他修訂版本的比較結果';
+
+  @override
+  String m1e48341f0d(String p0) {
+    return '引擎已停止。$p0';
+  }
+
+  @override
+  String get mb6dc5488ee => '引擎未回傳變更的節點';
+
+  @override
+  String get md544c22a4f => '此引擎不提供共用工作階段的報告';
+
+  @override
+  String get ma19696672d => '此引擎不支援在共用工作階段建立流派';
+
+  @override
+  String get m61f92fb847 => '引擎未回報連線參數';
+
+  @override
+  String get md3339c001c => '引擎不可用';
+
+  @override
+  String get ma7cb5ed831 => '引擎已更新。重新啟動PoB II。';
 
   @override
   String get md27019b2d6 => '該操作或其參數不可用。';
@@ -516,7 +594,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get me3c3ea3a85 => '操作不可用';
 
   @override
+  String get m062c95654b => '每秒動作次數';
+
+  @override
   String get me1daa9e250 => '天賦樹';
+
+  @override
+  String get m4c84b5ae39 => '無法顯示天賦樹';
 
   @override
   String m0e1306f92c(String p0) {
@@ -524,7 +608,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get mb7363b6692 => '天賦樹';
+
+  @override
   String get m57d9f5cb7c => '樹尚未可用';
+
+  @override
+  String get mc9da1721e6 => 'PoB2Engine 診斷';
 
   @override
   String get m748d0b0dbd => '已複製診斷資訊';
@@ -533,7 +623,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mff23476c58 => '對話 MCP 未開啟；其他對話方塊要求您完成輸入。';
 
   @override
-  String get mff31635225 => '壓縮檔需要固定的修訂版本';
+  String get m7152adf5d3 => '請更新引擎以選擇屬性。';
+
+  @override
+  String get m0b5173c45c => '請更新引擎以選擇配置中的物品。';
 
   @override
   String get m7c2e51e000 => '對於完成的 PoB 樹，將 MCP 更新為 0.7.0。';
@@ -551,13 +644,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m6f9519e788 => '若要依特徵搜索，請將「組件」部分中的 MCP 更新為 0.9.0。';
 
   @override
+  String get mbeaac9e727 => '請更新引擎以編輯珠寶插槽。';
+
+  @override
   String get m9a923fd47c => '接下來的階段無需購買任何物品';
 
   @override
-  String get m10db96c5ff => '請先設定 PoB 和 MCP 再進行比較';
+  String get mf7dd91f91b => '請更新引擎以變更職業。';
 
   @override
-  String get mbd97478bba => '透過 Wine 管理 PoB 視窗需要 X11 或 XWayland。';
+  String get m10db96c5ff => '請先設定 PoB 和 MCP 再進行比較';
 
   @override
   String get m34279a696f => '階段中缺少的部分使用目前流派的資料。';
@@ -570,6 +666,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mc0259d55bc => '該平台還沒有安裝程序';
+
+  @override
+  String get m4b77800e7b => '此修訂尚無計算結果';
+
+  @override
+  String get mcd80d82ab1 => '加入前';
 
   @override
   String get m08afe540b9 => '到節點';
@@ -589,6 +691,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get me598ae02b1 => '新增關鍵天賦節點';
 
   @override
+  String get maf42afbd5f => '加入輔助寶石';
+
+  @override
   String get m9cef26392f => '新增物品';
 
   @override
@@ -596,6 +701,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mea8da7a1c0 => '將配置';
+
+  @override
+  String get m54458b90ef => '請等待共用工作階段的報告還原。';
 
   @override
   String get mab04eae138 => '等待目前操作完成';
@@ -622,6 +730,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get m0983ea89cf => '有更新';
+
+  @override
   String get m41a4fa8b6a => '精魂';
 
   @override
@@ -632,6 +743,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m2071fb9905 => '更多';
+
+  @override
+  String get m399abce26a => '生命';
+
+  @override
+  String m2e046fa26a(String p0) {
+    return '生命：$p0';
+  }
 
   @override
   String get mf9a38201c0 => '日誌和詳細信息';
@@ -649,29 +768,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m230ebdecca => '自動下載更新';
 
   @override
-  String m65a1b960c7(String p0) {
-    return '正在載入 $p0 的 LuaJIT 和 lua-utf8...';
-  }
-
-  @override
   String get m4f87fe4ac6 => '正在下載 Path of Building';
 
   @override
   String get ma3d462aeec => '正在下載 PoB MCP';
 
   @override
-  String maafcfa710b(String p0, String p1) {
-    return '正在載入 $p0 $p1...';
-  }
-
-  @override
   String m912da5cc75(String p0) {
     return '載入未完成：$p0';
-  }
-
-  @override
-  String m35c7d57c9f(String p0, String p1) {
-    return '正在載入原始 PoB 樹 $p0 / $p1';
   }
 
   @override
@@ -689,13 +793,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m540fb030a9 => '緊固指示器';
 
   @override
-  String get m7ab4920661 => '請手動關閉所選的 PoB，然後重試。';
-
-  @override
   String get m37326b558a => '關閉其他 PoB II 實例並重複清理。';
 
   @override
   String get ma7a4033657 => '關閉';
+
+  @override
+  String get m6ea0e6ef03 => '以工作階段快照取代已開啟的流派配置';
 
   @override
   String get mbfc7b67eb5 => '替換物品';
@@ -704,10 +808,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get md4bac1da57 => '階段備註';
 
   @override
+  String get me00429e1a8 => '備註已變更，請重新開啟。';
+
+  @override
   String get mdc4baf32ac => '建構說明';
 
   @override
   String get mbdb05f34ee => '筆記自動儲存';
+
+  @override
+  String get m5f5979b1b0 => '運行診斷...';
+
+  @override
+  String get m44d5f03bb0 => '跑醫生';
 
   @override
   String get ma2d2d73bb5 => '開始設定';
@@ -725,16 +838,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m0cc21de8b8 => '生命';
 
   @override
+  String get ma4bb19e143 => '綠色';
+
+  @override
   String get mf869293c62 => '數值';
 
   @override
   String get mf6a527732e => '目前 Lua PoB 報告中的值。';
 
   @override
+  String get mb039d623c2 => '金色';
+
+  @override
   String get ma9f9d23dcb => '正在載入遊戲翻譯...';
 
   @override
   String get m5cb66ce618 => '您想要返回的想法';
+
+  @override
+  String get mc88f7b9ebc => '會話 ID';
 
   @override
   String get ma48353b7b1 => '近戰避免機會';
@@ -752,6 +874,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m3c043ffe87 => '裝備變更';
 
   @override
+  String get m3e6dfc9e9d => '變更等級';
+
+  @override
   String get med931b5f06 => '編輯階段';
 
   @override
@@ -759,6 +884,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m1ccb8777b8 => '石頭圖像不可用';
+
+  @override
+  String get ma3bb99f458 => '圖示';
 
   @override
   String get medafd2f9d8 => '從 PoB 導入角色';
@@ -773,10 +901,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mdb8bc611c3 => '從 PoB 匯入';
 
   @override
+  String get m71d80e4773 => '匯入已開啟的配置';
+
+  @override
   String get mcaa43cf432 => '導入角色';
 
   @override
   String get m4376254217 => '透過連結導入';
+
+  @override
+  String get md9d1b9437e => '天賦名稱或 ID';
+
+  @override
+  String get me95acf38f2 => '共享会话名称将保存在打开的程序集中。當您變更組件時，綁定將被停用。';
 
   @override
   String get ma8f8e11f0c => '智慧';
@@ -788,16 +925,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mb1f4f27181 => '搜尋市場';
 
   @override
-  String ma8584a8e11(String p0) {
-    return '正在使用已驗證的封存檔 $p0';
-  }
+  String get m86da26d649 => '使用 PoB 資料的本機副本';
 
   @override
   String get m56e46960c1 => '來源';
 
   @override
-  String m8b48ab31e9(String p0) {
-    return '來源 Lua 連接 · $p0 類';
+  String md979a7de14(String p0) {
+    return '基準 DPS：$p0';
   }
 
   @override
@@ -813,13 +948,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mfc105fdc07 => '啟用 Gem';
 
   @override
+  String get m49bbce4771 => '輔助寶石';
+
+  @override
   String get m05b721e615 => '沒有找到石頭';
 
   @override
   String get m566d4d32d7 => '輔助寶石';
 
   @override
+  String m8bfc4312d8(String p0) {
+    return 'PoB II 視窗連線：$p0';
+  }
+
+  @override
   String get md0ef3540b0 => '目錄';
+
+  @override
+  String get mbda80aa454 => 'PoB 目錄使用不同版本的天賦樹';
+
+  @override
+  String get m43c6960012 => '品質';
 
   @override
   String get m74189f93c7 => '質量，%';
@@ -846,13 +995,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m4d1b5babac => '此指令在 PoB II 編輯器中不可用。';
 
   @override
-  String get m1e8466ebeb => '組件';
+  String get m0e73d7c8d1 => '捆綁引擎更新為 PoB II';
 
   @override
   String get m9c01f77f07 => '組件已安裝。您可以連接Lua。';
 
   @override
   String get mcf9fbc3f41 => '傳輸校驗與不匹配';
+
+  @override
+  String get m21b4d916f3 => '紅色';
 
   @override
   String get m6916d088f3 => '暴擊。機會';
@@ -870,10 +1022,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m609fc60c74 => '敏捷';
 
   @override
+  String get m78692a3041 => '本地診斷已通過';
+
+  @override
   String get m5da5bd2f47 => '本地介面連線與運算';
 
   @override
   String get mba18ba5922 => 'PoB 本機橋接';
+
+  @override
+  String get m3a1df08aa5 =>
+      '本機橋接功能可將 PoB II 連接至原版 Path of Building 視窗。PoB2Engine 可透過這個連線匯入視窗中開啟的配置、匯入角色，或從原版 PoB 的設定取得配置資料夾的位置。';
 
   @override
   String get mab7d96eb1a => '任何鹼基';
@@ -900,13 +1059,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mbe517dba6c => '介面規模';
 
   @override
+  String get mbf2ab0ec3e => '劍';
+
+  @override
   String get m10808f1297 => '最小值';
 
   @override
   String get m22e1e2c7ad => '爆擊倍數';
-
-  @override
-  String get mf889a95ade => '您最多可以比較 8 個支撐';
 
   @override
   String get m13e9f80144 => '我的配置';
@@ -950,10 +1109,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get md45e66ab55 => '群組名稱';
 
   @override
+  String get m8edeba72b2 => '名稱或 ID';
+
+  @override
   String get m51233393a5 => '配置名稱';
 
   @override
   String get m378e9ed8fc => '階段名稱';
+
+  @override
+  String mfe4c378fa6(String p0, String p1) {
+    return '標題：“$p0”→“$p1”';
+  }
 
   @override
   String get m0bf71e1c90 => '找到多個 PoB 資料夾。請選擇您使用的資料夾。';
@@ -973,6 +1140,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m85b24dddaa => '尋找 PoB 資料夾';
 
   @override
+  String get m9d38ea8f9e => '搜尋輔助寶石';
+
+  @override
   String get m302605cf87 => '搜尋配置';
 
   @override
@@ -989,11 +1159,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m985b5e0f2c => '設定';
-
-  @override
-  String m5ffb2fa414(String p0) {
-    return '本機版本 MCP：HTTP $p0';
-  }
 
   @override
   String get m28997f7565 => '未選擇';
@@ -1034,23 +1199,12 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get m6f37ba2ab7 => '無法關閉 PoB。';
-
-  @override
   String m8f6df28a92(String p0) {
     return '無法關閉 Lua 工作階段：$p0';
   }
 
   @override
-  String get m46ed8403b7 => '無法啟動 PoB。';
-
-  @override
   String get m6dc7d664a3 => '无法保护连接目录 MCP';
-
-  @override
-  String ma33f1f1a50(String p0) {
-    return '無法更新連線指令 MCP：$p0';
-  }
 
   @override
   String m8644bfa547(String p0) {
@@ -1113,6 +1267,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m57d96c50f4 => '申請計畫失敗';
 
   @override
+  String m7a15f7eafb(String p0) {
+    return '無法套用快照：$p0';
+  }
+
+  @override
+  String get md005a7dc93 => '無法檢查版本';
+
+  @override
   String m4d1a8400d5(String p0) {
     return '無法檢查更新：$p0';
   }
@@ -1151,6 +1313,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mef9d01550d => '無法保存比例。';
 
   @override
+  String get m3b051f718e => '無法儲存代理伺服器設定';
+
+  @override
   String get mdc2f51b827 => '無法儲存練等計畫';
 
   @override
@@ -1180,12 +1345,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m5426ce4a91 => '發佈文件來源無效';
 
   @override
-  String get mead5c633d1 => '壓縮檔中的路徑無效';
-
-  @override
-  String get m153634f023 => '壓縮檔中的檔案類型無效';
-
-  @override
   String get m34f418bb26 => '未知設定版本';
 
   @override
@@ -1198,9 +1357,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m4b8f0df7bc => '未知的應用程式操作。';
 
   @override
+  String m51629e8867(String p0) {
+    return '未知的天賦屬性：$p0';
+  }
+
+  @override
   String m88bb56b333(String p0) {
     return '未知 PoB 場景模式：$p0';
   }
+
+  @override
+  String get m520286c8d7 => '未知狀態';
 
   @override
   String get me6b70e080e => '未知的安裝類型';
@@ -1236,6 +1403,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m571195d148 => 'PoB 座標不正確';
 
   @override
+  String get md50501d05c => '引擎工作區位址無效';
+
+  @override
   String get mec07f569e3 => '筆記 ID 不正確';
 
   @override
@@ -1254,9 +1424,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mbfa40c4fb1 => 'PoB 組件的路徑不正確。';
 
   @override
-  String get m4e15785017 => '大小 Lua 運行時不正確';
-
-  @override
   String get m6ddcbfade2 => '檔案大小不正確';
 
   @override
@@ -1266,22 +1433,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mf6d959d4c7 => '可選';
 
   @override
-  String get m5f5263f78b => '不明確的校驗和 Lua 運行時';
-
-  @override
-  String get m14889e0664 => '意外的來源 Lua 執行階段';
-
-  @override
   String get mab1d20e880 => '不支援的發布標籤格式';
 
   @override
   String get m7b3c2887b7 => '不完整的 PoB 渲染指令';
-
-  @override
-  String get m03d3822674 => '缺少支援 ID';
-
-  @override
-  String get m6f381f6aed => '此架構沒有 Lua 執行時期';
 
   @override
   String get m41d413ec96 => '沒有要清除的資料。';
@@ -1293,16 +1448,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ma76f928c09 => '沒有單包校驗和';
 
   @override
-  String get mb71873c826 => '無校驗和 Lua 運行時';
-
-  @override
   String get mad247478cb => '無回應Lua';
 
   @override
-  String get m0497e1e404 => '沒有答案MCP。會議結束；重新導入XML。';
+  String get m323494c6da => '當翻譯不可用時顯示原始文本';
 
   @override
-  String get m323494c6da => '當翻譯不可用時顯示原始文本';
+  String get m039b9675a9 => '引擎尚未確認變更';
+
+  @override
+  String get md6c5445cf8 => '沒有先前的 PoB 安裝';
+
+  @override
+  String get m8a210e3e2e => '沒有連接到共享會話';
 
   @override
   String get m443c49da2a => '下移';
@@ -1344,6 +1502,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m4a1afe7893 => '護符 III';
 
   @override
+  String get m6920e9bb20 => '發現問題';
+
+  @override
   String get md65eeeeaab => '更新「元件」部分中的 MCP。';
 
   @override
@@ -1374,7 +1535,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m124cd4a205 => '更新 MCP 以刪除技能';
 
   @override
-  String get m74e1571298 => '更新 PoB 和 MCP';
+  String get m35e6427435 => '請更新 PoB2Engine 以在共用工作階段建立流派。';
+
+  @override
+  String get m3ec99cd760 => '更新 PoB2Engine';
+
+  @override
+  String get maddc4848e6 => '更新PoB數據';
 
   @override
   String get m3d7df93803 => '更新建置列表';
@@ -1403,10 +1570,33 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m1eb91e3a52 => '應用程式更新';
 
   @override
+  String get m2cabe451c6 => '正在更新 PoB2Engine...';
+
+  @override
   String get m9e0611bf9b => '鞋子';
 
   @override
   String get mc006d459af => '一般傷害與防禦圖。對於列表，選擇單一指標。';
+
+  @override
+  String get m3b30fa7276 => '全體會議';
+
+  @override
+  String get mc1330cb96d => '一般 Go 會話';
+
+  @override
+  String m5e16506fb5(String p0, String p1, String p2) {
+    return '常規會話 $p0，修訂版 $p1：名稱“$p2”';
+  }
+
+  @override
+  String get m21f62c19fa => '已還原共用工作階段';
+
+  @override
+  String get m4964128d55 => '常規會話未連接';
+
+  @override
+  String get m484c9330fa => '共用天賦';
 
   @override
   String get m8cb7d50be2 => '火';
@@ -1430,7 +1620,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mab5f9b4d06 => 'PoB 交易目錄預計';
 
   @override
-  String get mb3f794d1cf => '尚未進行任何操作';
+  String get m57fd4800f7 => '正在等待最新的配置修訂版本';
 
   @override
   String get m47cd7c0de1 => '無發布說明';
@@ -1463,7 +1653,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m3e95800065 => '已停用';
 
   @override
+  String get mbb5bdd176c => '停用';
+
+  @override
+  String get ma3fbed9442 => '已停用';
+
+  @override
   String get m654046a00d => '在 poe.ninja 開啟角色，點選 Copy PoB code，再將代碼貼到 PoB II。';
+
+  @override
+  String get m54df7b22c7 => '開啟要匯入共用工作階段的配置';
+
+  @override
+  String get mfcbe3ccb7f => '目前開啟的是其他配置';
 
   @override
   String get mea1f408246 => '打開';
@@ -1484,6 +1686,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m5ba3edc059 => '開啟或建立流派';
 
   @override
+  String get me005edfdd2 => '開啟共用流派';
+
+  @override
   String get mcfc22a4611 => '開啟搜尋';
 
   @override
@@ -1493,7 +1698,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mb9b86803ad => '復原';
 
   @override
+  String get m8fb07b1e93 => '報告已過時';
+
+  @override
   String get m1731619efa => '設計';
+
+  @override
+  String get mde891dbc66 => '卡片外觀';
 
   @override
   String get m28af538cbc => '評估輔助寶石';
@@ -1611,10 +1822,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m48d5bea474 => '練等計畫';
 
   @override
+  String get m9d28683954 => '升級計畫已變更，請重新開啟。';
+
+  @override
   String get m1474fac529 => '計劃、專案、開發選項...';
 
   @override
   String get mfd0560ebbf => '默認';
+
+  @override
+  String get m9fd15a00ec => '流派配置與引擎的關聯資料已損毀';
 
   @override
   String get m5189135a61 => '重試';
@@ -1632,9 +1849,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m3c320d7fe3 => '再次儲存';
 
   @override
-  String get m8b614efa1f => '壓縮檔中有重複路徑';
-
-  @override
   String get mbcc0fdbe14 => '法術抑制幾率';
 
   @override
@@ -1644,7 +1858,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mc1b2f9e3a6 => '設定 PoB II';
 
   @override
-  String get m52d7142d18 => '支援 Windows x64、Linux x64 和 macOS arm64';
+  String get m413fa4fd39 => '正在使用內附引擎準備 PoB 原始 Lua';
+
+  @override
+  String get m8ba2618d75 => '找不到輔助寶石';
 
   @override
   String get mc2fd54cfce => '此裝備欄位的技能共用輔助寶石';
@@ -1656,22 +1873,34 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mce1dabc47f => '正在連線至 Lua';
 
   @override
+  String get m9c7a3cf223 => '共用工作階段的連線已變更';
+
+  @override
+  String get me2449ea8e4 => '正在連接...';
+
+  @override
   String get m67f5d8880e => '連接 Lua';
 
   @override
   String get ma33d11be60 => '透過 pob_editor_app 連接 Lua。';
 
   @override
-  String get m0d8b14b475 => '重新連接橋接器並重新啟動 PoB。';
+  String get m3af435b32e => '連接';
 
   @override
   String get m538d913ee0 => '連接 Lua';
+
+  @override
+  String get m2465d97173 => '連接到發動機';
 
   @override
   String get m80cc1bdb9b => '連接橋接';
 
   @override
   String get m929d292c0e => '連接配置資料夾';
+
+  @override
+  String get mda6427ff8a => '已連線至 PoB2Engine';
 
   @override
   String get m6287090984 => '確認清潔';
@@ -1707,7 +1936,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m21a6bb1840 => '顯示整棵樹';
 
   @override
+  String get mc6826c7837 => '顯示更多';
+
+  @override
   String get m233d77b731 => '完整 DPS';
+
+  @override
+  String get mfc913f923a => '完整報告';
 
   @override
   String get m56f7dfa459 => '閃電傷害';
@@ -1725,13 +1960,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m2ffaee13bd => '物理傷害';
 
   @override
+  String get ma25a5c7093 => '收到會話快照';
+
+  @override
   String get m8c0ef0f511 => '自訂修飾符';
 
   @override
-  String get md90da4d82c => '嘗試重新計算組件。';
+  String get mce98e63b90 => '關鍵天賦節點順序';
 
   @override
-  String get mce98e63b90 => '關鍵天賦節點順序';
+  String get m8e807c5b72 => '加入後';
 
   @override
   String m032a431609(String p0) {
@@ -1740,6 +1978,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m0f80007ec0 => '點 DPS';
+
+  @override
+  String get me5e5204ccf => '更改線程已關閉';
 
   @override
   String get mb4fd967719 => '拉動以更改面板寬度';
@@ -1779,7 +2020,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m10e4fefa12 => '物品';
 
   @override
+  String get m32060a34f5 => '預覽';
+
+  @override
+  String get m7ece05214c => '預覽配置';
+
+  @override
   String get mad582b726d => '輪廓清理預覽';
+
+  @override
+  String get m93f8a89eb5 => '預覽屬性變更';
+
+  @override
+  String get m665711d6eb => '預覽重置';
 
   @override
   String get md6155fcb9b => '警告';
@@ -1798,10 +2051,12 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get mb45f78d483 => '先前的配對已透過 Lua 恢復並驗證';
+  String ma27300a22c(String p0) {
+    return '先前版本：$p0';
+  }
 
   @override
-  String get mf969e13b83 => '尚無先前的完整組件對';
+  String get mb45f78d483 => '先前的配對已透過 Lua 恢復並驗證';
 
   @override
   String get mec5dbc31fc => '之前的結果 · 重新計算 Lua';
@@ -1842,6 +2097,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ma000cd3129 => 'DPS 變化';
 
   @override
+  String get m1678dcfc2b => '召喚物';
+
+  @override
   String m0680c9d188(String p0) {
     return '小小兵 $p0';
   }
@@ -1860,14 +2118,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m87cb1172f2 => '檢查連線';
-
-  @override
-  String get mfa4af9bbe7 => '檢查相容性';
-
-  @override
-  String mcb69e5c81f(String p0) {
-    return '正在驗證 $p0 的 SHA-256';
-  }
 
   @override
   String mfeb5830ec9(String p0) {
@@ -1890,27 +2140,36 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m908d1b1e7c => '正在檢查 Lua 相容性';
 
   @override
-  String get m9353cfd5f6 => '相容性檢查：執行原始 Lua...';
-
-  @override
-  String me498367e06(String p0) {
-    return '正在驗證 $p0 的檔案';
-  }
-
-  @override
-  String get md8164e1acb => '檢查您的網路和請求限制。';
-
-  @override
   String get m21d9ad659d => '檢查文字以查看說明和相容性';
 
   @override
   String get m1ea3791d9d => '檢查版本...';
 
   @override
+  String get m0a597163f4 => '檢查 PoB 資料和開放建置...';
+
+  @override
   String get m1d1347fc69 => '正在檢查個人資料...';
 
   @override
   String get m62ed32eb22 => '正在檢查中...';
+
+  @override
+  String get mce86d859e2 => 'pob2引擎程序';
+
+  @override
+  String get ma567776c79 => '代理伺服器';
+
+  @override
+  String m748bd43447(String p0) {
+    return '協定：$p0';
+  }
+
+  @override
+  String get m359497aff5 => '簡介';
+
+  @override
+  String get me881a16f50 => '伺服器設定檔';
 
   @override
   String get m006f803f7b => '該設定檔已在使用中。';
@@ -1934,12 +2193,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m913b373c85 => '在應用程式視窗中工作。單擊組合即可更改它。';
 
   @override
+  String get m6ce42ad925 => '工作副本已關閉';
+
+  @override
   String m0964e41783(String p0) {
     return '工作組裝已儲存；未能恢復Lua：$p0';
   }
 
   @override
   String get m9aaa2d503d => '光半徑';
+
+  @override
+  String get mdd644df5f1 => '半徑（公尺）';
 
   @override
   String get mf66e719066 => '展開面板';
@@ -1960,27 +2225,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m13601ffe54 => '允许通过 MCP 进行编辑';
 
   @override
-  String get m0449346093 => '解壓縮後的元件過大';
-
-  @override
-  String get m221310ed98 => '解壓縮後的檔案大小不符';
-
-  @override
-  String ma1af9f3f0e(String p0) {
-    return '正在解壓縮 $p0';
-  }
-
-  @override
   String get mde6527a5fe => '到節點的距離';
 
   @override
   String get m7846ddb858 => '以 Lua PoB 計算';
 
   @override
+  String get m81ad452265 => '計算';
+
+  @override
   String get m6fa4aff83a => '計算路徑';
 
   @override
-  String get m1bd14f9320 => '計算比較';
+  String get m3307cc53d4 => '魔力消耗';
 
   @override
   String m33a38de9ff(String p0) {
@@ -1988,7 +2245,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get m024e700eef => '計算支援...';
+  String get m113fcbe1d4 => '不支援此計算';
+
+  @override
+  String get mf59bc90ee5 => '已儲存計算結果';
 
   @override
   String get m30a07ea432 => '正在計算比較…';
@@ -2000,8 +2260,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m1e135b51f1 => '計算...';
 
   @override
-  String m7fce31d207(String p0, String p1, String p2, String p3) {
-    return '$p0 $p1 的修訂版本不符：預期為 $p2，實際為 $p3。';
+  String md6e28957de(String p0) {
+    return '修訂 $p0';
   }
 
   @override
@@ -2026,10 +2286,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m3826292e79 => '發現物品的稀有度';
 
   @override
-  String get mcc5183e960 => '依計畫進行';
+  String get m8abb4db975 => '配置模式';
 
   @override
-  String get m24735a7161 => '結果';
+  String get mcc5183e960 => '依計畫進行';
 
   @override
   String get meba267d9f8 => '資源';
@@ -2049,6 +2309,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get mc3da8e80c2 => '珠寶';
+
+  @override
   String get m49db3482db => '珠寶';
 
   @override
@@ -2058,12 +2321,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m15d7545f05 => 'PoB 建置不再可用。更新建置清單。';
 
   @override
+  String get m5b78f6ab13 => '開發構建';
+
+  @override
   String mee1bd6d18c(String p0) {
     return '配置已在 PoB 中變更。PoB II 的編輯已另外儲存：$p0';
   }
 
   @override
   String get m7806bb3683 => '磁碟上的配置已變更。請等待 PoB 的更新。';
+
+  @override
+  String get m66d08814d9 => '流派已變更。請等待新的修訂後再試一次。';
+
+  @override
+  String get m5cab61bd8f => '流派配置已變更。請重新開啟條件編輯器。';
 
   @override
   String get m1aee4fe817 => '流派已變更。請重新開啟此階段。';
@@ -2075,10 +2347,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m544bec7909 => '點選「應用」後建置將會發生變化';
 
   @override
-  String get mf4309857da => '建置或技能組已更改。重新開啟比較。';
+  String get maec22a5cb3 => '流派配置或連線已變更。請重新整理流派配置以載入天賦樹。';
 
   @override
   String get m5c8bb47697 => '找不到程序集';
+
+  @override
+  String get m460924c692 => '已更新流派';
 
   @override
   String get ma8f340d211 => '已從 Path of Building 更新配置';
@@ -2125,10 +2400,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ma50190234a => '自己的...';
 
   @override
+  String get m4adb0d6692 => '打开程序集的链接';
+
+  @override
   String get m02578f2b24 => 'PoB 連線已確認';
 
   @override
   String get mfc68d94f44 => '已確認連線至 PoB。請開啟要匯入的流派。';
+
+  @override
+  String get m716ee5c9a2 => '與 PoB2Engine 的連線已中斷，正在重新連線…';
+
+  @override
+  String get ma44e570b5e => '與引擎的連線已中斷。請重新開啟配置。';
 
   @override
   String get m7434b2e81b => '向左移動';
@@ -2137,10 +2421,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m63a2484f1c => '向右移動';
 
   @override
-  String get m32bb1c680f => '會議已結束';
+  String get m57ac031b0e => '服务器返回旧会话；重新连接它';
+
+  @override
+  String get mf0ca78d984 => '服务器不支持共享会话订阅';
+
+  @override
+  String get m4bd93e3298 => '伺服器未確認 PoB II 視窗連線。';
+
+  @override
+  String get mff4d880370 => '找不到会话。明確創建它';
+
+  @override
+  String get ma9e16d992f => '已建立工作階段';
+
+  @override
+  String get m122d76b9ee => '会话已存在。無需建立即可連接';
 
   @override
   String get m69c1590a47 => '力量';
+
+  @override
+  String get m66d12fb992 => '藍色';
 
   @override
   String get m3860f59770 => '跟隨系統';
@@ -2203,9 +2505,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mba5ec4071c => '變更職業或昇華';
 
   @override
-  String get mde2ce6f05b => '請先選擇兩個元件的版本';
-
-  @override
   String get m93e0cd3908 => '首先開啟程序集。';
 
   @override
@@ -2218,16 +2517,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m59b50cc146 => '先移除支撐石';
 
   @override
-  String get ma386719073 => '先安裝兩個組件';
-
-  @override
   String get m5ebbc9d7a5 => '將取消配置';
 
   @override
   String get md4b51f7a04 => '卸下';
 
   @override
+  String get mcf5e71cc14 => '移除天賦';
+
+  @override
   String get mf3f1d96087 => '自己的房產';
+
+  @override
+  String get m2cdbcd559d => '连接已恢复';
 
   @override
   String get m7d3f9a98b5 => '連接可能消耗天賦點。重置會取消目前天賦樹中已分配的所有節點。';
@@ -2246,6 +2548,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mc42ccf5a81 => '建立副本';
+
+  @override
+  String get m9da159743e => '创建一个新会话';
 
   @override
   String get md79906423b => '建立配置';
@@ -2269,6 +2574,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mb4d30cae52 => '儲存';
 
   @override
+  String get mf86539cea6 => '儲存 XML';
+
+  @override
   String get m9af7509a85 => '儲存並計算';
 
   @override
@@ -2280,10 +2588,15 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String mf534a9d6b4(String p0) {
+    return '天賦配置 $p0';
+  }
+
+  @override
   String get m651f75da98 => '購物清單';
 
   @override
-  String get macf3060cc3 => '支援比較';
+  String get macf3060cc3 => '輔助寶石比較';
 
   @override
   String get me953a11402 => '路徑比較';
@@ -2292,13 +2605,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m55e18d4647 => '流派比較';
 
   @override
-  String get m4640b319c7 => '目前無法進行比較';
-
-  @override
   String get m868f6bf490 => '比較階段';
 
   @override
-  String get m18a29a98fa => '比較支持';
+  String get m18a29a98fa => '比較輔助寶石';
 
   @override
   String get m043dd5eab1 => '比較路徑';
@@ -2329,6 +2639,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mf7eaffec2f => '版本頁面';
+
+  @override
+  String get m4a4e112cd2 => '射箭';
 
   @override
   String get m4ef88e033d => '屬性摘要';
@@ -2393,12 +2706,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get md9dc2e9ec2 => '刪除階段';
 
   @override
-  String get m97ac4c501c => '安裝已在進行中';
-
-  @override
-  String get m2748676635 => '已開啟另一個 PoB 安裝。請在「元件」中連接。';
-
-  @override
   String get me77a383ee5 => '節點';
 
   @override
@@ -2443,6 +2750,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m7eac5d04d3 => '使介面更小';
 
   @override
+  String m39a93dd212(String p0, String p1) {
+    return '等級 $p0 · $p1%';
+  }
+
+  @override
   String get m7f67af3d6c => '等級';
 
   @override
@@ -2462,7 +2774,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mbb0ceac2d1 => '等級和品質必須是整數';
 
   @override
-  String get mf63eaa58ef => '支援等級為 1，品質為 0。比較僅基於 DPS。';
+  String get m6b99447edb => '角色等級';
+
+  @override
+  String maa52e33902(String p0) {
+    return '角色等級：$p0';
+  }
 
   @override
   String get mecb350422f => '敵人等級';
@@ -2492,10 +2809,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m4d9acf3506 => '安裝組件以打開組裝體並獲得真正的計算。';
 
   @override
+  String get m750e822c58 => '安裝PoB數據';
+
+  @override
   String get mfdeaa71380 => '安裝元件';
 
   @override
   String get mfcb7c67f91 => '安裝的目前版本';
+
+  @override
+  String get m3a77f812b1 => '引擎是最新的';
 
   @override
   String m44150e69ff(String p0) {
@@ -2523,7 +2846,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m64bd568b72 => '更新檔案沒有可驗證的校驗和';
 
   @override
+  String get m0ae0be6b7f => '流派配置檔案已變更。重新連線前請檢查兩個版本。';
+
+  @override
   String get ma6b9ff9cd6 => '文件存在。若要替換，請指定 overwrite=true。';
+
+  @override
+  String get m4aed2cd288 => '紫色';
 
   @override
   String get md8a38f5bc2 => '生命藥劑';
@@ -2544,7 +2873,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m8295a5b3a5 => '冷';
 
   @override
+  String get m06984c12fe => '強調色';
+
+  @override
   String get mb88cddfeb4 => '數字與規則·LUA POB';
+
+  @override
+  String get mf381d2d571 => '部分計算';
 
   @override
   String get m9c8371b55d => '部分資料繁忙或無法使用。';
@@ -2556,6 +2891,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mdab05cc16d => '技能部分';
+
+  @override
+  String get m3eaf0b57cf => '正在讀取引擎版本...';
 
   @override
   String get me24055fecd => '離下一階段還差什麼？';
@@ -2592,6 +2930,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get me43836c564 => '抵抗懲罰';
+
+  @override
+  String get mf2518d913d => '盾牌';
 
   @override
   String get m0b5051e1b2 => '裝備';
@@ -2663,6 +3004,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   AppLocalizationsZhHant() : super('zh_Hant');
 
   @override
+  String get mf070207e99 => 'CLI、MCP 和應用程式共用同一個工作階段。連線後即可開啟共用 XML 並變更角色等級。';
+
+  @override
   String get m8c9a654b8c => '加入前 DPS';
 
   @override
@@ -2682,6 +3026,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m9ec0f47b47 => '點選 DPS';
+
+  @override
+  String get mf5593e021c => '技能 DPS';
+
+  @override
+  String get m90c737452b => 'HTTP 代理伺服器';
 
   @override
   String get m0c63e733f9 => 'Lua 未傳回所有圖標';
@@ -2720,28 +3070,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m5bf96935c9 => 'Lua 沒有針對此計算回傳任何警告。';
 
   @override
-  String get m1be4cd345c => 'Lua 未回傳套接字訊息';
-
-  @override
   String get m1f463483a4 => 'Lua 未回傳節點資訊';
 
   @override
   String get m35f86d9c5e => 'Lua 未回傳石頭相容性';
 
   @override
-  String get m8becf2b23a => 'Lua 未回傳支援比較';
-
-  @override
   String get m1810485f55 => 'Lua 未傳回天賦樹點數。';
 
   @override
   String get mecc0fe5cd1 => 'Lua 未回傳特徵';
-
-  @override
-  String get mddf65e8cca => 'Lua 未連接';
-
-  @override
-  String get m43ddb3a975 => 'Lua 驗證失敗';
 
   @override
   String get m4358fa9bda => 'Lua 無法套用這個階段';
@@ -2752,23 +3090,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String md9540a4b84(String p0) {
-    return 'Lua 個答案。目錄中的類別：$p0';
-  }
-
-  @override
   String get m79df86397e => 'Lua 已停用';
 
   @override
-  String get mbf7bbb22e3 => 'Lua 已連接';
-
-  @override
   String get m3717fab485 => 'Lua 套用了不同的計算條件';
-
-  @override
-  String m12e8f27f62(String p0) {
-    return 'MCP 已結束。 $p0';
-  }
 
   @override
   String get m9f82e876bd => 'MCP 可以編輯組件、管理庫、檔案、元件和應用程式。如果您手動變更版本，存取將被停用。';
@@ -2786,12 +3111,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m16a6aabd6a => 'PoB 傳回了錯誤的字元清單。';
 
   @override
-  String get m5a8756b562 => 'PoB 仍然開啟。請儲存流派並完成關閉 PoB。';
-
-  @override
-  String get m16298d522f => 'PoB 已啟動，但橋接尚未回應。請再檢查一次連線。';
-
-  @override
   String get mb8ddc14d08 => 'PoB 未返回正確的搜尋鏈接';
 
   @override
@@ -2801,13 +3120,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m7610c788c5 => 'PoB 找不到通往此天賦節點的路徑';
 
   @override
+  String get m35a791a827 => 'PoB 未確認輔助寶石的相容性';
+
+  @override
   String get mef355f9087 => 'PoB沒有提供此技能的可用套接字數量';
 
   @override
   String get m917bb579d9 => 'PoB 未報告組件資料夾的路徑。';
 
   @override
-  String get maaaf9e5923 => 'PoB 已開啟，但尚未連接橋接器。請重新啟動一次。';
+  String get m4489788af8 => 'PoB 已確認相容性';
+
+  @override
+  String get mcc15d998ab => '尚未連線至 PoB2Engine';
 
   @override
   String get m3127345008 => 'XML 超過 16 MB';
@@ -2819,16 +3144,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get me72be74923 => '配置 XML';
 
   @override
+  String get mcdc9b98a1e => '已更新流派 XML';
+
+  @override
   String get me097dcd9f8 => 'XML 已儲存';
-
-  @override
-  String get m0aefd8ac88 =>
-      '導入系統，結構；斷言 sys.version_info >= (3,11) 且 struct.calcsize(\"P\") == 8, \"需要 64 位元 Python 3.11+\"';
-
-  @override
-  String mad59a0d2ab(String p0, String p1, String p2) {
-    return '已下載 $p0 $p1。Git：$p2';
-  }
 
   @override
   String m613198439d(String p0) {
@@ -2838,6 +3157,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String m2fb8d3ac27(String p0) {
     return '$p0 · PoB II 的編輯';
+  }
+
+  @override
+  String m6e6c42ad66(String p0, String p1, String p2) {
+    return '$p0 · 修訂版 $p1 · $p2';
   }
 
   @override
@@ -2851,9 +3175,20 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String m6bfd5c5a8f(String p0) {
+    return '$p0。正在重新連接...';
+  }
+
+  @override
   String mb7b217c429(String p0, String p1, String p2) {
     return '$p0：花了 $p1 點，共 $p2 點';
   }
+
+  @override
+  String get m353cf589e9 => '自動';
+
+  @override
+  String get mfdee5c1897 => '位址和連接埠';
 
   @override
   String m607c57804e(String p0) {
@@ -2862,6 +3197,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m63141a77bf => '護身符';
+
+  @override
+  String get m4b70491e0e => '天賦屬性';
 
   @override
   String get mc11be494c0 => '物品基礎';
@@ -2873,10 +3211,25 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m0792a052a1 => '無限制';
 
   @override
+  String get m312fc0deca => '不使用強調色';
+
+  @override
+  String get m2f8bfdf88b => '不使用代理伺服器';
+
+  @override
+  String get m1174a37a5a => '藍綠色';
+
+  @override
   String get mfc52cf98ef => '塊';
 
   @override
   String get mb1ff29da2c => '盔甲';
+
+  @override
+  String get m0b6f02a8f4 => '將配置';
+
+  @override
+  String get mcdb0f6d11c => '將重置';
 
   @override
   String m968f778255(String p0) {
@@ -2890,11 +3243,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m84e960d40a => '預算';
 
   @override
-  String m7daed90e2c(String p0, String p1) {
-    return '$p0 中沒有 $p1；需要 MCP 0.4.0 或更高版本';
-  }
-
-  @override
   String get m2b96f1cb20 => '帳戶上沒有可用的字元。';
 
   @override
@@ -2904,12 +3252,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mfd96d5c7e6 => '此組別沒有主動技能';
 
   @override
-  String m1163ee245e(String p0) {
-    return '元件缺少 $p0。工作版本已儲存。';
-  }
+  String get m08a1e12711 => 'DPS 增幅最高優先';
 
   @override
-  String get m9bb974d2c9 => 'MCP 套件缺少 Python';
+  String get meccb4de0ee => '共用工作階段沒有流派 XML';
+
+  @override
+  String get m5e7ae30512 => '依寶石選取順序';
 
   @override
   String get m3e8bb03d9a => '重要指標';
@@ -2925,6 +3274,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m65d05ab17f => '你的下一個版本';
+
+  @override
+  String get mda2dced409 => '請以主機:連接埠格式輸入 HTTP 代理伺服器位址。';
 
   @override
   String get mfc903d7f16 => '輸入有效號碼';
@@ -2957,10 +3309,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m73cac6c239 => '返回點';
 
   @override
-  String get mea2c4cbc02 => '返回前一對';
+  String get m25b7d02ad2 => '恢復先前的 PoB 版本';
 
   @override
   String get m495763fa3e => '返回節點';
+
+  @override
+  String get m07200fa94e => '已更新';
+
+  @override
+  String get m7a228e0249 => 'PoB資料版本已更改。重新啟動 PoB II 以更新所有會話。';
 
   @override
   String get m4d1d43042e => '已啟用';
@@ -3035,10 +3393,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m6bf3b12df4 => '插入 XML 程序集。將在Lua中進行檢查和計算。';
 
   @override
-  String get m5b1968a662 => '一切為了工作';
+  String get m99068c6fe4 => '第二個流派';
 
   @override
-  String get m99068c6fe4 => '第二個流派';
+  String get mea642413c7 => '選擇屬性';
 
   @override
   String get m27c00630ba => '選擇兩個不同的節點。';
@@ -3065,13 +3423,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get maf17ce8a37 => '選擇具有可存取路徑的未指派節點。';
 
   @override
-  String get m25511c66c8 => '請選擇 PoE 2 的 PoB 應用程式資料夾';
-
-  @override
   String get m4a02239801 => '選擇建置建置資料夾的路徑。';
 
   @override
-  String get m276c753964 => '選擇支援進行比較。您的建置將保持不變。';
+  String get m907fc4683f => '選擇要比較的輔助寶石';
 
   @override
   String get m956c346c46 => '選擇一個流派';
@@ -3101,10 +3456,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m8d6db8b168 => '指派此節點後沒有任何變更。';
 
   @override
-  String get m9cf249e2a8 => '已選擇';
+  String get m8046886f10 => '所選技能已變更';
 
   @override
-  String get m05bf0a5b7f => '選定的支持：';
+  String get m9cf249e2a8 => '已選擇';
 
   @override
   String get m19a610ab93 => '已選擇';
@@ -3116,16 +3471,25 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m0b27387ff0 => '選擇 XML 檔案';
 
   @override
+  String get mf0fa40444a => '選擇引擎';
+
+  @override
   String get m88d4b06d56 => '選擇資料夾';
 
   @override
   String get md22f8aaed2 => '選擇 PoB 建置資料夾';
 
   @override
+  String get m572cfed3aa => '選擇程序';
+
+  @override
   String get m4cb6a01a0e => '選擇路徑';
 
   @override
   String get m20494f41ab => '關閉';
+
+  @override
+  String get mba092edc71 => '請預覽目前的修訂';
 
   @override
   String get m903bd09e68 => '正在執行操作...';
@@ -3148,16 +3512,71 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mef05d57959 => '完成';
 
   @override
+  String mbf5a9b9dee(String p0) {
+    return '群組 $p0';
+  }
+
+  @override
   String get m8eb6bbb41e => '該組不再存在';
+
+  @override
+  String get md5de6f9928 => '群組已變更。請重新開啟編輯器。';
 
   @override
   String get m1adc0797f0 => '群組不可編輯';
 
   @override
+  String get m39750d6b95 => '技能群組已變更';
+
+  @override
   String get mcd8c587351 => '組';
 
   @override
-  String get ma755f360c2 => '兩個組件。在您的計算機上進行計算。';
+  String get md05c31a479 => '建構資料的路徑';
+
+  @override
+  String get m5ecb894ab9 => 'PoB資料已更新';
+
+  @override
+  String get m30423a9ce2 => '發動機';
+
+  @override
+  String get m03be18c368 => '引擎未傳回圖集的所有圖層';
+
+  @override
+  String get m2206bb2615 => '引擎回傳了錯誤的連接參數';
+
+  @override
+  String get mf68d71e67c => '引擎返回不兼容的连接参数';
+
+  @override
+  String get mb2b47556c2 => '引擎檢查了其他技能的相容性';
+
+  @override
+  String get m0e86b10f11 => '引擎回傳了其他修訂版本的比較結果';
+
+  @override
+  String m1e48341f0d(String p0) {
+    return '引擎已停止。$p0';
+  }
+
+  @override
+  String get mb6dc5488ee => '引擎未回傳變更的節點';
+
+  @override
+  String get md544c22a4f => '此引擎不提供共用工作階段的報告';
+
+  @override
+  String get ma19696672d => '此引擎不支援在共用工作階段建立流派';
+
+  @override
+  String get m61f92fb847 => '引擎未回報連線參數';
+
+  @override
+  String get md3339c001c => '引擎不可用';
+
+  @override
+  String get ma7cb5ed831 => '引擎已更新。重新啟動PoB II。';
 
   @override
   String get md27019b2d6 => '該操作或其參數不可用。';
@@ -3166,7 +3585,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get me3c3ea3a85 => '操作不可用';
 
   @override
+  String get m062c95654b => '每秒動作次數';
+
+  @override
   String get me1daa9e250 => '天賦樹';
+
+  @override
+  String get m4c84b5ae39 => '無法顯示天賦樹';
 
   @override
   String m0e1306f92c(String p0) {
@@ -3174,7 +3599,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get mb7363b6692 => '天賦樹';
+
+  @override
   String get m57d9f5cb7c => '樹尚未可用';
+
+  @override
+  String get mc9da1721e6 => 'PoB2Engine 診斷';
 
   @override
   String get m748d0b0dbd => '已複製診斷資訊';
@@ -3183,7 +3614,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mff23476c58 => '對話 MCP 未開啟；其他對話方塊要求您完成輸入。';
 
   @override
-  String get mff31635225 => '壓縮檔需要固定的修訂版本';
+  String get m7152adf5d3 => '請更新引擎以選擇屬性。';
+
+  @override
+  String get m0b5173c45c => '請更新引擎以選擇配置中的物品。';
 
   @override
   String get m7c2e51e000 => '對於完成的 PoB 樹，將 MCP 更新為 0.7.0。';
@@ -3201,13 +3635,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m6f9519e788 => '若要依特徵搜索，請將「組件」部分中的 MCP 更新為 0.9.0。';
 
   @override
+  String get mbeaac9e727 => '請更新引擎以編輯珠寶插槽。';
+
+  @override
   String get m9a923fd47c => '接下來的階段無需購買任何物品';
 
   @override
-  String get m10db96c5ff => '請先設定 PoB 和 MCP 再進行比較';
+  String get mf7dd91f91b => '請更新引擎以變更職業。';
 
   @override
-  String get mbd97478bba => '透過 Wine 管理 PoB 視窗需要 X11 或 XWayland。';
+  String get m10db96c5ff => '請先設定 PoB 和 MCP 再進行比較';
 
   @override
   String get m34279a696f => '階段中缺少的部分使用目前流派的資料。';
@@ -3220,6 +3657,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mc0259d55bc => '該平台還沒有安裝程序';
+
+  @override
+  String get m4b77800e7b => '此修訂尚無計算結果';
+
+  @override
+  String get mcd80d82ab1 => '加入前';
 
   @override
   String get m08afe540b9 => '到節點';
@@ -3239,6 +3682,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get me598ae02b1 => '新增關鍵天賦節點';
 
   @override
+  String get maf42afbd5f => '加入輔助寶石';
+
+  @override
   String get m9cef26392f => '新增物品';
 
   @override
@@ -3246,6 +3692,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mea8da7a1c0 => '將配置';
+
+  @override
+  String get m54458b90ef => '請等待共用工作階段的報告還原。';
 
   @override
   String get mab04eae138 => '等待目前操作完成';
@@ -3272,6 +3721,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get m0983ea89cf => '有更新';
+
+  @override
   String get m41a4fa8b6a => '精魂';
 
   @override
@@ -3282,6 +3734,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m2071fb9905 => '更多';
+
+  @override
+  String get m399abce26a => '生命';
+
+  @override
+  String m2e046fa26a(String p0) {
+    return '生命：$p0';
+  }
 
   @override
   String get mf9a38201c0 => '日誌和詳細信息';
@@ -3299,29 +3759,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m230ebdecca => '自動下載更新';
 
   @override
-  String m65a1b960c7(String p0) {
-    return '正在載入 $p0 的 LuaJIT 和 lua-utf8...';
-  }
-
-  @override
   String get m4f87fe4ac6 => '正在下載 Path of Building';
 
   @override
   String get ma3d462aeec => '正在下載 PoB MCP';
 
   @override
-  String maafcfa710b(String p0, String p1) {
-    return '正在載入 $p0 $p1...';
-  }
-
-  @override
   String m912da5cc75(String p0) {
     return '載入未完成：$p0';
-  }
-
-  @override
-  String m35c7d57c9f(String p0, String p1) {
-    return '正在載入原始 PoB 樹 $p0 / $p1';
   }
 
   @override
@@ -3339,13 +3784,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m540fb030a9 => '緊固指示器';
 
   @override
-  String get m7ab4920661 => '請手動關閉所選的 PoB，然後重試。';
-
-  @override
   String get m37326b558a => '關閉其他 PoB II 實例並重複清理。';
 
   @override
   String get ma7a4033657 => '關閉';
+
+  @override
+  String get m6ea0e6ef03 => '以工作階段快照取代已開啟的流派配置';
 
   @override
   String get mbfc7b67eb5 => '替換物品';
@@ -3354,10 +3799,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get md4bac1da57 => '階段備註';
 
   @override
+  String get me00429e1a8 => '備註已變更，請重新開啟。';
+
+  @override
   String get mdc4baf32ac => '建構說明';
 
   @override
   String get mbdb05f34ee => '筆記自動儲存';
+
+  @override
+  String get m5f5979b1b0 => '運行診斷...';
+
+  @override
+  String get m44d5f03bb0 => '跑醫生';
 
   @override
   String get ma2d2d73bb5 => '開始設定';
@@ -3375,16 +3829,25 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m0cc21de8b8 => '生命';
 
   @override
+  String get ma4bb19e143 => '綠色';
+
+  @override
   String get mf869293c62 => '數值';
 
   @override
   String get mf6a527732e => '目前 Lua PoB 報告中的值。';
 
   @override
+  String get mb039d623c2 => '金色';
+
+  @override
   String get ma9f9d23dcb => '正在載入遊戲翻譯...';
 
   @override
   String get m5cb66ce618 => '您想要返回的想法';
+
+  @override
+  String get mc88f7b9ebc => '會話 ID';
 
   @override
   String get ma48353b7b1 => '近戰避免機會';
@@ -3402,6 +3865,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m3c043ffe87 => '裝備變更';
 
   @override
+  String get m3e6dfc9e9d => '變更等級';
+
+  @override
   String get med931b5f06 => '編輯階段';
 
   @override
@@ -3409,6 +3875,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m1ccb8777b8 => '石頭圖像不可用';
+
+  @override
+  String get ma3bb99f458 => '圖示';
 
   @override
   String get medafd2f9d8 => '從 PoB 導入角色';
@@ -3423,10 +3892,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mdb8bc611c3 => '從 PoB 匯入';
 
   @override
+  String get m71d80e4773 => '匯入已開啟的配置';
+
+  @override
   String get mcaa43cf432 => '導入角色';
 
   @override
   String get m4376254217 => '透過連結導入';
+
+  @override
+  String get md9d1b9437e => '天賦名稱或 ID';
+
+  @override
+  String get me95acf38f2 => '共享会话名称将保存在打开的程序集中。當您變更組件時，綁定將被停用。';
 
   @override
   String get ma8f8e11f0c => '智慧';
@@ -3438,16 +3916,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mb1f4f27181 => '搜尋市場';
 
   @override
-  String ma8584a8e11(String p0) {
-    return '正在使用已驗證的封存檔 $p0';
-  }
+  String get m86da26d649 => '使用 PoB 資料的本機副本';
 
   @override
   String get m56e46960c1 => '來源';
 
   @override
-  String m8b48ab31e9(String p0) {
-    return '來源 Lua 連接 · $p0 類';
+  String md979a7de14(String p0) {
+    return '基準 DPS：$p0';
   }
 
   @override
@@ -3463,13 +3939,27 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mfc105fdc07 => '啟用 Gem';
 
   @override
+  String get m49bbce4771 => '輔助寶石';
+
+  @override
   String get m05b721e615 => '沒有找到石頭';
 
   @override
   String get m566d4d32d7 => '輔助寶石';
 
   @override
+  String m8bfc4312d8(String p0) {
+    return 'PoB II 視窗連線：$p0';
+  }
+
+  @override
   String get md0ef3540b0 => '目錄';
+
+  @override
+  String get mbda80aa454 => 'PoB 目錄使用不同版本的天賦樹';
+
+  @override
+  String get m43c6960012 => '品質';
 
   @override
   String get m74189f93c7 => '質量，%';
@@ -3496,13 +3986,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m4d1b5babac => '此指令在 PoB II 編輯器中不可用。';
 
   @override
-  String get m1e8466ebeb => '組件';
+  String get m0e73d7c8d1 => '捆綁引擎更新為 PoB II';
 
   @override
   String get m9c01f77f07 => '組件已安裝。您可以連接Lua。';
 
   @override
   String get mcf9fbc3f41 => '傳輸校驗與不匹配';
+
+  @override
+  String get m21b4d916f3 => '紅色';
 
   @override
   String get m6916d088f3 => '暴擊。機會';
@@ -3520,10 +4013,17 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m609fc60c74 => '敏捷';
 
   @override
+  String get m78692a3041 => '本地診斷已通過';
+
+  @override
   String get m5da5bd2f47 => '本地介面連線與運算';
 
   @override
   String get mba18ba5922 => 'PoB 本機橋接';
+
+  @override
+  String get m3a1df08aa5 =>
+      '本機橋接功能可將 PoB II 連接至原版 Path of Building 視窗。PoB2Engine 可透過這個連線匯入視窗中開啟的配置、匯入角色，或從原版 PoB 的設定取得配置資料夾的位置。';
 
   @override
   String get mab7d96eb1a => '任何鹼基';
@@ -3550,13 +4050,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mbe517dba6c => '介面規模';
 
   @override
+  String get mbf2ab0ec3e => '劍';
+
+  @override
   String get m10808f1297 => '最小值';
 
   @override
   String get m22e1e2c7ad => '爆擊倍數';
-
-  @override
-  String get mf889a95ade => '您最多可以比較 8 個支撐';
 
   @override
   String get m13e9f80144 => '我的配置';
@@ -3600,10 +4100,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get md45e66ab55 => '群組名稱';
 
   @override
+  String get m8edeba72b2 => '名稱或 ID';
+
+  @override
   String get m51233393a5 => '配置名稱';
 
   @override
   String get m378e9ed8fc => '階段名稱';
+
+  @override
+  String mfe4c378fa6(String p0, String p1) {
+    return '標題：“$p0”→“$p1”';
+  }
 
   @override
   String get m0bf71e1c90 => '找到多個 PoB 資料夾。請選擇您使用的資料夾。';
@@ -3623,6 +4131,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m85b24dddaa => '尋找 PoB 資料夾';
 
   @override
+  String get m9d38ea8f9e => '搜尋輔助寶石';
+
+  @override
   String get m302605cf87 => '搜尋配置';
 
   @override
@@ -3639,11 +4150,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m985b5e0f2c => '設定';
-
-  @override
-  String m5ffb2fa414(String p0) {
-    return '本機版本 MCP：HTTP $p0';
-  }
 
   @override
   String get m28997f7565 => '未選擇';
@@ -3684,23 +4190,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get m6f37ba2ab7 => '無法關閉 PoB。';
-
-  @override
   String m8f6df28a92(String p0) {
     return '無法關閉 Lua 工作階段：$p0';
   }
 
   @override
-  String get m46ed8403b7 => '無法啟動 PoB。';
-
-  @override
   String get m6dc7d664a3 => '无法保护连接目录 MCP';
-
-  @override
-  String ma33f1f1a50(String p0) {
-    return '無法更新連線指令 MCP：$p0';
-  }
 
   @override
   String m8644bfa547(String p0) {
@@ -3763,6 +4258,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m57d96c50f4 => '申請計畫失敗';
 
   @override
+  String m7a15f7eafb(String p0) {
+    return '無法套用快照：$p0';
+  }
+
+  @override
+  String get md005a7dc93 => '無法檢查版本';
+
+  @override
   String m4d1a8400d5(String p0) {
     return '無法檢查更新：$p0';
   }
@@ -3801,6 +4304,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mef9d01550d => '無法保存比例。';
 
   @override
+  String get m3b051f718e => '無法儲存代理伺服器設定';
+
+  @override
   String get mdc2f51b827 => '無法儲存練等計畫';
 
   @override
@@ -3830,12 +4336,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m5426ce4a91 => '發佈文件來源無效';
 
   @override
-  String get mead5c633d1 => '壓縮檔中的路徑無效';
-
-  @override
-  String get m153634f023 => '壓縮檔中的檔案類型無效';
-
-  @override
   String get m34f418bb26 => '未知設定版本';
 
   @override
@@ -3848,9 +4348,17 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m4b8f0df7bc => '未知的應用程式操作。';
 
   @override
+  String m51629e8867(String p0) {
+    return '未知的天賦屬性：$p0';
+  }
+
+  @override
   String m88bb56b333(String p0) {
     return '未知 PoB 場景模式：$p0';
   }
+
+  @override
+  String get m520286c8d7 => '未知狀態';
 
   @override
   String get me6b70e080e => '未知的安裝類型';
@@ -3886,6 +4394,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m571195d148 => 'PoB 座標不正確';
 
   @override
+  String get md50501d05c => '引擎工作區位址無效';
+
+  @override
   String get mec07f569e3 => '筆記 ID 不正確';
 
   @override
@@ -3904,9 +4415,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mbfa40c4fb1 => 'PoB 組件的路徑不正確。';
 
   @override
-  String get m4e15785017 => '大小 Lua 運行時不正確';
-
-  @override
   String get m6ddcbfade2 => '檔案大小不正確';
 
   @override
@@ -3916,22 +4424,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mf6d959d4c7 => '可選';
 
   @override
-  String get m5f5263f78b => '不明確的校驗和 Lua 運行時';
-
-  @override
-  String get m14889e0664 => '意外的來源 Lua 執行階段';
-
-  @override
   String get mab1d20e880 => '不支援的發布標籤格式';
 
   @override
   String get m7b3c2887b7 => '不完整的 PoB 渲染指令';
-
-  @override
-  String get m03d3822674 => '缺少支援 ID';
-
-  @override
-  String get m6f381f6aed => '此架構沒有 Lua 執行時期';
 
   @override
   String get m41d413ec96 => '沒有要清除的資料。';
@@ -3943,16 +4439,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get ma76f928c09 => '沒有單包校驗和';
 
   @override
-  String get mb71873c826 => '無校驗和 Lua 運行時';
-
-  @override
   String get mad247478cb => '無回應Lua';
 
   @override
-  String get m0497e1e404 => '沒有答案MCP。會議結束；重新導入XML。';
+  String get m323494c6da => '當翻譯不可用時顯示原始文本';
 
   @override
-  String get m323494c6da => '當翻譯不可用時顯示原始文本';
+  String get m039b9675a9 => '引擎尚未確認變更';
+
+  @override
+  String get md6c5445cf8 => '沒有先前的 PoB 安裝';
+
+  @override
+  String get m8a210e3e2e => '沒有連接到共享會話';
 
   @override
   String get m443c49da2a => '下移';
@@ -3994,6 +4493,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m4a1afe7893 => '護符 III';
 
   @override
+  String get m6920e9bb20 => '發現問題';
+
+  @override
   String get md65eeeeaab => '更新「元件」部分中的 MCP。';
 
   @override
@@ -4024,7 +4526,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m124cd4a205 => '更新 MCP 以刪除技能';
 
   @override
-  String get m74e1571298 => '更新 PoB 和 MCP';
+  String get m35e6427435 => '請更新 PoB2Engine 以在共用工作階段建立流派。';
+
+  @override
+  String get m3ec99cd760 => '更新 PoB2Engine';
+
+  @override
+  String get maddc4848e6 => '更新PoB數據';
 
   @override
   String get m3d7df93803 => '更新建置列表';
@@ -4053,10 +4561,33 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m1eb91e3a52 => '應用程式更新';
 
   @override
+  String get m2cabe451c6 => '正在更新 PoB2Engine...';
+
+  @override
   String get m9e0611bf9b => '鞋子';
 
   @override
   String get mc006d459af => '一般傷害與防禦圖。對於列表，選擇單一指標。';
+
+  @override
+  String get m3b30fa7276 => '全體會議';
+
+  @override
+  String get mc1330cb96d => '一般 Go 會話';
+
+  @override
+  String m5e16506fb5(String p0, String p1, String p2) {
+    return '常規會話 $p0，修訂版 $p1：名稱“$p2”';
+  }
+
+  @override
+  String get m21f62c19fa => '已還原共用工作階段';
+
+  @override
+  String get m4964128d55 => '常規會話未連接';
+
+  @override
+  String get m484c9330fa => '共用天賦';
 
   @override
   String get m8cb7d50be2 => '火';
@@ -4080,7 +4611,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mab5f9b4d06 => 'PoB 交易目錄預計';
 
   @override
-  String get mb3f794d1cf => '尚未進行任何操作';
+  String get m57fd4800f7 => '正在等待最新的配置修訂版本';
 
   @override
   String get m47cd7c0de1 => '無發布說明';
@@ -4113,7 +4644,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m3e95800065 => '已停用';
 
   @override
+  String get mbb5bdd176c => '停用';
+
+  @override
+  String get ma3fbed9442 => '已停用';
+
+  @override
   String get m654046a00d => '在 poe.ninja 開啟角色，點選 Copy PoB code，再將代碼貼到 PoB II。';
+
+  @override
+  String get m54df7b22c7 => '開啟要匯入共用工作階段的配置';
+
+  @override
+  String get mfcbe3ccb7f => '目前開啟的是其他配置';
 
   @override
   String get mea1f408246 => '打開';
@@ -4134,6 +4677,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m5ba3edc059 => '開啟或建立流派';
 
   @override
+  String get me005edfdd2 => '開啟共用流派';
+
+  @override
   String get mcfc22a4611 => '開啟搜尋';
 
   @override
@@ -4143,7 +4689,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mb9b86803ad => '復原';
 
   @override
+  String get m8fb07b1e93 => '報告已過時';
+
+  @override
   String get m1731619efa => '設計';
+
+  @override
+  String get mde891dbc66 => '卡片外觀';
 
   @override
   String get m28af538cbc => '評估輔助寶石';
@@ -4261,10 +4813,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m48d5bea474 => '練等計畫';
 
   @override
+  String get m9d28683954 => '升級計畫已變更，請重新開啟。';
+
+  @override
   String get m1474fac529 => '計劃、專案、開發選項...';
 
   @override
   String get mfd0560ebbf => '默認';
+
+  @override
+  String get m9fd15a00ec => '流派配置與引擎的關聯資料已損毀';
 
   @override
   String get m5189135a61 => '重試';
@@ -4282,9 +4840,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m3c320d7fe3 => '再次儲存';
 
   @override
-  String get m8b614efa1f => '壓縮檔中有重複路徑';
-
-  @override
   String get mbcc0fdbe14 => '法術抑制幾率';
 
   @override
@@ -4294,7 +4849,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mc1b2f9e3a6 => '設定 PoB II';
 
   @override
-  String get m52d7142d18 => '支援 Windows x64、Linux x64 和 macOS arm64';
+  String get m413fa4fd39 => '正在使用內附引擎準備 PoB 原始 Lua';
+
+  @override
+  String get m8ba2618d75 => '找不到輔助寶石';
 
   @override
   String get mc2fd54cfce => '此裝備欄位的技能共用輔助寶石';
@@ -4306,22 +4864,34 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mce1dabc47f => '正在連線至 Lua';
 
   @override
+  String get m9c7a3cf223 => '共用工作階段的連線已變更';
+
+  @override
+  String get me2449ea8e4 => '正在連接...';
+
+  @override
   String get m67f5d8880e => '連接 Lua';
 
   @override
   String get ma33d11be60 => '透過 pob_editor_app 連接 Lua。';
 
   @override
-  String get m0d8b14b475 => '重新連接橋接器並重新啟動 PoB。';
+  String get m3af435b32e => '連接';
 
   @override
   String get m538d913ee0 => '連接 Lua';
+
+  @override
+  String get m2465d97173 => '連接到發動機';
 
   @override
   String get m80cc1bdb9b => '連接橋接';
 
   @override
   String get m929d292c0e => '連接配置資料夾';
+
+  @override
+  String get mda6427ff8a => '已連線至 PoB2Engine';
 
   @override
   String get m6287090984 => '確認清潔';
@@ -4357,7 +4927,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m21a6bb1840 => '顯示整棵樹';
 
   @override
+  String get mc6826c7837 => '顯示更多';
+
+  @override
   String get m233d77b731 => '完整 DPS';
+
+  @override
+  String get mfc913f923a => '完整報告';
 
   @override
   String get m56f7dfa459 => '閃電傷害';
@@ -4375,13 +4951,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m2ffaee13bd => '物理傷害';
 
   @override
+  String get ma25a5c7093 => '收到會話快照';
+
+  @override
   String get m8c0ef0f511 => '自訂修飾符';
 
   @override
-  String get md90da4d82c => '嘗試重新計算組件。';
+  String get mce98e63b90 => '關鍵天賦節點順序';
 
   @override
-  String get mce98e63b90 => '關鍵天賦節點順序';
+  String get m8e807c5b72 => '加入後';
 
   @override
   String m032a431609(String p0) {
@@ -4390,6 +4969,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m0f80007ec0 => '點 DPS';
+
+  @override
+  String get me5e5204ccf => '更改線程已關閉';
 
   @override
   String get mb4fd967719 => '拉動以更改面板寬度';
@@ -4429,7 +5011,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m10e4fefa12 => '物品';
 
   @override
+  String get m32060a34f5 => '預覽';
+
+  @override
+  String get m7ece05214c => '預覽配置';
+
+  @override
   String get mad582b726d => '輪廓清理預覽';
+
+  @override
+  String get m93f8a89eb5 => '預覽屬性變更';
+
+  @override
+  String get m665711d6eb => '預覽重置';
 
   @override
   String get md6155fcb9b => '警告';
@@ -4448,10 +5042,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get mb45f78d483 => '先前的配對已透過 Lua 恢復並驗證';
+  String ma27300a22c(String p0) {
+    return '先前版本：$p0';
+  }
 
   @override
-  String get mf969e13b83 => '尚無先前的完整組件對';
+  String get mb45f78d483 => '先前的配對已透過 Lua 恢復並驗證';
 
   @override
   String get mec5dbc31fc => '之前的結果 · 重新計算 Lua';
@@ -4492,6 +5088,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get ma000cd3129 => 'DPS 變化';
 
   @override
+  String get m1678dcfc2b => '召喚物';
+
+  @override
   String m0680c9d188(String p0) {
     return '小小兵 $p0';
   }
@@ -4510,14 +5109,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m87cb1172f2 => '檢查連線';
-
-  @override
-  String get mfa4af9bbe7 => '檢查相容性';
-
-  @override
-  String mcb69e5c81f(String p0) {
-    return '正在驗證 $p0 的 SHA-256';
-  }
 
   @override
   String mfeb5830ec9(String p0) {
@@ -4540,27 +5131,36 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m908d1b1e7c => '正在檢查 Lua 相容性';
 
   @override
-  String get m9353cfd5f6 => '相容性檢查：執行原始 Lua...';
-
-  @override
-  String me498367e06(String p0) {
-    return '正在驗證 $p0 的檔案';
-  }
-
-  @override
-  String get md8164e1acb => '檢查您的網路和請求限制。';
-
-  @override
   String get m21d9ad659d => '檢查文字以查看說明和相容性';
 
   @override
   String get m1ea3791d9d => '檢查版本...';
 
   @override
+  String get m0a597163f4 => '檢查 PoB 資料和開放建置...';
+
+  @override
   String get m1d1347fc69 => '正在檢查個人資料...';
 
   @override
   String get m62ed32eb22 => '正在檢查中...';
+
+  @override
+  String get mce86d859e2 => 'pob2引擎程序';
+
+  @override
+  String get ma567776c79 => '代理伺服器';
+
+  @override
+  String m748bd43447(String p0) {
+    return '協定：$p0';
+  }
+
+  @override
+  String get m359497aff5 => '簡介';
+
+  @override
+  String get me881a16f50 => '伺服器設定檔';
 
   @override
   String get m006f803f7b => '該設定檔已在使用中。';
@@ -4584,12 +5184,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m913b373c85 => '在應用程式視窗中工作。單擊組合即可更改它。';
 
   @override
+  String get m6ce42ad925 => '工作副本已關閉';
+
+  @override
   String m0964e41783(String p0) {
     return '工作組裝已儲存；未能恢復Lua：$p0';
   }
 
   @override
   String get m9aaa2d503d => '光半徑';
+
+  @override
+  String get mdd644df5f1 => '半徑（公尺）';
 
   @override
   String get mf66e719066 => '展開面板';
@@ -4610,27 +5216,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m13601ffe54 => '允许通过 MCP 进行编辑';
 
   @override
-  String get m0449346093 => '解壓縮後的元件過大';
-
-  @override
-  String get m221310ed98 => '解壓縮後的檔案大小不符';
-
-  @override
-  String ma1af9f3f0e(String p0) {
-    return '正在解壓縮 $p0';
-  }
-
-  @override
   String get mde6527a5fe => '到節點的距離';
 
   @override
   String get m7846ddb858 => '以 Lua PoB 計算';
 
   @override
+  String get m81ad452265 => '計算';
+
+  @override
   String get m6fa4aff83a => '計算路徑';
 
   @override
-  String get m1bd14f9320 => '計算比較';
+  String get m3307cc53d4 => '魔力消耗';
 
   @override
   String m33a38de9ff(String p0) {
@@ -4638,7 +5236,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get m024e700eef => '計算支援...';
+  String get m113fcbe1d4 => '不支援此計算';
+
+  @override
+  String get mf59bc90ee5 => '已儲存計算結果';
 
   @override
   String get m30a07ea432 => '正在計算比較…';
@@ -4650,8 +5251,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m1e135b51f1 => '計算...';
 
   @override
-  String m7fce31d207(String p0, String p1, String p2, String p3) {
-    return '$p0 $p1 的修訂版本不符：預期為 $p2，實際為 $p3。';
+  String md6e28957de(String p0) {
+    return '修訂 $p0';
   }
 
   @override
@@ -4676,10 +5277,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m3826292e79 => '發現物品的稀有度';
 
   @override
-  String get mcc5183e960 => '依計畫進行';
+  String get m8abb4db975 => '配置模式';
 
   @override
-  String get m24735a7161 => '結果';
+  String get mcc5183e960 => '依計畫進行';
 
   @override
   String get meba267d9f8 => '資源';
@@ -4699,6 +5300,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get mc3da8e80c2 => '珠寶';
+
+  @override
   String get m49db3482db => '珠寶';
 
   @override
@@ -4708,12 +5312,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m15d7545f05 => 'PoB 建置不再可用。更新建置清單。';
 
   @override
+  String get m5b78f6ab13 => '開發構建';
+
+  @override
   String mee1bd6d18c(String p0) {
     return '配置已在 PoB 中變更。PoB II 的編輯已另外儲存：$p0';
   }
 
   @override
   String get m7806bb3683 => '磁碟上的配置已變更。請等待 PoB 的更新。';
+
+  @override
+  String get m66d08814d9 => '流派已變更。請等待新的修訂後再試一次。';
+
+  @override
+  String get m5cab61bd8f => '流派配置已變更。請重新開啟條件編輯器。';
 
   @override
   String get m1aee4fe817 => '流派已變更。請重新開啟此階段。';
@@ -4725,10 +5338,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m544bec7909 => '點選「應用」後建置將會發生變化';
 
   @override
-  String get mf4309857da => '建置或技能組已更改。重新開啟比較。';
+  String get maec22a5cb3 => '流派配置或連線已變更。請重新整理流派配置以載入天賦樹。';
 
   @override
   String get m5c8bb47697 => '找不到程序集';
+
+  @override
+  String get m460924c692 => '已更新流派';
 
   @override
   String get ma8f340d211 => '已從 Path of Building 更新配置';
@@ -4775,10 +5391,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get ma50190234a => '自己的...';
 
   @override
+  String get m4adb0d6692 => '打开程序集的链接';
+
+  @override
   String get m02578f2b24 => 'PoB 連線已確認';
 
   @override
   String get mfc68d94f44 => '已確認連線至 PoB。請開啟要匯入的流派。';
+
+  @override
+  String get m716ee5c9a2 => '與 PoB2Engine 的連線已中斷，正在重新連線…';
+
+  @override
+  String get ma44e570b5e => '與引擎的連線已中斷。請重新開啟配置。';
 
   @override
   String get m7434b2e81b => '向左移動';
@@ -4787,10 +5412,28 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m63a2484f1c => '向右移動';
 
   @override
-  String get m32bb1c680f => '會議已結束';
+  String get m57ac031b0e => '服务器返回旧会话；重新连接它';
+
+  @override
+  String get mf0ca78d984 => '服务器不支持共享会话订阅';
+
+  @override
+  String get m4bd93e3298 => '伺服器未確認 PoB II 視窗連線。';
+
+  @override
+  String get mff4d880370 => '找不到会话。明確創建它';
+
+  @override
+  String get ma9e16d992f => '已建立工作階段';
+
+  @override
+  String get m122d76b9ee => '会话已存在。無需建立即可連接';
 
   @override
   String get m69c1590a47 => '力量';
+
+  @override
+  String get m66d12fb992 => '藍色';
 
   @override
   String get m3860f59770 => '跟隨系統';
@@ -4853,9 +5496,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mba5ec4071c => '變更職業或昇華';
 
   @override
-  String get mde2ce6f05b => '請先選擇兩個元件的版本';
-
-  @override
   String get m93e0cd3908 => '首先開啟程序集。';
 
   @override
@@ -4868,16 +5508,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m59b50cc146 => '先移除支撐石';
 
   @override
-  String get ma386719073 => '先安裝兩個組件';
-
-  @override
   String get m5ebbc9d7a5 => '將取消配置';
 
   @override
   String get md4b51f7a04 => '卸下';
 
   @override
+  String get mcf5e71cc14 => '移除天賦';
+
+  @override
   String get mf3f1d96087 => '自己的房產';
+
+  @override
+  String get m2cdbcd559d => '连接已恢复';
 
   @override
   String get m7d3f9a98b5 => '連接可能消耗天賦點。重置會取消目前天賦樹中已分配的所有節點。';
@@ -4896,6 +5539,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mc42ccf5a81 => '建立副本';
+
+  @override
+  String get m9da159743e => '创建一个新会话';
 
   @override
   String get md79906423b => '建立配置';
@@ -4919,6 +5565,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mb4d30cae52 => '儲存';
 
   @override
+  String get mf86539cea6 => '儲存 XML';
+
+  @override
   String get m9af7509a85 => '儲存並計算';
 
   @override
@@ -4930,10 +5579,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String mf534a9d6b4(String p0) {
+    return '天賦配置 $p0';
+  }
+
+  @override
   String get m651f75da98 => '購物清單';
 
   @override
-  String get macf3060cc3 => '支援比較';
+  String get macf3060cc3 => '輔助寶石比較';
 
   @override
   String get me953a11402 => '路徑比較';
@@ -4942,13 +5596,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m55e18d4647 => '流派比較';
 
   @override
-  String get m4640b319c7 => '目前無法進行比較';
-
-  @override
   String get m868f6bf490 => '比較階段';
 
   @override
-  String get m18a29a98fa => '比較支持';
+  String get m18a29a98fa => '比較輔助寶石';
 
   @override
   String get m043dd5eab1 => '比較路徑';
@@ -4979,6 +5630,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mf7eaffec2f => '版本頁面';
+
+  @override
+  String get m4a4e112cd2 => '射箭';
 
   @override
   String get m4ef88e033d => '屬性摘要';
@@ -5043,12 +5697,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get md9dc2e9ec2 => '刪除階段';
 
   @override
-  String get m97ac4c501c => '安裝已在進行中';
-
-  @override
-  String get m2748676635 => '已開啟另一個 PoB 安裝。請在「元件」中連接。';
-
-  @override
   String get me77a383ee5 => '節點';
 
   @override
@@ -5093,6 +5741,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m7eac5d04d3 => '使介面更小';
 
   @override
+  String m39a93dd212(String p0, String p1) {
+    return '等級 $p0 · $p1%';
+  }
+
+  @override
   String get m7f67af3d6c => '等級';
 
   @override
@@ -5112,7 +5765,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mbb0ceac2d1 => '等級和品質必須是整數';
 
   @override
-  String get mf63eaa58ef => '支援等級為 1，品質為 0。比較僅基於 DPS。';
+  String get m6b99447edb => '角色等級';
+
+  @override
+  String maa52e33902(String p0) {
+    return '角色等級：$p0';
+  }
 
   @override
   String get mecb350422f => '敵人等級';
@@ -5142,10 +5800,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m4d9acf3506 => '安裝組件以打開組裝體並獲得真正的計算。';
 
   @override
+  String get m750e822c58 => '安裝PoB數據';
+
+  @override
   String get mfdeaa71380 => '安裝元件';
 
   @override
   String get mfcb7c67f91 => '安裝的目前版本';
+
+  @override
+  String get m3a77f812b1 => '引擎是最新的';
 
   @override
   String m44150e69ff(String p0) {
@@ -5173,7 +5837,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m64bd568b72 => '更新檔案沒有可驗證的校驗和';
 
   @override
+  String get m0ae0be6b7f => '流派配置檔案已變更。重新連線前請檢查兩個版本。';
+
+  @override
   String get ma6b9ff9cd6 => '文件存在。若要替換，請指定 overwrite=true。';
+
+  @override
+  String get m4aed2cd288 => '紫色';
 
   @override
   String get md8a38f5bc2 => '生命藥劑';
@@ -5194,7 +5864,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m8295a5b3a5 => '冷';
 
   @override
+  String get m06984c12fe => '強調色';
+
+  @override
   String get mb88cddfeb4 => '數字與規則·LUA POB';
+
+  @override
+  String get mf381d2d571 => '部分計算';
 
   @override
   String get m9c8371b55d => '部分資料繁忙或無法使用。';
@@ -5206,6 +5882,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mdab05cc16d => '技能部分';
+
+  @override
+  String get m3eaf0b57cf => '正在讀取引擎版本...';
 
   @override
   String get me24055fecd => '離下一階段還差什麼？';
@@ -5242,6 +5921,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get me43836c564 => '抵抗懲罰';
+
+  @override
+  String get mf2518d913d => '盾牌';
 
   @override
   String get m0b5051e1b2 => '裝備';

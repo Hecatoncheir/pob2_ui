@@ -1,18 +1,17 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:pob2_ui/data/component_repository.dart';
+import 'package:pob2_ui/data/engine_components.dart';
 import 'package:pob2_ui/data/installation_store.dart';
-import 'package:pob2_ui/data/mcp_client.dart';
+import 'package:pob2_ui/data/workbench_client.dart';
 import 'package:pob2_ui/data/pob_build_library.dart';
-import 'package:pob2_ui/data/process_service.dart';
 import 'package:pob2_ui/domain/build_report.dart';
-import 'package:pob2_ui/domain/component.dart';
 import 'package:pob2_ui/ui/app.dart';
 import 'package:pob2_ui/ui/shell_bloc.dart';
 import 'package:pob2_ui/ui/tree_canvas.dart';
@@ -28,16 +27,17 @@ void main() {
     }
     final profile = InstallationStore.defaultRoot();
     final root = await profile.createTemp('editor-builds-');
-    await File.fromUri(profile.uri.resolve('components.json'))
-        .copy(File.fromUri(root.uri.resolve('components.json')).path);
-    final components = ComponentRepository(store: InstallationStore(root));
+    final components = EngineComponents(store: InstallationStore(root));
     await components.load();
-    await components.store.save(components.active, components.active);
     final builds = await Directory.fromUri(root.uri.resolve('builds/'))
         .create();
     final library = PobBuildLibrary(root);
     await library.configure(builds.path);
-    final model = WorkshopCubit(components, McpClient(), library: library);
+    final model = WorkshopCubit(
+      components,
+      WorkbenchClient(),
+      library: library,
+    );
     addTearDown(model.close);
     await model.initialize();
     expect(model.state.report, isNull);
@@ -51,7 +51,7 @@ void main() {
     final client = await _ExternalEditor.connect(
       tester,
       root,
-      components.active[Component.mcp]!,
+      components.executable,
     );
     addTearDown(client.close);
     final hasSkillControls = await _checkSkillControlSchema(client);
@@ -191,8 +191,12 @@ Future<void> _checkApplicationTools(
 
   await client.success('pob_editor_components', {'action': 'status'});
   await client.success('pob_editor_components', {'action': 'check_updates'});
+  final hasPrevious = model.canRollback;
   await client.success('pob_editor_components', {'action': 'rollback'});
-  expect((await _waitJob(client))['state'], 'complete');
+  expect(
+    (await _waitJob(client))['state'],
+    hasPrevious ? 'complete' : 'failed',
+  );
   expect(model.mcpEditor.enabled, isTrue);
   expect(model.state.library.activeId, id);
   await client.success('pob_editor_components', {
@@ -211,16 +215,7 @@ Future<void> _checkApplicationTools(
   await client.success('pob_editor_app', {'action': 'save'});
 
   final image = await client.call('pob_render_image', {'view': 'overview'});
-  if (Platform.isWindows) {
-    expect(image['isError'], isFalse, reason: '$image');
-    expect(
-      jsonRows(image['content']).where((b) => b['type'] == 'image'),
-      hasLength(1),
-    );
-  } else {
-    expect(image['isError'], isTrue);
-    expect(jsonRows(image['content']).first['text'], contains('Windows'));
-  }
+  _expectPng(image);
   final lifecycle = <String>[];
   model.mcpEditor.lifecycleAction = (action) async {
     lifecycle.add(action);
@@ -356,15 +351,21 @@ Future<bool> _openDps(WidgetTester tester, _ExternalEditor client) async {
   return !visible;
 }
 
+Uint8List _expectPng(JsonMap reply) {
+  expect(reply['isError'], isNot(true), reason: '${reply['content']}');
+  final png = jsonRows(reply['content'])
+      .singleWhere((item) => item['type'] == 'image');
+  expect(png['mimeType'], 'image/png');
+  final bytes = base64Decode(png['data'] as String);
+  expect(bytes.take(8), [137, 80, 78, 71, 13, 10, 26, 10]);
+  return bytes;
+}
+
 Future<void> _checkScreenshot(_ExternalEditor client) async {
   final screenshot = await client.call('pob_editor_ui', {
     'action': 'screenshot',
   });
-  expect(screenshot['isError'], isFalse);
-  final png = jsonRows(screenshot['content'])
-      .firstWhere((item) => item['type'] == 'image');
-  final bytes = base64Decode(png['data'] as String);
-  expect(bytes.take(8), [137, 80, 78, 71, 13, 10, 26, 10]);
+  final bytes = _expectPng(screenshot);
   final result = jsonMap(jsonMap(screenshot['structuredContent'])['result']);
   final viewport = jsonMap(result['viewport']);
   final width = (viewport['width'] as num).ceil();
@@ -739,22 +740,24 @@ class _ExternalEditor {
   static Future<_ExternalEditor> connect(
     WidgetTester tester,
     Directory root,
-    Installation mcp,
+    String executable,
   ) async {
     final endpoint = File.fromUri(root.uri.resolve('mcp-editor/endpoint.json'));
-    final process = await Process.start(await ProcessService().python(), [
-      '-X',
-      'utf8',
-      'run.py',
-      'serve',
-      '--mode',
+    final process = await Process.start(executable, [
       'editor',
-      '--editor-endpoint',
+      '--endpoint',
       endpoint.path,
-    ], workingDirectory: mcp.directory);
+    ]);
     unawaited(process.stderr.drain<void>());
     final client = _ExternalEditor(tester, process);
-    await client._rpc('initialize', {});
+    await client._rpc('initialize', {
+      'protocolVersion': '2024-11-05',
+      'capabilities': <String, dynamic>{},
+      'clientInfo': {'name': 'pob2-ui-test', 'version': '1'},
+    });
+    process.stdin.writeln(
+      jsonEncode({'jsonrpc': '2.0', 'method': 'notifications/initialized'}),
+    );
     return client;
   }
 
@@ -775,14 +778,16 @@ class _ExternalEditor {
       await Future<void>.delayed(const Duration(milliseconds: 100));
       result = await call(name, arguments);
     }
-    expect(result['isError'], isFalse, reason: '$result');
+    expect(result['isError'], isNot(true), reason: '$result');
     return jsonMap(jsonMap(result['structuredContent'])['result']);
   }
 
   bool _busy(JsonMap result) =>
       result['isError'] == true &&
-      jsonRows(result['content'])
-          .any((item) => '${item['text']}'.contains('"code": "APP_BUSY"'));
+      jsonRows(result['content']).any(
+        (item) =>
+            RegExp(r'"code"\s*:\s*"APP_BUSY"').hasMatch('${item['text']}'),
+      );
 
   Future<JsonMap> _rpc(String method, JsonMap params) async {
     process.stdin.writeln(

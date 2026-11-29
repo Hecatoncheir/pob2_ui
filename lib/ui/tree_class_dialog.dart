@@ -1,7 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/build_edit_result.dart';
 import '../domain/build_report.dart';
+import '../domain/engine_session.dart';
 import 'core/app_text.dart';
 import 'core/motion.dart';
 import 'core/spark_art.dart';
@@ -26,31 +28,37 @@ class TreeClassButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final report = model.state.report!;
-    final entry = model.state.classes
-        .where((entry) => entry['name'] == report.characterClass)
-        .firstOrNull;
-    if (entry == null || !model.engine.tools.contains('pob_tree_options')) {
+    if (!model.engine.tools.contains('pob_tree_options')) {
       return const SizedBox.shrink();
     }
-    final initial = (
-      classId: entry['id'] as int,
-      ascendancyId: _ascendancyId(entry, report.character['ascendancy']),
-    );
     return ArtIconButton.material(
       Icons.person_outline,
       key: const Key('tree-class'),
       label: _title,
       onPressed: model.state.busy || model.state.document!.stale
           ? null
-          : () => sparkDialog<void>(
-              context,
-              BlocProvider(
-                create: (_) => _TreeClassCubit(model, initial),
-                child: const _TreeClassDialog(),
-              ),
-              barrierDismissible: false,
-            ),
+          : () => _open(context),
+    );
+  }
+
+  Future<void> _open(BuildContext context) async {
+    if (!await model.loadClasses() || !context.mounted) return;
+    final report = model.state.report;
+    final entry = model.state.classes
+        .where((entry) => entry['name'] == report?.characterClass)
+        .firstOrNull;
+    if (entry == null || report == null) return;
+    final initial = (
+      classId: entry['id'] as int,
+      ascendancyId: _ascendancyId(entry, report.character['ascendancy']),
+    );
+    await sparkDialog<void>(
+      context,
+      BlocProvider(
+        create: (_) => _TreeClassCubit(model, initial),
+        child: const _TreeClassDialog(),
+      ),
+      barrierDismissible: false,
     );
   }
 }
@@ -63,8 +71,9 @@ int _ascendancyId(JsonMap entry, Object? name) =>
     0;
 
 class _TreeClassCubit extends Cubit<_DialogState> {
-  _TreeClassCubit(this.model, this.initial)
+  _TreeClassCubit(WorkshopCubit model, this.initial)
     : classes = model.state.classes,
+      save = model.treeClassSelection(),
       super((
         selection: initial,
         applying: false,
@@ -72,7 +81,7 @@ class _TreeClassCubit extends Cubit<_DialogState> {
         error: null,
       ));
 
-  final WorkshopCubit model;
+  final Future<BuildEditResult> Function(EngineTreeClassEdit) save;
   final _Character initial;
   final List<JsonMap> classes;
 
@@ -92,14 +101,13 @@ class _TreeClassCubit extends Cubit<_DialogState> {
       needsTreeChoice: current.needsTreeChoice,
       error: null,
     ));
-    final result = await model.selectTreeClass(
+    final result = await save((
       classId: current.selection.classId,
       ascendancyId: current.selection.ascendancyId,
-      connect: change == _TreeChange.connect,
-      reset: change == _TreeChange.reset,
-    );
+      mode: change == _TreeChange.select ? '' : change.name,
+    ));
     if (isClosed) return false;
-    final needsChoice = result.error == _treeChoiceError;
+    final needsChoice = result.error?.contains(_treeChoiceError) ?? false;
     emit((
       selection: current.selection,
       applying: false,

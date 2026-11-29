@@ -13,6 +13,10 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get mf070207e99 =>
+      'La CLI, MCP y la aplicación comparten una sesión. Conéctate para abrir el XML compartido y cambiar el nivel del personaje.';
+
+  @override
   String get m8c9a654b8c => 'DPS antes';
 
   @override
@@ -32,6 +36,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m9ec0f47b47 => 'Pulsa DPS';
+
+  @override
+  String get mf5593e021c => 'DPS de la habilidad';
+
+  @override
+  String get m90c737452b => 'Proxy HTTP';
 
   @override
   String get m0c63e733f9 => 'Lua no devolvió todos los íconos';
@@ -71,16 +81,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m5bf96935c9 => 'Lua no devolvió advertencias para este cálculo.';
 
   @override
-  String get m1be4cd345c => 'Lua no devolvió información del socket';
-
-  @override
   String get m1f463483a4 => 'Lua no devolvió información del nodo';
 
   @override
   String get m35f86d9c5e => 'Lua no devolvió compatibilidad con piedras';
-
-  @override
-  String get m8becf2b23a => 'Lua no devolvió la comparación de soporte';
 
   @override
   String get m1810485f55 =>
@@ -88,12 +92,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mecc0fe5cd1 => 'Lua no devolvió características';
-
-  @override
-  String get mddf65e8cca => 'Lua no conectado';
-
-  @override
-  String get m43ddb3a975 => 'Lua verificación fallida';
 
   @override
   String get m4358fa9bda => 'Lua no pudo aplicar esta etapa';
@@ -104,23 +102,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String md9540a4b84(String p0) {
-    return 'Lua respuestas. Clases en el catálogo: $p0';
-  }
-
-  @override
   String get m79df86397e => 'Lua deshabilitado';
 
   @override
-  String get mbf7bbb22e3 => 'Lua conectado';
-
-  @override
   String get m3717fab485 => 'Lua aplicó condiciones de cálculo distintas';
-
-  @override
-  String m12e8f27f62(String p0) {
-    return 'MCP ha finalizado. $p0';
-  }
 
   @override
   String get m9f82e876bd =>
@@ -140,14 +125,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m16a6aabd6a => 'PoB devolvió una lista de caracteres incorrecta.';
 
   @override
-  String get m5a8756b562 =>
-      'PoB sigue abierto. Guarda la configuración y termina de cerrar PoB.';
-
-  @override
-  String get m16298d522f =>
-      'PoB se inició, pero el puente aún no responde. Comprueba la conexión otra vez.';
-
-  @override
   String get mb8ddc14d08 => 'PoB no devolvió el enlace de búsqueda correcto';
 
   @override
@@ -158,6 +135,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m7610c788c5 => 'PoB no encontró una ruta a este nodo';
 
   @override
+  String get m35a791a827 => 'PoB no confirmó la compatibilidad del soporte';
+
+  @override
   String get mef355f9087 =>
       'PoB no proporciona la cantidad de sockets disponibles para esta habilidad';
 
@@ -166,8 +146,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'PoB no informó la ruta a la carpeta del ensamblado.';
 
   @override
-  String get maaaf9e5923 =>
-      'PoB está abierto sin conexión al puente. Reinícialo una vez.';
+  String get m4489788af8 => 'PoB confirmó la compatibilidad';
+
+  @override
+  String get mcc15d998ab => 'PoB2Engine desconectado';
 
   @override
   String get m3127345008 => 'XML más de 16 MB';
@@ -179,16 +161,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get me72be74923 => 'XML de la configuración';
 
   @override
+  String get mcdc9b98a1e => 'XML de la configuración actualizado';
+
+  @override
   String get me097dcd9f8 => 'XML guardado';
-
-  @override
-  String get m0aefd8ac88 =>
-      'importar sistema, estructura; afirmar sys.version_info >= (3,11) y struct.calcsize(\"P\") == 8, \"Necesita Python 3.11+ de 64 bits\"';
-
-  @override
-  String mad59a0d2ab(String p0, String p1, String p2) {
-    return 'Se ha descargado $p0 $p1. Git: $p2';
-  }
 
   @override
   String m613198439d(String p0) {
@@ -198,6 +174,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String m2fb8d3ac27(String p0) {
     return '$p0 · cambios de PoB II';
+  }
+
+  @override
+  String m6e6c42ad66(String p0, String p1, String p2) {
+    return '$p0 · revisión $p1 · $p2';
   }
 
   @override
@@ -211,9 +192,20 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String m6bfd5c5a8f(String p0) {
+    return '$p0. Reconectando...';
+  }
+
+  @override
   String mb7b217c429(String p0, String p1, String p2) {
     return '$p0: $p1 de $p2 puntos gastados';
   }
+
+  @override
+  String get m353cf589e9 => 'Automático';
+
+  @override
+  String get mfdee5c1897 => 'Dirección y puerto';
 
   @override
   String m607c57804e(String p0) {
@@ -222,6 +214,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m63141a77bf => 'Amuleto';
+
+  @override
+  String get m4b70491e0e => 'Atributo de la pasiva';
 
   @override
   String get mc11be494c0 => 'Base de artículos';
@@ -233,10 +228,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m0792a052a1 => 'Sin límite';
 
   @override
+  String get m312fc0deca => 'Sin color de realce';
+
+  @override
+  String get m2f8bfdf88b => 'Sin proxy';
+
+  @override
+  String get m1174a37a5a => 'Turquesa';
+
+  @override
   String get mfc52cf98ef => 'Bloquear';
 
   @override
   String get mb1ff29da2c => 'Armadura';
+
+  @override
+  String get m0b6f02a8f4 => 'Por asignar';
+
+  @override
+  String get mcdb0f6d11c => 'Por reembolsar';
 
   @override
   String m968f778255(String p0) {
@@ -250,11 +260,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m84e960d40a => 'Presupuesto';
 
   @override
-  String m7daed90e2c(String p0, String p1) {
-    return 'No hay $p1 en $p0; requiere MCP 0.4.0 o posterior';
-  }
-
-  @override
   String get m2b96f1cb20 => 'No hay caracteres disponibles en la cuenta.';
 
   @override
@@ -264,12 +269,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mfd96d5c7e6 => 'El grupo no tiene habilidades activas';
 
   @override
-  String m1163ee245e(String p0) {
-    return 'Falta el componente $p0. La versión funcional se ha guardado.';
-  }
+  String get m08a1e12711 => 'Mayor aumento de DPS primero';
 
   @override
-  String get m9bb974d2c9 => 'Falta Python en el paquete MCP';
+  String get meccb4de0ee =>
+      'La sesión compartida no contiene XML de la configuración';
+
+  @override
+  String get m5e7ae30512 => 'En orden de selección de gemas';
 
   @override
   String get m3e8bb03d9a => 'Indicadores importantes';
@@ -285,6 +292,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m65d05ab17f => 'Tu próxima compilación';
+
+  @override
+  String get mda2dced409 =>
+      'Introduce la dirección del proxy HTTP en formato host:puerto.';
 
   @override
   String get mfc903d7f16 => 'Ingrese un número válido';
@@ -319,10 +330,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m73cac6c239 => 'Punto de retorno';
 
   @override
-  String get mea2c4cbc02 => 'Devolver el par anterior';
+  String get m25b7d02ad2 => 'Restaurar la versión anterior de PoB';
 
   @override
   String get m495763fa3e => 'Nodo de retorno';
+
+  @override
+  String get m07200fa94e => 'Actualizado';
+
+  @override
+  String get m7a228e0249 =>
+      'La versión de datos de PoB cambió. Reinicie PoB II para actualizar todas las sesiones.';
 
   @override
   String get m4d1d43042e => 'Habilitado';
@@ -398,10 +416,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Inserte XML ensamblajes. Se comprobará y calculará en Lua.';
 
   @override
-  String get m5b1968a662 => 'Todo para el trabajo';
+  String get m99068c6fe4 => 'Segunda configuración';
 
   @override
-  String get m99068c6fe4 => 'Segunda configuración';
+  String get mea642413c7 => 'Elegir un atributo';
 
   @override
   String get m27c00630ba => 'Seleccione dos nodos diferentes.';
@@ -429,15 +447,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Seleccione un nodo no asignado con una ruta accesible.';
 
   @override
-  String get m25511c66c8 => 'Elige la carpeta de PoB para PoE 2';
-
-  @override
   String get m4a02239801 =>
       'Seleccione la carpeta de compilación Ruta de construcción.';
 
   @override
-  String get m276c753964 =>
-      'Seleccione soportes para comparar. Tu construcción permanecerá sin cambios.';
+  String get m907fc4683f => 'Elige los soportes que quieres comparar';
 
   @override
   String get m956c346c46 => 'Elige una configuración';
@@ -471,10 +485,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m8d6db8b168 => 'No hay cambios en la asignación de este nodo.';
 
   @override
-  String get m9cf249e2a8 => 'Seleccionado';
+  String get m8046886f10 => 'La habilidad seleccionada cambió';
 
   @override
-  String get m05bf0a5b7f => 'Soportes seleccionados:';
+  String get m9cf249e2a8 => 'Seleccionado';
 
   @override
   String get m19a610ab93 => 'Seleccionado';
@@ -486,16 +500,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m0b27387ff0 => 'Elegir archivo XML';
 
   @override
+  String get mf0fa40444a => 'Seleccionar motor';
+
+  @override
   String get m88d4b06d56 => 'Elegir carpeta';
 
   @override
   String get md22f8aaed2 => 'Seleccione la carpeta de compilación de PoB';
 
   @override
+  String get m572cfed3aa => 'Seleccionar programa';
+
+  @override
   String get m4cb6a01a0e => 'Elige una ruta';
 
   @override
   String get m20494f41ab => 'Desactivado';
+
+  @override
+  String get mba092edc71 => 'Previsualiza la revisión actual';
 
   @override
   String get m903bd09e68 => 'Realizando la operación...';
@@ -518,16 +541,77 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mef05d57959 => 'Hecho';
 
   @override
+  String mbf5a9b9dee(String p0) {
+    return 'Grupo $p0';
+  }
+
+  @override
   String get m8eb6bbb41e => 'El grupo ya no existe';
+
+  @override
+  String get md5de6f9928 => 'El grupo cambió. Vuelve a abrir su editor.';
 
   @override
   String get m1adc0797f0 => 'El grupo no es editable';
 
   @override
+  String get m39750d6b95 => 'El grupo de habilidades cambió';
+
+  @override
   String get mcd8c587351 => 'Grupos';
 
   @override
-  String get ma755f360c2 => 'Dos componentes. Cálculos en tu computadora.';
+  String get md05c31a479 => 'Ruta de los datos del edificio';
+
+  @override
+  String get m5ecb894ab9 => 'Datos PoB actualizados';
+
+  @override
+  String get m30423a9ce2 => 'Motor';
+
+  @override
+  String get m03be18c368 => 'El motor no devolvió todas las capas del atlas';
+
+  @override
+  String get m2206bb2615 =>
+      'El motor devolvió parámetros de conexión incorrectos';
+
+  @override
+  String get mf68d71e67c =>
+      'El motor devolvió parámetros de conexión incompatibles';
+
+  @override
+  String get mb2b47556c2 =>
+      'El motor comprobó la compatibilidad de otra habilidad';
+
+  @override
+  String get m0e86b10f11 =>
+      'El motor devolvió una comparación de otra revisión';
+
+  @override
+  String m1e48341f0d(String p0) {
+    return 'El motor se ha detenido. $p0';
+  }
+
+  @override
+  String get mb6dc5488ee => 'El motor no devolvió los nodos modificados';
+
+  @override
+  String get md544c22a4f =>
+      'Este motor no proporciona un informe de la sesión compartida';
+
+  @override
+  String get ma19696672d =>
+      'Este motor no permite crear configuraciones en la sesión compartida';
+
+  @override
+  String get m61f92fb847 => 'El motor no reportó parámetros de conexión';
+
+  @override
+  String get md3339c001c => 'Motor no disponible';
+
+  @override
+  String get ma7cb5ed831 => 'Motor actualizado. Reinicia PoB II.';
 
   @override
   String get md27019b2d6 => 'La acción o sus parámetros no están disponibles.';
@@ -536,7 +620,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get me3c3ea3a85 => 'Acción no disponible';
 
   @override
+  String get m062c95654b => 'Acciones por segundo';
+
+  @override
   String get me1daa9e250 => 'Árbol';
+
+  @override
+  String get m4c84b5ae39 => 'Árbol no disponible';
 
   @override
   String m0e1306f92c(String p0) {
@@ -544,7 +634,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get mb7363b6692 => 'Árbol de pasivas';
+
+  @override
   String get m57d9f5cb7c => 'Árbol aún no disponible';
+
+  @override
+  String get mc9da1721e6 => 'Diagnóstico del motor PoB2';
 
   @override
   String get m748d0b0dbd => 'Diagnóstico copiado';
@@ -554,7 +650,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'El diálogo MCP no está abierto; otros cuadros de diálogo requieren que complete su entrada.';
 
   @override
-  String get mff31635225 => 'El archivo requiere una revisión concreta';
+  String get m7152adf5d3 => 'Actualiza el motor para elegir un atributo.';
+
+  @override
+  String get m0b5173c45c =>
+      'Actualiza el motor para elegir un objeto de la configuración.';
 
   @override
   String get m7c2e51e000 =>
@@ -576,14 +676,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'Para buscar por característica, actualice MCP a 0.9.0 en la sección Componentes.';
 
   @override
+  String get mbeaac9e727 =>
+      'Actualiza el motor para editar los engarces de joyas.';
+
+  @override
   String get m9a923fd47c => 'No hacen falta compras para las próximas etapas';
 
   @override
-  String get m10db96c5ff => 'Configura PoB y MCP para comparar';
+  String get mf7dd91f91b => 'Actualiza el motor para cambiar de clase.';
 
   @override
-  String get mbd97478bba =>
-      'Para gestionar la ventana de PoB con Wine se necesita X11 o XWayland.';
+  String get m10db96c5ff => 'Configura PoB y MCP para comparar';
 
   @override
   String get m34279a696f => 'Las partes ausentes se toman de la build actual.';
@@ -597,6 +700,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mc0259d55bc => 'Aún no existe un instalador para esta plataforma';
+
+  @override
+  String get m4b77800e7b => 'Aún no hay un cálculo para esta revisión';
+
+  @override
+  String get mcd80d82ab1 => 'Antes de añadir';
 
   @override
   String get m08afe540b9 => 'Al nodo';
@@ -616,6 +725,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get me598ae02b1 => 'Añadir un nodo clave';
 
   @override
+  String get maf42afbd5f => 'Añadir soporte';
+
+  @override
   String get m9cef26392f => 'Añadir objeto';
 
   @override
@@ -624,6 +736,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mea8da7a1c0 => 'Se añaden';
+
+  @override
+  String get m54458b90ef =>
+      'Espera a que se restaure el informe de la sesión compartida.';
 
   @override
   String get mab04eae138 => 'Espere a que se complete la operación actual';
@@ -650,6 +766,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get m0983ea89cf => 'Actualización disponible';
+
+  @override
   String get m41a4fa8b6a => 'Espíritu';
 
   @override
@@ -661,6 +780,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m2071fb9905 => 'Más';
+
+  @override
+  String get m399abce26a => 'Vida';
+
+  @override
+  String m2e046fa26a(String p0) {
+    return 'Vida: $p0';
+  }
 
   @override
   String get mf9a38201c0 => 'Registro y detalles';
@@ -680,29 +807,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m230ebdecca => 'Descargar actualizaciones automáticamente';
 
   @override
-  String m65a1b960c7(String p0) {
-    return 'Cargando LuaJIT y lua-utf8 para $p0....';
-  }
-
-  @override
   String get m4f87fe4ac6 => 'Descargando Path of Building';
 
   @override
   String get ma3d462aeec => 'Descargando PoB MCP';
 
   @override
-  String maafcfa710b(String p0, String p1) {
-    return 'Cargando $p0 $p1…';
-  }
-
-  @override
   String m912da5cc75(String p0) {
     return 'Cargando incompleta: $p0';
-  }
-
-  @override
-  String m35c7d57c9f(String p0, String p1) {
-    return 'Cargando el árbol PoB original $p0/$p1';
   }
 
   @override
@@ -720,15 +832,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m540fb030a9 => 'Fijar indicadores';
 
   @override
-  String get m7ab4920661 =>
-      'Cierra el PoB seleccionado manualmente y vuelve a intentarlo.';
-
-  @override
   String get m37326b558a =>
       'Cierre otras PoB II instancias y repita la limpieza.';
 
   @override
   String get ma7a4033657 => 'Cerrar';
+
+  @override
+  String get m6ea0e6ef03 =>
+      'Reemplazar la configuración abierta por la de la sesión';
 
   @override
   String get mbfc7b67eb5 => 'Reemplazar objeto';
@@ -737,10 +849,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get md4bac1da57 => 'Nota de la etapa';
 
   @override
+  String get me00429e1a8 => 'Las notas han cambiado. Vuelve a abrirlas.';
+
+  @override
   String get mdc4baf32ac => 'Notas de compilación';
 
   @override
   String get mbdb05f34ee => 'Las notas se guardan automáticamente';
+
+  @override
+  String get m5f5979b1b0 => 'Ejecutando diagnóstico…';
+
+  @override
+  String get m44d5f03bb0 => 'Ejecute doctor';
 
   @override
   String get ma2d2d73bb5 => 'Iniciar la configuración';
@@ -758,16 +879,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m0cc21de8b8 => 'Vida';
 
   @override
+  String get ma4bb19e143 => 'Verde';
+
+  @override
   String get mf869293c62 => 'Valor';
 
   @override
   String get mf6a527732e => 'Valor del informe PoB Lua actual.';
 
   @override
+  String get mb039d623c2 => 'Dorado';
+
+  @override
   String get ma9f9d23dcb => 'Cargando traducciones del juego…';
 
   @override
   String get m5cb66ce618 => 'Ideas a las que quieres volver';
+
+  @override
+  String get mc88f7b9ebc => 'ID de sesión';
 
   @override
   String get ma48353b7b1 => 'Cuerpo a cuerpo evita la posibilidad';
@@ -785,6 +915,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m3c043ffe87 => 'Cambios de equipo';
 
   @override
+  String get m3e6dfc9e9d => 'Cambiar nivel';
+
+  @override
   String get med931b5f06 => 'Editar etapa';
 
   @override
@@ -792,6 +925,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m1ccb8777b8 => 'Imagen de piedra no disponible';
+
+  @override
+  String get ma3bb99f458 => 'Icono';
 
   @override
   String get medafd2f9d8 => 'Importando un personaje desde PoB';
@@ -806,10 +942,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mdb8bc611c3 => 'Importar desde PoB';
 
   @override
+  String get m71d80e4773 => 'Importar la build abierta';
+
+  @override
   String get mcaa43cf432 => 'Importar carácter';
 
   @override
   String get m4376254217 => 'Importar mediante enlace';
+
+  @override
+  String get md9d1b9437e => 'Nombre o ID de la pasiva';
+
+  @override
+  String get me95acf38f2 =>
+      'El nombre de la sesión compartida se guardará en el ensamblado abierto. Cuando cambie el ensamblaje, el enlace se desactivará.';
 
   @override
   String get ma8f8e11f0c => 'Inteligencia';
@@ -821,16 +967,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mb1f4f27181 => 'Buscar en el mercado';
 
   @override
-  String ma8584a8e11(String p0) {
-    return 'Se usa el archivo verificado $p0';
-  }
+  String get m86da26d649 => 'Usando una copia local de los datos PoB';
 
   @override
   String get m56e46960c1 => 'Fuente';
 
   @override
-  String m8b48ab31e9(String p0) {
-    return 'Fuente Lua conectada · $p0 clases';
+  String md979a7de14(String p0) {
+    return 'DPS inicial: $p0';
   }
 
   @override
@@ -846,13 +990,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mfc105fdc07 => 'Gema habilitada';
 
   @override
+  String get m49bbce4771 => 'Gema de soporte';
+
+  @override
   String get m05b721e615 => 'No se encontraron piedras';
 
   @override
   String get m566d4d32d7 => 'Gemas de asistencia';
 
   @override
+  String m8bfc4312d8(String p0) {
+    return 'Conexión con la ventana de PoB II: $p0';
+  }
+
+  @override
   String get md0ef3540b0 => 'Catálogo';
+
+  @override
+  String get mbda80aa454 => 'El catálogo de PoB usa otra versión del árbol';
+
+  @override
+  String get m43c6960012 => 'Calidad';
 
   @override
   String get m74189f93c7 => 'Calidad, %';
@@ -880,7 +1038,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'El comando no está disponible en el editor PoB II.';
 
   @override
-  String get m1e8466ebeb => 'Componentes';
+  String get m0e73d7c8d1 => 'El motor incluido se actualiza con PoB II';
 
   @override
   String get m9c01f77f07 =>
@@ -889,6 +1047,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get mcf9fbc3f41 =>
       'La suma de comprobación de la transferencia no coincide';
+
+  @override
+  String get m21b4d916f3 => 'Rojo';
 
   @override
   String get m6916d088f3 => 'Crítico. oportunidad';
@@ -906,10 +1067,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m609fc60c74 => 'Destreza';
 
   @override
+  String get m78692a3041 => 'Diagnóstico local aprobado';
+
+  @override
   String get m5da5bd2f47 => 'Conexión de interfaz local con cálculos';
 
   @override
   String get mba18ba5922 => 'Puente local de PoB';
+
+  @override
+  String get m3a1df08aa5 =>
+      'El puente local conecta PoB II con la ventana del Path of Building original. PoB2Engine puede usarlo para importar la build que esté abierta allí, importar un personaje o consultar la carpeta de builds en la configuración del PoB original.';
 
   @override
   String get mab7d96eb1a => 'Cualquier base';
@@ -936,13 +1104,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mbe517dba6c => 'Escala de interfaz';
 
   @override
+  String get mbf2ab0ec3e => 'Espada';
+
+  @override
   String get m10808f1297 => 'Mínimo';
 
   @override
   String get m22e1e2c7ad => 'Multiplicador de críticos';
-
-  @override
-  String get mf889a95ade => 'Puedes comparar hasta 8 soportes';
 
   @override
   String get m13e9f80144 => 'Mis configuraciones';
@@ -988,10 +1156,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get md45e66ab55 => 'Nombre del grupo';
 
   @override
+  String get m8edeba72b2 => 'Nombre o ID';
+
+  @override
   String get m51233393a5 => 'Nombre de la configuración';
 
   @override
   String get m378e9ed8fc => 'Nombre de la etapa';
+
+  @override
+  String mfe4c378fa6(String p0, String p1) {
+    return 'Título: \"$p0\" → \"$p1\"';
+  }
 
   @override
   String get m0bf71e1c90 =>
@@ -1012,6 +1188,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m85b24dddaa => 'Buscar carpeta de PoB';
 
   @override
+  String get m9d38ea8f9e => 'Buscar soportes';
+
+  @override
   String get m302605cf87 => 'Buscar configuración';
 
   @override
@@ -1028,11 +1207,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m985b5e0f2c => 'Configuración';
-
-  @override
-  String m5ffb2fa414(String p0) {
-    return 'Versión nativa MCP: HTTP $p0';
-  }
 
   @override
   String get m28997f7565 => 'No seleccionado';
@@ -1074,23 +1248,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get m6f37ba2ab7 => 'No se pudo cerrar PoB.';
-
-  @override
   String m8f6df28a92(String p0) {
     return 'No se pudo cerrar la sesión de Lua: $p0';
   }
 
   @override
-  String get m46ed8403b7 => 'No se pudo iniciar PoB.';
-
-  @override
   String get m6dc7d664a3 => 'No se pudo proteger el directorio de conexión MCP';
-
-  @override
-  String ma33f1f1a50(String p0) {
-    return 'No se pudo actualizar el comando de conexión MCP: $p0';
-  }
 
   @override
   String m8644bfa547(String p0) {
@@ -1154,6 +1317,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m57d96c50f4 => 'No se pudo aplicar el elemento';
 
   @override
+  String m7a15f7eafb(String p0) {
+    return 'No se pudo aplicar la instantánea: $p0';
+  }
+
+  @override
+  String get md005a7dc93 => 'No se pudo verificar la versión';
+
+  @override
   String m4d1a8400d5(String p0) {
     return 'No se pudieron buscar actualizaciones: $p0';
   }
@@ -1192,6 +1363,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mef9d01550d => 'No se pudo guardar la escala.';
 
   @override
+  String get m3b051f718e => 'No se pudo guardar la configuración del proxy';
+
+  @override
   String get mdc2f51b827 => 'No se pudo guardar el plan de progresión';
 
   @override
@@ -1221,13 +1395,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m5426ce4a91 => 'Fuente del archivo de versión no válida';
 
   @override
-  String get mead5c633d1 => 'Ruta no válida en el archivo';
-
-  @override
-  String get m153634f023 =>
-      'Tipo de archivo no válido en el archivo comprimido';
-
-  @override
   String get m34f418bb26 => 'Versión de configuración desconocida';
 
   @override
@@ -1240,9 +1407,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m4b8f0df7bc => 'Acción de aplicación desconocida.';
 
   @override
+  String m51629e8867(String p0) {
+    return 'Atributo de la pasiva desconocido: $p0';
+  }
+
+  @override
   String m88bb56b333(String p0) {
     return 'Modo de escena PoB desconocido: $p0';
   }
+
+  @override
+  String get m520286c8d7 => 'Estado desconocido';
 
   @override
   String get me6b70e080e => 'Tipo de instalación desconocido';
@@ -1278,6 +1453,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m571195d148 => 'Coordenadas PoB incorrectas';
 
   @override
+  String get md50501d05c =>
+      'Dirección del espacio de trabajo del motor no válida';
+
+  @override
   String get mec07f569e3 => 'ID de nota incorrecta';
 
   @override
@@ -1296,9 +1475,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mbfa40c4fb1 => 'Ruta incorrecta al ensamblaje PoB.';
 
   @override
-  String get m4e15785017 => 'Tamaño incorrecto del tiempo de ejecución Lua';
-
-  @override
   String get m6ddcbfade2 => 'Tamaño de archivo incorrecto';
 
   @override
@@ -1308,24 +1484,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mf6d959d4c7 => 'Opcional';
 
   @override
-  String get m5f5263f78b =>
-      'Tiempo de ejecución de suma de comprobación ambigua Lua';
-
-  @override
-  String get m14889e0664 => 'Tiempo de ejecución de fuente Lua inesperado';
-
-  @override
   String get mab1d20e880 => 'Formato de etiqueta de versión no admitido';
 
   @override
   String get m7b3c2887b7 => 'Comando de renderizado PoB incompleto';
-
-  @override
-  String get m03d3822674 => 'Falta ID de soporte';
-
-  @override
-  String get m6f381f6aed =>
-      'No hay tiempo de ejecución Lua para esta arquitectura';
 
   @override
   String get m41d413ec96 => 'No hay datos para borrar.';
@@ -1337,19 +1499,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ma76f928c09 => 'No hay suma de comprobación de paquete único';
 
   @override
-  String get mb71873c826 =>
-      'Sin suma de comprobación Lua en tiempo de ejecución';
-
-  @override
   String get mad247478cb => 'Sin respuesta Lua';
-
-  @override
-  String get m0497e1e404 =>
-      'Sin respuesta MCP. La sesión está cerrada; volver a importar XML.';
 
   @override
   String get m323494c6da =>
       'El texto original se muestra cuando una traducción no está disponible';
+
+  @override
+  String get m039b9675a9 => 'El motor no ha confirmado el cambio';
+
+  @override
+  String get md6c5445cf8 => 'No hay una instalación anterior de PoB';
+
+  @override
+  String get m8a210e3e2e => 'No hay conexión a la sesión compartida';
 
   @override
   String get m443c49da2a => 'Bajar';
@@ -1392,6 +1555,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m4a1afe7893 => 'Talismán III';
 
   @override
+  String get m6920e9bb20 => 'Problemas encontrados';
+
+  @override
   String get md65eeeeaab => 'Actualización MCP en la sección Componentes.';
 
   @override
@@ -1425,7 +1591,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m124cd4a205 => 'Actualización MCP para eliminar la habilidad';
 
   @override
-  String get m74e1571298 => 'Actualizar PoB y MCP';
+  String get m35e6427435 =>
+      'Actualiza PoB2Engine para crear una configuración en la sesión compartida.';
+
+  @override
+  String get m3ec99cd760 => 'Actualizar PoB2Engine';
+
+  @override
+  String get maddc4848e6 => 'Actualizar datos de PoB';
 
   @override
   String get m3d7df93803 => 'Actualizar lista de compilaciones';
@@ -1456,11 +1629,34 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m1eb91e3a52 => 'Actualizaciones de la aplicación';
 
   @override
+  String get m2cabe451c6 => 'Actualizando PoB2Engine…';
+
+  @override
   String get m9e0611bf9b => 'Zapatos';
 
   @override
   String get mc006d459af =>
       'Mapa general de daños y defensa. Para la lista, seleccione una métrica individual.';
+
+  @override
+  String get m3b30fa7276 => 'Sesión general';
+
+  @override
+  String get mc1330cb96d => 'Sesión general de Go';
+
+  @override
+  String m5e16506fb5(String p0, String p1, String p2) {
+    return 'Sesión general $p0, revisión $p1: nombre \"$p2\"';
+  }
+
+  @override
+  String get m21f62c19fa => 'Sesión compartida restaurada';
+
+  @override
+  String get m4964128d55 => 'Sesión general no conectada';
+
+  @override
+  String get m484c9330fa => 'Pasivas comunes';
 
   @override
   String get m8cb7d50be2 => 'Fuego';
@@ -1485,7 +1681,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mab5f9b4d06 => 'Se esperaba el catálogo comercial de PoB';
 
   @override
-  String get mb3f794d1cf => 'Aún no hay operaciones';
+  String get m57fd4800f7 => 'Esperando la última revisión de la configuración';
 
   @override
   String get m47cd7c0de1 => 'Sin descripción de la versión';
@@ -1518,8 +1714,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m3e95800065 => 'Desactivado';
 
   @override
+  String get mbb5bdd176c => 'Desactivar';
+
+  @override
+  String get ma3fbed9442 => 'Desactivada';
+
+  @override
   String get m654046a00d =>
       'Abre el personaje en poe.ninja, pulsa Copy PoB code y pega el código en PoB II.';
+
+  @override
+  String get m54df7b22c7 =>
+      'Abre una build para importarla en la sesión compartida';
+
+  @override
+  String get mfcbe3ccb7f => 'Hay otra configuración abierta';
 
   @override
   String get mea1f408246 => 'Abrir';
@@ -1540,6 +1749,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m5ba3edc059 => 'Abrir o crear una configuración';
 
   @override
+  String get me005edfdd2 => 'Abrir configuración compartida';
+
+  @override
   String get mcfc22a4611 => 'Abrir búsqueda';
 
   @override
@@ -1549,7 +1761,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mb9b86803ad => 'Deshacer';
 
   @override
+  String get m8fb07b1e93 => 'El informe está desactualizado';
+
+  @override
   String get m1731619efa => 'Diseño';
+
+  @override
+  String get mde891dbc66 => 'Apariencia de la tarjeta';
 
   @override
   String get m28af538cbc => 'Evaluar asistencia';
@@ -1671,10 +1889,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m48d5bea474 => 'Plan de progresión';
 
   @override
+  String get m9d28683954 =>
+      'El plan de progresión ha cambiado. Vuelve a abrirlo.';
+
+  @override
   String get m1474fac529 => 'Planos, partidas, opciones de desarrollo...';
 
   @override
   String get mfd0560ebbf => 'Predeterminado';
+
+  @override
+  String get m9fd15a00ec =>
+      'El vínculo de la configuración con el motor está dañado';
 
   @override
   String get m5189135a61 => 'Reintentar';
@@ -1692,9 +1918,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m3c320d7fe3 => 'Guardar de nuevo';
 
   @override
-  String get m8b614efa1f => 'Ruta duplicada en el archivo';
-
-  @override
   String get mbcc0fdbe14 => 'Probabilidad de supresión de hechizos';
 
   @override
@@ -1704,7 +1927,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mc1b2f9e3a6 => 'Configurar PoB II';
 
   @override
-  String get m52d7142d18 => 'Windows x64, Linux x64 y macOS arm64 compatibles';
+  String get m413fa4fd39 =>
+      'Preparando el Lua original de PoB con el motor incluido';
+
+  @override
+  String get m8ba2618d75 => 'No se encontraron gemas de soporte';
 
   @override
   String get mc2fd54cfce =>
@@ -1717,22 +1944,34 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mce1dabc47f => 'Conectando con Lua';
 
   @override
+  String get m9c7a3cf223 => 'La conexión con la sesión compartida ha cambiado';
+
+  @override
+  String get me2449ea8e4 => 'Conectando…';
+
+  @override
   String get m67f5d8880e => 'Conectar Lua';
 
   @override
   String get ma33d11be60 => 'Conéctate Lua a través de pob_editor_app.';
 
   @override
-  String get m0d8b14b475 => 'Vuelva a conectar el puente y reinicie PoB.';
+  String get m3af435b32e => 'Conectar';
 
   @override
   String get m538d913ee0 => 'Conectar Lua';
+
+  @override
+  String get m2465d97173 => 'Conectar al motor';
 
   @override
   String get m80cc1bdb9b => 'Conectar el puente';
 
   @override
   String get m929d292c0e => 'Conectar carpeta de configuraciones';
+
+  @override
+  String get mda6427ff8a => 'PoB2Engine conectado';
 
   @override
   String get m6287090984 => 'Confirmar limpieza';
@@ -1768,7 +2007,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m21a6bb1840 => 'Mostrar árbol completo';
 
   @override
+  String get mc6826c7837 => 'Mostrar más';
+
+  @override
   String get m233d77b731 => 'Completo DPS';
+
+  @override
+  String get mfc913f923a => 'Informe completo';
 
   @override
   String get m56f7dfa459 => 'Daño de rayo recibido';
@@ -1786,13 +2031,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m2ffaee13bd => 'Daño físico tomado';
 
   @override
+  String get ma25a5c7093 => 'Instantánea de la sesión recibida';
+
+  @override
   String get m8c0ef0f511 => 'Modificadores personalizados';
 
   @override
-  String get md90da4d82c => 'Intente recalcular el ensamblaje.';
+  String get mce98e63b90 => 'Orden de los nodos clave';
 
   @override
-  String get mce98e63b90 => 'Orden de los nodos clave';
+  String get m8e807c5b72 => 'Después de añadir';
 
   @override
   String m032a431609(String p0) {
@@ -1801,6 +2049,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m0f80007ec0 => 'Punto de transferencia DPS';
+
+  @override
+  String get me5e5204ccf => 'Cambio de hilo cerrado';
 
   @override
   String get mb4fd967719 => 'Tire para cambiar el ancho del panel';
@@ -1840,7 +2091,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m10e4fefa12 => 'Objetos';
 
   @override
+  String get m32060a34f5 => 'Vista previa';
+
+  @override
+  String get m7ece05214c => 'Previsualizar asignación';
+
+  @override
   String get mad582b726d => 'Vista previa de la limpieza del perfil';
+
+  @override
+  String get m93f8a89eb5 => 'Vista previa del cambio de atributo';
+
+  @override
+  String get m665711d6eb => 'Previsualizar reembolso';
 
   @override
   String get md6155fcb9b => 'Advertencias';
@@ -1859,12 +2122,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get mb45f78d483 =>
-      'Par anterior restaurado y verificado a través de Lua';
+  String ma27300a22c(String p0) {
+    return 'Versión anterior: $p0';
+  }
 
   @override
-  String get mf969e13b83 =>
-      'Aún no existe un par de componentes completo anterior';
+  String get mb45f78d483 =>
+      'Par anterior restaurado y verificado a través de Lua';
 
   @override
   String get mec5dbc31fc => 'Resultados anteriores · recálculo Lua';
@@ -1905,6 +2169,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ma000cd3129 => 'Cambio de DPS';
 
   @override
+  String get m1678dcfc2b => 'Esbirro';
+
+  @override
   String m0680c9d188(String p0) {
     return 'Esbirro $p0';
   }
@@ -1923,14 +2190,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m87cb1172f2 => 'Comprobar conexión';
-
-  @override
-  String get mfa4af9bbe7 => 'Comprobar compatibilidad';
-
-  @override
-  String mcb69e5c81f(String p0) {
-    return 'Comprobando SHA-256 de $p0';
-  }
 
   @override
   String mfeb5830ec9(String p0) {
@@ -1954,18 +2213,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m908d1b1e7c => 'Comprobando la compatibilidad con Lua';
 
   @override
-  String get m9353cfd5f6 =>
-      'Comprobación de compatibilidad: ejecutando el Lua original...';
-
-  @override
-  String me498367e06(String p0) {
-    return 'Comprobando archivos de $p0';
-  }
-
-  @override
-  String get md8164e1acb => 'Verifique su red y el límite de solicitudes.';
-
-  @override
   String get m21d9ad659d =>
       'Verifique el texto para ver la descripción y la compatibilidad';
 
@@ -1973,10 +2220,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m1ea3791d9d => 'Comprobando las versiones...';
 
   @override
+  String get m0a597163f4 =>
+      'Comprobando los datos de PoB y la compilación abierta...';
+
+  @override
   String get m1d1347fc69 => 'Comprobando el perfil...';
 
   @override
   String get m62ed32eb22 => 'Comprobando...';
+
+  @override
+  String get mce86d859e2 => 'programa de motor pob2';
+
+  @override
+  String get ma567776c79 => 'Proxy';
+
+  @override
+  String m748bd43447(String p0) {
+    return 'Protocolo: $p0';
+  }
+
+  @override
+  String get m359497aff5 => 'Perfil';
+
+  @override
+  String get me881a16f50 => 'Perfil del servidor';
 
   @override
   String get m006f803f7b => 'El perfil ya está en uso.';
@@ -2001,12 +2269,18 @@ class AppLocalizationsEs extends AppLocalizations {
       'Trabajar en la ventana de la aplicación. Haga clic en una combinación para cambiarla.';
 
   @override
+  String get m6ce42ad925 => 'La copia de trabajo está cerrada';
+
+  @override
   String m0964e41783(String p0) {
     return 'Conjunto funcional guardado; no se pudo restaurar Lua: $p0';
   }
 
   @override
   String get m9aaa2d503d => 'Radio de luz';
+
+  @override
+  String get mdd644df5f1 => 'Radio, m';
 
   @override
   String get mf66e719066 => 'Expandir panel';
@@ -2028,27 +2302,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m13601ffe54 => 'Permitir ediciones a través de MCP';
 
   @override
-  String get m0449346093 => 'El componente extraído es demasiado grande';
-
-  @override
-  String get m221310ed98 => 'El tamaño del archivo extraído no coincide';
-
-  @override
-  String ma1af9f3f0e(String p0) {
-    return 'Extrayendo $p0';
-  }
-
-  @override
   String get mde6527a5fe => 'Distancia al nodo';
 
   @override
   String get m7846ddb858 => 'Calculado en Lua PoB';
 
   @override
+  String get m81ad452265 => 'Calcular';
+
+  @override
   String get m6fa4aff83a => 'Calcular rutas';
 
   @override
-  String get m1bd14f9320 => 'Calcular comparación';
+  String get m3307cc53d4 => 'Coste de maná';
 
   @override
   String m33a38de9ff(String p0) {
@@ -2056,7 +2322,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get m024e700eef => 'Calculando soportes…';
+  String get m113fcbe1d4 => 'Cálculo no compatible';
+
+  @override
+  String get mf59bc90ee5 => 'Cálculo guardado';
 
   @override
   String get m30a07ea432 => 'Calculando la comparación…';
@@ -2068,8 +2337,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m1e135b51f1 => 'Cálculo…';
 
   @override
-  String m7fce31d207(String p0, String p1, String p2, String p3) {
-    return 'La revisión de $p0 $p1 no coincide: se esperaba $p2, se obtuvo $p3.';
+  String md6e28957de(String p0) {
+    return 'Revisión $p0';
   }
 
   @override
@@ -2094,10 +2363,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m3826292e79 => 'Rareza de los artículos encontrados';
 
   @override
-  String get mcc5183e960 => 'Seguir el plan';
+  String get m8abb4db975 => 'Modo de asignación';
 
   @override
-  String get m24735a7161 => 'Resultados';
+  String get mcc5183e960 => 'Seguir el plan';
 
   @override
   String get meba267d9f8 => 'Recursos';
@@ -2117,6 +2386,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get mc3da8e80c2 => 'Joya';
+
+  @override
   String get m49db3482db => 'Joyas';
 
   @override
@@ -2127,6 +2399,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'La compilación PoB ya no está disponible. Actualice la lista de compilación.';
 
   @override
+  String get m5b78f6ab13 => 'Desarrollo de compilación';
+
+  @override
   String mee1bd6d18c(String p0) {
     return 'La configuración cambió en PoB. Cambios de PoB II guardados por separado: $p0';
   }
@@ -2134,6 +2409,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get m7806bb3683 =>
       'La configuración cambió en el disco. Espera a que se actualice desde PoB.';
+
+  @override
+  String get m66d08814d9 =>
+      'La configuración cambió. Espera la nueva revisión y vuelve a intentarlo.';
+
+  @override
+  String get m5cab61bd8f =>
+      'La configuración cambió. Vuelve a abrir el editor de condiciones.';
 
   @override
   String get m1aee4fe817 => 'La build ha cambiado. Vuelve a abrir la etapa.';
@@ -2147,11 +2430,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'La compilación cambiará después de hacer clic en \"Aplicar\"';
 
   @override
-  String get mf4309857da =>
-      'La configuración o el grupo de habilidades cambió. Vuelva a abrir la comparación.';
+  String get maec22a5cb3 =>
+      'La build o la conexión ha cambiado. Actualiza la build para cargar el árbol.';
 
   @override
   String get m5c8bb47697 => 'Conjunto no encontrado';
+
+  @override
+  String get m460924c692 => 'Configuración actualizada';
 
   @override
   String get ma8f340d211 => 'Configuración actualizada desde Path of Building';
@@ -2199,11 +2485,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ma50190234a => 'Propia...';
 
   @override
+  String get m4adb0d6692 => 'Enlace para abrir el ensamblaje';
+
+  @override
   String get m02578f2b24 => 'Conexión PoB confirmada';
 
   @override
   String get mfc68d94f44 =>
       'Conexión con PoB confirmada. Abre una configuración para importarla.';
+
+  @override
+  String get m716ee5c9a2 =>
+      'Se perdió la conexión con PoB2Engine. Reconectando…';
+
+  @override
+  String get ma44e570b5e =>
+      'Se ha perdido la conexión con el motor. Vuelve a abrir la configuración.';
 
   @override
   String get m7434b2e81b => 'Mover a la izquierda';
@@ -2212,10 +2509,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m63a2484f1c => 'Mover a la derecha';
 
   @override
-  String get m32bb1c680f => 'Sesión cerrada';
+  String get m57ac031b0e =>
+      'El servidor devolvió una sesión anterior; reconectarlo';
+
+  @override
+  String get mf0ca78d984 =>
+      'El servidor no admite suscripciones a sesiones compartidas';
+
+  @override
+  String get m4bd93e3298 =>
+      'El servidor no confirmó la conexión con la ventana de PoB II.';
+
+  @override
+  String get mff4d880370 => 'Sesión no encontrada. Créelo explícitamente';
+
+  @override
+  String get ma9e16d992f => 'Sesión creada';
+
+  @override
+  String get m122d76b9ee => 'La sesión ya existe. Conéctate sin creación';
 
   @override
   String get m69c1590a47 => 'Fuerza';
+
+  @override
+  String get m66d12fb992 => 'Azul';
 
   @override
   String get m3860f59770 => 'Sistema';
@@ -2280,10 +2598,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mba5ec4071c => 'Cambiar clase o ascendencia';
 
   @override
-  String get mde2ce6f05b =>
-      'Selecciona primero las versiones de ambos componentes';
-
-  @override
   String get m93e0cd3908 => 'Primero abra el ensamblaje.';
 
   @override
@@ -2297,16 +2611,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m59b50cc146 => 'Retire primero las piedras de soporte';
 
   @override
-  String get ma386719073 => 'Instale ambos componentes primero';
-
-  @override
   String get m5ebbc9d7a5 => 'Se eliminan';
 
   @override
   String get md4b51f7a04 => 'Desequipar';
 
   @override
+  String get mcf5e71cc14 => 'Reembolsar pasiva';
+
+  @override
   String get mf3f1d96087 => 'Propiedades propias';
+
+  @override
+  String get m2cdbcd559d => 'Conexión restaurada';
 
   @override
   String get m7d3f9a98b5 =>
@@ -2328,6 +2645,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mc42ccf5a81 => 'Crear una copia';
+
+  @override
+  String get m9da159743e => 'Crear una nueva sesión';
 
   @override
   String get md79906423b => 'Crear configuración';
@@ -2353,6 +2673,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mb4d30cae52 => 'Guardar';
 
   @override
+  String get mf86539cea6 => 'Guardar XML';
+
+  @override
   String get m9af7509a85 => 'Guardar y calcular';
 
   @override
@@ -2364,19 +2687,21 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String mf534a9d6b4(String p0) {
+    return 'Configuración de árbol $p0';
+  }
+
+  @override
   String get m651f75da98 => 'Lista de compras';
 
   @override
-  String get macf3060cc3 => 'Comparación de soporte';
+  String get macf3060cc3 => 'Comparación de soportes';
 
   @override
   String get me953a11402 => 'Comparación de rutas';
 
   @override
   String get m55e18d4647 => 'Comparación de configuraciones';
-
-  @override
-  String get m4640b319c7 => 'La comparación no está disponible actualmente';
 
   @override
   String get m868f6bf490 => 'Comparar etapas';
@@ -2414,6 +2739,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mf7eaffec2f => 'Página de versiones';
+
+  @override
+  String get m4a4e112cd2 => 'Tiro con arco';
 
   @override
   String get m4ef88e033d => 'Resumen de propiedades';
@@ -2479,13 +2807,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get md9dc2e9ec2 => 'Eliminar paso';
 
   @override
-  String get m97ac4c501c => 'Instalación ya en progreso';
-
-  @override
-  String get m2748676635 =>
-      'Ya hay otra instalación de PoB abierta. Conéctala en «Componentes».';
-
-  @override
   String get me77a383ee5 => 'Nodo';
 
   @override
@@ -2532,6 +2853,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m7eac5d04d3 => 'Hacer la interfaz más pequeña';
 
   @override
+  String m39a93dd212(String p0, String p1) {
+    return 'Niv. $p0 · $p1 %';
+  }
+
+  @override
   String get m7f67af3d6c => 'Nivel';
 
   @override
@@ -2551,8 +2877,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mbb0ceac2d1 => 'El nivel y la calidad deben ser números enteros';
 
   @override
-  String get mf63eaa58ef =>
-      'Los soportes son de nivel 1 con calidad 0. La comparación se basa únicamente en DPS.';
+  String get m6b99447edb => 'Nivel del personaje';
+
+  @override
+  String maa52e33902(String p0) {
+    return 'Nivel del personaje: $p0';
+  }
 
   @override
   String get mecb350422f => 'Nivel enemigo';
@@ -2584,10 +2914,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'Instale los componentes para abrir el ensamblaje y obtener el cálculo real.';
 
   @override
+  String get m750e822c58 => 'Instalar datos PoB';
+
+  @override
   String get mfdeaa71380 => 'Instalar componentes';
 
   @override
   String get mfcb7c67f91 => 'Versión actual instalada';
+
+  @override
+  String get m3a77f812b1 => 'El motor está al día.';
 
   @override
   String m44150e69ff(String p0) {
@@ -2618,8 +2954,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'El archivo de actualización no tiene una suma de verificación verificable';
 
   @override
+  String get m0ae0be6b7f =>
+      'El archivo de la configuración cambió. Revisa ambas versiones antes de volver a conectar.';
+
+  @override
   String get ma6b9ff9cd6 =>
       'El archivo existe. Para reemplazar, especifique overwrite=true.';
+
+  @override
+  String get m4aed2cd288 => 'Morado';
 
   @override
   String get md8a38f5bc2 => 'Frasco de vida';
@@ -2640,7 +2983,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m8295a5b3a5 => 'Frío';
 
   @override
+  String get m06984c12fe => 'Color de realce';
+
+  @override
   String get mb88cddfeb4 => 'NÚMEROS Y REGLAS · LUA POB';
+
+  @override
+  String get mf381d2d571 => 'Cálculo parcial';
 
   @override
   String get m9c8371b55d =>
@@ -2653,6 +3002,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mdab05cc16d => 'Parte de la habilidad';
+
+  @override
+  String get m3eaf0b57cf => 'Leyendo la versión del motor…';
 
   @override
   String get me24055fecd => '¿Qué falta para la próxima etapa?';
@@ -2689,6 +3041,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get me43836c564 => 'Penalización de resistencia';
+
+  @override
+  String get mf2518d913d => 'Escudo';
 
   @override
   String get m0b5051e1b2 => 'Equipo';

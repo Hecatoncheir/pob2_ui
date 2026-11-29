@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../data/trade_search_repository.dart';
 import '../domain/tree_geometry.dart';
 import '../domain/tree_progression.dart';
 import 'core/app_text.dart';
@@ -67,7 +66,7 @@ class WorkspaceInspector extends StatelessWidget {
       );
 
   Widget _switcher(TreeProgressionBloc plan, bool visible) => Padding(
-    padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
     child: SegmentedButton<bool>(
       showSelectedIcon: false,
       segments: const [
@@ -113,13 +112,11 @@ class WorkspaceInspector extends StatelessWidget {
             },
       findPath: model.progressionPath,
       onPath: (id, path) => _focus(context, plan, id, path: path),
-      search: TradeSearchRepository(model.engine).available
+      search: model.tradeSearch.available
           ? (context, slot, base) =>
                 showProgressionTrade(context, model, slot, base)
           : null,
-      onApply: (step, parts) async {
-        if (key != null) await model.applyProgression(key, step, parts: parts);
-      },
+      createApplication: (step) => _progressionApplication(key!, step),
       onFocus: (id) => _focus(context, plan, id),
     );
   }
@@ -134,13 +131,26 @@ class WorkspaceInspector extends StatelessWidget {
     if (inDialog) Navigator.pop(context);
   }
 
+  ProgressionApplication _progressionApplication(
+    TreeProgressionKey key,
+    TreeProgressionStep step,
+  ) {
+    final revision = model.progressionSourceRevision;
+    return (
+      comparison: _comparison(key, step, revision: revision),
+      apply: (parts) =>
+          model.applyProgression(key, step, parts: parts, revision: revision),
+    );
+  }
+
   ProgressionComparisonBloc _comparison(
     TreeProgressionKey key,
     TreeProgressionStep step, {
     TreeProgressionStep? baseline,
     bool allParts = false,
+    ProgressionSourceRevision? revision,
   }) {
-    final session = model.progressionComparison(key);
+    final session = model.progressionComparison(key, revision: revision);
     return ProgressionComparisonBloc(
       (parts) => session.compare(step, parts, baseline: baseline),
       session.close,

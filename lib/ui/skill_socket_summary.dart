@@ -11,32 +11,28 @@ class SkillSocketSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final info = state.compatibility;
-    final sockets = info?.sockets;
+    final supports = state.gems.where((draft) => draft.gem.support);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (sockets != null) ...[
-          Wrap(
-            spacing: 6,
-            children: [
-              const AppText('Установлено поддержек:'),
-              Text('${sockets.count}'),
-              const AppText('Включено:'),
-              Text('${sockets.enabled}'),
-              if (info!.warnings.isNotEmpty)
-                IconButton(
-                  key: const Key('skill-support-warnings'),
-                  tooltip: translateUi(context, 'Предупреждения'),
-                  visualDensity: VisualDensity.compact,
-                  onPressed: () => _showWarnings(context, info.warnings),
-                  icon: const Icon(Icons.warning_amber, size: 18),
-                ),
-            ],
-          ),
-          if (!sockets.allowed)
-            const AppText('Для этого умения нельзя добавить поддержки'),
-        ],
+        Wrap(
+          spacing: 6,
+          children: [
+            const AppText('Установлено поддержек:'),
+            Text('${supports.length}'),
+            const AppText('Включено:'),
+            Text('${supports.where((draft) => draft.enabled).length}'),
+            if (state.support.warnings.isNotEmpty)
+              IconButton(
+                key: const Key('skill-support-warnings'),
+                tooltip: translateUi(context, 'Предупреждения'),
+                visualDensity: VisualDensity.compact,
+                onPressed: () => _showWarnings(context, state.support.warnings),
+                icon: const Icon(Icons.warning_amber, size: 18),
+              ),
+          ],
+        ),
+
         const AppTooltip(
           message: 'PoB не предоставляет число доступных ячеек этого умения',
           child: AppText('Вместимость ячеек неизвестна'),

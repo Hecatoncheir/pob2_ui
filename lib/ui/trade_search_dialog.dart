@@ -23,7 +23,7 @@ Future<void> showTradeSearch(
   final import = await sparkDialog<bool>(
     context,
     TradeSearchDialog(
-      repository: TradeSearchRepository(model.engine),
+      repository: model.tradeSearch,
       slot: slot,
       openBrowser: openBrowser ?? TradeBrowser().open,
     ),
@@ -42,7 +42,7 @@ Future<void> showProgressionTrade(
 ) => sparkDialog<void>(
   context,
   TradeSearchDialog(
-    repository: TradeSearchRepository(model.engine),
+    repository: model.tradeSearch,
     slot: slot,
     openBrowser: TradeBrowser().open,
     initialBase: base,

@@ -1,5 +1,4 @@
 import 'core/dialog_close_button.dart';
-import 'core/tree_glass.dart';
 import 'core/app_text.dart';
 
 import 'dart:convert';
@@ -216,6 +215,7 @@ class _Selector extends StatelessWidget {
         game: true,
         style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
       );
+    final choose = model.mainSkillEditor();
     return DropdownButton<int>(
       key: ValueKey('main-skill-$control'),
       value: data['selected'] as int?,
@@ -241,7 +241,7 @@ class _Selector extends StatelessWidget {
           .toList(),
       onChanged: model.state.busy || data['enabled'] != true
           ? null
-          : (id) => model.selectMain(control, id!),
+          : (id) => choose(control, id!),
     );
   }
 }
@@ -336,37 +336,9 @@ class _StatGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 10),
-    child: ExpansionTile(
+    child: PanelExpansionTile(
       key: PageStorageKey('stat-group-$title'),
-      tilePadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
-      childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-      visualDensity: VisualDensity.compact,
-      clipBehavior: Clip.antiAlias,
-      collapsedBackgroundColor: TreeGlassScope.surface(
-        context,
-        Theme.of(context).colorScheme.surfaceContainerHigh,
-        opacity: .65,
-      ),
-      backgroundColor: TreeGlassScope.surface(
-        context,
-        Color.alphaBlend(
-          Theme.of(context).colorScheme.primary.withValues(alpha: .06),
-          Theme.of(context).colorScheme.surfaceContainerHigh,
-        ),
-        opacity: .65,
-      ),
-      title: AppText(
-        title,
-        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
-      ),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
-        side: BorderSide(color: Spark.of(context).line),
-      ),
-      collapsedShape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
-        side: BorderSide(color: Spark.of(context).line),
-      ),
+      title: title,
       children: entries.entries
           .map(
             (entry) =>

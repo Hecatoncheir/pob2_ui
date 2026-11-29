@@ -1,4 +1,8 @@
 name: Проверки и установщики
+run-name: >-
+  ${{ github.event_name == 'workflow_dispatch' && inputs.locked_components &&
+      inputs.engine_workshop && !inputs.cold_install && inputs.engine_release != '' &&
+      format('Приёмка PoB II с {0}', inputs.engine_release) || 'Проверки и установщики' }}
 
 on:
   push:
@@ -10,6 +14,34 @@ on:
         description: 'Проверить пару из tool/components-lock.json'
         type: boolean
         default: false
+      engine_release:
+        description: 'Тег движка для сквозной проверки общей сборки'
+        type: string
+        default: ''
+      engine_support:
+        description: 'Проверить предпросмотр и применение поддержки в общей сборке'
+        type: boolean
+        default: false
+      engine_equipment:
+        description: 'Проверить примерку экипировки в общей сборке'
+        type: boolean
+        default: false
+      engine_tree:
+        description: 'Проверить правку дерева в общей сборке'
+        type: boolean
+        default: false
+      engine_attributes:
+        description: 'Проверить выбор и смену атрибута пассива в общей сборке'
+        type: boolean
+        default: false
+      engine_weapon_modes:
+        description: 'Проверить ветви оружия в общей сборке PoB II'
+        type: boolean
+        default: false
+      engine_workshop:
+        description: 'Проверить штатное дерево, редакторы, заметки и историю общей сборки'
+        type: boolean
+        default: false
       cold_install:
         description: 'Проверить первый запуск без предварительной загрузки архивов'
         type: boolean
@@ -19,6 +51,12 @@ on:
       ref:
         type: string
         default: ''
+      engine_release:
+        type: string
+        default: ''
+      engine_workshop:
+        type: boolean
+        default: false
       locked_components:
         type: boolean
         default: false
@@ -142,22 +180,7 @@ jobs:
           flutter gen-l10n
           dart format lib/l10n lib/ui/core/ui_messages.g.dart
           git diff --exit-code -- lib/l10n lib/ui/core/ui_messages.g.dart
-      - name: Тесты приложения
-        run: flutter test
-      - name: Проверки релиза и прототипа
-        shell: bash
-        run: |
-          python -m unittest discover -s tool -p 'test_*.py' -v
-          python tool/release.py --check-only
-          node --test tool/design_state_test.cjs
-      - name: Собрать приложение
-        run: flutter build ${{ matrix.platform }} --release
-      - name: Собрать установщик
-        run: python tool/release.py --package ${{ matrix.target }}
-      - name: Проверить выбор установленной версии загрузчиком
-        if: runner.os != 'macOS'
-        run: python tool/check_launcher.py --target ${{ matrix.target }}
-      - name: Проверить компоненты с настоящим Lua
+      - name: Подготовить профиль прежнего выпуска для проверки обновления
         if: inputs.cold_install != true
         shell: bash
         env:
@@ -172,30 +195,202 @@ jobs:
             test -f tool/components-lock.json
             args+=(--lock tool/components-lock.json)
           fi
-          dart run tool/smoke.dart "${args[@]}" | tee build/review/components.json
+          dart run tool/prepare_legacy_profile.dart "${args[@]}" | tee build/review/components.json
+      - name: Загрузить комплектный движок
+        shell: bash
+        env:
+          ENGINE_TAG: ${{ inputs.engine_release }}
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          ENGINE_TAG="${ENGINE_TAG:-$(cat tool/engine-release.txt)}"
+          [[ "$ENGINE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$ ]]
+          case "$TARGET" in
+            windows-x64) suffix=windows_amd64.exe ;;
+            linux-x64) suffix=linux_amd64 ;;
+            macos-arm64) suffix=darwin_arm64 ;;
+            *) exit 1 ;;
+          esac
+          binary="pob2_engine_${ENGINE_TAG}_$suffix"
+          engine_dir="$RUNNER_TEMP/shared-engine"
+          gh release download "$ENGINE_TAG" --repo Hecatoncheir/pob2_engine \
+            --pattern "$binary" --pattern SHA256SUMS --dir "$engine_dir"
+          python - "$engine_dir" "$binary" <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          from sys import argv
+
+          root, name = Path(argv[1]), argv[2]
+          expected = dict(
+              (filename.lstrip('*'), digest)
+              for digest, filename in (line.split() for line in (root / 'SHA256SUMS').read_text().splitlines())
+          )
+          if sha256((root / name).read_bytes()).hexdigest() != expected[name]:
+              raise SystemExit('Не совпадает SHA-256 движка')
+          PY
+          chmod +x "$engine_dir/$binary"
+          echo "POB2_PACKAGED_ENGINE=$engine_dir/$binary" >> "$GITHUB_ENV"
+          echo "POB2_ENGINE_EXECUTABLE=$engine_dir/$binary" >> "$GITHUB_ENV"
+          echo "POB2_PACKAGED_ENGINE_VERSION=$ENGINE_TAG" >> "$GITHUB_ENV"
+      - name: Проверить общую XML-сборку с опубликованным движком
+        if: inputs.cold_install != true
+        shell: bash
+        env:
+          POB2_ENGINE_TEST_SUPPORT: ${{ (inputs.engine_support || inputs.engine_workshop || !inputs.engine_release) && '1' || '0' }}
+          POB2_ENGINE_TEST_SUPPORT_COMPARISON: ${{ (inputs.engine_support || inputs.engine_workshop || !inputs.engine_release) && '1' || '0' }}
+          POB2_ENGINE_TEST_EQUIPMENT: ${{ (inputs.engine_equipment || inputs.engine_workshop || !inputs.engine_release) && '1' || '0' }}
+          POB2_ENGINE_TEST_TREE: ${{ (inputs.engine_tree || inputs.engine_workshop || !inputs.engine_release) && '1' || '0' }}
+          POB2_ENGINE_TEST_ATTRIBUTES: ${{ (inputs.engine_attributes || inputs.engine_workshop || !inputs.engine_release) && '1' || '0' }}
+          POB2_ENGINE_TEST_WEAPON_MODES: ${{ (inputs.engine_weapon_modes || inputs.engine_workshop || !inputs.engine_release) && '1' || '0' }}
+          POB2_ENGINE_TEST_SOCKETS: ${{ (inputs.engine_workshop || !inputs.engine_release) && '1' || '0' }}
+          POB2_ENGINE_TEST_JEWELS: ${{ (inputs.engine_workshop || !inputs.engine_release) && '1' || '0' }}
+          POB2_ENGINE_TEST_TREE_SPECS: ${{ (inputs.engine_workshop || !inputs.engine_release) && '1' || '0' }}
+          POB2_ENGINE_TEST_TREE_CLASS: ${{ (inputs.engine_workshop || !inputs.engine_release) && '1' || '0' }}
+          POB2_ENGINE_TEST_WORKSHOP: ${{ (inputs.engine_workshop || !inputs.engine_release) && '1' || '0' }}
+          POB2_ENGINE_TEST_WORKSHOP_READS: ${{ (inputs.engine_workshop || !inputs.engine_release) && '1' || '0' }}
+          POB2_ENGINE_TEST_WORKSHOP_TEXTURES: ${{ (inputs.engine_workshop || !inputs.engine_release) && '1' || '0' }}
+          POB2_ENGINE_TEST_WORKSHOP_FORMS: ${{ (inputs.engine_workshop || !inputs.engine_release) && '1' || '0' }}
+          POB2_ENGINE_TEST_SKILL_CHOICE: ${{ (inputs.engine_workshop || !inputs.engine_release) && '1' || '0' }}
+          POB2_ENGINE_POB_GITHUB_TOKEN: ${{ github.token }}
+          POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke
+        run: |
+          export POB2_ENGINE_TEST_EXECUTABLE="$POB2_PACKAGED_ENGINE"
+          engine_dir="$(dirname "$POB2_ENGINE_TEST_EXECUTABLE")"
+          "$POB2_ENGINE_TEST_EXECUTABLE" session create --profile ci-install --start-server \
+            --runtime-dir "$engine_dir/runtime" --data-dir "$engine_dir/data" --timeout 120s \
+            --session install --name CI --request-id install
+          dart run tool/smoke.dart --install
+          flutter test --no-pub test/engine_session_process_test.dart
+          runner=()
+          if [[ "$RUNNER_OS" == Linux ]]; then runner=(xvfb-run -a); fi
+          "${runner[@]}" flutter test --no-pub integration_test/engine_session_desktop_test.dart -d "${{ matrix.platform }}"
+      - name: Проверить мост оригинального PoB на Windows
+        if: runner.os == 'Windows' && inputs.engine_workshop && inputs.cold_install != true
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $root = Join-Path $env:RUNNER_TEMP 'pob-window-check'
+          $archive = 'PathOfBuildingCommunity-PoE2-Portable.zip'
+          gh release download v0.23.1 --repo PathOfBuildingCommunity/PathOfBuilding-PoE2 --pattern $archive --dir $root
+          if ($LASTEXITCODE -ne 0) { throw 'Не загружен PoB' }
+          $zip = Join-Path $root $archive
+          $expected = '7e190d3b66191b09416a9cd4d12394d37df374d6d6e59ab4f2366f3d9e81baf7'
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $expected) { throw 'Не совпадает SHA-256 PoB' }
+          $install = Join-Path $root 'installation'
+          Expand-Archive -Path $zip -DestinationPath $install
+          $engine = $env:POB2_PACKAGED_ENGINE
+          $bridge = @('pob-window', '--pob-dir', $install, '--state-dir', (Join-Path $root 'bridge'))
+          $window = $null
+          try {
+            $started = & $engine @bridge start | ConvertFrom-Json
+            $window = $started.window
+            if ($LASTEXITCODE -ne 0 -or $null -eq $window -or $started.error) { throw "Мост запуска не готов. $($started.error.message)" }
+            $location = & $engine @bridge build-directory | ConvertFrom-Json
+            if ($LASTEXITCODE -ne 0 -or -not $location.directory) { throw 'PoB не вернул папку сборок' }
+            $build = & $engine @bridge export | ConvertFrom-Json
+            if ($LASTEXITCODE -ne 0 -or ([xml]$build.xml).DocumentElement.Name -ne 'PathOfBuilding2') {
+              throw 'PoB не вернул XML сборки PoE 2'
+            }
+            $restarted = & $engine @bridge restart | ConvertFrom-Json
+            if ($restarted.window) { $window = $restarted.window }
+            if ($LASTEXITCODE -ne 0 -or $null -eq $restarted.window -or $restarted.error -or
+                $restarted.window.pid -eq $started.window.pid) { throw "Мост перезапуска не готов. $($restarted.error.message)" }
+          } finally {
+            if ($window) {
+              & $engine pob-window --window ($window | ConvertTo-Json -Compress) close
+              if ($LASTEXITCODE -ne 0) { throw 'PoB не завершился' }
+            }
+          }
+      - name: Тесты приложения
+        run: flutter test
+      - name: Проверки релиза и прототипа
+        shell: bash
+        run: |
+          python -m unittest discover -s tool -p 'test_*.py' -v
+          python tool/release.py --check-only
+          node --test tool/design_state_test.cjs
+      - name: Собрать приложение
+        run: flutter build ${{ matrix.platform }} --release
+      - name: Собрать установщик
+        shell: bash
+        run: |
+          args=(--package ${{ matrix.target }})
+          if [[ -n "${POB2_PACKAGED_ENGINE:-}" ]]; then
+            args+=(--engine-binary "$POB2_PACKAGED_ENGINE" --engine-version "$POB2_PACKAGED_ENGINE_VERSION")
+          fi
+          python tool/release.py "${args[@]}"
+      - name: Проверить выбор установленной версии загрузчиком
+        if: runner.os != 'macOS'
+        run: python tool/check_launcher.py --target ${{ matrix.target }}
       - name: Проверить игровые словари десяти языков
         if: inputs.cold_install != true
         shell: bash
         run: dart run tool/check_languages.dart "$RUNNER_TEMP/pob2-lua-smoke"
-      - name: Скачать установщик v0.12.1 для проверки обновления
+      - name: Скачать установщик v0.11.0 для проверки обновления
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release download v0.12.1 --dir build/previous --pattern '*${{ matrix.target }}*'
+        run: gh release download v0.11.0 --dir build/previous --pattern '*${{ matrix.target }}*'
+      - name: Скачать установщики предыдущих веток для проверки перехода на 1.x
+        if: inputs.locked_components && !inputs.cold_install
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          for tag in v0.13.0 v1.0.14; do
+            gh release download "$tag" --dir build/previous --pattern "*$TARGET*"
+          done
+      - name: Подготовить архивы адаптера для обновления старых профилей
+        if: inputs.cold_install != true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          archive="mcp-$TARGET.zip"
+          tags=(components-0.23.1-0.22.0-2)
+          if [[ "${{ inputs.locked_components }}" == true ]]; then tags+=(components-0.23.1-0.24.1); fi
+          for tag in "${tags[@]}"; do
+            staging="$RUNNER_TEMP/$tag"
+            gh release download "$tag" \
+            --pattern "$archive" --pattern SHA256SUMS --dir "$staging"
+          python - "$staging" "$archive" "$RUNNER_TEMP/pob2-lua-smoke/component-downloads" <<'PY'
+          from hashlib import file_digest
+          from pathlib import Path
+          from shutil import move
+          from sys import argv
+
+          root, name, cache = argv[1:]
+          source = Path(root) / name
+          manifest = source.with_name('SHA256SUMS').read_text(encoding='utf-8')
+          sums = {filename.lstrip('*'): sha for sha, filename in map(str.split, manifest.splitlines())}
+          expected = sums[name]
+          with source.open('rb') as stream:
+              if file_digest(stream, 'sha256').hexdigest() != expected:
+                  raise SystemExit(f'Не совпадает SHA-256 архива {source}')
+          destination = Path(cache) / expected
+          destination.mkdir(parents=True, exist_ok=True)
+          move(source, destination / name)
+          PY
+          done
       - name: Проверить фактическое завершение через MCP
         if: inputs.cold_install != true
         shell: bash
+        env:
+          POB2_ENGINE_POB_GITHUB_TOKEN: ${{ github.token }}
         run: |
           runner=()
           if [[ "$RUNNER_OS" == Linux ]]; then runner=(xvfb-run -a); fi
           "${runner[@]}" python tool/check_mcp_lifecycle.py --target ${{ matrix.target }} \
-            --components "$RUNNER_TEMP/pob2-lua-smoke/components.json" \
             --output build/review/mcp-lifecycle-${{ matrix.target }}.json
       - name: Проверить установку и восстановление сборки с Lua
         shell: bash
         env:
           COLD_INSTALL: ${{ inputs.cold_install || false }}
           LIVE_LINK: ${{ inputs.locked_components || false }}
+          POB2_ENGINE_POB_GITHUB_TOKEN: ${{ github.token }}
         run: |
           runner=()
           if [[ "$RUNNER_OS" == Linux ]]; then runner=(xvfb-run -a); fi
@@ -204,6 +399,9 @@ jobs:
             args+=(--archives "$RUNNER_TEMP/pob2-lua-smoke/component-downloads")
           fi
           if [[ "$LIVE_LINK" == true ]]; then args+=(--verify-link); fi
+          if [[ "$LIVE_LINK" == true && "$COLD_INSTALL" != true ]]; then
+            args+=(--upgrade-from 0.13.0 --upgrade-from 1.0.14)
+          fi
           "${runner[@]}" python tool/check_installer.py "${args[@]}"
       - name: Нативные диалоги XML Windows и Linux
         if: inputs.cold_install != true && runner.os != 'macOS'
@@ -234,19 +432,11 @@ jobs:
           if [[ "$RUNNER_OS" == Linux ]]; then runner=(xvfb-run -a); fi
           "${runner[@]}" flutter test integration_test/tree_path_comparison_test.dart -d ${{ matrix.platform }} --no-pub
       - name: Новый интерфейс с настоящим Lua
-        if: inputs.cold_install != true && runner.os == 'Windows'
-        timeout-minutes: 18
+        if: inputs.cold_install != true && runner.os != 'Linux'
         env:
           POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke
           POB2_UI_SCREENSHOT: ${{ github.workspace }}/build/review/flutter-${{ matrix.platform }}.png
-        # Лимиты отдельного теста заменены общим пределом шага для медленного runner.
-        run: flutter test integration_test/workspace_test.dart -d windows --no-pub --ignore-timeouts
-      - name: Новый интерфейс с настоящим Lua
-        if: inputs.cold_install != true && runner.os == 'macOS'
-        env:
-          POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke
-          POB2_UI_SCREENSHOT: ${{ github.workspace }}/build/review/flutter-${{ matrix.platform }}.png
-        run: flutter test integration_test/workspace_test.dart -d macos --no-pub
+        run: flutter test integration_test/workspace_test.dart -d ${{ matrix.platform }} --no-pub
       - name: Новый интерфейс с настоящим Lua
         if: inputs.cold_install != true && runner.os == 'Linux'
         env:
@@ -254,18 +444,11 @@ jobs:
           POB2_UI_SCREENSHOT: ${{ github.workspace }}/build/review/flutter-linux.png
         run: xvfb-run -a flutter test integration_test/workspace_test.dart -d linux --no-pub
       - name: Редакторы умений и условий с настоящим Lua
-        if: inputs.cold_install != true && runner.os == 'Windows'
-        timeout-minutes: 18
+        if: inputs.cold_install != true && runner.os != 'Linux'
         env:
           POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke
           POB2_UI_SCREENSHOT: ${{ github.workspace }}/build/review/editors-${{ matrix.platform }}.png
-        run: flutter test integration_test/editors_test.dart -d windows --no-pub --ignore-timeouts
-      - name: Редакторы умений и условий с настоящим Lua
-        if: inputs.cold_install != true && runner.os == 'macOS'
-        env:
-          POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke
-          POB2_UI_SCREENSHOT: ${{ github.workspace }}/build/review/editors-${{ matrix.platform }}.png
-        run: flutter test integration_test/editors_test.dart -d macos --no-pub
+        run: flutter test integration_test/editors_test.dart -d ${{ matrix.platform }} --no-pub
       - name: Редакторы умений и условий с настоящим Lua
         if: inputs.cold_install != true && runner.os == 'Linux'
         env:

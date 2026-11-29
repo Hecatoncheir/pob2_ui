@@ -58,38 +58,75 @@ class TreeGeometry {
   TreeGeometry.fromJson(JsonMap json)
     : nodes = List.unmodifiable(jsonRows(json['nodes']).map(TreeNode.fromJson)),
       edges = List.unmodifiable((json['edges'] as List<dynamic>).map(_edge)),
+      hiddenEdges = Set.unmodifiable(
+        (json['hiddenEdges'] as List<dynamic>? ?? const []).map(_edge),
+      ),
       version = '${json['version']}',
       original = json['scene'] is JsonMap
           ? OriginalTreeScene.fromJson(json['scene'] as JsonMap)
           : null,
       icons = const {},
-      iconError = null {
+      iconError = null,
+      partialArtwork = false {
     if (nodes.isEmpty) throw const FormatException('Lua вернул пустое дерево');
   }
+  TreeGeometry.fromNodes(
+    this.version,
+    Iterable<TreeNode> nodes,
+    Iterable<(int, int)> edges, {
+    Iterable<(int, int)> hiddenEdges = const [],
+  }) : nodes = List.unmodifiable(nodes),
+       edges = List.unmodifiable(edges),
+       hiddenEdges = Set.unmodifiable(hiddenEdges),
+       icons = const {},
+       iconError = null,
+       original = null,
+       partialArtwork = false;
+
   TreeGeometry._(
     this.nodes,
     this.edges,
+    this.hiddenEdges,
     this.version,
     this.icons,
     this.iconError,
     this.original,
+    this.partialArtwork,
   );
-  TreeGeometry withIcons(Map<String, Uint8List> values, String? error) =>
-      TreeGeometry._(
-        nodes,
-        edges,
-        version,
-        Map.unmodifiable(values),
-        error,
-        original,
-      );
+  TreeGeometry withIcons(
+    Map<String, Uint8List> values,
+    String? error, {
+    bool partial = false,
+  }) => TreeGeometry._(
+    nodes,
+    edges,
+    hiddenEdges,
+    version,
+    Map.unmodifiable(values),
+    error,
+    original,
+    partial,
+  );
   final List<TreeNode> nodes;
-  TreeGeometry withScene(OriginalTreeScene scene) =>
-      TreeGeometry._(nodes, edges, version, const {}, null, scene);
+  TreeGeometry withScene(OriginalTreeScene scene) => TreeGeometry._(
+    nodes,
+    edges,
+    hiddenEdges,
+    version,
+    const {},
+    null,
+    scene,
+    false,
+  );
   final List<(int, int)> edges;
+  final Set<(int, int)> hiddenEdges;
+
+  bool drawsEdge(int a, int b) =>
+      !hiddenEdges.contains(a < b ? (a, b) : (b, a));
   final String version;
   final Map<String, Uint8List> icons;
   final String? iconError;
+  final bool partialArtwork;
   final OriginalTreeScene? original;
   static (int, int) _edge(dynamic value) => switch (value) {
     [final int a, final int b] => (a, b),
