@@ -144,7 +144,7 @@ EngineOptions? _primaryEngineOptions(
   String? installerCheck,
   String executable,
 ) {
-  if (installerCheck == 'cleanup' || installerCheck == 'link') return null;
+  if (installerCheck == 'link') return null;
   return EngineOptions(
     executable: executable,
     profile: 'pob2-ui',

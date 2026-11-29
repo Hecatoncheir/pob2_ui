@@ -310,11 +310,15 @@ def check_previous(target, package, executable, base, environment, components, v
     prepare_cleanup_profile(data)
     before = {file.name: file.read_bytes() for file in builds.glob('*.xml')}
     saved_components = (data / 'components.json').read_bytes()
-    assert run_build_check(executable, data, env, 'cleanup') == saved
+    cleaned = run_build_check(executable, data, env, 'cleanup')
+    restored_fields = dict(cleaned)
+    session = restored_fields.pop('engineSession', None)
+    assert restored_fields == saved, (saved, restored_fields)
     assert {file.name: file.read_bytes() for file in builds.glob('*.xml')} == before
     if environment.get('POB2_PACKAGED_ENGINE_VERSION'):
+        assert isinstance(session, str) and session.startswith('build-'), cleaned
         assert (data / 'components.json').read_bytes() == saved_components
-    verify_reopened(executable, data, builds, env, saved, restore_tree_cache=True)
+    verify_reopened(executable, data, builds, env, cleaned, restore_tree_cache=True)
     assert any((data / 'tree-cache').rglob('*.png')), 'Кеш дерева не восстановлен из Lua'
     print(f'После обновления с v{PREVIOUS_VERSION}, очистки и отката совпали XML, заметки и отчёт Lua')
     check_previous_weapons(old, executable, data, env)
