@@ -263,6 +263,42 @@ jobs:
           runner=()
           if [[ "$RUNNER_OS" == Linux ]]; then runner=(xvfb-run -a); fi
           "${runner[@]}" flutter test --no-pub integration_test/engine_session_desktop_test.dart -d "${{ matrix.platform }}"
+      - name: Проверить мост оригинального PoB на Windows
+        if: runner.os == 'Windows' && inputs.engine_workshop && inputs.cold_install != true
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $root = Join-Path $env:RUNNER_TEMP 'pob-window-check'
+          $archive = 'PathOfBuildingCommunity-PoE2-Portable.zip'
+          gh release download v0.23.1 --repo PathOfBuildingCommunity/PathOfBuilding-PoE2 --pattern $archive --dir $root
+          if ($LASTEXITCODE -ne 0) { throw 'Не загружен PoB' }
+          $zip = Join-Path $root $archive
+          $expected = '7e190d3b66191b09416a9cd4d12394d37df374d6d6e59ab4f2366f3d9e81baf7'
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $expected) { throw 'Не совпадает SHA-256 PoB' }
+          $install = Join-Path $root 'installation'
+          Expand-Archive -Path $zip -DestinationPath $install
+          $engine = $env:POB2_PACKAGED_ENGINE
+          $bridge = @('pob-window', '--pob-dir', $install, '--state-dir', (Join-Path $root 'bridge'))
+          $window = $null
+          try {
+            $started = & $engine @bridge start | ConvertFrom-Json
+            $window = $started.window
+            if ($LASTEXITCODE -ne 0 -or $null -eq $window -or $started.error) { throw 'Мост запуска не готов' }
+            $location = & $engine @bridge build-directory | ConvertFrom-Json
+            if ($LASTEXITCODE -ne 0 -or -not $location.directory) { throw 'PoB не вернул папку сборок' }
+            $build = & $engine @bridge export | ConvertFrom-Json
+            if ($LASTEXITCODE -ne 0 -or ([xml]$build.xml).PathOfBuilding -eq $null) { throw 'PoB не вернул XML' }
+            $restarted = & $engine @bridge restart | ConvertFrom-Json
+            if ($restarted.window) { $window = $restarted.window }
+            if ($LASTEXITCODE -ne 0 -or $null -eq $restarted.window -or $restarted.error -or
+                $restarted.window.pid -eq $started.window.pid) { throw 'Мост перезапуска не готов' }
+          } finally {
+            if ($window) {
+              & $engine pob-window --window ($window | ConvertTo-Json -Compress) close
+              if ($LASTEXITCODE -ne 0) { throw 'PoB не завершился' }
+            }
+          }
       - name: Тесты приложения
         run: flutter test
       - name: Проверки релиза и прототипа

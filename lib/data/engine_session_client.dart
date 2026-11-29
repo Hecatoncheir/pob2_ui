@@ -388,7 +388,7 @@ class EngineSessionClient
   @override
   Future<JsonMap> readOriginalCatalog(JsonMap arguments) async {
     final response = await _rpc.getOriginalCatalog(
-      catalog.GetCatalogRequest(
+      pb.GetOriginalCatalogRequest(
         kind: arguments['kind'] as String?,
         query: arguments['query'] as String?,
         offset: arguments['offset'] as int?,
@@ -416,7 +416,10 @@ class EngineSessionClient
       level: level,
     );
     return _createWithRetry(
-      () => _rpc.createBuild(request, options: _calculationTimeout),
+      () async => (await _rpc.createBuild(
+        request,
+        options: _calculationTimeout,
+      )).snapshot,
     );
   }
 
@@ -435,7 +438,10 @@ class EngineSessionClient
       characterJson: utf8.encode(jsonEncode(character)),
     );
     return _createWithRetry(
-      () => _rpc.importCharacter(request, options: _calculationTimeout),
+      () async => (await _rpc.importCharacter(
+        request,
+        options: _calculationTimeout,
+      )).snapshot,
     );
   }
 
@@ -448,16 +454,16 @@ class EngineSessionClient
   }
 
   Future<EngineSnapshot> _createWithRetry(
-    Future<pb.CreateSessionResponse> Function() send,
+    Future<pb.SessionSnapshot> Function() send,
   ) async {
     try {
-      return _snapshot((await send()).snapshot);
+      return _snapshot(await send());
     } on GrpcError catch (error) {
       if (_closed ||
           (error.code != StatusCode.unavailable &&
               error.code != StatusCode.deadlineExceeded))
         rethrow;
-      return _snapshot((await send()).snapshot);
+      return _snapshot(await send());
     }
   }
 
