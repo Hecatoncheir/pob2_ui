@@ -135,6 +135,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m35a791a827 => 'PoB did not confirm support compatibility';
 
   @override
+  String get mef355f9087 =>
+      'PoB does not provide the number of available sockets for this skill';
+
+  @override
   String get m917bb579d9 => 'PoB did not return the builds folder path.';
 
   @override
@@ -261,7 +265,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mfd96d5c7e6 => 'The group has no active skills';
 
   @override
+  String get m08a1e12711 => 'Highest DPS gain first';
+
+  @override
   String get meccb4de0ee => 'The shared session has no build XML';
+
+  @override
+  String get m5e7ae30512 => 'In gem selection order';
 
   @override
   String get m3e8bb03d9a => 'Important indicators';
@@ -328,7 +338,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m4d1d43042e => 'Enabled';
 
   @override
+  String get mabc4967822 => 'Enabled:';
+
+  @override
   String get m79741659f7 => 'Enable editing through MCP.';
+
+  @override
+  String get m3dcf849f05 => 'Socket capacity is unknown';
 
   @override
   String get m66b96db6c1 => 'Link detected instead of download file';
@@ -2061,6 +2077,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m665711d6eb => 'Preview refund';
 
   @override
+  String get md6155fcb9b => 'Warnings';
+
+  @override
   String get m3c2b5cfe97 => 'Warnings Lua';
 
   @override
@@ -2882,6 +2901,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get m45b81fa451 =>
       'The installed pair of components is checked and connected';
+
+  @override
+  String get m2d56da6df4 => 'Supports installed:';
 
   @override
   String get mb4dd85a98a => 'The file or folder has changed since the preview.';

@@ -76,14 +76,14 @@ class SkillSupportComparisonCubit extends Cubit<SkillSupportComparisonState> {
   Future<void> _load(WorkshopSkillSource source, int generation) async {
     try {
       final draft = _draftAt(source);
-      final ids = await model.readSkillSupports(
+      final options = await model.readSkillSupports(
         source,
         draft.draft,
         saved: draft.saved,
       );
       if (!_isCurrent(generation)) return;
       _loaded = draft;
-      _publish(choices: ids);
+      _publish(choices: options.ids);
       if (state.selected.isNotEmpty) _queueComparison();
     } catch (error) {
       if (_isCurrent(generation)) _publish(error: _message(error));

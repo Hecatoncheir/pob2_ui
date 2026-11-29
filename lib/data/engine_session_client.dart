@@ -1376,6 +1376,8 @@ class EngineSessionClient
     }
     return (
       revision: response.revision.toInt(),
+      xmlHash: response.xmlSha256,
+      effectId: response.effectId,
       before: response.hasBeforeDps() ? response.beforeDps : null,
       results: List<EngineSupportVariant>.unmodifiable(
         response.results.map(_supportVariant),
@@ -1393,6 +1395,7 @@ class EngineSessionClient
       delta: metrics.hasDeltaDps() ? metrics.deltaDps : null,
       warnings: List.unmodifiable(metrics.warnings),
       error: row.hasError() ? row.error.message : null,
+      errorCode: row.hasError() ? row.error.code : null,
     );
   }
 

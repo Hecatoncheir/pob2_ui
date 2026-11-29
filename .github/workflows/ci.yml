@@ -332,7 +332,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release download v0.11.0 --dir build/previous --pattern '*${{ matrix.target }}*'
-      - name: Подготовить архив адаптера для обновления с PoB II v0.11.0
+      - name: Скачать установщики предыдущих веток для проверки перехода на 1.x
+        if: inputs.locked_components && !inputs.cold_install
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          for tag in v0.13.0 v1.0.14; do
+            gh release download "$tag" --dir build/previous --pattern "*$TARGET*"
+          done
+      - name: Подготовить архивы адаптера для обновления старых профилей
         if: inputs.cold_install != true
         shell: bash
         env:
@@ -340,8 +350,11 @@ jobs:
           TARGET: ${{ matrix.target }}
         run: |
           archive="mcp-$TARGET.zip"
-          staging="$RUNNER_TEMP/previous-component"
-          gh release download components-0.23.1-0.22.0-2 \
+          tags=(components-0.23.1-0.22.0-2)
+          if [[ "${{ inputs.locked_components }}" == true ]]; then tags+=(components-0.23.1-0.24.1); fi
+          for tag in "${tags[@]}"; do
+            staging="$RUNNER_TEMP/$tag"
+            gh release download "$tag" \
             --pattern "$archive" --pattern SHA256SUMS --dir "$staging"
           python - "$staging" "$archive" "$RUNNER_TEMP/pob2-lua-smoke/component-downloads" <<'PY'
           from hashlib import file_digest
@@ -356,11 +369,12 @@ jobs:
           expected = sums[name]
           with source.open('rb') as stream:
               if file_digest(stream, 'sha256').hexdigest() != expected:
-                  raise SystemExit('Не совпадает SHA-256 архива для PoB II v0.11.0')
+                  raise SystemExit(f'Не совпадает SHA-256 архива {source}')
           destination = Path(cache) / expected
           destination.mkdir(parents=True, exist_ok=True)
           move(source, destination / name)
           PY
+          done
       - name: Проверить фактическое завершение через MCP
         if: inputs.cold_install != true
         shell: bash
@@ -385,6 +399,9 @@ jobs:
             args+=(--archives "$RUNNER_TEMP/pob2-lua-smoke/component-downloads")
           fi
           if [[ "$LIVE_LINK" == true ]]; then args+=(--verify-link); fi
+          if [[ "$LIVE_LINK" == true && "$COLD_INSTALL" != true ]]; then
+            args+=(--upgrade-from 0.13.0 --upgrade-from 1.0.14)
+          fi
           "${runner[@]}" python tool/check_installer.py "${args[@]}"
       - name: Нативные диалоги XML Windows и Linux
         if: inputs.cold_install != true && runner.os != 'macOS'

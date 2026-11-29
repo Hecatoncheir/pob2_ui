@@ -48,6 +48,7 @@ import '../data/saved_build_comparison.dart';
 import '../domain/build_comparison.dart';
 import '../domain/build_edit_result.dart';
 import '../domain/engine_session.dart';
+import '../domain/skill_gem.dart';
 import 'engine_session_cubit.dart';
 
 part 'workshop_skill_supports.dart';

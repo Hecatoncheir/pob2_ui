@@ -134,6 +134,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m35a791a827 => 'PoB はサポートの互換性を確認できませんでした';
 
   @override
+  String get mef355f9087 => 'PoB はこのスキルに使用可能なソケットの数を提供しません';
+
+  @override
   String get m917bb579d9 => 'PoB はアセンブリ フォルダーへのパスを報告しませんでした。';
 
   @override
@@ -260,7 +263,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mfd96d5c7e6 => 'グループにアクティブスキルがありません';
 
   @override
+  String get m08a1e12711 => 'DPSの増加量が高い順';
+
+  @override
   String get meccb4de0ee => '共有セッションにビルド XML がありません';
+
+  @override
+  String get m5e7ae30512 => 'ジェムを選んだ順';
 
   @override
   String get m3e8bb03d9a => '重要な指標';
@@ -327,7 +336,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m4d1d43042e => '有効';
 
   @override
+  String get mabc4967822 => '有効:';
+
+  @override
   String get m79741659f7 => 'MCP による編集を有効にしてください。';
+
+  @override
+  String get m3dcf849f05 => 'ソケット容量が不明です';
 
   @override
   String get m66b96db6c1 => 'ダウンロード ファイルの代わりにリンクが検出されました';
@@ -2028,6 +2043,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m665711d6eb => '振り直しをプレビュー';
 
   @override
+  String get md6155fcb9b => '警告';
+
+  @override
   String get m3c2b5cfe97 => '警告 Lua';
 
   @override
@@ -2828,6 +2846,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m45b81fa451 => 'インストールされているコンポーネントのペアがチェックされ、接続されています';
+
+  @override
+  String get m2d56da6df4 => 'インストールされているサポート:';
 
   @override
   String get mb4dd85a98a => 'ファイルまたはフォルダーがプレビューから変更されました。';

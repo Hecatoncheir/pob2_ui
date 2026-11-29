@@ -132,6 +132,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m35a791a827 => 'PoB 未確認輔助寶石的相容性';
 
   @override
+  String get mef355f9087 => 'PoB沒有提供此技能的可用套接字數量';
+
+  @override
   String get m917bb579d9 => 'PoB 未報告組件資料夾的路徑。';
 
   @override
@@ -258,7 +261,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mfd96d5c7e6 => '此組別沒有主動技能';
 
   @override
+  String get m08a1e12711 => 'DPS 增幅最高優先';
+
+  @override
   String get meccb4de0ee => '共用工作階段沒有流派 XML';
+
+  @override
+  String get m5e7ae30512 => '依寶石選取順序';
 
   @override
   String get m3e8bb03d9a => '重要指標';
@@ -324,7 +333,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m4d1d43042e => '已啟用';
 
   @override
+  String get mabc4967822 => '已啟用：';
+
+  @override
   String get m79741659f7 => '請啟用透過 MCP 編輯。';
+
+  @override
+  String get m3dcf849f05 => '套接字容量未知';
 
   @override
   String get m66b96db6c1 => '偵測到連結而不是下載文件';
@@ -2020,6 +2035,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m665711d6eb => '預覽重置';
 
   @override
+  String get md6155fcb9b => '警告';
+
+  @override
   String get m3c2b5cfe97 => '警告Lua';
 
   @override
@@ -2817,6 +2835,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m45b81fa451 => '檢查並連接已安裝的一對組件';
+
+  @override
+  String get m2d56da6df4 => '支援安裝：';
 
   @override
   String get mb4dd85a98a => '文件或資料夾自預覽以來已更改。';
@@ -3102,6 +3123,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m35a791a827 => 'PoB 未確認輔助寶石的相容性';
 
   @override
+  String get mef355f9087 => 'PoB沒有提供此技能的可用套接字數量';
+
+  @override
   String get m917bb579d9 => 'PoB 未報告組件資料夾的路徑。';
 
   @override
@@ -3228,7 +3252,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mfd96d5c7e6 => '此組別沒有主動技能';
 
   @override
+  String get m08a1e12711 => 'DPS 增幅最高優先';
+
+  @override
   String get meccb4de0ee => '共用工作階段沒有流派 XML';
+
+  @override
+  String get m5e7ae30512 => '依寶石選取順序';
 
   @override
   String get m3e8bb03d9a => '重要指標';
@@ -3294,7 +3324,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m4d1d43042e => '已啟用';
 
   @override
+  String get mabc4967822 => '已啟用：';
+
+  @override
   String get m79741659f7 => '請啟用透過 MCP 編輯。';
+
+  @override
+  String get m3dcf849f05 => '套接字容量未知';
 
   @override
   String get m66b96db6c1 => '偵測到連結而不是下載文件';
@@ -4990,6 +5026,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m665711d6eb => '預覽重置';
 
   @override
+  String get md6155fcb9b => '警告';
+
+  @override
   String get m3c2b5cfe97 => '警告Lua';
 
   @override
@@ -5787,6 +5826,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m45b81fa451 => '檢查並連接已安裝的一對組件';
+
+  @override
+  String get m2d56da6df4 => '支援安裝：';
 
   @override
   String get mb4dd85a98a => '文件或資料夾自預覽以來已更改。';

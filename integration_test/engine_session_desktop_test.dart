@@ -235,6 +235,24 @@ Future<void> _openFireballComparison(WidgetTester tester) async {
   await _openSupportComparison(tester);
   await _selectComparedSupport(tester, 'Pierce I', _pierce);
   await _selectComparedSupport(tester, 'Controlled Destruction', _destruction);
+  final order = find.byKey(const Key('support-comparison-order'));
+  final pierce = find.byKey(const ValueKey('compare-result-$_pierce'));
+  final destruction = find.byKey(
+    const ValueKey('compare-result-$_destruction'),
+  );
+  expect(
+    tester.getTopLeft(destruction).dy,
+    lessThan(tester.getTopLeft(pierce).dy),
+  );
+  await tester.ensureVisible(order);
+  await tester.tap(order);
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('В порядке выбора камней').last);
+  await tester.pumpAndSettle();
+  expect(
+    tester.getTopLeft(pierce).dy,
+    lessThan(tester.getTopLeft(destruction).dy),
+  );
 }
 
 Future<void> _openSupportComparison(WidgetTester tester) async {

@@ -53,7 +53,7 @@ class GameCatalogRepository {
     _icons.clear();
   }
 
-  Future<Set<String>> supports(
+  Future<SkillSupportOptions> supports(
     List<JsonMap> gems, {
     int? groupId,
     int? targetIndex,
@@ -68,12 +68,14 @@ class GameCatalogRepository {
       if (targetIndex != null) 'targetIndex': targetIndex,
     });
     return switch (result) {
-      {'source': 'original-lua', 'supportIds': final List<dynamic> ids} =>
-        Set.unmodifiable([
+      {'source': 'original-lua', 'supportIds': final List<dynamic> ids} => (
+        ids: Set<String>.unmodifiable([
           ...ids.cast<String>(),
           ...?((result['existingSupportIds'] as List<dynamic>?)
               ?.cast<String>()),
         ]),
+        warnings: jsonStrings(result['warnings']).toList(),
+      ),
       _ => throw const FormatException('Lua не вернул совместимость камней'),
     };
   }

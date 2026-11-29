@@ -135,6 +135,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m35a791a827 => 'PoB ไม่ยืนยันความเข้ากันได้ของสกิลเสริม';
 
   @override
+  String get mef355f9087 =>
+      'PoB ไม่ได้ระบุจำนวนซ็อกเก็ตที่ใช้ได้สำหรับทักษะนี้';
+
+  @override
   String get m917bb579d9 => 'PoB ไม่ได้รายงานเส้นทางไปยังโฟลเดอร์แอสเซมบลี';
 
   @override
@@ -261,7 +265,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mfd96d5c7e6 => 'กลุ่มนี้ไม่มีสกิลใช้งาน';
 
   @override
+  String get m08a1e12711 => 'เรียงตาม DPS ที่เพิ่มขึ้นสูงสุด';
+
+  @override
   String get meccb4de0ee => 'เซสชันที่แชร์ไม่มี XML ของบิลด์';
+
+  @override
+  String get m5e7ae30512 => 'ตามลำดับการเลือกเจม';
 
   @override
   String get m3e8bb03d9a => 'ตัวชี้วัดที่สำคัญ';
@@ -328,7 +338,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m4d1d43042e => 'เปิดใช้งานแล้ว';
 
   @override
+  String get mabc4967822 => 'เปิดใช้งานแล้ว:';
+
+  @override
   String get m79741659f7 => 'เปิดใช้งานการแก้ไขผ่าน MCP';
+
+  @override
+  String get m3dcf849f05 => 'ไม่ทราบความจุของซ็อกเก็ต';
 
   @override
   String get m66b96db6c1 => 'ตรวจพบลิงก์แทนที่จะดาวน์โหลดไฟล์';
@@ -2043,6 +2059,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m665711d6eb => 'ดูตัวอย่างการคืนแต้ม';
 
   @override
+  String get md6155fcb9b => 'คำเตือน';
+
+  @override
   String get m3c2b5cfe97 => 'คำเตือน Lua';
 
   @override
@@ -2857,6 +2876,9 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get m45b81fa451 =>
       'มีการตรวจสอบและเชื่อมต่อคู่ส่วนประกอบที่ติดตั้งแล้ว';
+
+  @override
+  String get m2d56da6df4 => 'รองรับการติดตั้ง:';
 
   @override
   String get mb4dd85a98a => 'ไฟล์หรือโฟลเดอร์มีการเปลี่ยนแปลงตั้งแต่ดูตัวอย่าง';

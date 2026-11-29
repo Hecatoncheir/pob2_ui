@@ -135,6 +135,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m35a791a827 => 'PoB не подтвердил совместимость поддержки';
 
   @override
+  String get mef355f9087 =>
+      'PoB не предоставляет число доступных ячеек этого умения';
+
+  @override
   String get m917bb579d9 => 'PoB не сообщил путь к папке сборок.';
 
   @override
@@ -261,7 +265,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mfd96d5c7e6 => 'В группе нет активных умений';
 
   @override
+  String get m08a1e12711 => 'В начале — наибольший прирост DPS';
+
+  @override
   String get meccb4de0ee => 'В общей сессии нет XML сборки';
+
+  @override
+  String get m5e7ae30512 => 'В порядке выбора камней';
 
   @override
   String get m3e8bb03d9a => 'Важные показатели';
@@ -328,7 +338,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m4d1d43042e => 'Включено';
 
   @override
+  String get mabc4967822 => 'Включено:';
+
+  @override
   String get m79741659f7 => 'Включите правки через MCP.';
+
+  @override
+  String get m3dcf849f05 => 'Вместимость ячеек неизвестна';
 
   @override
   String get m66b96db6c1 => 'Вместо файла загрузки обнаружена ссылка';
@@ -2054,6 +2070,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m665711d6eb => 'Предпросмотр снятия';
 
   @override
+  String get md6155fcb9b => 'Предупреждения';
+
+  @override
   String get m3c2b5cfe97 => 'Предупреждения Lua';
 
   @override
@@ -2874,6 +2893,9 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get m45b81fa451 =>
       'Установленная пара компонентов проверена и подключена';
+
+  @override
+  String get m2d56da6df4 => 'Установлено поддержек:';
 
   @override
   String get mb4dd85a98a => 'Файл или папка изменились после предпросмотра.';

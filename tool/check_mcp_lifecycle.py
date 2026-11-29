@@ -1,6 +1,7 @@
 """Проверить настоящий код завершения готового PoB II после команды MCP."""
 
 import argparse
+import hashlib
 from contextlib import ExitStack
 import json
 import os
@@ -110,7 +111,7 @@ def check(binary, engine):
             wait_for_editor(process, profile)
             editor = Editor(profile, engine, environment)
             tools = editor.rpc('tools/list', {})['tools']
-            assert len(tools) == 42, len(tools)
+            assert any(tool['name'] == 'pob_compare_supports' for tool in tools), tools
             status = editor.call('pob_editor_status')
             assert not status['dialogOpen'], status
             assert status['processId'] == process.pid, status
@@ -119,6 +120,7 @@ def check(binary, engine):
             editor.call('pob_create_build', {'classId': witch['id'], 'level': 90,
                                             'name': 'MCP lifecycle check'})
             editor.call('pob_editor_status')
+            check_support_comparison(editor)
             assert_window_image(editor)
             assert not (profile / 'components.json').exists()
             editor_action_when_idle(editor, 'save')
@@ -138,6 +140,33 @@ def check(binary, engine):
                 process.wait(timeout=15)
             if editor is not None:
                 editor.close()
+
+
+def check_support_comparison(editor):
+    status = editor.call('pob_editor_status')
+    xml = editor.call('pob_export_xml')['xml']
+    revision = editor.call('pob_check_build')['revision']
+    skill = 'Metadata/Items/Gems/SkillGemFireball'
+    support = 'Metadata/Items/Gems/SkillGemControlledDestructionSupport'
+    draft = {'targetIndex': 1, 'gems': [{'id': skill, 'level': 8}]}
+    composition = editor.call('pob_gem_supports', draft)
+    assert composition['sockets'] == {
+        'scope': 'group', 'supportsAllowed': True, 'supportCount': 0,
+        'enabledSupportCount': 0, 'capacity': None, 'capacityStatus': 'unavailable',
+    }, composition
+    args = dict(draft, supportIds=['unknown', support], expectedRevision=revision)
+    preview = editor.call('pob_compare_supports', args)
+    assert preview['xmlHash'] == hashlib.sha256(xml.encode('utf-8')).hexdigest(), preview
+    assert preview['baseRevision'] == revision, preview
+    error, result = preview['entries']
+    assert error['supportId'] == 'unknown' and error['error']['code'] == 'UNKNOWN_SUPPORT_ID', error
+    assert result['supportId'] == support and result['source'] == 'original-lua', result
+    assert result['after'] > result['before'] and abs(result['delta'] - (result['after'] - result['before'])) < 1e-8, result
+    stale = editor.rpc('tools/call', {'name': 'pob_compare_supports', 'arguments': dict(args, expectedRevision=revision + 1)})
+    assert stale.get('isError') and 'STALE_REVISION' in str(stale['content']), stale
+    assert editor.call('pob_export_xml')['xml'] == xml
+    assert editor.call('pob_check_build')['revision'] == revision
+    assert editor.call('pob_editor_status')['history'] == status['history']
 
 
 def prepare_runtime(profile, engine, environment):

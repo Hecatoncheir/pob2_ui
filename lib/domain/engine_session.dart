@@ -88,6 +88,8 @@ typedef EngineSupportDraft = ({
   int targetIndex,
 });
 typedef EngineSupportComparison = ({
+  String xmlHash,
+  String effectId,
   int revision,
   double? before,
   List<EngineSupportVariant> results,
@@ -98,7 +100,32 @@ typedef EngineSupportVariant = ({
   double? delta,
   List<String> warnings,
   String? error,
+  String? errorCode,
 });
+List<EngineSupportVariant> orderedSupportResults(
+  List<EngineSupportVariant> rows, {
+  required bool bestFirst,
+}) {
+  if (!bestFirst) return rows;
+  final indexed = rows.indexed.toList()
+    ..sort((a, b) {
+      final delta = _compareSupportDps(a.$2, b.$2);
+      return delta == 0 ? a.$1.compareTo(b.$1) : delta;
+    });
+  return [for (final entry in indexed) entry.$2];
+}
+
+int _compareSupportDps(EngineSupportVariant a, EngineSupportVariant b) {
+  int category(EngineSupportVariant row) {
+    if (row.error != null) return 2;
+    return row.delta == null ? 1 : 0;
+  }
+
+  final order = category(a).compareTo(category(b));
+  if (order != 0) return order;
+  return (b.delta ?? 0).compareTo(a.delta ?? 0);
+}
+
 typedef EngineStatDelta = ({
   String name,
   double before,

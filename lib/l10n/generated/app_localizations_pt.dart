@@ -137,6 +137,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m35a791a827 => 'O PoB não confirmou a compatibilidade do suporte';
 
   @override
+  String get mef355f9087 =>
+      'PoB não fornece o número de soquetes disponíveis para esta habilidade';
+
+  @override
   String get m917bb579d9 => 'PoB não informou o caminho para a pasta assembly.';
 
   @override
@@ -263,7 +267,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mfd96d5c7e6 => 'O grupo não tem habilidades ativas';
 
   @override
+  String get m08a1e12711 => 'Maior ganho de DPS primeiro';
+
+  @override
   String get meccb4de0ee => 'A sessão compartilhada não tem XML da build';
+
+  @override
+  String get m5e7ae30512 => 'Na ordem de seleção das gemas';
 
   @override
   String get m3e8bb03d9a => 'Indicadores importantes';
@@ -331,7 +341,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m4d1d43042e => 'Habilitado';
 
   @override
+  String get mabc4967822 => 'Ativado:';
+
+  @override
   String get m79741659f7 => 'Ative a edição pelo MCP.';
+
+  @override
+  String get m3dcf849f05 => 'A capacidade do soquete é desconhecida';
 
   @override
   String get m66b96db6c1 => 'Link detectado em vez de arquivo de download';
@@ -2076,6 +2092,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m665711d6eb => 'Prévia da remoção';
 
   @override
+  String get md6155fcb9b => 'Avisos';
+
+  @override
   String get m3c2b5cfe97 => 'Avisos Lua';
 
   @override
@@ -2904,6 +2923,9 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get m45b81fa451 =>
       'O par de componentes instalados é verificado e conectado';
+
+  @override
+  String get m2d56da6df4 => 'Suportes instalados:';
 
   @override
   String get mb4dd85a98a =>
@@ -3203,6 +3225,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m35a791a827 => 'O PoB não confirmou a compatibilidade do suporte';
 
   @override
+  String get mef355f9087 =>
+      'PoB não fornece o número de soquetes disponíveis para esta habilidade';
+
+  @override
   String get m917bb579d9 => 'PoB não informou o caminho para a pasta assembly.';
 
   @override
@@ -3329,7 +3355,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mfd96d5c7e6 => 'O grupo não tem habilidades ativas';
 
   @override
+  String get m08a1e12711 => 'Maior ganho de DPS primeiro';
+
+  @override
   String get meccb4de0ee => 'A sessão compartilhada não tem XML da build';
+
+  @override
+  String get m5e7ae30512 => 'Na ordem de seleção das gemas';
 
   @override
   String get m3e8bb03d9a => 'Indicadores importantes';
@@ -3397,7 +3429,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m4d1d43042e => 'Habilitado';
 
   @override
+  String get mabc4967822 => 'Ativado:';
+
+  @override
   String get m79741659f7 => 'Ative a edição pelo MCP.';
+
+  @override
+  String get m3dcf849f05 => 'A capacidade do soquete é desconhecida';
 
   @override
   String get m66b96db6c1 => 'Link detectado em vez de arquivo de download';
@@ -5142,6 +5180,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m665711d6eb => 'Prévia da remoção';
 
   @override
+  String get md6155fcb9b => 'Avisos';
+
+  @override
   String get m3c2b5cfe97 => 'Avisos Lua';
 
   @override
@@ -5970,6 +6011,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get m45b81fa451 =>
       'O par de componentes instalados é verificado e conectado';
+
+  @override
+  String get m2d56da6df4 => 'Suportes instalados:';
 
   @override
   String get mb4dd85a98a =>

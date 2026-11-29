@@ -138,6 +138,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m35a791a827 => 'PoB no confirmó la compatibilidad del soporte';
 
   @override
+  String get mef355f9087 =>
+      'PoB no proporciona la cantidad de sockets disponibles para esta habilidad';
+
+  @override
   String get m917bb579d9 =>
       'PoB no informó la ruta a la carpeta del ensamblado.';
 
@@ -265,8 +269,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mfd96d5c7e6 => 'El grupo no tiene habilidades activas';
 
   @override
+  String get m08a1e12711 => 'Mayor aumento de DPS primero';
+
+  @override
   String get meccb4de0ee =>
       'La sesión compartida no contiene XML de la configuración';
+
+  @override
+  String get m5e7ae30512 => 'En orden de selección de gemas';
 
   @override
   String get m3e8bb03d9a => 'Indicadores importantes';
@@ -336,7 +346,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m4d1d43042e => 'Habilitado';
 
   @override
+  String get mabc4967822 => 'Habilitado:';
+
+  @override
   String get m79741659f7 => 'Activa la edición mediante MCP.';
+
+  @override
+  String get m3dcf849f05 => 'Se desconoce la capacidad del socket';
 
   @override
   String get m66b96db6c1 => 'Enlace detectado en lugar de archivo de descarga';
@@ -2090,6 +2106,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m665711d6eb => 'Previsualizar reembolso';
 
   @override
+  String get md6155fcb9b => 'Advertencias';
+
+  @override
   String get m3c2b5cfe97 => 'Advertencias Lua';
 
   @override
@@ -2922,6 +2941,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get m45b81fa451 =>
       'El par de componentes instalados está comprobado y conectado';
+
+  @override
+  String get m2d56da6df4 => 'Soportes instalados:';
 
   @override
   String get mb4dd85a98a =>

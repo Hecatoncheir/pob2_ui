@@ -38,8 +38,7 @@ jobs:
         shell: bash
         run: |
           [[ "$RELEASE_TAG" =~ ^v1\.[0-9]+\.[0-9]+$ ]] || { echo 'Нужен тег v1.X.Y'; exit 1; }
-          git fetch origin 1.x.x
-          git merge-base --is-ancestor HEAD origin/1.x.x || { echo 'Тег не входит в ветку 1.x.x'; exit 1; }
+          git branch -r --contains HEAD --list origin/main origin/1.x.x | grep -q . || { echo 'Тег не входит в main или 1.x.x'; exit 1; }
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.15'

@@ -14,8 +14,13 @@ typedef SaveSkillGroup = Future<BuildEditResult> Function(
   String label,
   List<JsonMap> gems,
 );
-typedef SupportSelection = ({bool loading, Set<String> ids, String? error});
-typedef ReadSkillSupports = Future<Set<String>>? Function(
+typedef SupportSelection = ({
+  bool loading,
+  Set<String> ids,
+  List<String> warnings,
+  String? error,
+});
+typedef ReadSkillSupports = Future<SkillSupportOptions>? Function(
   EngineSupportDraft Function() draft,
   bool saved,
 );
@@ -31,7 +36,12 @@ class SkillGroupState {
     this.error,
     this.showSupports = false,
     this.locksPrimary = false,
-    this.support = (loading: false, ids: const {}, error: null),
+    this.support = (
+      loading: false,
+      ids: const {},
+      warnings: const [],
+      error: null,
+    ),
     this.selectedKey,
     this.supportTargetKey,
   }) : catalog = List.unmodifiable(catalog),
@@ -321,6 +331,7 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
         support: (
           loading: state.supportTarget != null,
           ids: const {},
+          warnings: const [],
           error: null,
         ),
       ),
@@ -341,12 +352,18 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
     _checking = true;
     _checkedGeneration = generation;
     try {
-      final ids = await _readSupports();
-      _applySupport(generation, (loading: false, ids: ids, error: null));
+      final options = await _readSupports();
+      _applySupport(generation, (
+        loading: false,
+        ids: options.ids,
+        warnings: options.warnings,
+        error: null,
+      ));
     } catch (error) {
       _applySupport(generation, (
         loading: false,
         ids: const {},
+        warnings: const [],
         error: mcpErrorMessage(error),
       ));
     } finally {
@@ -355,7 +372,7 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
     }
   }
 
-  Future<Set<String>> _readSupports() {
+  Future<SkillSupportOptions> _readSupports() {
     final selected = state.supportTarget!;
     if (readSkillSupports != null && selected.enabled) {
       final result = readSkillSupports!(() => supportDraft, !dirty);

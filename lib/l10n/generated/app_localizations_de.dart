@@ -146,6 +146,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'PoB hat die Kompatibilität der Unterstützung nicht bestätigt';
 
   @override
+  String get mef355f9087 =>
+      'PoB stellt nicht die Anzahl der verfügbaren Sockets für diesen Skill bereit';
+
+  @override
   String get m917bb579d9 =>
       'PoB hat den Pfad zum Assembly-Ordner nicht gemeldet.';
 
@@ -273,7 +277,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mfd96d5c7e6 => 'Die Gruppe enthält keine aktiven Fertigkeiten';
 
   @override
+  String get m08a1e12711 => 'Höchster DPS-Zuwachs zuerst';
+
+  @override
   String get meccb4de0ee => 'Die gemeinsame Sitzung enthält keine Build-XML';
+
+  @override
+  String get m5e7ae30512 => 'In der Auswahlreihenfolge der Gemmen';
 
   @override
   String get m3e8bb03d9a => 'Wichtige Indikatoren';
@@ -342,7 +352,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m4d1d43042e => 'Aktiviert';
 
   @override
+  String get mabc4967822 => 'Aktiviert:';
+
+  @override
   String get m79741659f7 => 'Aktiviere die Bearbeitung über MCP.';
+
+  @override
+  String get m3dcf849f05 => 'Die Sockelkapazität ist unbekannt';
 
   @override
   String get m66b96db6c1 => 'Link statt Download-Datei erkannt';
@@ -2107,6 +2123,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m665711d6eb => 'Rückerstattung ansehen';
 
   @override
+  String get md6155fcb9b => 'Warnungen';
+
+  @override
   String get m3c2b5cfe97 => 'Warnungen Lua';
 
   @override
@@ -2942,6 +2961,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get m45b81fa451 =>
       'Das verbaute Komponentenpaar wird überprüft und verbunden';
+
+  @override
+  String get m2d56da6df4 => 'Unterstützt installiert:';
 
   @override
   String get mb4dd85a98a =>

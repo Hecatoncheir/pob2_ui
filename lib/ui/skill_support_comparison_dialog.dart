@@ -48,6 +48,7 @@ class _SupportComparisonDialog extends StatefulWidget {
 
 class _SupportComparisonDialogState extends State<_SupportComparisonDialog> {
   String _search = '';
+  bool _bestFirst = true;
   SkillSupportComparisonCubit get comparison => widget.comparison;
 
   @override
@@ -172,8 +173,29 @@ class _SupportComparisonDialogState extends State<_SupportComparisonDialog> {
           'Ревизия ${result.revision}',
           key: const Key('support-comparison-revision'),
         ),
-        const SizedBox(height: 8),
-        for (final row in result.results) _result(row, state.applying),
+        DropdownButton<bool>(
+          key: const Key('support-comparison-order'),
+          isExpanded: true,
+          value: _bestFirst,
+          items: const [
+            DropdownMenuItem(
+              value: true,
+              child: AppText('В начале — наибольший прирост DPS'),
+            ),
+            DropdownMenuItem(
+              value: false,
+              child: AppText('В порядке выбора камней'),
+            ),
+          ],
+          onChanged: (value) {
+            if (value != null) setState(() => _bestFirst = value);
+          },
+        ),
+        for (final row in orderedSupportResults(
+          result.results,
+          bestFirst: _bestFirst,
+        ))
+          _result(row, state.applying),
       ],
     );
   }

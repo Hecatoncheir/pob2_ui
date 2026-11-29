@@ -30,6 +30,8 @@ typedef GemDraft = ({
   int? sourceIndex,
 });
 
+typedef SkillSupportOptions = ({Set<String> ids, List<String> warnings});
+
 typedef SupportDps = ({num? before, num? after, num? delta});
 
 bool isGrantedSkillGroup(JsonMap? group) =>

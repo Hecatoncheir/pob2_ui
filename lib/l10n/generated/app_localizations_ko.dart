@@ -134,6 +134,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m35a791a827 => 'PoB가 보조 젬의 호환성을 확인하지 못했습니다';
 
   @override
+  String get mef355f9087 => 'PoB에서는 이 스킬에 사용 가능한 소켓 수를 제공하지 않습니다.';
+
+  @override
   String get m917bb579d9 => 'PoB가 어셈블리 폴더 경로를 보고하지 않았습니다.';
 
   @override
@@ -260,7 +263,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mfd96d5c7e6 => '그룹에 활성 스킬이 없습니다';
 
   @override
+  String get m08a1e12711 => 'DPS 증가량이 높은 순';
+
+  @override
   String get meccb4de0ee => '공유 세션에 빌드 XML이 없습니다';
+
+  @override
+  String get m5e7ae30512 => '젬을 선택한 순서';
 
   @override
   String get m3e8bb03d9a => '중요 지표';
@@ -327,7 +336,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m4d1d43042e => '활성화됨';
 
   @override
+  String get mabc4967822 => '활성화됨:';
+
+  @override
   String get m79741659f7 => 'MCP를 통한 편집을 허용하세요.';
+
+  @override
+  String get m3dcf849f05 => '소켓 용량을 알 수 없음';
 
   @override
   String get m66b96db6c1 => '다운로드 파일 대신 링크가 감지되었습니다.';
@@ -2028,6 +2043,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m665711d6eb => '반환 미리 보기';
 
   @override
+  String get md6155fcb9b => '경고';
+
+  @override
   String get m3c2b5cfe97 => '경고 Lua';
 
   @override
@@ -2828,6 +2846,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m45b81fa451 => '설치된 구성요소 쌍을 확인하고 연결합니다.';
+
+  @override
+  String get m2d56da6df4 => '지원 설치:';
 
   @override
   String get mb4dd85a98a => '미리보기 이후 파일 또는 폴더가 변경되었습니다.';

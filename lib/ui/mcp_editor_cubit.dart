@@ -37,6 +37,7 @@ const _reads = {
   'pob_gem_icons',
   'pob_gem_supports',
   'pob_preview_support',
+  'pob_compare_supports',
   'pob_gem_tooltip',
   'pob_compare_item',
   'pob_trade_catalog',
@@ -463,6 +464,9 @@ class McpEditorCubit extends Cubit<McpEditorState> {
         'NO_BUILD',
         'Сначала создайте или откройте сборку.',
       );
+    }
+    if (tool == 'pob_compare_supports') {
+      return _reply(await model.compareEditorSupports(arguments));
     }
     final tab = _editorTab(tool, arguments['control']);
     if (tab == null && !_reads.contains(tool)) {

@@ -353,6 +353,12 @@ abstract class AppLocalizations {
   /// **'PoB did not confirm support compatibility'**
   String get m35a791a827;
 
+  /// PoB не предоставляет число доступных ячеек этого умения
+  ///
+  /// In en, this message translates to:
+  /// **'PoB does not provide the number of available sockets for this skill'**
+  String get mef355f9087;
+
   /// PoB не сообщил путь к папке сборок.
   ///
   /// In en, this message translates to:
@@ -569,11 +575,23 @@ abstract class AppLocalizations {
   /// **'The group has no active skills'**
   String get mfd96d5c7e6;
 
+  /// В начале — наибольший прирост DPS
+  ///
+  /// In en, this message translates to:
+  /// **'Highest DPS gain first'**
+  String get m08a1e12711;
+
   /// В общей сессии нет XML сборки
   ///
   /// In en, this message translates to:
   /// **'The shared session has no build XML'**
   String get meccb4de0ee;
+
+  /// В порядке выбора камней
+  ///
+  /// In en, this message translates to:
+  /// **'In gem selection order'**
+  String get m5e7ae30512;
 
   /// Важные показатели
   ///
@@ -701,11 +719,23 @@ abstract class AppLocalizations {
   /// **'Enabled'**
   String get m4d1d43042e;
 
+  /// Включено:
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled:'**
+  String get mabc4967822;
+
   /// Включите правки через MCP.
   ///
   /// In en, this message translates to:
   /// **'Enable editing through MCP.'**
   String get m79741659f7;
+
+  /// Вместимость ячеек неизвестна
+  ///
+  /// In en, this message translates to:
+  /// **'Socket capacity is unknown'**
+  String get m3dcf849f05;
 
   /// Вместо файла загрузки обнаружена ссылка
   ///
@@ -3900,6 +3930,12 @@ abstract class AppLocalizations {
   /// **'Preview refund'**
   String get m665711d6eb;
 
+  /// Предупреждения
+  ///
+  /// In en, this message translates to:
+  /// **'Warnings'**
+  String get md6155fcb9b;
+
   /// Предупреждения Lua
   ///
   /// In en, this message translates to:
@@ -5405,6 +5441,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The installed pair of components is checked and connected'**
   String get m45b81fa451;
+
+  /// Установлено поддержек:
+  ///
+  /// In en, this message translates to:
+  /// **'Supports installed:'**
+  String get m2d56da6df4;
 
   /// Файл или папка изменились после предпросмотра.
   ///

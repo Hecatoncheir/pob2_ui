@@ -142,6 +142,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m35a791a827 => 'PoB n’a pas confirmé la compatibilité du soutien';
 
   @override
+  String get mef355f9087 =>
+      'PoB ne fournit pas le nombre d\'emplacements disponibles pour cette compétence';
+
+  @override
   String get m917bb579d9 =>
       'PoB n\'a pas signalé le chemin d\'accès au dossier d\'assemblage.';
 
@@ -270,8 +274,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mfd96d5c7e6 => 'Le groupe ne contient aucune compétence active';
 
   @override
+  String get m08a1e12711 => 'Meilleur gain de DPS en premier';
+
+  @override
   String get meccb4de0ee =>
       'La session partagée ne contient aucun XML de build';
+
+  @override
+  String get m5e7ae30512 => 'Dans l’ordre de sélection des gemmes';
 
   @override
   String get m3e8bb03d9a => 'Indicateurs importants';
@@ -340,7 +350,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m4d1d43042e => 'Activé';
 
   @override
+  String get mabc4967822 => 'Activé :';
+
+  @override
   String get m79741659f7 => 'Activez les modifications via MCP.';
+
+  @override
+  String get m3dcf849f05 => 'La capacité du socket est inconnue';
 
   @override
   String get m66b96db6c1 =>
@@ -2105,6 +2121,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m665711d6eb => 'Aperçu du retrait';
 
   @override
+  String get md6155fcb9b => 'Avertissements';
+
+  @override
   String get m3c2b5cfe97 => 'Avertissements Lua';
 
   @override
@@ -2939,6 +2958,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get m45b81fa451 =>
       'La paire de composants installée est vérifiée et connectée';
+
+  @override
+  String get m2d56da6df4 => 'Supports installés :';
 
   @override
   String get mb4dd85a98a =>

@@ -32,7 +32,7 @@ extension WorkshopSkillSupports on WorkshopCubit {
     return engineSession.state.snapshot!;
   }
 
-  Future<Set<String>>? supportsForSkillEditor(
+  Future<SkillSupportOptions>? supportsForSkillEditor(
     EngineSupportDraft Function() draft,
     bool saved,
   ) {
@@ -42,7 +42,7 @@ extension WorkshopSkillSupports on WorkshopCubit {
         : readSkillSupports(source, draft(), saved: saved);
   }
 
-  Future<Set<String>> readSkillSupports(
+  Future<SkillSupportOptions> readSkillSupports(
     WorkshopSkillSource source,
     EngineSupportDraft draft, {
     required bool saved,
@@ -50,10 +50,10 @@ extension WorkshopSkillSupports on WorkshopCubit {
     final snapshot = _skillSupportSnapshot(source);
     final group = draft.groupId;
     final result = saved && group != null
-        ? await engineSession.skillSupportReader!.compatibleSkillSupports(
-            snapshot,
-            group,
-            draft.targetIndex,
+        ? (
+            ids: await engineSession.skillSupportReader!
+                .compatibleSkillSupports(snapshot, group, draft.targetIndex),
+            warnings: jsonStrings(state.report?.raw['warnings']).toList(),
           )
         : await catalogs.supports(
             draft.gems,
@@ -78,6 +78,41 @@ extension WorkshopSkillSupports on WorkshopCubit {
     _skillSupportSnapshot(source);
     if (result.revision != source.revision) throw StateError(_staleBuild);
     return result;
+  }
+
+  Future<JsonMap> compareEditorSupports(JsonMap arguments) async {
+    final source = skillSupportSource;
+    if (source == null || source.revision != arguments['expectedRevision']) {
+      throw const McpEditorFault('STALE_REVISION', _staleBuild);
+    }
+    final result = await compareSkillSupports(source, (
+      groupId: arguments['groupId'] as int?,
+      targetIndex: arguments['targetIndex'] as int,
+      gems: jsonRows(arguments['gems']),
+    ), List<String>.from(arguments['supportIds'] as List));
+    return {
+      'source': 'original-lua',
+      'xmlHash': result.xmlHash,
+      'baseRevision': result.revision,
+      'effectId': result.effectId,
+      'entries': [
+        for (final row in result.results)
+          if (row.error != null)
+            {
+              'supportId': row.id,
+              'error': {'code': row.errorCode, 'message': row.error},
+            }
+          else
+            {
+              'supportId': row.id,
+              'source': 'original-lua',
+              'before': result.before,
+              'after': row.after,
+              'delta': row.delta,
+              'warnings': row.warnings,
+            },
+      ],
+    };
   }
 
   Future<BuildEditResult> applyComparedSupport(
