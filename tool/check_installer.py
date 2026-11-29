@@ -190,7 +190,7 @@ def check_build(executable, base, environment, target, *, components, archives, 
     builds = prepare_profile(data, None if native else components, None if native else archives)
     env = dict(environment, POB2_UI_HOME=str(data), PYTHONDONTWRITEBYTECODE='1')
     if native or components is None:
-        env = archive_check_environment(env)
+        env = archive_check_environment(env, base)
     if native:
         env['POB2_UI_PYTHON'] = str(base / 'python-not-installed')
     saved = run_build_check(executable, data, env, 'save')
@@ -327,8 +327,17 @@ def prepare_cleanup_profile(data):
     (obsolete / 'stale.bin').write_bytes(b'old installation')
 
 
-def archive_check_environment(environment):
-    system_path = str(Path(os.environ['SystemRoot']) / 'System32') if os.name == 'nt' else ''
+def archive_check_environment(environment, base):
+    if os.name == 'nt':
+        system_path = str(Path(os.environ['SystemRoot']) / 'System32')
+    else:
+        helpers = base / 'system-tools'
+        helpers.mkdir()
+        # В GTK загрузчики изображений glycin запускаются через bubblewrap.
+        bwrap = shutil.which('bwrap', path=environment.get('PATH'))
+        if sys.platform == 'linux' and bwrap:
+            (helpers / 'bwrap').symlink_to(bwrap)
+        system_path = str(helpers)
     environment = dict(
         environment,
         PATH=system_path,
@@ -384,8 +393,10 @@ def check(target, *, build_check=False, components=None, archives=None, package=
         data = base / 'data'
         environment = dict(os.environ, POB2_UI_HOME=str(data))
         environment.pop('POB2_UI_INSTALLER_CHECK', None)
-        if environment.get('POB2_PACKAGED_ENGINE_VERSION'):
-            environment['POB2_ENGINE_POB_CACHE_DIR'] = str(base / 'engine-cache')
+        environment.pop('POB2_ENGINE_EXECUTABLE', None)
+        if not environment.get('POB2_PACKAGED_ENGINE_VERSION'):
+            environment['POB2_PACKAGED_ENGINE_VERSION'] = (ROOT / 'tool/engine-release.txt').read_text().strip()
+        environment['POB2_ENGINE_POB_CACHE_DIR'] = str(base / 'engine-cache')
         if target == 'linux-x64':
             environment['XDG_DATA_HOME'] = str(base / 'xdg-data')
             environment['HOME'] = str(base / 'home')
@@ -453,7 +464,7 @@ if __name__ == '__main__':
     parser.add_argument('--build-check', action='store_true', help='Проверить сохранение и восстановление сборки')
     inputs = parser.add_mutually_exclusive_group()
     inputs.add_argument('--components', type=Path, help='Манифест уже скачанной пары для проверки сборки')
-    inputs.add_argument('--archives', type=Path, help='Каталог архивов из smoke.dart --keep-archives')
+    inputs.add_argument('--archives', type=Path, help='Каталог архивов из prepare_legacy_profile.dart --install --keep-archives')
     parser.add_argument('--package', type=Path, help='Путь к готовому установщику')
     parser.add_argument('--previous', type=Path, help=f'Каталог с установщиком v{PREVIOUS_VERSION} для проверки обновления')
     parser.add_argument('--verify-link', action='store_true', help='Импортировать Ведьму с pobb.in после обновления')
