@@ -284,15 +284,17 @@ jobs:
           try {
             $started = & $engine @bridge start | ConvertFrom-Json
             $window = $started.window
-            if ($LASTEXITCODE -ne 0 -or $null -eq $window -or $started.error) { throw 'Мост запуска не готов' }
+            if ($LASTEXITCODE -ne 0 -or $null -eq $window -or $started.error) { throw "Мост запуска не готов. $($started.error.message)" }
             $location = & $engine @bridge build-directory | ConvertFrom-Json
             if ($LASTEXITCODE -ne 0 -or -not $location.directory) { throw 'PoB не вернул папку сборок' }
             $build = & $engine @bridge export | ConvertFrom-Json
-            if ($LASTEXITCODE -ne 0 -or ([xml]$build.xml).PathOfBuilding -eq $null) { throw 'PoB не вернул XML' }
+            if ($LASTEXITCODE -ne 0 -or ([xml]$build.xml).DocumentElement.Name -ne 'PathOfBuilding2') {
+              throw 'PoB не вернул XML сборки PoE 2'
+            }
             $restarted = & $engine @bridge restart | ConvertFrom-Json
             if ($restarted.window) { $window = $restarted.window }
             if ($LASTEXITCODE -ne 0 -or $null -eq $restarted.window -or $restarted.error -or
-                $restarted.window.pid -eq $started.window.pid) { throw 'Мост перезапуска не готов' }
+                $restarted.window.pid -eq $started.window.pid) { throw "Мост перезапуска не готов. $($restarted.error.message)" }
           } finally {
             if ($window) {
               & $engine pob-window --window ($window | ConvertTo-Json -Compress) close
