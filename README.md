@@ -1,10 +1,12 @@
 # pob2_ui
 
-Отдельное Flutter-приложение с собственным интерфейсом для Path of Building — Path of Exile 2. Оно загружает PoB и MCP, проверяет выпуски и запускает оригинальные Lua-расчёты.
+Стабильная линия PoB II 1.x использует комплектный PoB2Engine. Загрузки и руководство для этой линии доступны отдельно. [Последний стабильный выпуск](https://github.com/Hecatoncheir/pob2_ui/releases/latest) · [Руководство 1.x](https://github.com/Hecatoncheir/pob2_ui/blob/1.x.x/README.md)
+
+Ветка `main` содержит линию 0.x. Это отдельное Flutter-приложение с собственным интерфейсом для Path of Building — Path of Exile 2. Оно загружает PoB и MCP, проверяет выпуски и запускает оригинальные Lua-расчёты.
 
 Приложение использует собственный дизайн. Интерфейс из `Hecatoncheir/PathOfBuilding-PoE2/app` не переносится. Сохраняется архитектурный принцип связи с отдельным процессом Lua; транспорт реализован через API самостоятельного [pob-poe2-mcp](https://github.com/Hecatoncheir/pob-poe2-mcp).
 
-## Текущий выпуск
+## Выпуск линии 0.x
 
 **[PoB II v0.13.0](https://github.com/Hecatoncheir/pob2_ui/releases/tag/v0.13.0)** (`0.13.0+50`), 21 ноября 2026 года. Установщики: Windows x64 (`.exe`), Linux x64 (`.run`), macOS arm64 (`.dmg`); контрольные суммы — в `SHA256SUMS`. [Релизный CI](https://github.com/Hecatoncheir/pob2_ui/actions/runs/44810433432) прошёл на трёх ОС. Реальные размеры и SHA-256 скачанных установщиков совпали с GitHub и манифестом.
 
