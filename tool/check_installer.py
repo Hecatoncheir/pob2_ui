@@ -220,18 +220,23 @@ def check_build(executable, base, environment, target, *, components, archives, 
 def check_profile_upgrade(target, number, installer, package, base, environment, archives):
     data = base / f'upgrade-{number}'
     builds = prepare_profile(data, None, archives if number.startswith('0.') else None)
+    (data / 'language.json').write_text(json.dumps({'language': 'ru'}), encoding='utf-8')
+    (data / 'appearance.json').write_text(json.dumps({'materialRadius': 12}), encoding='utf-8')
     env = dict(environment, POB2_UI_HOME=str(data))
     setup = dict(env, PATH=os.environ['PATH'])
     prefix = base / f'installation-{number}'
     old = previous_executable(target, installer, prefix, setup, number)
     saved = run_build_check(old, data, env, 'save')
     original = (builds / saved['id']).read_bytes()
+    settings = {name: (data / name).read_bytes() for name in ('appearance.json', 'language.json', 'pob-builds.json')}
     if number.startswith('1.'):
         assert saved.get('engineSession'), saved
         stop_profile_engine(old, data, setup)
     current = upgrade_in_place(target, package, prefix, old, setup)
     verify_reopened(current, data, builds, env, saved)
     assert (builds / saved['id']).read_bytes() == original, 'Обновление изменило исходный XML'
+    for name, content in settings.items():
+        assert (data / name).read_bytes() == content, f'Обновление изменило {name}'
     stop_profile_engine(current, data, setup)
     print(f'{target}: при обновлении {number} → {version()} сохранились XML, заметки и отчёт PoB', flush=True)
 
