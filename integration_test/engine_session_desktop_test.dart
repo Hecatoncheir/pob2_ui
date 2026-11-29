@@ -9,11 +9,13 @@ import 'package:pob2_ui/data/engine_session_client.dart';
 import 'package:pob2_ui/data/installation_store.dart';
 import 'package:pob2_ui/data/workbench_client.dart';
 import 'package:pob2_ui/data/pob_build_library.dart';
+import 'package:pob2_ui/domain/build_report.dart';
 import 'package:pob2_ui/domain/engine_session.dart';
 import 'package:pob2_ui/domain/tree_allocation_mode.dart';
 import 'package:pob2_ui/ui/app.dart';
 import 'package:pob2_ui/ui/core/app_text.dart';
 import 'package:pob2_ui/ui/workshop_cubit.dart';
+import 'package:pob2_ui/ui/workshop_state.dart';
 import 'package:pob2_ui/ui/workspace_view.dart';
 
 import '../test/support/engine_mcp_peer.dart';
@@ -130,15 +132,19 @@ void main() {
     timeout: const Timeout(Duration(minutes: 2)),
   );
   testWidgets(
-    'Подбор поддержек обновляется после внешней правки',
+    'Поддержки Fireball и Chaos Bolt, внешняя правка и Undo/Redo',
     _checkSupportComparison,
     skip: Platform.environment['POB2_ENGINE_TEST_SUPPORT_COMPARISON'] != '1',
-    timeout: const Timeout(Duration(minutes: 3)),
+    timeout: const Timeout(Duration(minutes: 4)),
   );
 }
 
 const _pierce = 'Metadata/Items/Gems/SkillGemPierceSupport';
 const _destruction = 'Metadata/Items/Gems/SkillGemControlledDestructionSupport';
+const _rapidCasting = 'Metadata/Items/Gems/SkillGemRapidCastingSupport';
+const _chaosBoltWand =
+    'Item Class: Wands\nRarity: Normal\nWithered Wand\n--------\n'
+    'Item Level: 1\n--------\nGrants Skill: Level 1 Chaos Bolt\n';
 
 Future<void> _checkSupportComparison(WidgetTester tester) async {
   tester.view.devicePixelRatio = 1;
@@ -168,24 +174,41 @@ Future<void> _checkSupportComparison(WidgetTester tester) async {
   await tester.pumpWidget(PobApp(model: model));
   await tester.pumpAndSettle();
   await tester.tap(find.text('Умения').hitTestable().first);
+  await _checkFlameWallSupports(tester);
   await _openFireballComparison(tester);
   final mcp = await _attachMcp(executable, flags);
-  await _compareOnExternalRevision(tester, mcp);
-  await tester.tap(
-    find.byKey(const ValueKey('apply-compared-support-$_pierce')),
+  final fireballXml = await _compareOnExternalRevision(tester, mcp);
+  await _applyAndCheckSupport(tester, model, mcp, (
+    id: _destruction,
+    group: 1,
+    skill: 'Fireball',
+    effect: 'SupportControlledDestructionPlayer',
+  ), fireballXml);
+  expect(
+    _xml(await mcp.call('get_snapshot')),
+    isNot(contains('SupportPiercePlayer')),
   );
-  final dialog = find.byKey(const Key('support-comparison-results'));
-  final deadline = DateTime.now().add(const Duration(seconds: 20));
-  while (dialog.evaluate().isNotEmpty && DateTime.now().isBefore(deadline)) {
-    await tester.pump(const Duration(milliseconds: 50));
-  }
-  expect(dialog, findsNothing);
-  final applied = await mcp.call('get_snapshot');
-  expect(_xml(applied), contains('SupportPiercePlayer'));
-  expect(_xml(applied), isNot(contains('SupportControlledDestructionPlayer')));
-  expect(model.state.undoCount, 1);
+  await _checkChaosBoltSupports(tester, model, mcp);
   await tester.pumpWidget(const SizedBox.shrink());
   await tester.pumpAndSettle();
+}
+
+Future<void> _checkFlameWallSupports(WidgetTester tester) async {
+  final target = find
+      .byKey(const Key('workspace-support-target'))
+      .hitTestable();
+  await _waitFor(tester, target);
+  final picker = find.descendant(
+    of: target,
+    matching: find.byType(DropdownButton<int>),
+  );
+  expect(tester.widget<DropdownButton<int>>(picker).value, 0);
+  final search = find.byKey(const Key('support-search'));
+  await tester.tap(search);
+  await tester.pump();
+  await tester.enterText(search, 'Pierce I');
+  await _waitFor(tester, find.text('Камни не найдены'));
+  expect(find.byKey(const ValueKey('catalog-gem-$_pierce')), findsNothing);
 }
 
 Future<void> _openFireballComparison(WidgetTester tester) async {
@@ -209,6 +232,12 @@ Future<void> _openFireballComparison(WidgetTester tester) async {
   );
   await tester.pumpAndSettle();
   expect(tester.widget<DropdownButton<int>>(picker).value, 1);
+  await _openSupportComparison(tester);
+  await _selectComparedSupport(tester, 'Pierce I', _pierce);
+  await _selectComparedSupport(tester, 'Controlled Destruction', _destruction);
+}
+
+Future<void> _openSupportComparison(WidgetTester tester) async {
   final button = find
       .byWidgetPredicate(
         (widget) =>
@@ -219,8 +248,6 @@ Future<void> _openFireballComparison(WidgetTester tester) async {
       .hitTestable();
   await _waitFor(tester, button);
   await tester.tap(button);
-  await _selectComparedSupport(tester, 'Pierce I', _pierce);
-  await _selectComparedSupport(tester, 'Controlled Destruction', _destruction);
 }
 
 Future<void> _selectComparedSupport(
@@ -245,7 +272,7 @@ Future<void> _selectComparedSupport(
   await _waitFor(tester, find.byKey(ValueKey('compare-result-$id')));
 }
 
-Future<void> _compareOnExternalRevision(
+Future<String> _compareOnExternalRevision(
   WidgetTester tester,
   EngineMcpPeer mcp,
 ) async {
@@ -263,6 +290,166 @@ Future<void> _compareOnExternalRevision(
   final updated = await mcp.call('get_snapshot');
   expect(_level(updated), 49);
   expect(_xml(updated), isNot(contains('SupportPiercePlayer')));
+  return _xml(updated);
+}
+
+typedef _SupportCase = ({String id, int group, String skill, String effect});
+
+Future<void> _applyAndCheckSupport(
+  WidgetTester tester,
+  WorkshopCubit model,
+  EngineMcpPeer mcp,
+  _SupportCase support,
+  String beforeXml,
+) async {
+  final before = await _originalPoBDps(model, support);
+  expect(
+    find.text('Исходный DPS: ${before.toStringAsFixed(2)}'),
+    findsOneWidget,
+  );
+  final row = find.byKey(ValueKey('compare-result-${support.id}'));
+  final preview = (tester.widget<ListTile>(row).subtitle! as AppText).data;
+  final previousUndo = model.state.undoCount;
+  final button = find.byKey(ValueKey('apply-compared-support-${support.id}'));
+  await tester.ensureVisible(button);
+  await tester.tap(button);
+  await _waitFor(tester, find.byKey(const Key('undo-build')).hitTestable());
+  final deadline = DateTime.now().add(const Duration(seconds: 25));
+  while (row.evaluate().isNotEmpty && DateTime.now().isBefore(deadline)) {
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+  expect(row, findsNothing);
+  expect(model.state.undoCount, previousUndo + 1);
+
+  final afterXml = _xml(await mcp.call('get_snapshot'));
+  expect(afterXml, isNot(beforeXml));
+  expect(afterXml, contains(support.effect));
+  final after = await _originalPoBDps(model, support);
+  expect(after, greaterThan(before));
+  final delta = '+${(after - before).toStringAsFixed(2)}';
+  expect(preview, startsWith('DPS ${after.toStringAsFixed(2)} ($delta)'));
+  await _checkSupportHistory(tester, model, mcp, beforeXml, afterXml);
+  debugPrint(
+    '${support.skill} · исходный PoB DPS ${before.toStringAsFixed(2)} → ${after.toStringAsFixed(2)} · Undo/Redo подтверждены',
+  );
+}
+
+Future<num> _originalPoBDps(WorkshopCubit model, _SupportCase support) =>
+    model.withWorkbenchPreview((client) async {
+      Future<BuildReport> read() async =>
+          parseBuildReport(await client.call('pob_check_build'));
+      var report = await read();
+      if (report.groupSelector['selected'] != support.group) {
+        await client.call('pob_select_main_skill', {
+          'control': 'groups',
+          'id': support.group,
+        });
+        report = await read();
+      }
+      expect(report.mainSkill, support.skill);
+      return report.stats['TotalDPS'] as num;
+    });
+
+Future<void> _checkSupportHistory(
+  WidgetTester tester,
+  WorkshopCubit model,
+  EngineMcpPeer mcp,
+  String beforeXml,
+  String afterXml,
+) async {
+  final history = model.state.history;
+  await _restoreSupportXml(tester, model, mcp, 'undo-build', beforeXml, (
+    undo: history.undo - 1,
+    redo: history.redo + 1,
+  ));
+  await _restoreSupportXml(tester, model, mcp, 'redo-build', afterXml, history);
+}
+
+Future<void> _restoreSupportXml(
+  WidgetTester tester,
+  WorkshopCubit model,
+  EngineMcpPeer mcp,
+  String key,
+  String xml,
+  HistoryCounts history,
+) async {
+  final button = find
+      .byWidgetPredicate(
+        (widget) =>
+            widget is IconButton &&
+            widget.key == Key(key) &&
+            widget.onPressed != null,
+      )
+      .hitTestable();
+  await _waitFor(tester, button);
+  final revision = model.engineSession.state.snapshot!.revision;
+  await tester.tap(button);
+  final deadline = DateTime.now().add(const Duration(seconds: 25));
+  while ((model.state.history != history || model.state.busy) &&
+      DateTime.now().isBefore(deadline)) {
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+  final restored = await mcp.call('get_snapshot');
+  expect(restored['revision'], greaterThan(revision));
+  expect(_xml(restored), xml);
+  expect(model.state.history, history);
+  expect(model.state.error, isNull);
+}
+
+Future<void> _checkChaosBoltSupports(
+  WidgetTester tester,
+  WorkshopCubit model,
+  EngineMcpPeer mcp,
+) async {
+  final current = await mcp.call('get_snapshot');
+  await mcp.call('edit_build', {
+    'expected_revision': current['revision'],
+    'request_id': 'desktop-comparison-wand',
+    'edit': {
+      'equipment': {'slot': 'Weapon 1', 'raw': _chaosBoltWand},
+    },
+  });
+  final report = parseBuildReport(await mcp.call('get_build_report'));
+  final group = report.skillGroups.singleWhere(
+    (group) => group['label'] == 'Chaos Bolt' && group['source'] != null,
+  );
+  expect(group['supportScope'], 'slot');
+  final id = group['id'] as int;
+  final main = find
+      .byWidgetPredicate(
+        (widget) =>
+            widget is Checkbox &&
+            widget.key == ValueKey('main-skill-group-$id') &&
+            widget.onChanged != null,
+      )
+      .hitTestable();
+  await _waitFor(tester, main);
+  await tester.tap(main);
+  await _waitFor(
+    tester,
+    find.byWidgetPredicate(
+      (widget) =>
+          widget is Checkbox &&
+          widget.key == ValueKey('main-skill-group-$id') &&
+          widget.onChanged != null &&
+          widget.value == true,
+    ),
+  );
+  await _openSupportComparison(tester);
+  await _selectComparedSupport(tester, 'Rapid Casting I', _rapidCasting);
+  final before = _xml(await mcp.call('get_snapshot'));
+  await _applyAndCheckSupport(tester, model, mcp, (
+    id: _rapidCasting,
+    group: id,
+    skill: 'Chaos Bolt',
+    effect: 'SupportRapidCastingPlayer',
+  ), before);
+  final result = parseBuildReport(await mcp.call('get_build_report'));
+  final saved = result.skillGroups.singleWhere((row) => row['id'] == id);
+  expect(jsonRows(saved['gems']).map((gem) => gem['name']), [
+    'Chaos Bolt',
+    'Rapid Casting I',
+  ]);
 }
 
 Future<void> _checkDesktopEditorBridge(WidgetTester tester) async {

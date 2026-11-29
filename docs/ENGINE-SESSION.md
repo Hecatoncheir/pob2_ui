@@ -352,9 +352,11 @@ dependency_overrides:
 затем принимает отчёт подтверждённого снимка.
 
 Для этой функции нужен PoB2Engine с возможностями `catalog.compatible_supports`,
-`catalog.compare_supports` и `build.skill_group`. Для проверки до выпуска
-соберите [PoB2Engine с пакетным сравнением](https://github.com/Hecatoncheir/pob2_engine/commit/af22bb734026874a6b385e7ce4fd33fa6f9b283d)
-и задайте `POB2_ENGINE_EXECUTABLE`. Для сквозного сценария из
+`catalog.compare_supports` и `build.skill_group`. Для приёмки закреплён
+[PoB2Engine `v0.0.21-rc.1`](https://github.com/Hecatoncheir/pob2_engine/releases/tag/v0.0.21-rc.1).
+Для локального запуска выполните `go install ./cmd/pob2-engine` в репозитории
+движка на этой ревизии и задайте `POB2_ENGINE_EXECUTABLE` равным пути к
+установленному бинарнику. Для сквозного сценария из
 `integration_test/engine_session_desktop_test.dart` укажите этот же бинарник
 в `POB2_ENGINE_TEST_EXECUTABLE` и включите `POB2_ENGINE_TEST_SUPPORT_COMPARISON=1`.
 

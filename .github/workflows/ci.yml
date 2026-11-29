@@ -237,6 +237,7 @@ jobs:
         shell: bash
         env:
           POB2_ENGINE_TEST_SUPPORT: ${{ (inputs.engine_support || inputs.engine_workshop || !inputs.engine_release) && '1' || '0' }}
+          POB2_ENGINE_TEST_SUPPORT_COMPARISON: ${{ (inputs.engine_support || inputs.engine_workshop || !inputs.engine_release) && '1' || '0' }}
           POB2_ENGINE_TEST_EQUIPMENT: ${{ (inputs.engine_equipment || inputs.engine_workshop || !inputs.engine_release) && '1' || '0' }}
           POB2_ENGINE_TEST_TREE: ${{ (inputs.engine_tree || inputs.engine_workshop || !inputs.engine_release) && '1' || '0' }}
           POB2_ENGINE_TEST_ATTRIBUTES: ${{ (inputs.engine_attributes || inputs.engine_workshop || !inputs.engine_release) && '1' || '0' }}
