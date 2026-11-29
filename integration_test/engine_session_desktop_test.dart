@@ -863,13 +863,17 @@ Future<void> _editSharedLevel(
   int level,
   int revision,
 ) async {
-  await mcp.call('edit_build', {
-    'edit': {
-      'level': {'level': level},
+  final reply = await mcp.request('tools/call', {
+    'name': 'edit_build',
+    'arguments': {
+      'edit': {
+        'level': {'level': level},
+      },
+      'expected_revision': revision,
+      'request_id': 'mcp-level-$level',
     },
-    'expected_revision': revision,
-    'request_id': 'mcp-level-$level',
-  });
+  }, timeout: const Duration(seconds: 20));
+  expect(reply['isError'], isNot(true), reason: '${reply['content']}');
 }
 
 Future<void> _openLevelEditor(WidgetTester tester) async {
