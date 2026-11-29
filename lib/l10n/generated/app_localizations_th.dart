@@ -425,6 +425,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m4a02239801 => 'เลือกโฟลเดอร์เส้นทางการสร้างอาคาร';
 
   @override
+  String get m907fc4683f => 'เลือกเจมเสริมเพื่อเปรียบเทียบ';
+
+  @override
   String get m956c346c46 => 'เลือกบิลด์';
 
   @override
@@ -451,6 +454,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get m8d6db8b168 => 'ไม่มีการเปลี่ยนแปลงจากการจัดสรรโหนดนี้';
+
+  @override
+  String get m8046886f10 => 'สกิลที่เลือกมีการเปลี่ยนแปลง';
 
   @override
   String get m9cf249e2a8 => 'เลือกแล้ว';
@@ -514,7 +520,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m8eb6bbb41e => 'กลุ่มนี้ไม่มีอยู่แล้ว';
 
   @override
+  String get md5de6f9928 => 'กลุ่มมีการเปลี่ยนแปลง เปิดตัวแก้ไขอีกครั้ง';
+
+  @override
   String get m1adc0797f0 => 'กลุ่มไม่สามารถแก้ไขได้';
+
+  @override
+  String get m39750d6b95 => 'กลุ่มสกิลมีการเปลี่ยนแปลง';
 
   @override
   String get mcd8c587351 => 'กลุ่ม';
@@ -537,6 +549,12 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get mf68d71e67c =>
       'โปรแกรมส่งคืนพารามิเตอร์การเชื่อมต่อที่เข้ากันไม่ได้';
+
+  @override
+  String get mb2b47556c2 => 'เอนจินตรวจสอบความเข้ากันได้ของสกิลอื่น';
+
+  @override
+  String get m0e86b10f11 => 'เอนจินส่งผลเปรียบเทียบจากฉบับแก้ไขอื่น';
 
   @override
   String m1e48341f0d(String p0) {
@@ -912,6 +930,11 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m56e46960c1 => 'ที่มา';
 
   @override
+  String md979a7de14(String p0) {
+    return 'DPS ตั้งต้น: $p0';
+  }
+
+  @override
   String get m26c6ade68e => 'แหล่งที่มา Lua ข้อมูลเอ็นจิ้นและเกม';
 
   @override
@@ -1115,6 +1138,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get m85b24dddaa => 'ค้นหาโฟลเดอร์ PoB';
+
+  @override
+  String get m9d38ea8f9e => 'ค้นหาเจมเสริม';
 
   @override
   String get m302605cf87 => 'ค้นหาบิลด์';
@@ -1599,6 +1625,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mab5f9b4d06 => 'แค็ตตาล็อกการค้า PoB คาดว่าจะเกิดขึ้น';
 
   @override
+  String get m57fd4800f7 => 'กำลังรอฉบับแก้ไขล่าสุดของบิลด์';
+
+  @override
   String get m47cd7c0de1 => 'ไม่มีคำอธิบายการเปิดตัว';
 
   @override
@@ -1640,6 +1669,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get m54df7b22c7 => 'เปิดบิลด์ที่จะนำเข้าในเซสชันที่ใช้ร่วมกัน';
+
+  @override
+  String get mfcbe3ccb7f => 'เปิดบิลด์อื่นอยู่';
 
   @override
   String get mea1f408246 => 'เปิด';
@@ -2581,6 +2613,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m651f75da98 => 'รายการซื้อ';
 
   @override
+  String get macf3060cc3 => 'การเปรียบเทียบเจมเสริม';
+
+  @override
   String get me953a11402 => 'การเปรียบเทียบเส้นทาง';
 
   @override
@@ -2588,6 +2623,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get m868f6bf490 => 'เปรียบเทียบขั้น';
+
+  @override
+  String get m18a29a98fa => 'เปรียบเทียบเจมเสริม';
 
   @override
   String get m043dd5eab1 => 'เปรียบเทียบเส้นทาง';

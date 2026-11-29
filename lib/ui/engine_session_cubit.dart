@@ -64,6 +64,12 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
     final EngineWorkshopReader reader when state.connected => reader,
     _ => null,
   };
+  EngineSkillSupportReader? get skillSupportReader => switch (_connection) {
+    final EngineSkillSupportReader reader
+        when state.connected && reader.supportsSkillComparison =>
+      reader,
+    _ => null,
+  };
   // Подписка закрывается в _disposeConnection при смене сессии и close.
   // ignore: cancel_subscriptions
   StreamSubscription<EngineChange>? _watch;

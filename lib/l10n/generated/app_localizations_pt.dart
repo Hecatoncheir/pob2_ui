@@ -429,6 +429,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m4a02239801 => 'Selecione a pasta de construção Path of Building.';
 
   @override
+  String get m907fc4683f => 'Escolha os suportes para comparar';
+
+  @override
   String get m956c346c46 => 'Escolha uma build';
 
   @override
@@ -457,6 +460,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m8d6db8b168 => 'Nenhuma alteração na alocação deste nó.';
+
+  @override
+  String get m8046886f10 => 'A habilidade selecionada mudou';
 
   @override
   String get m9cf249e2a8 => 'Selecionado';
@@ -520,7 +526,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m8eb6bbb41e => 'O grupo não existe mais';
 
   @override
+  String get md5de6f9928 => 'O grupo mudou. Abra o editor novamente.';
+
+  @override
   String get m1adc0797f0 => 'O grupo não é editável';
+
+  @override
+  String get m39750d6b95 => 'O grupo de habilidades mudou';
 
   @override
   String get mcd8c587351 => 'Grupos';
@@ -544,6 +556,13 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get mf68d71e67c =>
       'O mecanismo retornou parâmetros de conexão incompatíveis';
+
+  @override
+  String get mb2b47556c2 =>
+      'O motor verificou a compatibilidade de outra habilidade';
+
+  @override
+  String get m0e86b10f11 => 'O motor retornou uma comparação de outra revisão';
 
   @override
   String m1e48341f0d(String p0) {
@@ -926,6 +945,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m56e46960c1 => 'Fonte';
 
   @override
+  String md979a7de14(String p0) {
+    return 'DPS inicial: $p0';
+  }
+
+  @override
   String get m26c6ade68e => 'Fonte Lua de dados do motor e do jogo';
 
   @override
@@ -1133,6 +1157,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m85b24dddaa => 'Localizar pasta do PoB';
+
+  @override
+  String get m9d38ea8f9e => 'Buscar suportes';
 
   @override
   String get m302605cf87 => 'Buscar build';
@@ -1624,6 +1651,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mab5f9b4d06 => 'O catálogo comercial PoB era esperado';
 
   @override
+  String get m57fd4800f7 => 'Aguardando a última revisão da build';
+
+  @override
   String get m47cd7c0de1 => 'Sem descrição de versão';
 
   @override
@@ -1666,6 +1696,9 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get m54df7b22c7 =>
       'Abra uma build para importá-la na sessão compartilhada';
+
+  @override
+  String get mfcbe3ccb7f => 'Outra build está aberta';
 
   @override
   String get mea1f408246 => 'Abrir';
@@ -2626,6 +2659,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m651f75da98 => 'Lista de compras';
 
   @override
+  String get macf3060cc3 => 'Comparação de suportes';
+
+  @override
   String get me953a11402 => 'Comparação de caminhos';
 
   @override
@@ -2633,6 +2669,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m868f6bf490 => 'Comparar etapas';
+
+  @override
+  String get m18a29a98fa => 'Comparar suportes';
 
   @override
   String get m043dd5eab1 => 'Comparar caminhos';
@@ -3456,6 +3495,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m4a02239801 => 'Selecione a pasta de construção Path of Building.';
 
   @override
+  String get m907fc4683f => 'Escolha os suportes para comparar';
+
+  @override
   String get m956c346c46 => 'Escolha uma build';
 
   @override
@@ -3484,6 +3526,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m8d6db8b168 => 'Nenhuma alteração na alocação deste nó.';
+
+  @override
+  String get m8046886f10 => 'A habilidade selecionada mudou';
 
   @override
   String get m9cf249e2a8 => 'Selecionado';
@@ -3547,7 +3592,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m8eb6bbb41e => 'O grupo não existe mais';
 
   @override
+  String get md5de6f9928 => 'O grupo mudou. Abra o editor novamente.';
+
+  @override
   String get m1adc0797f0 => 'O grupo não é editável';
+
+  @override
+  String get m39750d6b95 => 'O grupo de habilidades mudou';
 
   @override
   String get mcd8c587351 => 'Grupos';
@@ -3571,6 +3622,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get mf68d71e67c =>
       'O mecanismo retornou parâmetros de conexão incompatíveis';
+
+  @override
+  String get mb2b47556c2 =>
+      'O motor verificou a compatibilidade de outra habilidade';
+
+  @override
+  String get m0e86b10f11 => 'O motor retornou uma comparação de outra revisão';
 
   @override
   String m1e48341f0d(String p0) {
@@ -3953,6 +4011,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m56e46960c1 => 'Fonte';
 
   @override
+  String md979a7de14(String p0) {
+    return 'DPS inicial: $p0';
+  }
+
+  @override
   String get m26c6ade68e => 'Fonte Lua de dados do motor e do jogo';
 
   @override
@@ -4160,6 +4223,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m85b24dddaa => 'Localizar pasta do PoB';
+
+  @override
+  String get m9d38ea8f9e => 'Buscar suportes';
 
   @override
   String get m302605cf87 => 'Buscar build';
@@ -4651,6 +4717,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mab5f9b4d06 => 'O catálogo comercial PoB era esperado';
 
   @override
+  String get m57fd4800f7 => 'Aguardando a última revisão da build';
+
+  @override
   String get m47cd7c0de1 => 'Sem descrição de versão';
 
   @override
@@ -4693,6 +4762,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get m54df7b22c7 =>
       'Abra uma build para importá-la na sessão compartilhada';
+
+  @override
+  String get mfcbe3ccb7f => 'Outra build está aberta';
 
   @override
   String get mea1f408246 => 'Abrir';
@@ -5653,6 +5725,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m651f75da98 => 'Lista de compras';
 
   @override
+  String get macf3060cc3 => 'Comparação de suportes';
+
+  @override
   String get me953a11402 => 'Comparação de caminhos';
 
   @override
@@ -5660,6 +5735,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m868f6bf490 => 'Comparar etapas';
+
+  @override
+  String get m18a29a98fa => 'Comparar suportes';
 
   @override
   String get m043dd5eab1 => 'Comparar caminhos';

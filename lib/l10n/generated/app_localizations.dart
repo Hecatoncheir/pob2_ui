@@ -893,6 +893,12 @@ abstract class AppLocalizations {
   /// **'Select the Path of Building build folder.'**
   String get m4a02239801;
 
+  /// Выберите поддержки для сравнения
+  ///
+  /// In en, this message translates to:
+  /// **'Choose supports to compare'**
+  String get m907fc4683f;
+
   /// Выберите сборку
   ///
   /// In en, this message translates to:
@@ -946,6 +952,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No changes from allocating this node.'**
   String get m8d6db8b168;
+
+  /// Выбранное умение изменилось
+  ///
+  /// In en, this message translates to:
+  /// **'The selected skill changed'**
+  String get m8046886f10;
 
   /// Выбрано
   ///
@@ -1061,11 +1073,23 @@ abstract class AppLocalizations {
   /// **'The group no longer exists'**
   String get m8eb6bbb41e;
 
+  /// Группа изменилась. Откройте её редактор заново
+  ///
+  /// In en, this message translates to:
+  /// **'The group changed. Reopen its editor.'**
+  String get md5de6f9928;
+
   /// Группа недоступна для редактирования
   ///
   /// In en, this message translates to:
   /// **'Group is not editable'**
   String get m1adc0797f0;
+
+  /// Группа умения изменилась
+  ///
+  /// In en, this message translates to:
+  /// **'The skill group changed'**
+  String get m39750d6b95;
 
   /// Группы
   ///
@@ -1108,6 +1132,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The engine returned incompatible connection parameters'**
   String get mf68d71e67c;
+
+  /// Движок вернул совместимость другого умения
+  ///
+  /// In en, this message translates to:
+  /// **'The engine checked compatibility for a different skill'**
+  String get mb2b47556c2;
+
+  /// Движок вернул сравнение другой ревизии
+  ///
+  /// In en, this message translates to:
+  /// **'The engine returned a comparison for a different revision'**
+  String get m0e86b10f11;
 
   /// Движок завершился. {p0}
   ///
@@ -1805,6 +1841,12 @@ abstract class AppLocalizations {
   /// **'Source'**
   String get m56e46960c1;
 
+  /// Исходный DPS: {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Baseline DPS: {p0}'**
+  String md979a7de14(String p0);
+
   /// Исходный Lua-движок и игровые данные
   ///
   /// In en, this message translates to:
@@ -2194,6 +2236,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Find PoB folder'**
   String get m85b24dddaa;
+
+  /// Найти поддержку
+  ///
+  /// In en, this message translates to:
+  /// **'Search supports'**
+  String get m9d38ea8f9e;
 
   /// Найти сборку
   ///
@@ -3054,6 +3102,12 @@ abstract class AppLocalizations {
   /// **'PoB trade catalog was expected'**
   String get mab5f9b4d06;
 
+  /// Ожидание актуальной ревизии сборки
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the latest build revision'**
+  String get m57fd4800f7;
+
   /// Описание выпуска отсутствует
   ///
   /// In en, this message translates to:
@@ -3137,6 +3191,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open a build to import into the shared session'**
   String get m54df7b22c7;
+
+  /// Открыта другая сборка
+  ///
+  /// In en, this message translates to:
+  /// **'A different build is open'**
+  String get mfcbe3ccb7f;
 
   /// Открыть
   ///
@@ -4896,6 +4956,12 @@ abstract class AppLocalizations {
   /// **'Shopping list'**
   String get m651f75da98;
 
+  /// Сравнение поддержек
+  ///
+  /// In en, this message translates to:
+  /// **'Support comparison'**
+  String get macf3060cc3;
+
   /// Сравнение путей
   ///
   /// In en, this message translates to:
@@ -4913,6 +4979,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Compare milestones'**
   String get m868f6bf490;
+
+  /// Сравнить поддержки
+  ///
+  /// In en, this message translates to:
+  /// **'Compare supports'**
+  String get m18a29a98fa;
 
   /// Сравнить пути
   ///

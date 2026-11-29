@@ -700,6 +700,11 @@
     "description": "Выберите папку сборок Path of Building.",
     "placeholders": {}
   },
+  "m907fc4683f": "Choose supports to compare",
+  "@m907fc4683f": {
+    "description": "Выберите поддержки для сравнения",
+    "placeholders": {}
+  },
   "m956c346c46": "Choose a build",
   "@m956c346c46": {
     "description": "Выберите сборку",
@@ -743,6 +748,11 @@
   "m8d6db8b168": "No changes from allocating this node.",
   "@m8d6db8b168": {
     "description": "Выбор этого узла не изменит показатели.",
+    "placeholders": {}
+  },
+  "m8046886f10": "The selected skill changed",
+  "@m8046886f10": {
+    "description": "Выбранное умение изменилось",
     "placeholders": {}
   },
   "m9cf249e2a8": "Selected",
@@ -848,9 +858,19 @@
     "description": "Группа больше не существует",
     "placeholders": {}
   },
+  "md5de6f9928": "The group changed. Reopen its editor.",
+  "@md5de6f9928": {
+    "description": "Группа изменилась. Откройте её редактор заново",
+    "placeholders": {}
+  },
   "m1adc0797f0": "Group is not editable",
   "@m1adc0797f0": {
     "description": "Группа недоступна для редактирования",
+    "placeholders": {}
+  },
+  "m39750d6b95": "The skill group changed",
+  "@m39750d6b95": {
+    "description": "Группа умения изменилась",
     "placeholders": {}
   },
   "mcd8c587351": "Groups",
@@ -886,6 +906,16 @@
   "mf68d71e67c": "The engine returned incompatible connection parameters",
   "@mf68d71e67c": {
     "description": "Движок вернул несовместимые параметры подключения",
+    "placeholders": {}
+  },
+  "mb2b47556c2": "The engine checked compatibility for a different skill",
+  "@mb2b47556c2": {
+    "description": "Движок вернул совместимость другого умения",
+    "placeholders": {}
+  },
+  "m0e86b10f11": "The engine returned a comparison for a different revision",
+  "@m0e86b10f11": {
+    "description": "Движок вернул сравнение другой ревизии",
     "placeholders": {}
   },
   "m1e48341f0d": "The engine has stopped. {p0}",
@@ -1504,6 +1534,15 @@
     "description": "Источник",
     "placeholders": {}
   },
+  "md979a7de14": "Baseline DPS: {p0}",
+  "@md979a7de14": {
+    "description": "Исходный DPS: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "m26c6ade68e": "Source Lua engine and game data",
   "@m26c6ade68e": {
     "description": "Исходный Lua-движок и игровые данные",
@@ -1846,6 +1885,11 @@
   "m85b24dddaa": "Find PoB folder",
   "@m85b24dddaa": {
     "description": "Найти папку PoB",
+    "placeholders": {}
+  },
+  "m9d38ea8f9e": "Search supports",
+  "@m9d38ea8f9e": {
+    "description": "Найти поддержку",
     "placeholders": {}
   },
   "m302605cf87": "Find build",
@@ -2665,6 +2709,11 @@
     "description": "Ожидался торговый каталог PoB",
     "placeholders": {}
   },
+  "m57fd4800f7": "Waiting for the latest build revision",
+  "@m57fd4800f7": {
+    "description": "Ожидание актуальной ревизии сборки",
+    "placeholders": {}
+  },
   "m47cd7c0de1": "No release description",
   "@m47cd7c0de1": {
     "description": "Описание выпуска отсутствует",
@@ -2733,6 +2782,11 @@
   "m54df7b22c7": "Open a build to import into the shared session",
   "@m54df7b22c7": {
     "description": "Откройте сборку для импорта в общую сессию",
+    "placeholders": {}
+  },
+  "mfcbe3ccb7f": "A different build is open",
+  "@mfcbe3ccb7f": {
+    "description": "Открыта другая сборка",
     "placeholders": {}
   },
   "mea1f408246": "Open",
@@ -4292,6 +4346,11 @@
     "description": "Список покупок",
     "placeholders": {}
   },
+  "macf3060cc3": "Support comparison",
+  "@macf3060cc3": {
+    "description": "Сравнение поддержек",
+    "placeholders": {}
+  },
   "me953a11402": "Path comparison",
   "@me953a11402": {
     "description": "Сравнение путей",
@@ -4305,6 +4364,11 @@
   "m868f6bf490": "Compare milestones",
   "@m868f6bf490": {
     "description": "Сравнение этапов",
+    "placeholders": {}
+  },
+  "m18a29a98fa": "Compare supports",
+  "@m18a29a98fa": {
+    "description": "Сравнить поддержки",
     "placeholders": {}
   },
   "m043dd5eab1": "Compare paths",

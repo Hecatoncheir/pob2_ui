@@ -129,6 +129,140 @@ void main() {
     skip: Platform.environment['POB2_ENGINE_TEST_WORKSHOP'] != '1',
     timeout: const Timeout(Duration(minutes: 2)),
   );
+  testWidgets(
+    'Подбор поддержек обновляется после внешней правки',
+    _checkSupportComparison,
+    skip: Platform.environment['POB2_ENGINE_TEST_SUPPORT_COMPARISON'] != '1',
+    timeout: const Timeout(Duration(minutes: 3)),
+  );
+}
+
+const _pierce = 'Metadata/Items/Gems/SkillGemPierceSupport';
+const _destruction = 'Metadata/Items/Gems/SkillGemControlledDestructionSupport';
+
+Future<void> _checkSupportComparison(WidgetTester tester) async {
+  tester.view.devicePixelRatio = 1;
+  tester.view.physicalSize = const Size(1280, 800);
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+  final executable = Platform.environment['POB2_ENGINE_TEST_EXECUTABLE']!;
+  final root = await Directory.systemTemp.createTemp(
+    'pob2-support-comparison-',
+  );
+  addTearDown(() => removeTemporaryDirectory(root));
+  final model = await _openBuild(root);
+  final flags = _profileFlags(root);
+  addTearDown(() => _stopEngine(executable, flags, root));
+  addTearDown(model.close);
+  await model.initialize();
+  await model.connectEngine(
+    EngineOptions(
+      executable: executable,
+      profile: _profile,
+      sessionId: _session,
+    ),
+    createName: _initial,
+    bindCurrentBuild: true,
+    importOpenBuild: true,
+  );
+  await tester.pumpWidget(PobApp(model: model));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Умения').hitTestable().first);
+  await _openFireballComparison(tester);
+  final mcp = await _attachMcp(executable, flags);
+  await _compareOnExternalRevision(tester, mcp);
+  await tester.tap(
+    find.byKey(const ValueKey('apply-compared-support-$_pierce')),
+  );
+  final dialog = find.byKey(const Key('support-comparison-results'));
+  final deadline = DateTime.now().add(const Duration(seconds: 20));
+  while (dialog.evaluate().isNotEmpty && DateTime.now().isBefore(deadline)) {
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+  expect(dialog, findsNothing);
+  final applied = await mcp.call('get_snapshot');
+  expect(_xml(applied), contains('SupportPiercePlayer'));
+  expect(_xml(applied), isNot(contains('SupportControlledDestructionPlayer')));
+  expect(model.state.undoCount, 1);
+  await tester.pumpWidget(const SizedBox.shrink());
+  await tester.pumpAndSettle();
+}
+
+Future<void> _openFireballComparison(WidgetTester tester) async {
+  final target = find
+      .byKey(const Key('workspace-support-target'))
+      .hitTestable();
+  await _waitFor(tester, target);
+  final picker = find.descendant(
+    of: target,
+    matching: find.byType(DropdownButton<int>),
+  );
+  await tester.tap(picker);
+  await tester.pumpAndSettle();
+  await tester.tap(
+    find
+        .ancestor(
+          of: find.byKey(const ValueKey('support-target-1')).last,
+          matching: find.byType(InkWell),
+        )
+        .first,
+  );
+  await tester.pumpAndSettle();
+  expect(tester.widget<DropdownButton<int>>(picker).value, 1);
+  final button = find
+      .byWidgetPredicate(
+        (widget) =>
+            widget is OutlinedButton &&
+            widget.key == const Key('compare-supports') &&
+            widget.onPressed != null,
+      )
+      .hitTestable();
+  await _waitFor(tester, button);
+  await tester.tap(button);
+  await _selectComparedSupport(tester, 'Pierce I', _pierce);
+  await _selectComparedSupport(tester, 'Controlled Destruction', _destruction);
+}
+
+Future<void> _selectComparedSupport(
+  WidgetTester tester,
+  String query,
+  String id,
+) async {
+  final search = find.byKey(const Key('comparison-support-search'));
+  await _waitFor(tester, search);
+  await tester.tap(search);
+  await tester.pump();
+  await tester.enterText(search, query);
+  await tester.pump();
+  final input = tester.widget<EditableText>(
+    find.descendant(of: search, matching: find.byType(EditableText)),
+  );
+  expect(input.controller.text, query);
+  final option = find.byKey(ValueKey('compare-choice-$id'));
+  await _waitFor(tester, option);
+  await tester.ensureVisible(option);
+  await tester.tap(option);
+  await _waitFor(tester, find.byKey(ValueKey('compare-result-$id')));
+}
+
+Future<void> _compareOnExternalRevision(
+  WidgetTester tester,
+  EngineMcpPeer mcp,
+) async {
+  final before = await mcp.call('get_snapshot');
+  final revision = before['revision'] as int;
+  final source = find.byKey(const Key('support-comparison-revision'));
+  expect(tester.widget<AppText>(source).data, 'Ревизия $revision');
+  await _editSharedLevel(mcp, 49, revision);
+  await _waitFor(tester, find.text('Ревизия ${revision + 1}'));
+  expect(find.byKey(const ValueKey('compare-result-$_pierce')), findsOneWidget);
+  expect(
+    find.byKey(const ValueKey('compare-result-$_destruction')),
+    findsOneWidget,
+  );
+  final updated = await mcp.call('get_snapshot');
+  expect(_level(updated), 49);
+  expect(_xml(updated), isNot(contains('SupportPiercePlayer')));
 }
 
 Future<void> _checkDesktopEditorBridge(WidgetTester tester) async {

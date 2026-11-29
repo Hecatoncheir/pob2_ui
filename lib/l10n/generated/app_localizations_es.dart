@@ -435,6 +435,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Seleccione la carpeta de compilación Ruta de construcción.';
 
   @override
+  String get m907fc4683f => 'Elige los soportes que quieres comparar';
+
+  @override
   String get m956c346c46 => 'Elige una configuración';
 
   @override
@@ -464,6 +467,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m8d6db8b168 => 'No hay cambios en la asignación de este nodo.';
+
+  @override
+  String get m8046886f10 => 'La habilidad seleccionada cambió';
 
   @override
   String get m9cf249e2a8 => 'Seleccionado';
@@ -527,7 +533,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m8eb6bbb41e => 'El grupo ya no existe';
 
   @override
+  String get md5de6f9928 => 'El grupo cambió. Vuelve a abrir su editor.';
+
+  @override
   String get m1adc0797f0 => 'El grupo no es editable';
+
+  @override
+  String get m39750d6b95 => 'El grupo de habilidades cambió';
 
   @override
   String get mcd8c587351 => 'Grupos';
@@ -551,6 +563,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get mf68d71e67c =>
       'El motor devolvió parámetros de conexión incompatibles';
+
+  @override
+  String get mb2b47556c2 =>
+      'El motor comprobó la compatibilidad de otra habilidad';
+
+  @override
+  String get m0e86b10f11 =>
+      'El motor devolvió una comparación de otra revisión';
 
   @override
   String m1e48341f0d(String p0) {
@@ -937,6 +957,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m56e46960c1 => 'Fuente';
 
   @override
+  String md979a7de14(String p0) {
+    return 'DPS inicial: $p0';
+  }
+
+  @override
   String get m26c6ade68e => 'Fuente Lua datos del motor y del juego';
 
   @override
@@ -1145,6 +1170,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m85b24dddaa => 'Buscar carpeta de PoB';
+
+  @override
+  String get m9d38ea8f9e => 'Buscar soportes';
 
   @override
   String get m302605cf87 => 'Buscar configuración';
@@ -1637,6 +1665,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mab5f9b4d06 => 'Se esperaba el catálogo comercial de PoB';
 
   @override
+  String get m57fd4800f7 => 'Esperando la última revisión de la configuración';
+
+  @override
   String get m47cd7c0de1 => 'Sin descripción de la versión';
 
   @override
@@ -1679,6 +1710,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get m54df7b22c7 =>
       'Abre una build para importarla en la sesión compartida';
+
+  @override
+  String get mfcbe3ccb7f => 'Hay otra configuración abierta';
 
   @override
   String get mea1f408246 => 'Abrir';
@@ -2642,6 +2676,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m651f75da98 => 'Lista de compras';
 
   @override
+  String get macf3060cc3 => 'Comparación de soportes';
+
+  @override
   String get me953a11402 => 'Comparación de rutas';
 
   @override
@@ -2649,6 +2686,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m868f6bf490 => 'Comparar etapas';
+
+  @override
+  String get m18a29a98fa => 'Comparar soportes';
 
   @override
   String get m043dd5eab1 => 'Comparar rutas';

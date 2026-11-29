@@ -50,6 +50,8 @@ import '../domain/build_edit_result.dart';
 import '../domain/engine_session.dart';
 import 'engine_session_cubit.dart';
 
+part 'workshop_skill_supports.dart';
+
 typedef _BuildSnapshot = ({String xml, String title});
 typedef _EngineBuildVersion = ({
   String sessionId,

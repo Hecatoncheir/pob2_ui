@@ -194,6 +194,20 @@ abstract interface class EngineSkillChoiceWriter {
   );
 }
 
+abstract interface class EngineSkillSupportReader {
+  bool get supportsSkillComparison;
+  Future<Set<String>> compatibleSkillSupports(
+    EngineSnapshot current,
+    int group,
+    int position,
+  );
+  Future<EngineSupportComparison> compareSkillSupports(
+    EngineSnapshot current,
+    EngineSupportDraft draft,
+    List<String> supports,
+  );
+}
+
 String engineRequestId() {
   final random = Random.secure();
   return List.generate(
@@ -210,6 +224,7 @@ class EngineSessionClient
         EngineWorkshopReader,
         EngineSkillChoiceWriter,
         EngineSkillGroupWriter,
+        EngineSkillSupportReader,
         EngineTreePowerReader {
   EngineSessionClient._(
     this._helper,
@@ -1303,6 +1318,83 @@ class EngineSessionClient
         enabled: gem['enabled'] as bool?,
         sourceIndex: gem['sourceIndex'] as int?,
       );
+
+  @override
+  bool get supportsSkillComparison => _workshopCapabilities.containsAll({
+    'catalog.compatible_supports',
+    'catalog.compare_supports',
+    'build.skill_group',
+  });
+
+  @override
+  Future<Set<String>> compatibleSkillSupports(
+    EngineSnapshot current,
+    int group,
+    int position,
+  ) async {
+    final response = await _rpc.getCompatibleSupports(
+      catalog.GetCompatibleSupportsRequest(
+        sessionId: current.sessionId,
+        expectedRevision: Int64(current.revision),
+        groupId: group,
+        targetIndex: position,
+      ),
+      options: _calculationTimeout,
+    );
+    if (response.revision.toInt() != current.revision ||
+        response.groupId != group ||
+        response.targetIndex != position) {
+      throw const FormatException('Движок вернул совместимость другого умения');
+    }
+    return Set.unmodifiable([
+      ...response.supportIds,
+      ...response.existingSupportIds,
+    ]);
+  }
+
+  @override
+  Future<EngineSupportComparison> compareSkillSupports(
+    EngineSnapshot current,
+    EngineSupportDraft draft,
+    List<String> supports,
+  ) async {
+    final response = await _rpc.compareSupports(
+      catalog.CompareSupportsRequest(
+        sessionId: current.sessionId,
+        expectedRevision: Int64(current.revision),
+        groupId: draft.groupId,
+        gems: draft.gems.map(_skillGroupGem),
+        targetIndex: draft.targetIndex,
+        supportIds: supports,
+      ),
+      options: _calculationTimeout,
+    );
+    final hash = sha256.convert(utf8.encode(current.build!.xml)).toString();
+    if (response.revision.toInt() != current.revision ||
+        response.xmlSha256 != hash) {
+      throw const FormatException('Движок вернул сравнение другой ревизии');
+    }
+    return (
+      revision: response.revision.toInt(),
+      before: response.hasBeforeDps() ? response.beforeDps : null,
+      results: List<EngineSupportVariant>.unmodifiable(
+        response.results.map(_supportVariant),
+      ),
+    );
+  }
+
+  static EngineSupportVariant _supportVariant(
+    catalog.SupportComparisonVariant row,
+  ) {
+    final metrics = row.metrics;
+    return (
+      id: row.supportId,
+      after: metrics.hasAfterDps() ? metrics.afterDps : null,
+      delta: metrics.hasDeltaDps() ? metrics.deltaDps : null,
+      warnings: List.unmodifiable(metrics.warnings),
+      error: row.hasError() ? row.error.message : null,
+    );
+  }
 
   @override
   Future<EngineSnapshot> chooseSkill(

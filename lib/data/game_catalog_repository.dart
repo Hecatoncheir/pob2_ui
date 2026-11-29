@@ -53,7 +53,11 @@ class GameCatalogRepository {
     _icons.clear();
   }
 
-  Future<Set<String>> supports(List<JsonMap> gems, {int? groupId}) async {
+  Future<Set<String>> supports(
+    List<JsonMap> gems, {
+    int? groupId,
+    int? targetIndex,
+  }) async {
     if (!hasGemEditor)
       throw const FormatException(
         'Обновите MCP для каталога камней и совместимости',
@@ -61,10 +65,15 @@ class GameCatalogRepository {
     final result = await _preview('pob_gem_supports', {
       'gems': gems,
       if (groupId != null) 'groupId': groupId,
+      if (targetIndex != null) 'targetIndex': targetIndex,
     });
     return switch (result) {
       {'source': 'original-lua', 'supportIds': final List<dynamic> ids} =>
-        Set.unmodifiable(ids.cast<String>()),
+        Set.unmodifiable([
+          ...ids.cast<String>(),
+          ...?((result['existingSupportIds'] as List<dynamic>?)
+              ?.cast<String>()),
+        ]),
       _ => throw const FormatException('Lua не вернул совместимость камней'),
     };
   }

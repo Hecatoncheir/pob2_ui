@@ -426,6 +426,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m4a02239801 => 'Select the Path of Building build folder.';
 
   @override
+  String get m907fc4683f => 'Choose supports to compare';
+
+  @override
   String get m956c346c46 => 'Choose a build';
 
   @override
@@ -453,6 +456,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m8d6db8b168 => 'No changes from allocating this node.';
+
+  @override
+  String get m8046886f10 => 'The selected skill changed';
 
   @override
   String get m9cf249e2a8 => 'Selected';
@@ -516,7 +522,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m8eb6bbb41e => 'The group no longer exists';
 
   @override
+  String get md5de6f9928 => 'The group changed. Reopen its editor.';
+
+  @override
   String get m1adc0797f0 => 'Group is not editable';
+
+  @override
+  String get m39750d6b95 => 'The skill group changed';
 
   @override
   String get mcd8c587351 => 'Groups';
@@ -540,6 +552,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mf68d71e67c =>
       'The engine returned incompatible connection parameters';
+
+  @override
+  String get mb2b47556c2 =>
+      'The engine checked compatibility for a different skill';
+
+  @override
+  String get m0e86b10f11 =>
+      'The engine returned a comparison for a different revision';
 
   @override
   String m1e48341f0d(String p0) {
@@ -920,6 +940,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m56e46960c1 => 'Source';
 
   @override
+  String md979a7de14(String p0) {
+    return 'Baseline DPS: $p0';
+  }
+
+  @override
   String get m26c6ade68e => 'Source Lua engine and game data';
 
   @override
@@ -1126,6 +1151,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m85b24dddaa => 'Find PoB folder';
+
+  @override
+  String get m9d38ea8f9e => 'Search supports';
 
   @override
   String get m302605cf87 => 'Find build';
@@ -1614,6 +1642,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mab5f9b4d06 => 'PoB trade catalog was expected';
 
   @override
+  String get m57fd4800f7 => 'Waiting for the latest build revision';
+
+  @override
   String get m47cd7c0de1 => 'No release description';
 
   @override
@@ -1655,6 +1686,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m54df7b22c7 => 'Open a build to import into the shared session';
+
+  @override
+  String get mfcbe3ccb7f => 'A different build is open';
 
   @override
   String get mea1f408246 => 'Open';
@@ -2603,6 +2637,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m651f75da98 => 'Shopping list';
 
   @override
+  String get macf3060cc3 => 'Support comparison';
+
+  @override
   String get me953a11402 => 'Path comparison';
 
   @override
@@ -2610,6 +2647,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m868f6bf490 => 'Compare milestones';
+
+  @override
+  String get m18a29a98fa => 'Compare supports';
 
   @override
   String get m043dd5eab1 => 'Compare paths';

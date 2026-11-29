@@ -441,6 +441,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Sélectionnez le dossier de construction Chemin du bâtiment.';
 
   @override
+  String get m907fc4683f => 'Choisissez des gemmes de soutien à comparer';
+
+  @override
   String get m956c346c46 => 'Sélectionnez un build';
 
   @override
@@ -471,6 +474,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get m8d6db8b168 => 'Aucun changement lié à l\'allocation de ce nœud.';
+
+  @override
+  String get m8046886f10 => 'L’aptitude sélectionnée a changé';
 
   @override
   String get m9cf249e2a8 => 'Sélectionné';
@@ -534,7 +540,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m8eb6bbb41e => 'Le groupe n\'existe plus';
 
   @override
+  String get md5de6f9928 => 'Le groupe a changé. Rouvrez son éditeur.';
+
+  @override
   String get m1adc0797f0 => 'Le groupe n\'est pas modifiable';
+
+  @override
+  String get m39750d6b95 => 'Le groupe d’aptitudes a changé';
 
   @override
   String get mcd8c587351 => 'Groupes';
@@ -559,6 +571,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get mf68d71e67c =>
       'Le moteur a renvoyé des paramètres de connexion incompatibles';
+
+  @override
+  String get mb2b47556c2 => 'Le moteur a vérifié une autre aptitude';
+
+  @override
+  String get m0e86b10f11 =>
+      'Le moteur a renvoyé une comparaison pour une autre révision';
 
   @override
   String m1e48341f0d(String p0) {
@@ -950,6 +969,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m56e46960c1 => 'Source';
 
   @override
+  String md979a7de14(String p0) {
+    return 'DPS de référence : $p0';
+  }
+
+  @override
   String get m26c6ade68e => 'Source Lua engine and game data';
 
   @override
@@ -1159,6 +1183,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get m85b24dddaa => 'Trouver le dossier PoB';
+
+  @override
+  String get m9d38ea8f9e => 'Rechercher une gemme de soutien';
 
   @override
   String get m302605cf87 => 'Rechercher un build';
@@ -1652,6 +1679,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mab5f9b4d06 => 'Le catalogue commercial PoB était attendu';
 
   @override
+  String get m57fd4800f7 => 'En attente de la dernière révision du build';
+
+  @override
   String get m47cd7c0de1 => 'Aucune description de la version';
 
   @override
@@ -1694,6 +1724,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get m54df7b22c7 =>
       'Ouvrez un build à importer dans la session partagée';
+
+  @override
+  String get mfcbe3ccb7f => 'Un autre build est ouvert';
 
   @override
   String get mea1f408246 => 'Ouvrir';
@@ -2658,6 +2691,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m651f75da98 => 'Liste d’achats';
 
   @override
+  String get macf3060cc3 => 'Comparaison des gemmes de soutien';
+
+  @override
   String get me953a11402 => 'Comparaison des chemins';
 
   @override
@@ -2665,6 +2701,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get m868f6bf490 => 'Comparer les étapes';
+
+  @override
+  String get m18a29a98fa => 'Comparer les gemmes de soutien';
 
   @override
   String get m043dd5eab1 => 'Comparer les chemins';

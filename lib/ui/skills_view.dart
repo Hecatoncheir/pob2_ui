@@ -9,6 +9,7 @@ import 'core/panels.dart';
 import 'core/spark_theme.dart';
 import 'skill_group_dialog.dart';
 import 'skill_group_list_row.dart';
+import 'skill_support_comparison_dialog.dart';
 import 'skill_workspace_cubit.dart';
 import 'workshop_cubit.dart';
 
@@ -211,6 +212,13 @@ class _SkillsViewState extends State<SkillsView> {
                   sourceIndex: null,
                 )),
                 onReturn: workspace.remove,
+                compare: widget.model.skillSupportSource != null
+                    ? () => showSkillSupportComparison(
+                        context,
+                        widget.model,
+                        editor,
+                      )
+                    : null,
               ),
             ),
           ),

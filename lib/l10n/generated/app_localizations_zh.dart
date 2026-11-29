@@ -420,6 +420,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m4a02239801 => '選擇建置建置資料夾的路徑。';
 
   @override
+  String get m907fc4683f => '選擇要比較的輔助寶石';
+
+  @override
   String get m956c346c46 => '選擇一個流派';
 
   @override
@@ -445,6 +448,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m8d6db8b168 => '指派此節點後沒有任何變更。';
+
+  @override
+  String get m8046886f10 => '所選技能已變更';
 
   @override
   String get m9cf249e2a8 => '已選擇';
@@ -508,7 +514,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m8eb6bbb41e => '該組不再存在';
 
   @override
+  String get md5de6f9928 => '群組已變更。請重新開啟編輯器。';
+
+  @override
   String get m1adc0797f0 => '群組不可編輯';
+
+  @override
+  String get m39750d6b95 => '技能群組已變更';
 
   @override
   String get mcd8c587351 => '組';
@@ -530,6 +542,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mf68d71e67c => '引擎返回不兼容的连接参数';
+
+  @override
+  String get mb2b47556c2 => '引擎檢查了其他技能的相容性';
+
+  @override
+  String get m0e86b10f11 => '引擎回傳了其他修訂版本的比較結果';
 
   @override
   String m1e48341f0d(String p0) {
@@ -898,6 +916,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m56e46960c1 => '來源';
 
   @override
+  String md979a7de14(String p0) {
+    return '基準 DPS：$p0';
+  }
+
+  @override
   String get m26c6ade68e => '來源 Lua 引擎與遊戲數據';
 
   @override
@@ -1100,6 +1123,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m85b24dddaa => '尋找 PoB 資料夾';
+
+  @override
+  String get m9d38ea8f9e => '搜尋輔助寶石';
 
   @override
   String get m302605cf87 => '搜尋配置';
@@ -1579,6 +1605,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mab5f9b4d06 => 'PoB 交易目錄預計';
 
   @override
+  String get m57fd4800f7 => '正在等待最新的配置修訂版本';
+
+  @override
   String get m47cd7c0de1 => '無發布說明';
 
   @override
@@ -1619,6 +1648,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m54df7b22c7 => '開啟要匯入共用工作階段的配置';
+
+  @override
+  String get mfcbe3ccb7f => '目前開啟的是其他配置';
 
   @override
   String get mea1f408246 => '打開';
@@ -2546,6 +2578,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m651f75da98 => '購物清單';
 
   @override
+  String get macf3060cc3 => '輔助寶石比較';
+
+  @override
   String get me953a11402 => '路徑比較';
 
   @override
@@ -2553,6 +2588,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m868f6bf490 => '比較階段';
+
+  @override
+  String get m18a29a98fa => '比較輔助寶石';
 
   @override
   String get m043dd5eab1 => '比較路徑';
@@ -3352,6 +3390,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m4a02239801 => '選擇建置建置資料夾的路徑。';
 
   @override
+  String get m907fc4683f => '選擇要比較的輔助寶石';
+
+  @override
   String get m956c346c46 => '選擇一個流派';
 
   @override
@@ -3377,6 +3418,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m8d6db8b168 => '指派此節點後沒有任何變更。';
+
+  @override
+  String get m8046886f10 => '所選技能已變更';
 
   @override
   String get m9cf249e2a8 => '已選擇';
@@ -3440,7 +3484,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m8eb6bbb41e => '該組不再存在';
 
   @override
+  String get md5de6f9928 => '群組已變更。請重新開啟編輯器。';
+
+  @override
   String get m1adc0797f0 => '群組不可編輯';
+
+  @override
+  String get m39750d6b95 => '技能群組已變更';
 
   @override
   String get mcd8c587351 => '組';
@@ -3462,6 +3512,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mf68d71e67c => '引擎返回不兼容的连接参数';
+
+  @override
+  String get mb2b47556c2 => '引擎檢查了其他技能的相容性';
+
+  @override
+  String get m0e86b10f11 => '引擎回傳了其他修訂版本的比較結果';
 
   @override
   String m1e48341f0d(String p0) {
@@ -3830,6 +3886,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m56e46960c1 => '來源';
 
   @override
+  String md979a7de14(String p0) {
+    return '基準 DPS：$p0';
+  }
+
+  @override
   String get m26c6ade68e => '來源 Lua 引擎與遊戲數據';
 
   @override
@@ -4032,6 +4093,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m85b24dddaa => '尋找 PoB 資料夾';
+
+  @override
+  String get m9d38ea8f9e => '搜尋輔助寶石';
 
   @override
   String get m302605cf87 => '搜尋配置';
@@ -4511,6 +4575,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mab5f9b4d06 => 'PoB 交易目錄預計';
 
   @override
+  String get m57fd4800f7 => '正在等待最新的配置修訂版本';
+
+  @override
   String get m47cd7c0de1 => '無發布說明';
 
   @override
@@ -4551,6 +4618,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m54df7b22c7 => '開啟要匯入共用工作階段的配置';
+
+  @override
+  String get mfcbe3ccb7f => '目前開啟的是其他配置';
 
   @override
   String get mea1f408246 => '打開';
@@ -5478,6 +5548,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m651f75da98 => '購物清單';
 
   @override
+  String get macf3060cc3 => '輔助寶石比較';
+
+  @override
   String get me953a11402 => '路徑比較';
 
   @override
@@ -5485,6 +5558,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m868f6bf490 => '比較階段';
+
+  @override
+  String get m18a29a98fa => '比較輔助寶石';
 
   @override
   String get m043dd5eab1 => '比較路徑';

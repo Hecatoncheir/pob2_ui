@@ -82,6 +82,23 @@ typedef EngineSupportPage = ({
   List<EngineSupportOption> entries,
   int? nextOffset,
 });
+typedef EngineSupportDraft = ({
+  int? groupId,
+  List<Map<String, dynamic>> gems,
+  int targetIndex,
+});
+typedef EngineSupportComparison = ({
+  int revision,
+  double? before,
+  List<EngineSupportVariant> results,
+});
+typedef EngineSupportVariant = ({
+  String id,
+  double? after,
+  double? delta,
+  List<String> warnings,
+  String? error,
+});
 typedef EngineStatDelta = ({
   String name,
   double before,

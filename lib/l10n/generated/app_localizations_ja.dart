@@ -423,6 +423,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m4a02239801 => 'ビルド フォルダーのパスを選択します。';
 
   @override
+  String get m907fc4683f => '比較するサポートジェムを選択';
+
+  @override
   String get m956c346c46 => 'ビルドを選択';
 
   @override
@@ -448,6 +451,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m8d6db8b168 => 'このノードの割り当てによる変更はありません。';
+
+  @override
+  String get m8046886f10 => '選択したスキルが変更されました';
 
   @override
   String get m9cf249e2a8 => '選択済み';
@@ -511,7 +517,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m8eb6bbb41e => 'グループはもう存在しません';
 
   @override
+  String get md5de6f9928 => 'グループが変更されました。エディターを開き直してください。';
+
+  @override
   String get m1adc0797f0 => 'グループは編集できません';
+
+  @override
+  String get m39750d6b95 => 'スキルグループが変更されました';
 
   @override
   String get mcd8c587351 => 'グループ';
@@ -533,6 +545,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mf68d71e67c => 'エンジンが互換性のない接続パラメータを返しました';
+
+  @override
+  String get mb2b47556c2 => 'エンジンは別のスキルの互換性を確認しました';
+
+  @override
+  String get m0e86b10f11 => 'エンジンから別のリビジョンの比較結果が返されました';
 
   @override
   String m1e48341f0d(String p0) {
@@ -903,6 +921,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m56e46960c1 => 'ソース';
 
   @override
+  String md979a7de14(String p0) {
+    return '基準DPS：$p0';
+  }
+
+  @override
   String get m26c6ade68e => 'ソース Lua エンジンとゲーム データ';
 
   @override
@@ -1105,6 +1128,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m85b24dddaa => 'PoB フォルダーを探す';
+
+  @override
+  String get m9d38ea8f9e => 'サポートジェムを検索';
 
   @override
   String get m302605cf87 => 'ビルドを検索';
@@ -1586,6 +1612,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mab5f9b4d06 => 'PoB 取引カタログは予想されていました';
 
   @override
+  String get m57fd4800f7 => 'ビルドの最新リビジョンを待機中';
+
+  @override
   String get m47cd7c0de1 => 'リリースの説明がありません';
 
   @override
@@ -1627,6 +1656,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m54df7b22c7 => '共有セッションに取り込むビルドを開いてください';
+
+  @override
+  String get mfcbe3ccb7f => '別のビルドが開いています';
 
   @override
   String get mea1f408246 => '開く';
@@ -2557,6 +2589,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m651f75da98 => '購入リスト';
 
   @override
+  String get macf3060cc3 => 'サポートジェムの比較';
+
+  @override
   String get me953a11402 => 'パスの比較';
 
   @override
@@ -2564,6 +2599,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m868f6bf490 => 'ステージを比較';
+
+  @override
+  String get m18a29a98fa => 'サポートジェムを比較';
 
   @override
   String get m043dd5eab1 => 'パスを比較する';

@@ -7,6 +7,7 @@ import '../data/game_catalog_repository.dart';
 import '../data/mcp_error_message.dart';
 import '../domain/build_report.dart';
 import '../domain/build_edit_result.dart';
+import '../domain/engine_session.dart';
 import '../domain/skill_gem.dart';
 
 typedef SaveSkillGroup = Future<BuildEditResult> Function(
@@ -14,6 +15,10 @@ typedef SaveSkillGroup = Future<BuildEditResult> Function(
   List<JsonMap> gems,
 );
 typedef SupportSelection = ({bool loading, Set<String> ids, String? error});
+typedef ReadSkillSupports = Future<Set<String>>? Function(
+  EngineSupportDraft Function() draft,
+  bool saved,
+);
 
 class SkillGroupState {
   SkillGroupState({
@@ -96,6 +101,8 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
     String label = '',
     this.groupId,
     this.group,
+    this.readSkillSupports,
+    int? supportTargetKey,
   }) : super(
          SkillGroupState(
            gems: initial,
@@ -103,6 +110,7 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
            showSupports: isGrantedSkillGroup(group),
            locksPrimary: isGrantedSkillGroup(group),
            selectedKey: initial.firstOrNull?.key,
+           supportTargetKey: supportTargetKey,
          ),
        ) {
     _nextKey = initial.fold(
@@ -115,6 +123,7 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
   final SaveSkillGroup commit;
   final int? groupId;
   final JsonMap? group;
+  final ReadSkillSupports? readSkillSupports;
   bool get locksPrimary => state.locksPrimary;
   String? get supportScope => group?['supportScope'] as String?;
   late String _original;
@@ -332,10 +341,7 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
     _checking = true;
     _checkedGeneration = generation;
     try {
-      final ids = await repository.supports(
-        _supportRequests(),
-        groupId: groupId,
-      );
+      final ids = await _readSupports();
       _applySupport(generation, (loading: false, ids: ids, error: null));
     } catch (error) {
       _applySupport(generation, (
@@ -348,6 +354,21 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
       _checkLatest(generation);
     }
   }
+
+  Future<Set<String>> _readSupports() {
+    final selected = state.supportTarget!;
+    if (readSkillSupports != null && selected.enabled) {
+      final result = readSkillSupports!(() => supportDraft, !dirty);
+      if (result != null) return result;
+    }
+    return repository.supports(_supportRequests(), groupId: groupId);
+  }
+
+  EngineSupportDraft get supportDraft => (
+    groupId: groupId,
+    gems: _gemRequests(),
+    targetIndex: state.gems.indexOf(state.supportTarget!) + 1,
+  );
 
   void _applySupport(int generation, SupportSelection support) {
     if (!isClosed && generation == _generation)
@@ -381,14 +402,7 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
     }
   }
 
-  List<JsonMap> _gemRequests() {
-    if (!locksPrimary) return state.gems.map(gemRequest).toList();
-    final primary = jsonRows(group!['gems']).first;
-    return [
-      {'id': primary['skillId'] ?? primary['id'], 'sourceIndex': 1},
-      ...state.gems.skip(1).map(gemRequest),
-    ];
-  }
+  List<JsonMap> _gemRequests() => groupGemRequests(state.gems, group);
 
   bool canPreviewSupport(SkillGem gem) =>
       repository.hasSupportPreview &&

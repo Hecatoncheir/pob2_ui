@@ -104,6 +104,29 @@ class _CalculationConflictConnection extends FakeEngineConnection
   }
 }
 
+class _SkillGroupConnection extends FakeEngineConnection
+    implements EngineSkillGroupWriter {
+  final edits =
+      <({int revision, EngineSkillGroupEdit edit, String requestId})>[];
+
+  @override
+  bool get supportsSkillGroups => true;
+
+  @override
+  Future<EngineSnapshot> editSkillGroup(
+    EngineSnapshot current,
+    EngineSkillGroupEdit edit,
+    String requestId,
+  ) async {
+    edits.add((revision: current.revision, edit: edit, requestId: requestId));
+    return EngineSnapshot(
+      current.sessionId,
+      current.buildName,
+      current.revision + 1,
+    );
+  }
+}
+
 class _RenameConnection extends FakeEngineConnection {
   _RenameConnection(this.reply);
 
@@ -427,6 +450,54 @@ void main() {
     connection.change('Подтверждённое имя', requestId: id);
     expect(await saving, same(connection.current));
   });
+
+  test(
+    'Применение поддержки ждёт события группы с тем же request_id',
+    () async {
+      final connection = _SkillGroupConnection();
+      final cubit = EngineSessionCubit(open: (_) async => connection);
+      addTearDown(connection.events.close);
+      addTearDown(cubit.close);
+      await cubit.connect(const EngineOptions());
+      const EngineSkillGroupEdit edit = (
+        id: 1,
+        label: '',
+        delete: false,
+        gems: [
+          {'id': 'pierce', 'level': 1, 'quality': 0},
+        ],
+      );
+      EngineSnapshot? confirmed;
+      final saving = cubit
+          .editSkillGroup(cubit.state.snapshot!, edit)
+          .then((snapshot) => confirmed = snapshot);
+      await Future<void>.delayed(Duration.zero);
+      final request = connection.edits.single;
+      expect(request.revision, 1);
+      expect(request.requestId, isNotEmpty);
+      expect(request.edit, edit);
+      expect(confirmed, isNull);
+      expect(cubit.state.snapshot!.revision, 1);
+
+      connection.events.add(
+        EngineChange(
+          snapshot: connection.current,
+          kind: 'snapshot',
+          requestId: 'external',
+        ),
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(confirmed, isNull);
+      connection.events.add(
+        EngineChange(
+          snapshot: const EngineSnapshot('main', 'Начальная', 2),
+          kind: 'edited',
+          requestId: request.requestId,
+        ),
+      );
+      expect((await saving).revision, 2);
+    },
+  );
 
   test('Подтверждение из потока завершает запись до ответа команды', () async {
     final reply = Completer<EngineSnapshot>();

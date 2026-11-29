@@ -425,6 +425,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m4a02239801 => 'Выберите папку сборок Path of Building.';
 
   @override
+  String get m907fc4683f => 'Выберите поддержки для сравнения';
+
+  @override
   String get m956c346c46 => 'Выберите сборку';
 
   @override
@@ -452,6 +455,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get m8d6db8b168 => 'Выбор этого узла не изменит показатели.';
+
+  @override
+  String get m8046886f10 => 'Выбранное умение изменилось';
 
   @override
   String get m9cf249e2a8 => 'Выбрано';
@@ -515,7 +521,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m8eb6bbb41e => 'Группа больше не существует';
 
   @override
+  String get md5de6f9928 => 'Группа изменилась. Откройте её редактор заново';
+
+  @override
   String get m1adc0797f0 => 'Группа недоступна для редактирования';
+
+  @override
+  String get m39750d6b95 => 'Группа умения изменилась';
 
   @override
   String get mcd8c587351 => 'Группы';
@@ -537,6 +549,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mf68d71e67c => 'Движок вернул несовместимые параметры подключения';
+
+  @override
+  String get mb2b47556c2 => 'Движок вернул совместимость другого умения';
+
+  @override
+  String get m0e86b10f11 => 'Движок вернул сравнение другой ревизии';
 
   @override
   String m1e48341f0d(String p0) {
@@ -917,6 +935,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m56e46960c1 => 'Источник';
 
   @override
+  String md979a7de14(String p0) {
+    return 'Исходный DPS: $p0';
+  }
+
+  @override
   String get m26c6ade68e => 'Исходный Lua-движок и игровые данные';
 
   @override
@@ -1122,6 +1145,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get m85b24dddaa => 'Найти папку PoB';
+
+  @override
+  String get m9d38ea8f9e => 'Найти поддержку';
 
   @override
   String get m302605cf87 => 'Найти сборку';
@@ -1608,6 +1634,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mab5f9b4d06 => 'Ожидался торговый каталог PoB';
 
   @override
+  String get m57fd4800f7 => 'Ожидание актуальной ревизии сборки';
+
+  @override
   String get m47cd7c0de1 => 'Описание выпуска отсутствует';
 
   @override
@@ -1649,6 +1678,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get m54df7b22c7 => 'Откройте сборку для импорта в общую сессию';
+
+  @override
+  String get mfcbe3ccb7f => 'Открыта другая сборка';
 
   @override
   String get mea1f408246 => 'Открыть';
@@ -2597,6 +2629,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m651f75da98 => 'Список покупок';
 
   @override
+  String get macf3060cc3 => 'Сравнение поддержек';
+
+  @override
   String get me953a11402 => 'Сравнение путей';
 
   @override
@@ -2604,6 +2639,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get m868f6bf490 => 'Сравнение этапов';
+
+  @override
+  String get m18a29a98fa => 'Сравнить поддержки';
 
   @override
   String get m043dd5eab1 => 'Сравнить пути';

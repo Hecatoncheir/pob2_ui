@@ -423,6 +423,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m4a02239801 => '빌드 빌드 폴더 경로를 선택합니다.';
 
   @override
+  String get m907fc4683f => '비교할 보조 젬 선택';
+
+  @override
   String get m956c346c46 => '빌드를 선택하세요';
 
   @override
@@ -448,6 +451,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m8d6db8b168 => '이 노드 할당으로 인해 변경된 사항은 없습니다.';
+
+  @override
+  String get m8046886f10 => '선택한 스킬이 변경되었습니다';
 
   @override
   String get m9cf249e2a8 => '선택됨';
@@ -511,7 +517,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m8eb6bbb41e => '그룹이 더 이상 존재하지 않습니다.';
 
   @override
+  String get md5de6f9928 => '그룹이 변경되었습니다. 편집기를 다시 여세요.';
+
+  @override
   String get m1adc0797f0 => '그룹을 편집할 수 없습니다.';
+
+  @override
+  String get m39750d6b95 => '스킬 그룹이 변경되었습니다';
 
   @override
   String get mcd8c587351 => '그룹';
@@ -533,6 +545,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mf68d71e67c => '엔진이 호환되지 않는 연결 매개변수를 반환했습니다.';
+
+  @override
+  String get mb2b47556c2 => '엔진이 다른 스킬의 호환성을 확인했습니다';
+
+  @override
+  String get m0e86b10f11 => '엔진에서 다른 리비전의 비교 결과를 반환했습니다';
 
   @override
   String m1e48341f0d(String p0) {
@@ -903,6 +921,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m56e46960c1 => '소스';
 
   @override
+  String md979a7de14(String p0) {
+    return '기준 DPS: $p0';
+  }
+
+  @override
   String get m26c6ade68e => '소스 Lua 엔진 및 게임 데이터';
 
   @override
@@ -1105,6 +1128,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m85b24dddaa => 'PoB 폴더 찾기';
+
+  @override
+  String get m9d38ea8f9e => '보조 젬 검색';
 
   @override
   String get m302605cf87 => '빌드 검색';
@@ -1586,6 +1612,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mab5f9b4d06 => 'PoB 거래 카탈로그가 예상되었습니다.';
 
   @override
+  String get m57fd4800f7 => '최신 빌드 리비전을 기다리는 중';
+
+  @override
   String get m47cd7c0de1 => '출시 설명 없음';
 
   @override
@@ -1627,6 +1656,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m54df7b22c7 => '공유 세션에 가져올 빌드를 여세요';
+
+  @override
+  String get mfcbe3ccb7f => '다른 빌드가 열려 있습니다';
 
   @override
   String get mea1f408246 => '열기';
@@ -2557,6 +2589,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m651f75da98 => '구매 목록';
 
   @override
+  String get macf3060cc3 => '보조 젬 비교';
+
+  @override
   String get me953a11402 => '경로 비교';
 
   @override
@@ -2564,6 +2599,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m868f6bf490 => '단계 비교';
+
+  @override
+  String get m18a29a98fa => '보조 젬 비교';
 
   @override
   String get m043dd5eab1 => '경로 비교';
