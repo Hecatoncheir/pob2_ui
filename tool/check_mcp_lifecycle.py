@@ -121,6 +121,7 @@ def check(binary, engine):
                                             'name': 'MCP lifecycle check'})
             editor.call('pob_editor_status')
             check_support_comparison(editor)
+            check_visible_edit(editor)
             assert_window_image(editor)
             assert not (profile / 'components.json').exists()
             editor_action_when_idle(editor, 'save')
@@ -140,6 +141,21 @@ def check(binary, engine):
                 process.wait(timeout=15)
             if editor is not None:
                 editor.close()
+
+
+def check_visible_edit(editor):
+    def ui(**args):
+        return editor.call('pob_editor_ui', args)
+
+    assert ui(action='navigate', page='library')['page'] == 'library'
+    editor.call('pob_set_custom_mods', {'text': '+10 to maximum Life'})
+
+    def showing_edit():
+        status = ui(action='status')
+        return (status['page'], status['tab']) == ('workspace', 'conditions')
+
+    wait_for(showing_edit, 'Окно не показало изменённые условия сборки', timeout=10)
+    assert '+10 to maximum Life' in editor.call('pob_export_xml')['xml']
 
 
 def check_support_comparison(editor):

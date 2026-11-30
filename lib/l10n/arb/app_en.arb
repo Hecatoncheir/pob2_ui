@@ -1185,6 +1185,11 @@
     "description": "Дождитесь завершения текущей операции",
     "placeholders": {}
   },
+  "m84ed76be84": "Wait for the MCP gesture to finish.",
+  "@m84ed76be84": {
+    "description": "Дождитесь окончания жеста MCP.",
+    "placeholders": {}
+  },
   "mf0216281b8": "Additional slots",
   "@mf0216281b8": {
     "description": "Дополнительные ячейки",
@@ -4226,6 +4231,11 @@
   "m93e0cd3908": "Open a build first.",
   "@m93e0cd3908": {
     "description": "Сначала откройте сборку.",
+    "placeholders": {}
+  },
+  "m805e9b0027": "Release the MCP mouse button first.",
+  "@m805e9b0027": {
+    "description": "Сначала отпустите кнопку MCP.",
     "placeholders": {}
   },
   "m70a5cadc50": "First get the latest build report via pob_check_build.",

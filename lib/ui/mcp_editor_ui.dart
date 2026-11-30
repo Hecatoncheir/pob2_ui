@@ -10,6 +10,7 @@ import 'interface_scale_bloc.dart';
 import 'language_bloc.dart';
 import 'shell_bloc.dart';
 import 'mcp_ui_driver.dart';
+import 'mcp_ui_input.dart';
 import 'workshop_cubit.dart';
 
 class McpEditorUi {
@@ -21,6 +22,7 @@ class McpEditorUi {
     final shell = context.read<ShellBloc>().state;
     return {
       'uiProtocol': 1,
+      'gestures': McpUiInput.operations,
       'actions': [
         'status',
         'navigate',
@@ -52,16 +54,13 @@ class McpEditorUi {
       case 'key':
       case 'perform':
         final model = context.read<WorkshopCubit>();
-        if (args['action'] == 'perform') {
-          await driver.perform(args);
-        } else {
-          await driver.interact(args);
-        }
-        if (model.state.busy) {
-          await model.stream
-              .firstWhere((state) => !state.busy)
-              .timeout(const Duration(seconds: 90));
-        }
+        final snapshot = args['action'] == 'perform'
+            ? await driver.perform(args)
+            : await driver.interact(args);
+        if (!model.state.busy) return snapshot;
+        await model.stream
+            .firstWhere((state) => !state.busy)
+            .timeout(const Duration(seconds: 90));
         return driver.snapshot();
       case 'close_dialog':
         return driver.closeDialog(discard: args['discard'] == true);

@@ -735,6 +735,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mab04eae138 => 'Aguarde a conclusão da operação atual';
 
   @override
+  String get m84ed76be84 => 'Aguarde o término do gesto do MCP.';
+
+  @override
   String get mf0216281b8 => 'Células adicionais';
 
   @override
@@ -2582,6 +2585,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m93e0cd3908 => 'Primeiro abra a montagem.';
+
+  @override
+  String get m805e9b0027 => 'Solte primeiro o botão do mouse do MCP.';
 
   @override
   String get m70a5cadc50 =>
@@ -3826,6 +3832,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mab04eae138 => 'Aguarde a conclusão da operação atual';
 
   @override
+  String get m84ed76be84 => 'Aguarde o término do gesto do MCP.';
+
+  @override
   String get mf0216281b8 => 'Células adicionais';
 
   @override
@@ -5673,6 +5682,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m93e0cd3908 => 'Primeiro abra a montagem.';
+
+  @override
+  String get m805e9b0027 => 'Solte primeiro o botão do mouse do MCP.';
 
   @override
   String get m70a5cadc50 =>

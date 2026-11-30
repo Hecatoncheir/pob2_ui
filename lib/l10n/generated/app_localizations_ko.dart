@@ -713,6 +713,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mab04eae138 => '현재 작업이 완료될 때까지 기다립니다.';
 
   @override
+  String get m84ed76be84 => 'MCP 제스처가 끝날 때까지 기다리세요.';
+
+  @override
   String get mf0216281b8 => '추가 셀';
 
   @override
@@ -2514,6 +2517,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m93e0cd3908 => '먼저 어셈블리를 엽니다.';
+
+  @override
+  String get m805e9b0027 => '먼저 MCP 마우스 버튼을 놓으세요.';
 
   @override
   String get m70a5cadc50 => '먼저 pob_check_build를 통해 최신 빌드 보고서를 받으세요.';

@@ -713,6 +713,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mab04eae138 => '現在の操作が完了するまで待ちます';
 
   @override
+  String get m84ed76be84 => 'MCP のジェスチャが完了するまでお待ちください。';
+
+  @override
   String get mf0216281b8 => '追加のセル';
 
   @override
@@ -2514,6 +2517,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m93e0cd3908 => 'まずアセンブリを開きます。';
+
+  @override
+  String get m805e9b0027 => '先に MCP のマウスボタンを離してください。';
 
   @override
   String get m70a5cadc50 => 'まず、pob_check_build 経由で最新のビルド レポートを取得します。';

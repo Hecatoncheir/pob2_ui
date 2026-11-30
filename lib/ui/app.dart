@@ -49,6 +49,8 @@ import 'shortcut_settings.dart';
 import 'resizable_sidebar.dart';
 import 'setup_wizard.dart';
 import 'mcp_editor_ui.dart';
+import 'mcp_editor_cubit.dart';
+import 'mcp_pointer.dart';
 import 'mcp_ui_driver.dart';
 import 'core/ui_translation.dart';
 import 'core/tree_glass.dart';
@@ -247,10 +249,30 @@ class _MaterialAppState extends State<_MaterialApp> {
         navigator: navigator,
         child: RepaintBoundary(
           key: _uiDriver.surface,
-          child: InterfaceViewport(child: child!, motion: state.motion),
+          child: McpInteractionOverlay(
+            pointer: _uiDriver.pointer,
+            activity: widget.model.mcpEditor.activity,
+            child: InterfaceViewport(child: child!, motion: state.motion),
+          ),
         ),
       ),
-      home: _Shell(widget.model, widget.updates),
+      home: BlocListener<McpEditorCubit, McpEditorState>(
+        bloc: widget.model.mcpEditor,
+        listenWhen: (previous, next) =>
+            previous.change != next.change ||
+            previous.command != null && next.command == null,
+        listener: (context, editor) {
+          if (editor.command == null) {
+            _uiDriver.input.removeMouse();
+            _uiDriver.pointer.clear();
+          } else if (editor.change case final change?) {
+            context.read<ShellBloc>()
+              ..add(const PageSelected(AppPage.workspace))
+              ..add(WorkshopTabSelected(change.tab));
+          }
+        },
+        child: _Shell(widget.model, widget.updates),
+      ),
     ),
   );
 }

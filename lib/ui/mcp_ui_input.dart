@@ -9,9 +9,29 @@ import '../data/mcp_editor_gateway.dart';
 import '../domain/build_report.dart';
 
 class McpUiInput {
-  McpUiInput(this.surface);
+  McpUiInput(this.surface, this.onPoint);
   final GlobalKey surface;
+  final void Function(Offset point, {required bool held}) onPoint;
+  static const _device = -7202;
+  final _clock = Stopwatch()..start();
   int _pointer = 100000;
+  static const operations = [
+    'tap',
+    'doubleTap',
+    'longPress',
+    'drag',
+    'scroll',
+    'hover',
+    'press',
+    'move',
+    'release',
+    'cancel',
+  ];
+  ({int id, int buttons})? _held;
+  bool _running = false;
+  int _generation = 0;
+  Offset? _last;
+  int _view = 0;
 
   Never _invalid() => throw const McpEditorFault(
     'INVALID_ARGUMENTS',
@@ -29,90 +49,182 @@ class McpUiInput {
     return _invalid();
   }
 
-  void _send(PointerEvent event) =>
-      GestureBinding.instance.handlePointerEvent(event);
+  void _send(PointerEvent event) {
+    final context = surface.currentContext;
+    if (context == null) return;
+    final box = context.findRenderObject() as RenderBox;
+    _view = View.of(context).viewId;
+    final binding = GestureBinding.instance;
+    if (_last == null) {
+      binding.handlePointerEvent(
+        PointerAddedEvent(
+          kind: PointerDeviceKind.mouse,
+          device: _device,
+          viewId: _view,
+          position: event.position,
+          timeStamp: _clock.elapsed,
+        ),
+      );
+    }
+    _last = event.position;
+    onPoint(box.globalToLocal(event.position), held: _held != null);
+    binding.handlePointerEvent(
+      event.copyWith(device: _device, viewId: _view, timeStamp: _clock.elapsed),
+    );
+  }
 
-  Future<void> gesture(JsonMap args) =>
-      _withKeys(jsonStrings(args['modifiers']).map(_key), () => _gesture(args));
+  void removeMouse() {
+    _generation++;
+    _cancel();
+    final position = _last;
+    if (position == null) return;
+    _last = null;
+    GestureBinding.instance.handlePointerEvent(
+      PointerRemovedEvent(
+        device: _device,
+        viewId: _view,
+        kind: PointerDeviceKind.mouse,
+        position: position,
+        timeStamp: _clock.elapsed,
+      ),
+    );
+  }
+
+  Future<void> gesture(JsonMap args) async {
+    if (_running)
+      throw const McpEditorFault('APP_BUSY', 'Дождитесь окончания жеста MCP.');
+    _running = true;
+    try {
+      await _withKeys(
+        jsonStrings(args['modifiers']).map(_key),
+        () => _gesture(args),
+      );
+    } finally {
+      _running = false;
+    }
+  }
 
   Future<void> _gesture(JsonMap args) async {
-    final from = _point(args['from']);
     final operation = args['operation'];
+    if (operation == 'cancel') {
+      _cancel();
+      return;
+    }
+    if (operation == 'release') {
+      _release(args['from'] == null ? _last : _point(args['from']));
+      return;
+    }
+    final from = _point(args['from']);
+    if (operation == 'move') return _move(from);
+    if (operation == 'scroll') return _scroll(from, args['value']);
+    if (_held != null)
+      throw const McpEditorFault('APP_BUSY', 'Сначала отпустите кнопку MCP.');
     if (operation == 'hover') {
       _send(PointerHoverEvent(position: from, kind: PointerDeviceKind.mouse));
       return;
     }
-    if (operation == 'scroll') {
-      final value = args['value'];
-      if (value case {'x': final num x, 'y': final num y}
-          when x.isFinite && y.isFinite) {
-        _send(
-          PointerScrollEvent(
-            position: from,
-            scrollDelta: Offset(x.toDouble(), y.toDouble()),
-          ),
-        );
-        return;
-      }
-      _invalid();
+    await _buttonGesture(args, from);
+  }
+
+  void _scroll(Offset from, Object? value) {
+    if (value case {'x': final num x, 'y': final num y}
+        when x.isFinite && y.isFinite) {
+      _send(
+        PointerScrollEvent(
+          position: from,
+          scrollDelta: Offset(x.toDouble(), y.toDouble()),
+        ),
+      );
+      return;
     }
-    if (!{'tap', 'doubleTap', 'longPress', 'drag'}.contains(operation))
+    _invalid();
+  }
+
+  Future<void> _buttonGesture(JsonMap args, Offset from) async {
+    final buttons = switch (args['button']) {
+      null || 'primary' => kPrimaryMouseButton,
+      'secondary' => kSecondaryMouseButton,
+      _ => _invalid(),
+    };
+    final operation = args['operation'];
+    if (operation == 'press') return _down(from, buttons);
+    if (!const {'tap', 'doubleTap', 'longPress', 'drag'}.contains(operation))
       _invalid();
     final to = operation == 'drag' ? _point(args['to']) : from;
-    final buttons = args['button'] == 'secondary'
-        ? kSecondaryMouseButton
-        : kPrimaryMouseButton;
-    await _press(from, to, buttons, operation);
+    final generation = _generation;
+    _down(from, buttons);
+    try {
+      if (operation == 'longPress')
+        await Future<void>.delayed(const Duration(milliseconds: 650));
+      if (operation == 'drag') await _drag(from, to);
+    } finally {
+      if (_held != null) _release(null);
+    }
     if (operation == 'doubleTap') {
       await Future<void>.delayed(const Duration(milliseconds: 80));
-      await _press(from, to, buttons, 'tap');
+      if (generation != _generation) return;
+      _down(from, buttons);
+      _release(null);
     }
   }
 
-  Future<void> _press(
-    Offset from,
-    Offset to,
-    int buttons,
-    Object? operation,
-  ) async {
-    final pointer = _pointer++;
+  void _down(Offset point, int buttons) {
+    final id = _pointer++;
+    _held = (id: id, buttons: buttons);
     _send(
       PointerDownEvent(
-        pointer: pointer,
-        position: from,
+        pointer: id,
+        position: point,
         buttons: buttons,
         kind: PointerDeviceKind.mouse,
       ),
     );
-    try {
-      if (operation == 'longPress')
-        await Future<void>.delayed(const Duration(milliseconds: 650));
-      if (operation == 'drag') await _drag(pointer, from, to, buttons);
-    } finally {
-      _send(
-        PointerUpEvent(
-          pointer: pointer,
-          position: to,
-          kind: PointerDeviceKind.mouse,
-        ),
-      );
-    }
   }
 
-  Future<void> _drag(int pointer, Offset from, Offset to, int buttons) async {
-    var previous = from;
-    for (var i = 1; i <= 20; i++) {
-      final next = Offset.lerp(from, to, i / 20)!;
-      _send(
-        PointerMoveEvent(
-          pointer: pointer,
-          position: next,
-          delta: next - previous,
-          buttons: buttons,
-          kind: PointerDeviceKind.mouse,
-        ),
-      );
-      previous = next;
+  void _move(Offset point) {
+    final held = _held;
+    if (held == null) _invalid();
+    _send(
+      PointerMoveEvent(
+        pointer: held.id,
+        position: point,
+        delta: point - _last!,
+        buttons: held.buttons,
+        kind: PointerDeviceKind.mouse,
+      ),
+    );
+  }
+
+  void _release(Offset? point) {
+    final held = _held;
+    if (held == null) _invalid();
+    if (point != null && point != _last) _move(point);
+    _held = null;
+    _send(
+      PointerUpEvent(
+        pointer: held.id,
+        position: _last!,
+        kind: PointerDeviceKind.mouse,
+      ),
+    );
+  }
+
+  void _cancel() {
+    final held = _held;
+    if (held == null) return;
+    _held = null;
+    _send(
+      PointerCancelEvent(
+        pointer: held.id,
+        position: _last!,
+        kind: PointerDeviceKind.mouse,
+      ),
+    );
+  }
+
+  Future<void> _drag(Offset from, Offset to) async {
+    for (var i = 1; i <= 20 && _held != null; i++) {
+      _move(Offset.lerp(from, to, i / 20)!);
       await Future<void>.delayed(const Duration(milliseconds: 16));
     }
   }

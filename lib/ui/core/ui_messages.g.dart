@@ -442,6 +442,8 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Wait for the shared session report to be restored.": (l) => l.m54458b90ef,
   "Дождитесь завершения текущей операции": (l) => l.mab04eae138,
   "Wait for the current operation to complete": (l) => l.mab04eae138,
+  "Дождитесь окончания жеста MCP.": (l) => l.m84ed76be84,
+  "Wait for the MCP gesture to finish.": (l) => l.m84ed76be84,
   "Дополнительные ячейки": (l) => l.mf0216281b8,
   "Additional slots": (l) => l.mf0216281b8,
   "Доступ к редактору PoB II отключён.": (l) => l.m549a4c810c,
@@ -1503,6 +1505,8 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Change class or ascendancy": (l) => l.mba5ec4071c,
   "Сначала откройте сборку.": (l) => l.m93e0cd3908,
   "Open a build first.": (l) => l.m93e0cd3908,
+  "Сначала отпустите кнопку MCP.": (l) => l.m805e9b0027,
+  "Release the MCP mouse button first.": (l) => l.m805e9b0027,
   "Сначала получите актуальный отчёт сборки через pob_check_build.": (l) =>
       l.m70a5cadc50,
   "First get the latest build report via pob_check_build.": (l) =>

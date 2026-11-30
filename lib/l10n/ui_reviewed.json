@@ -85,6 +85,8 @@
     "Эти настройки влияют на показатели сборки": "These settings affect build stats"
   },
   "terms": {
+    "Дождитесь окончания жеста MCP.": ["Wait for the MCP gesture to finish.", "Attendez la fin du geste MCP.", "Warte, bis die MCP-Geste abgeschlossen ist.", "Espera a que termine el gesto de MCP.", "Aguarde o término do gesto do MCP.", "MCP のジェスチャが完了するまでお待ちください。", "MCP 제스처가 끝날 때까지 기다리세요.", "รอให้การใช้เมาส์ผ่าน MCP เสร็จสิ้น", "請等候 MCP 手勢完成。"],
+    "Сначала отпустите кнопку MCP.": ["Release the MCP mouse button first.", "Relâchez d’abord le bouton de la souris MCP.", "Lasse zuerst die MCP-Maustaste los.", "Suelta primero el botón del ratón de MCP.", "Solte primeiro o botão do mouse do MCP.", "先に MCP のマウスボタンを離してください。", "먼저 MCP 마우스 버튼을 놓으세요.", "ปล่อยปุ่มเมาส์ของ MCP ก่อน", "請先放開 MCP 滑鼠按鍵。"],
     "Торговля": ["Trade", "Commerce", "Handel", "Comercio", "Comércio", "取引", "거래", "การค้า", "交易"],
     "Предупреждения": ["Warnings", "Avertissements", "Warnungen", "Advertencias", "Avisos", "警告", "경고", "คำเตือน", "警告"],
     "В начале — наибольший прирост DPS": ["Highest DPS gain first", "Meilleur gain de DPS en premier", "Höchster DPS-Zuwachs zuerst", "Mayor aumento de DPS primero", "Maior ganho de DPS primeiro", "DPSの増加量が高い順", "DPS 증가량이 높은 순", "เรียงตาม DPS ที่เพิ่มขึ้นสูงสุด", "DPS 增幅最高優先"],

@@ -745,6 +745,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mab04eae138 => 'Espere a que se complete la operación actual';
 
   @override
+  String get m84ed76be84 => 'Espera a que termine el gesto de MCP.';
+
+  @override
   String get mf0216281b8 => 'Celdas adicionales';
 
   @override
@@ -2599,6 +2602,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m93e0cd3908 => 'Primero abra el ensamblaje.';
+
+  @override
+  String get m805e9b0027 => 'Suelta primero el botón del ratón de MCP.';
 
   @override
   String get m70a5cadc50 =>

@@ -730,6 +730,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mab04eae138 => 'Wait for the current operation to complete';
 
   @override
+  String get m84ed76be84 => 'Wait for the MCP gesture to finish.';
+
+  @override
   String get mf0216281b8 => 'Additional slots';
 
   @override
@@ -2560,6 +2563,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m93e0cd3908 => 'Open a build first.';
+
+  @override
+  String get m805e9b0027 => 'Release the MCP mouse button first.';
 
   @override
   String get m70a5cadc50 =>

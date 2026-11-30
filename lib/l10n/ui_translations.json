@@ -222,6 +222,7 @@
     "mea8da7a1c0": "Добавятся",
     "m54458b90ef": "Дождитесь восстановления отчёта общей сессии.",
     "mab04eae138": "Дождитесь завершения текущей операции",
+    "m84ed76be84": "Дождитесь окончания жеста MCP.",
     "mf0216281b8": "Дополнительные ячейки",
     "m9719fefc91": "Достичь уровня {p0}",
     "m549a4c810c": "Доступ к редактору PoB II отключён.",
@@ -784,6 +785,7 @@
     "md3dbbaea9b": "Смена класса требует соединения или сброса дерева",
     "mba5ec4071c": "Сменить класс или восхождение",
     "m93e0cd3908": "Сначала откройте сборку.",
+    "m805e9b0027": "Сначала отпустите кнопку MCP.",
     "m70a5cadc50": "Сначала получите актуальный отчёт сборки через pob_check_build.",
     "m19d9e93773": "Сначала создайте или откройте сборку.",
     "m59b50cc146": "Сначала уберите камни поддержки",
@@ -1881,7 +1883,9 @@
     "m3dcf849f05": "Socket capacity is unknown",
     "md6155fcb9b": "Warnings",
     "m2d56da6df4": "Supports installed:",
-    "mefaf68e3d8": "Trade"
+    "mefaf68e3d8": "Trade",
+    "m84ed76be84": "Wait for the MCP gesture to finish.",
+    "m805e9b0027": "Release the MCP mouse button first."
   },
   "fr": {
     "m0c63e733f9": "Lua n'a pas renvoyé toutes les icônes",
@@ -2823,7 +2827,9 @@
     "m3dcf849f05": "La capacité du socket est inconnue",
     "md6155fcb9b": "Avertissements",
     "m2d56da6df4": "Supports installés :",
-    "mefaf68e3d8": "Commerce"
+    "mefaf68e3d8": "Commerce",
+    "m84ed76be84": "Attendez la fin du geste MCP.",
+    "m805e9b0027": "Relâchez d’abord le bouton de la souris MCP."
   },
   "de": {
     "m0c63e733f9": "Lua hat nicht alle Symbole zurückgegeben",
@@ -3765,7 +3771,9 @@
     "m3dcf849f05": "Die Sockelkapazität ist unbekannt",
     "md6155fcb9b": "Warnungen",
     "m2d56da6df4": "Unterstützt installiert:",
-    "mefaf68e3d8": "Handel"
+    "mefaf68e3d8": "Handel",
+    "m84ed76be84": "Warte, bis die MCP-Geste abgeschlossen ist.",
+    "m805e9b0027": "Lasse zuerst die MCP-Maustaste los."
   },
   "es": {
     "m0c63e733f9": "Lua no devolvió todos los íconos",
@@ -4707,7 +4715,9 @@
     "m3dcf849f05": "Se desconoce la capacidad del socket",
     "md6155fcb9b": "Advertencias",
     "m2d56da6df4": "Soportes instalados:",
-    "mefaf68e3d8": "Comercio"
+    "mefaf68e3d8": "Comercio",
+    "m84ed76be84": "Espera a que termine el gesto de MCP.",
+    "m805e9b0027": "Suelta primero el botón del ratón de MCP."
   },
   "pt_BR": {
     "m0c63e733f9": "Lua não retornou todos os ícones",
@@ -5649,7 +5659,9 @@
     "m3dcf849f05": "A capacidade do soquete é desconhecida",
     "md6155fcb9b": "Avisos",
     "m2d56da6df4": "Suportes instalados:",
-    "mefaf68e3d8": "Comércio"
+    "mefaf68e3d8": "Comércio",
+    "m84ed76be84": "Aguarde o término do gesto do MCP.",
+    "m805e9b0027": "Solte primeiro o botão do mouse do MCP."
   },
   "ja": {
     "m0c63e733f9": "Lua はすべてのアイコンを返しませんでした",
@@ -6591,7 +6603,9 @@
     "m3dcf849f05": "ソケット容量が不明です",
     "md6155fcb9b": "警告",
     "m2d56da6df4": "インストールされているサポート:",
-    "mefaf68e3d8": "取引"
+    "mefaf68e3d8": "取引",
+    "m84ed76be84": "MCP のジェスチャが完了するまでお待ちください。",
+    "m805e9b0027": "先に MCP のマウスボタンを離してください。"
   },
   "ko": {
     "m0c63e733f9": "Lua이 모든 아이콘을 반환하지 않았습니다.",
@@ -7533,7 +7547,9 @@
     "m3dcf849f05": "소켓 용량을 알 수 없음",
     "md6155fcb9b": "경고",
     "m2d56da6df4": "지원 설치:",
-    "mefaf68e3d8": "거래"
+    "mefaf68e3d8": "거래",
+    "m84ed76be84": "MCP 제스처가 끝날 때까지 기다리세요.",
+    "m805e9b0027": "먼저 MCP 마우스 버튼을 놓으세요."
   },
   "th": {
     "m0c63e733f9": "Lua ไม่ได้ส่งคืนไอคอนทั้งหมด",
@@ -8475,7 +8491,9 @@
     "m3dcf849f05": "ไม่ทราบความจุของซ็อกเก็ต",
     "md6155fcb9b": "คำเตือน",
     "m2d56da6df4": "รองรับการติดตั้ง:",
-    "mefaf68e3d8": "การค้า"
+    "mefaf68e3d8": "การค้า",
+    "m84ed76be84": "รอให้การใช้เมาส์ผ่าน MCP เสร็จสิ้น",
+    "m805e9b0027": "ปล่อยปุ่มเมาส์ของ MCP ก่อน"
   },
   "zh_Hant": {
     "m0c63e733f9": "Lua 未傳回所有圖標",
@@ -9417,6 +9435,8 @@
     "m3dcf849f05": "套接字容量未知",
     "md6155fcb9b": "警告",
     "m2d56da6df4": "支援安裝：",
-    "mefaf68e3d8": "交易"
+    "mefaf68e3d8": "交易",
+    "m84ed76be84": "請等候 MCP 手勢完成。",
+    "m805e9b0027": "請先放開 MCP 滑鼠按鍵。"
   }
 }

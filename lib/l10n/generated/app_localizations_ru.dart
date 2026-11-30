@@ -724,6 +724,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mab04eae138 => 'Дождитесь завершения текущей операции';
 
   @override
+  String get m84ed76be84 => 'Дождитесь окончания жеста MCP.';
+
+  @override
   String get mf0216281b8 => 'Дополнительные ячейки';
 
   @override
@@ -2553,6 +2556,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get m93e0cd3908 => 'Сначала откройте сборку.';
+
+  @override
+  String get m805e9b0027 => 'Сначала отпустите кнопку MCP.';
 
   @override
   String get m70a5cadc50 =>

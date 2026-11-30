@@ -1451,6 +1451,12 @@ abstract class AppLocalizations {
   /// **'Wait for the current operation to complete'**
   String get mab04eae138;
 
+  /// Дождитесь окончания жеста MCP.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for the MCP gesture to finish.'**
+  String get m84ed76be84;
+
   /// Дополнительные ячейки
   ///
   /// In en, this message translates to:
@@ -4823,6 +4829,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open a build first.'**
   String get m93e0cd3908;
+
+  /// Сначала отпустите кнопку MCP.
+  ///
+  /// In en, this message translates to:
+  /// **'Release the MCP mouse button first.'**
+  String get m805e9b0027;
 
   /// Сначала получите актуальный отчёт сборки через pob_check_build.
   ///

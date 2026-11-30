@@ -11,6 +11,7 @@ import '../domain/app_info.dart';
 import 'shell_bloc.dart';
 import 'workshop_cubit.dart';
 import 'mcp_editor_commands.dart';
+import 'mcp_activity_cubit.dart';
 
 typedef McpEditorChange = ({WorkshopTab tab, int? node, int revision});
 typedef McpEditorState = ({
@@ -64,6 +65,7 @@ class McpEditorCubit extends Cubit<McpEditorState> {
       super(_off);
 
   final WorkshopCubit model;
+  final activity = McpActivityCubit();
   final McpEditorGateway _gateway;
   Future<void>? _starting;
   int _bridgeGeneration = 0;
@@ -183,6 +185,7 @@ class McpEditorCubit extends Cubit<McpEditorState> {
   }
 
   Future<void> disable() async {
+    activity.clear();
     _buildId = null;
     _bridgeGeneration++;
     if (!_closing) emit((busy: true, command: null, error: null, change: null));
@@ -223,6 +226,19 @@ class McpEditorCubit extends Cubit<McpEditorState> {
   ) async {
     final appRead = mcpApplicationRead(tool, arguments);
     _checkAccess(tool, appRead || _reads.contains(tool), arguments);
+    return activity.track(
+      tool,
+      arguments,
+      () => _dispatch(tool, arguments, revision, appRead),
+    );
+  }
+
+  Future<JsonMap> _dispatch(
+    String tool,
+    JsonMap arguments,
+    int? revision,
+    bool appRead,
+  ) async {
     _syncRevision();
     if (tool == 'pob_editor_status') return _reply(_status());
     if (tool == 'pob_editor_job') return _reply(_job);
@@ -583,6 +599,7 @@ class McpEditorCubit extends Cubit<McpEditorState> {
     await _jobFuture;
     await _starting;
     await disable();
+    await activity.close();
     await super.close();
   }
 }

@@ -761,6 +761,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Warten Sie, bis der aktuelle Vorgang abgeschlossen ist';
 
   @override
+  String get m84ed76be84 => 'Warte, bis die MCP-Geste abgeschlossen ist.';
+
+  @override
   String get mf0216281b8 => 'Zusätzliche Zellen';
 
   @override
@@ -2619,6 +2622,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m93e0cd3908 => 'Öffnen Sie zuerst die Baugruppe.';
+
+  @override
+  String get m805e9b0027 => 'Lasse zuerst die MCP-Maustaste los.';
 
   @override
   String get m70a5cadc50 =>

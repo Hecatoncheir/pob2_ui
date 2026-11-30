@@ -14,6 +14,7 @@ import 'package:pob2_ui/domain/engine_session.dart';
 import 'package:pob2_ui/domain/tree_allocation_mode.dart';
 import 'package:pob2_ui/ui/app.dart';
 import 'package:pob2_ui/ui/core/app_text.dart';
+import 'package:pob2_ui/ui/library_view.dart';
 import 'package:pob2_ui/ui/workshop_cubit.dart';
 import 'package:pob2_ui/ui/workshop_state.dart';
 import 'package:pob2_ui/ui/workspace_view.dart';
@@ -481,6 +482,10 @@ Future<void> _checkChaosBoltSupports(
 }
 
 Future<void> _checkDesktopEditorBridge(WidgetTester tester) async {
+  final binding = tester.binding;
+  final propagate = binding.shouldPropagateDevicePointerEvents;
+  binding.shouldPropagateDevicePointerEvents = true;
+  addTearDown(() => binding.shouldPropagateDevicePointerEvents = propagate);
   final executable = Platform.environment['POB2_ENGINE_TEST_EXECUTABLE']!;
   final root = await Directory.systemTemp.createTemp('pob2-editor-desktop-');
   addTearDown(() => removeTemporaryDirectory(root));
@@ -507,17 +512,48 @@ Future<void> _checkDesktopEditorBridge(WidgetTester tester) async {
   expect((await mcp.request('tools/call', status))['isError'], isTrue);
   await model.mcpEditor.enable();
   expect(model.mcpEditor.enabled, isTrue);
-  await _expectEditorPng(tester, mcp);
+  final window = await _expectEditorPng(tester, mcp);
+  final library = jsonRows(window['nodes']).firstWhere(
+    (row) =>
+        (row['label'] as String).contains('Мои сборки') &&
+        jsonStrings(row['actions']).contains('tap') &&
+        row.containsKey('bounds'),
+  );
+  final bounds = library['bounds'] as JsonMap;
+  final pressed = await _windowCall(tester, mcp, {
+    'action': 'gesture',
+    'operation': 'press',
+    'expectedRevision': window['revision'],
+    'snapshotId': window['snapshotId'],
+    'from': {
+      'x': ((bounds['left'] as num) + (bounds['right'] as num)) / 2,
+      'y': ((bounds['top'] as num) + (bounds['bottom'] as num)) / 2,
+    },
+  });
+  expect(pressed['isError'], isNot(true), reason: '${pressed['content']}');
+  final next = pressed['structuredContent'] as JsonMap;
+  final released = await _windowCall(tester, mcp, {
+    'action': 'gesture',
+    'operation': 'release',
+    'expectedRevision': next['revision'],
+    'snapshotId': next['snapshotId'],
+  });
+  expect(released['isError'], isNot(true), reason: '${released['content']}');
+  await _waitFor(tester, find.byType(LibraryView));
   await model.mcpEditor.disable();
   expect((await mcp.request('tools/call', status))['isError'], isTrue);
   await tester.pumpWidget(const SizedBox.shrink());
   await tester.pumpAndSettle();
 }
 
-Future<void> _expectEditorPng(WidgetTester tester, EngineMcpPeer mcp) async {
+Future<JsonMap> _windowCall(
+  WidgetTester tester,
+  EngineMcpPeer mcp,
+  JsonMap arguments,
+) async {
   final reply = mcp.request('tools/call', {
     'name': 'pob_editor_ui',
-    'arguments': {'action': 'screenshot'},
+    'arguments': arguments,
   }, timeout: const Duration(seconds: 50));
   var received = false;
   reply.then((_) => received = true, onError: (Object _) => received = true);
@@ -525,7 +561,11 @@ Future<void> _expectEditorPng(WidgetTester tester, EngineMcpPeer mcp) async {
     await tester.pump(const Duration(milliseconds: 20));
     await Future<void>.delayed(const Duration(milliseconds: 1));
   }
-  final screenshot = await reply;
+  return reply;
+}
+
+Future<JsonMap> _expectEditorPng(WidgetTester tester, EngineMcpPeer mcp) async {
+  final screenshot = await _windowCall(tester, mcp, {'action': 'screenshot'});
   expect(screenshot['isError'], isNot(true));
   final nodes =
       (screenshot['structuredContent'] as Map<String, dynamic>)['nodes'];
@@ -544,6 +584,7 @@ Future<void> _expectEditorPng(WidgetTester tester, EngineMcpPeer mcp) async {
     26,
     10,
   ]);
+  return screenshot['structuredContent'] as JsonMap;
 }
 
 Future<int> _checkSupports(WidgetTester tester, EngineMcpPeer mcp) async {

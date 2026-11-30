@@ -722,6 +722,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mab04eae138 => 'รอให้การดำเนินการปัจจุบันเสร็จสิ้น';
 
   @override
+  String get m84ed76be84 => 'รอให้การใช้เมาส์ผ่าน MCP เสร็จสิ้น';
+
+  @override
   String get mf0216281b8 => 'เซลล์เพิ่มเติม';
 
   @override
@@ -2538,6 +2541,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get m93e0cd3908 => 'ก่อนอื่นให้เปิดชุดประกอบ';
+
+  @override
+  String get m805e9b0027 => 'ปล่อยปุ่มเมาส์ของ MCP ก่อน';
 
   @override
   String get m70a5cadc50 =>

@@ -668,11 +668,13 @@ Future<void> _checkNode(
   ShellBloc shell,
   int node,
 ) async {
-  shell.add(const WorkshopTabSelected(WorkshopTab.items));
+  shell.add(const PageSelected(AppPage.library));
   await tester.pumpAndSettle();
+  expect(shell.state.page, AppPage.library);
   await client.success('pob_tree_action', {'id': node, 'action': 'allocate'});
   await tester.pumpAndSettle();
   expect(model.state.report!.raw['allocatedNodes'], contains(node));
+  expect(shell.state.page, AppPage.workspace);
   expect(shell.state.tab, WorkshopTab.tree);
   final painter = tester
       .widgetList<CustomPaint>(find.byType(CustomPaint))

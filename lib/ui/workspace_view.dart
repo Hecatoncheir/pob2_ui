@@ -14,7 +14,6 @@ import 'core/motion.dart';
 import 'core/panels.dart';
 import 'core/spark_art.dart';
 import 'core/spark_theme.dart';
-import 'mcp_editor_cubit.dart';
 import 'mcp_editor_dialog.dart';
 import 'pob_character_dialog.dart';
 import 'report_views.dart';
@@ -43,14 +42,7 @@ class WorkspaceView extends StatelessWidget {
             : BuildSetupAction(step, model),
       );
     }
-    return BlocListener<McpEditorCubit, McpEditorState>(
-      bloc: model.mcpEditor,
-      listenWhen: (before, after) =>
-          before.change != after.change && after.change != null,
-      listener: (context, state) =>
-          shell.add(WorkshopTabSelected(state.change!.tab)),
-      child: _withPlan(context, _workspace(context)),
-    );
+    return _withPlan(context, _workspace(context));
   }
 
   Widget _withPlan(BuildContext context, Widget child) {

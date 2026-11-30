@@ -7,56 +7,88 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/mcp_editor_gateway.dart';
 import '../domain/build_report.dart';
+import 'mcp_pointer.dart';
 import 'mcp_ui_input.dart';
 
 class McpUiDriver {
   McpUiDriver(this.navigator);
   final GlobalKey<NavigatorState> navigator;
   final surface = GlobalKey();
-  late final input = McpUiInput(surface);
+  final pointer = McpPointer();
+  late final input = McpUiInput(surface, pointer.show);
   SemanticsHandle? _handle;
   int _snapshot = 0;
-  final _nodes = <int, SemanticsNode>{};
-  final _owners = <int, SemanticsOwner>{};
+  final _nodes =
+      <int, ({SemanticsNode node, SemanticsOwner owner, Rect? bounds})>{};
   String? _fingerprint;
+  bool _disposed = false;
 
   void dispose() {
+    if (_disposed) return;
+    _disposed = true;
+    input.removeMouse();
+    pointer.dispose();
     _handle?.dispose();
     _handle = null;
     _nodes.clear();
-    _owners.clear();
   }
 
   Future<JsonMap> snapshot() async {
     _handle ??= SemanticsBinding.instance.ensureSemantics();
     await _frame();
-    return _read();
+    var state = _read();
+    for (
+      var i = 0;
+      i < 30 && WidgetsBinding.instance.transientCallbackCount > 0;
+      i++
+    ) {
+      final previous = state['snapshotId'];
+      await _frame();
+      state = _read();
+      if (state['snapshotId'] == previous) break;
+    }
+    return state;
   }
 
   JsonMap _read() {
     _nodes.clear();
-    _owners.clear();
     final rows = <JsonMap>[];
-    for (final view in RendererBinding.instance.renderViews) {
-      final owner = view.owner?.semanticsOwner;
-      final root = owner?.rootSemanticsNode;
-      if (owner != null && root != null) _collect(root, owner, rows, null);
-    }
-    final box = surface.currentContext?.findRenderObject() as RenderBox?;
-    final viewport = box == null
+    final context = surface.currentContext;
+    final box = context?.findRenderObject() as RenderBox?;
+    final viewport = box == null ? null : Offset.zero & box.size;
+    _readNodes(rows, box, viewport);
+    final size = viewport == null
         ? null
-        : {'width': box.size.width, 'height': box.size.height};
-    final fingerprint = jsonEncode([rows, viewport]);
+        : {'width': viewport.width, 'height': viewport.height};
+    final dialogOpen = navigator.currentState?.canPop() ?? false;
+    final fingerprint = jsonEncode([rows, size, dialogOpen]);
     if (_fingerprint != fingerprint) {
       _fingerprint = fingerprint;
       _snapshot++;
     }
     return {
       'snapshotId': _snapshot,
-      'dialogOpen': navigator.currentState?.canPop() ?? false,
-      if (viewport != null) 'viewport': viewport,
+      'dialogOpen': dialogOpen,
+      if (size != null) 'viewport': size,
       'nodes': rows,
     };
+  }
+
+  void _readNodes(List<JsonMap> rows, RenderBox? box, Rect? viewport) {
+    final context = surface.currentContext;
+    final window = context == null ? null : View.of(context);
+    for (final view in RendererBinding.instance.renderViews) {
+      if (window != null && view.flutterView != window) continue;
+      final owner = view.owner?.semanticsOwner;
+      final root = owner?.rootSemanticsNode;
+      if (owner == null || root == null) continue;
+      final toSurface = box == null
+          ? null
+          : Matrix4.tryInvert(box.getTransformTo(null));
+      final scale = 1 / view.configuration.devicePixelRatio;
+      toSurface?.scaleByDouble(scale, scale, 1, 1);
+      _collect(root, owner, rows, null, toSurface, viewport);
+    }
   }
 
   void _collect(
@@ -64,14 +96,32 @@ class McpUiDriver {
     SemanticsOwner owner,
     List<JsonMap> rows,
     int? parent,
+    Matrix4? parentTransform,
+    Rect? clip,
   ) {
     final data = node.getSemanticsData();
     if (data.flagsCollection.isHidden) return;
-    _nodes[node.id] = node;
-    _owners[node.id] = owner;
+    final transform = parentTransform?.clone();
+    if (node.transform case final matrix?) transform?.multiply(matrix);
+    if (node.parentPaintClipRect case final parentClip?
+        when transform != null) {
+      clip = clip?.intersect(MatrixUtils.transformRect(transform, parentClip));
+    }
+    final rect = transform == null
+        ? null
+        : clip?.intersect(MatrixUtils.transformRect(transform, node.rect));
+    final bounds = rect != null && rect.isFinite && !rect.isEmpty ? rect : null;
+    _nodes[node.id] = (node: node, owner: owner, bounds: bounds);
     rows.add({
       'id': node.id,
       'parent': parent,
+      if (bounds != null)
+        'bounds': {
+          'left': bounds.left,
+          'top': bounds.top,
+          'right': bounds.right,
+          'bottom': bounds.bottom,
+        },
       'label': data.label,
       'value': data.flagsCollection.isObscured ? '' : data.value,
       'hint': data.hint,
@@ -92,7 +142,7 @@ class McpUiDriver {
       ],
     });
     node.visitChildren((child) {
-      _collect(child, owner, rows, node.id);
+      _collect(child, owner, rows, node.id, transform, clip);
       return true;
     });
   }
@@ -100,13 +150,14 @@ class McpUiDriver {
   Future<JsonMap> perform(JsonMap args) async {
     await _checkSnapshot(args);
     final id = args['nodeId'];
-    final node = _nodes[id];
-    if (node == null) {
+    final target = _nodes[id];
+    if (target == null) {
       throw const McpEditorFault(
         'UI_ELEMENT_GONE',
         'Элемент интерфейса больше недоступен.',
       );
     }
+    final node = target.node;
     final action = SemanticsAction.values
         .where((a) => a.name == args['operation'])
         .firstOrNull;
@@ -116,7 +167,9 @@ class McpUiDriver {
         'Действие или его параметры недоступны.',
       );
     }
-    _owners[id]!.performAction(node.id, action, _argument(action, args, node));
+    final argument = _argument(action, args, node);
+    if (target.bounds case final bounds?) pointer.show(bounds.center);
+    target.owner.performAction(node.id, action, argument);
     await _frame();
     return snapshot();
   }
@@ -223,8 +276,8 @@ class McpUiDriver {
     final state = navigator.currentState;
     if (state == null || !state.canPop()) return {'closed': false};
     await snapshot();
-    final input = _nodes.values.any((node) {
-      final flags = node.getSemanticsData().flagsCollection;
+    final input = _nodes.values.any((target) {
+      final flags = target.node.getSemanticsData().flagsCollection;
       return flags.isTextField && !flags.isReadOnly;
     });
     if (input && !discard) {

@@ -709,6 +709,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mab04eae138 => '等待目前操作完成';
 
   @override
+  String get m84ed76be84 => '請等候 MCP 手勢完成。';
+
+  @override
   String get mf0216281b8 => '其他單元格';
 
   @override
@@ -2506,6 +2509,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m93e0cd3908 => '首先開啟程序集。';
+
+  @override
+  String get m805e9b0027 => '請先放開 MCP 滑鼠按鍵。';
 
   @override
   String get m70a5cadc50 => '首先透過pob_check_build取得最新的建置報告。';
@@ -3703,6 +3709,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mab04eae138 => '等待目前操作完成';
 
   @override
+  String get m84ed76be84 => '請等候 MCP 手勢完成。';
+
+  @override
   String get mf0216281b8 => '其他單元格';
 
   @override
@@ -5500,6 +5509,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m93e0cd3908 => '首先開啟程序集。';
+
+  @override
+  String get m805e9b0027 => '請先放開 MCP 滑鼠按鍵。';
 
   @override
   String get m70a5cadc50 => '首先透過pob_check_build取得最新的建置報告。';

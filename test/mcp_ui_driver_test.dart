@@ -1,10 +1,13 @@
 import 'dart:async';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pob2_ui/data/mcp_editor_gateway.dart';
 import 'package:pob2_ui/domain/build_report.dart';
+import 'package:pob2_ui/ui/mcp_activity_cubit.dart';
+import 'package:pob2_ui/ui/mcp_pointer.dart';
 import 'package:pob2_ui/ui/mcp_ui_driver.dart';
 
 Future<JsonMap> drive(WidgetTester tester, Future<JsonMap> future) async {
@@ -53,6 +56,194 @@ Future<JsonMap> perform(
 );
 
 void main() {
+  testWidgets('Окно показывает исполняемую команду во время опроса MCP', (
+    tester,
+  ) async {
+    final activity = McpActivityCubit();
+    final pointer = McpPointer();
+    final reply = Completer<JsonMap>();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: McpInteractionOverlay(
+          activity: activity,
+          pointer: pointer,
+          child: const SizedBox.expand(),
+        ),
+      ),
+    );
+    final pending = activity.track('pob_editor_notes', {
+      'action': 'set',
+      'text': 'личная заметка',
+    }, () => reply.future);
+    await tester.pump();
+    const label = 'MCP · pob_editor_notes · set';
+    expect(find.text(label), findsOneWidget);
+    expect(find.textContaining('личная заметка'), findsNothing);
+    await activity.track('pob_editor_ui', {
+      'action': 'screenshot',
+    }, () async => {});
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.text(label), findsOneWidget);
+    reply.complete({});
+    await pending;
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.text(label), findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await activity.close();
+    pointer.dispose();
+  });
+
+  testWidgets('Координаты MCP совпадают со снимком при масштабировании', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 2;
+    tester.view.physicalSize = const Size(1200, 800);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    final navigator = GlobalKey<NavigatorState>();
+    final driver = McpUiDriver(navigator);
+    addTearDown(driver.dispose);
+    var taps = 0;
+    const target = Key('target');
+    await tester.pumpWidget(
+      MaterialApp(
+        navigatorKey: navigator,
+        home: Padding(
+          padding: const EdgeInsets.all(30),
+          child: RepaintBoundary(
+            key: driver.surface,
+            child: CustomPaint(
+              foregroundPainter: McpPointerPainter(driver.pointer),
+              child: Center(
+                child: Transform.scale(
+                  scale: 1.5,
+                  child: Semantics(
+                    label: 'Цель',
+                    button: true,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => taps++,
+                      child: const SizedBox(key: target, width: 60, height: 40),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    final snap = await drive(tester, driver.snapshot());
+    final row = node(snap, 'Цель', 'tap');
+    final bounds = row['bounds'] as JsonMap;
+    final center = Offset(
+      ((bounds['left'] as num) + (bounds['right'] as num)) / 2,
+      ((bounds['top'] as num) + (bounds['bottom'] as num)) / 2,
+    );
+    final origin = tester.getTopLeft(find.byKey(driver.surface));
+    expect(center + origin, tester.getCenter(find.byKey(target)));
+    expect((bounds['right'] as num) - (bounds['left'] as num), 90);
+    await drive(
+      tester,
+      driver.interact({
+        'action': 'gesture',
+        'operation': 'tap',
+        'snapshotId': snap['snapshotId'],
+        'from': {'x': center.dx, 'y': center.dy},
+      }),
+    );
+    expect(taps, 1);
+    expect(driver.pointer.value, center);
+    await tester.pump(const Duration(seconds: 2));
+    expect(driver.pointer.value, isNull);
+    final next = await drive(tester, driver.snapshot());
+    expect(next['snapshotId'], snap['snapshotId']);
+    await perform(tester, driver, next, 'Цель', 'tap');
+    expect(taps, 2);
+    expect(driver.pointer.value, center);
+    driver.dispose();
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('MCP ведёт зажатую кнопку по точкам и отменяет удержание', (
+    tester,
+  ) async {
+    final navigator = GlobalKey<NavigatorState>();
+    final driver = McpUiDriver(navigator);
+    addTearDown(driver.dispose);
+    final events = <PointerEvent>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        navigatorKey: navigator,
+        home: RepaintBoundary(
+          key: driver.surface,
+          child: Listener(
+            behavior: HitTestBehavior.opaque,
+            onPointerDown: events.add,
+            onPointerMove: events.add,
+            onPointerUp: events.add,
+            onPointerCancel: events.add,
+          ),
+        ),
+      ),
+    );
+    Future<JsonMap> gesture(
+      String operation, {
+      Offset? at,
+      String? button,
+    }) async {
+      final snapshot = await drive(tester, driver.snapshot());
+      return drive(
+        tester,
+        driver.interact({
+          'action': 'gesture',
+          'snapshotId': snapshot['snapshotId'],
+          'operation': operation,
+          if (button != null) 'button': button,
+          if (at != null) 'from': {'x': at.dx, 'y': at.dy},
+        }),
+      );
+    }
+
+    const start = Offset(45, 60);
+    const turn = Offset(95, 60);
+    const end = Offset(95, 115);
+    await gesture('press', at: start, button: 'secondary');
+    await tester.pump(const Duration(seconds: 2));
+    expect(driver.pointer.value, start);
+    await rejects(() => gesture('tap', at: start), 'APP_BUSY');
+    await gesture('move', at: turn);
+    await gesture('move', at: end);
+    await gesture('release');
+    expect(events, [
+      isA<PointerDownEvent>(),
+      isA<PointerMoveEvent>(),
+      isA<PointerMoveEvent>(),
+      isA<PointerUpEvent>(),
+    ]);
+    expect(events.map((e) => e.position), [start, turn, end, end]);
+    expect(events[1].delta, turn - start);
+    expect(events[2].delta, end - turn);
+    expect(
+      events.take(3).every((e) => e.buttons == kSecondaryMouseButton),
+      isTrue,
+    );
+    expect(events.map((e) => e.pointer).toSet(), hasLength(1));
+    expect(driver.pointer.value, end);
+    await rejects(() => gesture('move', at: start), 'INVALID_ARGUMENTS');
+    await gesture('press', at: end);
+    await gesture('cancel');
+    expect(events.last, isA<PointerCancelEvent>());
+    await gesture('press', at: turn);
+    driver.input.removeMouse();
+    expect(events.last, isA<PointerCancelEvent>());
+    await gesture('press', at: start);
+    await gesture('release', at: end);
+    expect(events.last.position, end);
+    driver.dispose();
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   testWidgets('MCP открывает и закрывает окно поверх поля поиска', (
     tester,
   ) async {
