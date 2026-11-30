@@ -515,7 +515,7 @@ Future<void> _checkDesktopEditorBridge(WidgetTester tester) async {
   final window = await _expectEditorPng(tester, mcp);
   final library = jsonRows(window['nodes']).firstWhere(
     (row) =>
-        (row['label'] as String).contains('Мои сборки') &&
+        _libraryLabel(row['label'] as String) &&
         jsonStrings(row['actions']).contains('tap') &&
         row.containsKey('bounds'),
   );
@@ -545,6 +545,9 @@ Future<void> _checkDesktopEditorBridge(WidgetTester tester) async {
   await tester.pumpWidget(const SizedBox.shrink());
   await tester.pumpAndSettle();
 }
+
+bool _libraryLabel(String label) =>
+    label.contains('Мои сборки') || label.contains('My builds');
 
 Future<JsonMap> _windowCall(
   WidgetTester tester,

@@ -131,7 +131,7 @@ class XWindowAttributes(C.Structure):
 
 class LinuxUi:
     def __init__(self, process):
-        self._prepare_clipboard()
+        self._prepare_gtk()
         self.x = C.CDLL('libX11.so.6')
         self.xt = C.CDLL('libXtst.so.6')
         self.x.XOpenDisplay.restype = C.c_void_p
@@ -159,19 +159,11 @@ class LinuxUi:
         self.process = process
         self.window = wait_for(self._process_window, 'Окно GTK не появилось')
 
-    def _prepare_clipboard(self):
+    def _prepare_gtk(self):
         self.gtk = C.CDLL('libgtk-3.so.0')
         self.gdk = C.CDLL('libgdk-3.so.0')
-        self.glib = C.CDLL('libglib-2.0.so.0')
         if not self.gtk.gtk_init_check(None, None):
             raise RuntimeError('GTK не подключился к DISPLAY')
-        self.gdk.gdk_atom_intern.argtypes = [C.c_char_p, C.c_int]
-        self.gdk.gdk_atom_intern.restype = C.c_void_p
-        self.gtk.gtk_clipboard_get.argtypes = [C.c_void_p]
-        self.gtk.gtk_clipboard_get.restype = C.c_void_p
-        self.gtk.gtk_clipboard_set_text.argtypes = [C.c_void_p, C.c_char_p, C.c_int]
-        self.glib.g_main_context_iteration.argtypes = [C.c_void_p, C.c_int]
-        self.clipboard = self.gtk.gtk_clipboard_get(self.gdk.gdk_atom_intern(b'CLIPBOARD', False))
 
     def _windows(self):
         root, parent = C.c_ulong(), C.c_ulong()
@@ -243,11 +235,14 @@ class LinuxUi:
         self.chord('control', 'l')
         time.sleep(.3)
         self.chord('control', 'a')
-        self.gtk.gtk_clipboard_set_text(self.clipboard, str(file).encode('utf-8'), -1)
+        paste = ['xclip', '-selection', 'clipboard']
+        path = str(file).encode('utf-8')
+        subprocess.run(paste + ['-in'], input=path, stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL, check=True, timeout=5)
+        wait_for(lambda: subprocess.check_output(paste + ['-out'], timeout=5) == path,
+                 'Буфер X11 не принял путь XML', timeout=5)
         self.chord('control', 'v')
-        for _ in range(200):
-            self.glib.g_main_context_iteration(None, False)
-            time.sleep(.01)
+        time.sleep(.5)
         self.chord(None, 'enter')
 
     def capture_failure(self):
