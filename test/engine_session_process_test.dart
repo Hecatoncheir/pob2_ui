@@ -293,11 +293,14 @@ void main() {
 }
 
 Future<void> _checkLibraryMetadata(String executable) async {
-  final root = await Directory.systemTemp.createTemp('pob2-library-metadata-');
-  addTearDown(() => removeTemporaryDirectory(root));
+  final temporary = await Directory.systemTemp.createTemp(
+    'pob2-library-metadata-',
+  );
+  addTearDown(() => removeTemporaryDirectory(temporary));
+  final root = Directory(await temporary.resolveSymbolicLinks());
   final metadata = EngineLibraryMetadata(executable, root);
   if (!await metadata.available) return;
-  final builds = await Directory.fromUri(root.uri.resolve('builds/')).create();
+  final builds = await Directory.fromUri(root.uri.resolve('builds')).create();
   await File('integration_test/fixtures/witch_fireball.xml')
       .copy(builds.uri.resolve('Fireball.xml').toFilePath());
   await File.fromUri(root.uri.resolve('pob-builds.json'))
