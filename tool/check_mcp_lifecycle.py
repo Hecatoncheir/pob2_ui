@@ -124,8 +124,8 @@ def check(binary, engine):
             check_visible_edit(editor)
             assert_window_image(editor)
             assert not (profile / 'components.json').exists()
-            editor_action_when_idle(editor, 'save')
-            editor_action_when_idle(editor, 'close')
+            editor_call_when_idle(editor, 'pob_editor_app', {'action': 'save'}, timeout=120)
+            editor_call_when_idle(editor, 'pob_editor_app', {'action': 'close'})
             code = process.wait(timeout=30)
             assert code == 0, f'После ответа MCP процесс завершился с кодом {code}'
             assert list(builds.glob('*.xml')), 'Не сохранён XML'
@@ -148,7 +148,7 @@ def check_visible_edit(editor):
         return editor.call('pob_editor_ui', args)
 
     assert ui(action='navigate', page='library')['page'] == 'library'
-    editor.call('pob_set_custom_mods', {'text': '+10 to maximum Life'})
+    editor_call_when_idle(editor, 'pob_set_custom_mods', {'text': '+10 to maximum Life'})
 
     def showing_edit():
         status = ui(action='status')
@@ -191,7 +191,7 @@ def prepare_runtime(profile, engine, environment):
     subprocess.run([engine, 'pob-data', 'ensure'], env=environment, check=True, timeout=310)
 
 
-def editor_action_when_idle(editor, action):
+def editor_call_when_idle(editor, name, arguments, timeout=30):
     def apply():
         status = editor.call('pob_editor_status')
         if status['busy'] or status['dialogOpen']:
@@ -199,7 +199,7 @@ def editor_action_when_idle(editor, action):
         if status['error']:
             raise RuntimeError(status['error'])
         try:
-            editor.call('pob_editor_app', {'action': action})
+            editor.call(name, arguments)
         except RuntimeError as error:
             result = error.args[0]
             if isinstance(result, dict) and any('"APP_BUSY"' in item.get('text', '')
@@ -207,8 +207,7 @@ def editor_action_when_idle(editor, action):
                 return False
             raise
         return True
-    wait_for(apply, 'Редактор PoB II остался занят перед ' + action,
-             timeout=120 if action == 'save' else 30)
+    wait_for(apply, f'Редактор PoB II остался занят перед командой {name}', timeout=timeout)
 
 
 def assert_window_image(editor):
