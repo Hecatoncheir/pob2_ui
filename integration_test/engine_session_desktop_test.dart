@@ -14,6 +14,7 @@ import 'package:pob2_ui/domain/engine_session.dart';
 import 'package:pob2_ui/domain/tree_allocation_mode.dart';
 import 'package:pob2_ui/ui/app.dart';
 import 'package:pob2_ui/ui/core/app_text.dart';
+import 'package:pob2_ui/ui/core/ui_translation.dart';
 import 'package:pob2_ui/ui/library_view.dart';
 import 'package:pob2_ui/ui/workshop_cubit.dart';
 import 'package:pob2_ui/ui/workshop_state.dart';
@@ -36,10 +37,7 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('PoB II и MCP правят одну XML-сборку через gRPC', (tester) async {
-    tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(1280, 800);
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
+    _configureDesktopViewport(tester);
 
     final executable = Platform.environment['POB2_ENGINE_TEST_EXECUTABLE'];
     if (executable == null ||
@@ -140,6 +138,13 @@ void main() {
   );
 }
 
+void _configureDesktopViewport(WidgetTester tester) {
+  tester.view.devicePixelRatio = 1;
+  tester.view.physicalSize = const Size(1280, 800);
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+}
+
 const _pierce = 'Metadata/Items/Gems/SkillGemPierceSupport';
 const _destruction = 'Metadata/Items/Gems/SkillGemControlledDestructionSupport';
 const _rapidCasting = 'Metadata/Items/Gems/SkillGemRapidCastingSupport';
@@ -148,10 +153,7 @@ const _chaosBoltWand =
     'Item Level: 1\n--------\nGrants Skill: Level 1 Chaos Bolt\n';
 
 Future<void> _checkSupportComparison(WidgetTester tester) async {
-  tester.view.devicePixelRatio = 1;
-  tester.view.physicalSize = const Size(1280, 800);
-  addTearDown(tester.view.resetPhysicalSize);
-  addTearDown(tester.view.resetDevicePixelRatio);
+  _configureDesktopViewport(tester);
   final executable = Platform.environment['POB2_ENGINE_TEST_EXECUTABLE']!;
   final root = await Directory.systemTemp.createTemp(
     'pob2-support-comparison-',
@@ -482,6 +484,7 @@ Future<void> _checkChaosBoltSupports(
 }
 
 Future<void> _checkDesktopEditorBridge(WidgetTester tester) async {
+  _configureDesktopViewport(tester);
   final binding = tester.binding;
   final propagate = binding.shouldPropagateDevicePointerEvents;
   binding.shouldPropagateDevicePointerEvents = true;
@@ -513,13 +516,22 @@ Future<void> _checkDesktopEditorBridge(WidgetTester tester) async {
   await model.mcpEditor.enable();
   expect(model.mcpEditor.enabled, isTrue);
   final window = await _expectEditorPng(tester, mcp);
-  final library = jsonRows(window['nodes']).firstWhere(
+  final nav = find.byKey(const Key('page-library'));
+  expect(nav, findsOneWidget);
+  final label = translateUi(tester.element(nav), 'Мои сборки');
+  final nodes = jsonRows(window['nodes']);
+  final library = nodes.where(
     (row) =>
-        _libraryLabel(row['label'] as String) &&
+        (row['label'] as String).contains(label) &&
         jsonStrings(row['actions']).contains('tap') &&
         row.containsKey('bounds'),
   );
-  final bounds = library['bounds'] as JsonMap;
+  expect(
+    library,
+    isNotEmpty,
+    reason: 'В снимке MCP должна быть кнопка «$label»',
+  );
+  final bounds = library.first['bounds'] as JsonMap;
   final pressed = await _windowCall(tester, mcp, {
     'action': 'gesture',
     'operation': 'press',
@@ -545,9 +557,6 @@ Future<void> _checkDesktopEditorBridge(WidgetTester tester) async {
   await tester.pumpWidget(const SizedBox.shrink());
   await tester.pumpAndSettle();
 }
-
-bool _libraryLabel(String label) =>
-    label.contains('Мои сборки') || label.contains('My builds');
 
 Future<JsonMap> _windowCall(
   WidgetTester tester,
