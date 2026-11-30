@@ -524,6 +524,7 @@ Future<void> _checkPrimaryLibrary(String executable) async {
 }
 
 Future<void> _checkPrimaryConfirmedEdit(WorkshopCubit model, File file) async {
+  await model.engineSession.waitForSnapshot();
   final before = model.engineSession.state.snapshot!;
   final undoCount = model.state.history.undo;
   final save = model.sharedNotesEditor(model.state.library.activeId!)!;

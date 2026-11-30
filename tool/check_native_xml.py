@@ -235,13 +235,9 @@ class LinuxUi:
         self.chord('control', 'l')
         time.sleep(.3)
         self.chord('control', 'a')
-        paste = ['xclip', '-selection', 'clipboard']
-        path = str(file).encode('utf-8')
-        subprocess.run(paste + ['-in'], input=path, stdout=subprocess.DEVNULL,
-                       stderr=subprocess.DEVNULL, check=True, timeout=5)
-        wait_for(lambda: subprocess.check_output(paste + ['-out'], timeout=5) == path,
-                 'Буфер X11 не принял путь XML', timeout=5)
-        self.chord('control', 'v')
+        # GTK успевает обработать временные назначения клавиш для кириллицы.
+        subprocess.run(['xdotool', 'type', '--clearmodifiers', '--delay', '100', str(file)],
+                       check=True, timeout=20)
         time.sleep(.5)
         self.chord(None, 'enter')
 
