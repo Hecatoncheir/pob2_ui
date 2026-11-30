@@ -24,12 +24,12 @@ class EngineLibraryMetadata {
   }
 
   Future<JsonMap> read() async {
-    final result = await Process.run(executable, [
-      'library',
-      'read',
-      '--profile-dir',
-      _profile,
-    ]);
+    final result = await Process.run(
+      executable,
+      ['library', 'read', '--profile-dir', _profile],
+      stdoutEncoding: utf8,
+      stderrEncoding: utf8,
+    );
     if (result.exitCode != 0) {
       _revision = null;
       throw FormatException('${result.stderr}'.trim());

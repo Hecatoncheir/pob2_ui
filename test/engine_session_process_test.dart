@@ -300,14 +300,16 @@ Future<void> _checkLibraryMetadata(String executable) async {
   final root = Directory(await temporary.resolveSymbolicLinks());
   final metadata = EngineLibraryMetadata(executable, root);
   if (!await metadata.available) return;
+  const fileName = 'Ведьма огня.xml';
   final builds = await Directory.fromUri(root.uri.resolve('builds')).create();
   await File('integration_test/fixtures/witch_fireball.xml')
-      .copy(builds.uri.resolve('Fireball.xml').toFilePath());
+      .copy(builds.uri.resolve(fileName).toFilePath());
   await File.fromUri(root.uri.resolve('pob-builds.json'))
       .writeAsString(jsonEncode({'directory': builds.path, 'migrated': true}));
   final library = PobBuildLibrary(root, metadata: metadata);
-  expect((await library.load()).entries.single.id, 'Fireball.xml');
-  await library.activate('Fireball.xml');
+  expect((await library.load()).entries.single.id, fileName);
+  await library.activate(fileName);
+  expect((await library.load()).activeId, fileName);
   final options = EngineOptions(
     executable: executable,
     sessionId: 'main',
@@ -315,13 +317,14 @@ Future<void> _checkLibraryMetadata(String executable) async {
     runtimeDirectory: root.uri.resolve('runtime').toFilePath(),
     dataDirectory: root.uri.resolve('data').toFilePath(),
   );
-  await _checkMetadataThroughMcp(root, options, metadata);
+  await _checkMetadataThroughMcp(root, options, metadata, fileName);
 }
 
 Future<void> _checkMetadataThroughMcp(
   Directory root,
   EngineOptions options,
   EngineLibraryMetadata metadata,
+  String fileName,
 ) async {
   final connection = await EngineSessionClient.open(
     options,
@@ -349,7 +352,7 @@ Future<void> _checkMetadataThroughMcp(
   await mcp.initialize();
   final response = await mcp.call('get_library_metadata');
   final local = await metadata.read();
-  expect(local['active'], 'Fireball.xml');
+  expect(local['active'], fileName);
   expect(response['settings'], local);
 }
 
