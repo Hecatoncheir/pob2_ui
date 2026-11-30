@@ -581,6 +581,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mb6dc5488ee => 'เอนจินไม่ได้ส่งคืนโหนดที่เปลี่ยนแปลง';
 
   @override
+  String get m1923e7c23c => 'เอนจินไม่ได้ส่งคืนข้อมูลกำกับของคลังบิลด์';
+
+  @override
   String get md544c22a4f => 'เอนจินนี้ไม่รองรับรายงานของเซสชันที่ใช้ร่วมกัน';
 
   @override

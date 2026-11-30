@@ -576,6 +576,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mb6dc5488ee => '変更したノードが返されませんでした';
 
   @override
+  String get m1923e7c23c => 'エンジンからライブラリのメタデータが返されませんでした';
+
+  @override
   String get md544c22a4f => 'このエンジンは共有セッションのレポートに対応していません';
 
   @override

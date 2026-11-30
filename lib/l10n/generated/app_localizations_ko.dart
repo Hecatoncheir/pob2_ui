@@ -576,6 +576,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mb6dc5488ee => '엔진이 변경된 노드를 반환하지 않았습니다';
 
   @override
+  String get m1923e7c23c => '엔진이 라이브러리 메타데이터를 반환하지 않았습니다';
+
+  @override
   String get md544c22a4f => '이 엔진은 공유 세션 보고서를 제공하지 않습니다';
 
   @override

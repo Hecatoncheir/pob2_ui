@@ -178,6 +178,7 @@
     "m0e86b10f11": "Движок вернул сравнение другой ревизии",
     "m1e48341f0d": "Движок завершился. {p0}",
     "mb6dc5488ee": "Движок не вернул изменённые узлы",
+    "m1923e7c23c": "Движок не вернул метаданные библиотеки",
     "md544c22a4f": "Движок не предоставляет отчёт общей сессии",
     "ma19696672d": "Движок не предоставляет создание сборок общей сессии",
     "m61f92fb847": "Движок не сообщил параметры подключения",
@@ -1885,7 +1886,8 @@
     "m2d56da6df4": "Supports installed:",
     "mefaf68e3d8": "Trade",
     "m84ed76be84": "Wait for the MCP gesture to finish.",
-    "m805e9b0027": "Release the MCP mouse button first."
+    "m805e9b0027": "Release the MCP mouse button first.",
+    "m1923e7c23c": "The engine did not return the library metadata"
   },
   "fr": {
     "m0c63e733f9": "Lua n'a pas renvoyé toutes les icônes",
@@ -2829,7 +2831,8 @@
     "m2d56da6df4": "Supports installés :",
     "mefaf68e3d8": "Commerce",
     "m84ed76be84": "Attendez la fin du geste MCP.",
-    "m805e9b0027": "Relâchez d’abord le bouton de la souris MCP."
+    "m805e9b0027": "Relâchez d’abord le bouton de la souris MCP.",
+    "m1923e7c23c": "Le moteur n’a pas renvoyé les métadonnées de la bibliothèque"
   },
   "de": {
     "m0c63e733f9": "Lua hat nicht alle Symbole zurückgegeben",
@@ -3773,7 +3776,8 @@
     "m2d56da6df4": "Unterstützt installiert:",
     "mefaf68e3d8": "Handel",
     "m84ed76be84": "Warte, bis die MCP-Geste abgeschlossen ist.",
-    "m805e9b0027": "Lasse zuerst die MCP-Maustaste los."
+    "m805e9b0027": "Lasse zuerst die MCP-Maustaste los.",
+    "m1923e7c23c": "Die Engine hat keine Bibliotheksmetadaten zurückgegeben"
   },
   "es": {
     "m0c63e733f9": "Lua no devolvió todos los íconos",
@@ -4717,7 +4721,8 @@
     "m2d56da6df4": "Soportes instalados:",
     "mefaf68e3d8": "Comercio",
     "m84ed76be84": "Espera a que termine el gesto de MCP.",
-    "m805e9b0027": "Suelta primero el botón del ratón de MCP."
+    "m805e9b0027": "Suelta primero el botón del ratón de MCP.",
+    "m1923e7c23c": "El motor no devolvió los metadatos de la biblioteca"
   },
   "pt_BR": {
     "m0c63e733f9": "Lua não retornou todos os ícones",
@@ -5661,7 +5666,8 @@
     "m2d56da6df4": "Suportes instalados:",
     "mefaf68e3d8": "Comércio",
     "m84ed76be84": "Aguarde o término do gesto do MCP.",
-    "m805e9b0027": "Solte primeiro o botão do mouse do MCP."
+    "m805e9b0027": "Solte primeiro o botão do mouse do MCP.",
+    "m1923e7c23c": "O motor não retornou os metadados da biblioteca"
   },
   "ja": {
     "m0c63e733f9": "Lua はすべてのアイコンを返しませんでした",
@@ -6605,7 +6611,8 @@
     "m2d56da6df4": "インストールされているサポート:",
     "mefaf68e3d8": "取引",
     "m84ed76be84": "MCP のジェスチャが完了するまでお待ちください。",
-    "m805e9b0027": "先に MCP のマウスボタンを離してください。"
+    "m805e9b0027": "先に MCP のマウスボタンを離してください。",
+    "m1923e7c23c": "エンジンからライブラリのメタデータが返されませんでした"
   },
   "ko": {
     "m0c63e733f9": "Lua이 모든 아이콘을 반환하지 않았습니다.",
@@ -7549,7 +7556,8 @@
     "m2d56da6df4": "지원 설치:",
     "mefaf68e3d8": "거래",
     "m84ed76be84": "MCP 제스처가 끝날 때까지 기다리세요.",
-    "m805e9b0027": "먼저 MCP 마우스 버튼을 놓으세요."
+    "m805e9b0027": "먼저 MCP 마우스 버튼을 놓으세요.",
+    "m1923e7c23c": "엔진이 라이브러리 메타데이터를 반환하지 않았습니다"
   },
   "th": {
     "m0c63e733f9": "Lua ไม่ได้ส่งคืนไอคอนทั้งหมด",
@@ -8493,7 +8501,8 @@
     "m2d56da6df4": "รองรับการติดตั้ง:",
     "mefaf68e3d8": "การค้า",
     "m84ed76be84": "รอให้การใช้เมาส์ผ่าน MCP เสร็จสิ้น",
-    "m805e9b0027": "ปล่อยปุ่มเมาส์ของ MCP ก่อน"
+    "m805e9b0027": "ปล่อยปุ่มเมาส์ของ MCP ก่อน",
+    "m1923e7c23c": "เอนจินไม่ได้ส่งคืนข้อมูลกำกับของคลังบิลด์"
   },
   "zh_Hant": {
     "m0c63e733f9": "Lua 未傳回所有圖標",
@@ -9437,6 +9446,7 @@
     "m2d56da6df4": "支援安裝：",
     "mefaf68e3d8": "交易",
     "m84ed76be84": "請等候 MCP 手勢完成。",
-    "m805e9b0027": "請先放開 MCP 滑鼠按鍵。"
+    "m805e9b0027": "請先放開 MCP 滑鼠按鍵。",
+    "m1923e7c23c": "引擎未傳回資料庫的中繼資料"
   }
 }

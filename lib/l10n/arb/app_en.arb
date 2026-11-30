@@ -957,6 +957,11 @@
     "description": "Движок не вернул изменённые узлы",
     "placeholders": {}
   },
+  "m1923e7c23c": "The engine did not return the library metadata",
+  "@m1923e7c23c": {
+    "description": "Движок не вернул метаданные библиотеки",
+    "placeholders": {}
+  },
   "md544c22a4f": "This engine does not provide a shared session report",
   "@md544c22a4f": {
     "description": "Движок не предоставляет отчёт общей сессии",

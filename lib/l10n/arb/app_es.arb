@@ -178,6 +178,7 @@
   "m0e86b10f11": "El motor devolvió una comparación de otra revisión",
   "m1e48341f0d": "El motor se ha detenido. {p0}",
   "mb6dc5488ee": "El motor no devolvió los nodos modificados",
+  "m1923e7c23c": "El motor no devolvió los metadatos de la biblioteca",
   "md544c22a4f": "Este motor no proporciona un informe de la sesión compartida",
   "ma19696672d": "Este motor no permite crear configuraciones en la sesión compartida",
   "m61f92fb847": "El motor no reportó parámetros de conexión",

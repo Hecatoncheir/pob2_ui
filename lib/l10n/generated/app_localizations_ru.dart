@@ -581,6 +581,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mb6dc5488ee => 'Движок не вернул изменённые узлы';
 
   @override
+  String get m1923e7c23c => 'Движок не вернул метаданные библиотеки';
+
+  @override
   String get md544c22a4f => 'Движок не предоставляет отчёт общей сессии';
 
   @override

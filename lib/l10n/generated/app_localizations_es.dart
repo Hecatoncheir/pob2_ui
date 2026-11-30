@@ -597,6 +597,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mb6dc5488ee => 'El motor no devolvió los nodos modificados';
 
   @override
+  String get m1923e7c23c =>
+      'El motor no devolvió los metadatos de la biblioteca';
+
+  @override
   String get md544c22a4f =>
       'Este motor no proporciona un informe de la sesión compartida';
 

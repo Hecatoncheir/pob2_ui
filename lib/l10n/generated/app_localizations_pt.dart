@@ -589,6 +589,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mb6dc5488ee => 'O motor não retornou os nós alterados';
 
   @override
+  String get m1923e7c23c => 'O motor não retornou os metadados da biblioteca';
+
+  @override
   String get md544c22a4f =>
       'Este motor não fornece o relatório da sessão compartilhada';
 
@@ -3684,6 +3687,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get mb6dc5488ee => 'O motor não retornou os nós alterados';
+
+  @override
+  String get m1923e7c23c => 'O motor não retornou os metadados da biblioteca';
 
   @override
   String get md544c22a4f =>

@@ -586,6 +586,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mb6dc5488ee => 'The engine did not return the changed nodes';
 
   @override
+  String get m1923e7c23c => 'The engine did not return the library metadata';
+
+  @override
   String get md544c22a4f =>
       'This engine does not provide a shared session report';
 

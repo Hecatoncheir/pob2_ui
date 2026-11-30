@@ -178,6 +178,7 @@
   "m0e86b10f11": "Die Engine lieferte einen Vergleich für eine andere Revision",
   "m1e48341f0d": "Die Engine wurde beendet. {p0}",
   "mb6dc5488ee": "Die Engine hat die geänderten Knoten nicht zurückgegeben",
+  "m1923e7c23c": "Die Engine hat keine Bibliotheksmetadaten zurückgegeben",
   "md544c22a4f": "Diese Engine stellt keinen Bericht zur gemeinsamen Sitzung bereit",
   "ma19696672d": "Diese Engine kann keine Builds in der gemeinsamen Sitzung erstellen",
   "m61f92fb847": "Die Engine hat keine Verbindungsparameter gemeldet",

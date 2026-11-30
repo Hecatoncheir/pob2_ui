@@ -606,6 +606,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Engine hat die geänderten Knoten nicht zurückgegeben';
 
   @override
+  String get m1923e7c23c =>
+      'Die Engine hat keine Bibliotheksmetadaten zurückgegeben';
+
+  @override
   String get md544c22a4f =>
       'Diese Engine stellt keinen Bericht zur gemeinsamen Sitzung bereit';
 

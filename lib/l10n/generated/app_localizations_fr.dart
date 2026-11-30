@@ -604,6 +604,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mb6dc5488ee => 'Le moteur n’a pas renvoyé les nœuds modifiés';
 
   @override
+  String get m1923e7c23c =>
+      'Le moteur n’a pas renvoyé les métadonnées de la bibliothèque';
+
+  @override
   String get md544c22a4f =>
       'Ce moteur ne fournit pas de rapport pour la session partagée';
 

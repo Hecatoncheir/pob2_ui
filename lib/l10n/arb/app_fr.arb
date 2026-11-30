@@ -178,6 +178,7 @@
   "m0e86b10f11": "Le moteur a renvoyé une comparaison pour une autre révision",
   "m1e48341f0d": "Le moteur s’est arrêté. {p0}",
   "mb6dc5488ee": "Le moteur n’a pas renvoyé les nœuds modifiés",
+  "m1923e7c23c": "Le moteur n’a pas renvoyé les métadonnées de la bibliothèque",
   "md544c22a4f": "Ce moteur ne fournit pas de rapport pour la session partagée",
   "ma19696672d": "Ce moteur ne permet pas de créer des builds dans la session partagée",
   "m61f92fb847": "Le moteur n''a pas signalé les paramètres de connexion",

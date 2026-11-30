@@ -178,6 +178,7 @@
   "m0e86b10f11": "O motor retornou uma comparação de outra revisão",
   "m1e48341f0d": "O motor foi encerrado. {p0}",
   "mb6dc5488ee": "O motor não retornou os nós alterados",
+  "m1923e7c23c": "O motor não retornou os metadados da biblioteca",
   "md544c22a4f": "Este motor não fornece o relatório da sessão compartilhada",
   "ma19696672d": "Este motor não permite criar builds na sessão compartilhada",
   "m61f92fb847": "O mecanismo não relatou parâmetros de conexão",

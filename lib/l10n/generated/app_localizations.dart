@@ -1187,6 +1187,12 @@ abstract class AppLocalizations {
   /// **'The engine did not return the changed nodes'**
   String get mb6dc5488ee;
 
+  /// Движок не вернул метаданные библиотеки
+  ///
+  /// In en, this message translates to:
+  /// **'The engine did not return the library metadata'**
+  String get m1923e7c23c;
+
   /// Движок не предоставляет отчёт общей сессии
   ///
   /// In en, this message translates to:

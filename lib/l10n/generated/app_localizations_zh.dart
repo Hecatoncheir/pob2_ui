@@ -573,6 +573,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mb6dc5488ee => '引擎未回傳變更的節點';
 
   @override
+  String get m1923e7c23c => '引擎未傳回資料庫的中繼資料';
+
+  @override
   String get md544c22a4f => '此引擎不提供共用工作階段的報告';
 
   @override
@@ -3571,6 +3574,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mb6dc5488ee => '引擎未回傳變更的節點';
+
+  @override
+  String get m1923e7c23c => '引擎未傳回資料庫的中繼資料';
 
   @override
   String get md544c22a4f => '此引擎不提供共用工作階段的報告';

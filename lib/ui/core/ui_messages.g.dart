@@ -349,6 +349,8 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
       l.m0e86b10f11,
   "Движок не вернул изменённые узлы": (l) => l.mb6dc5488ee,
   "The engine did not return the changed nodes": (l) => l.mb6dc5488ee,
+  "Движок не вернул метаданные библиотеки": (l) => l.m1923e7c23c,
+  "The engine did not return the library metadata": (l) => l.m1923e7c23c,
   "Движок не предоставляет отчёт общей сессии": (l) => l.md544c22a4f,
   "This engine does not provide a shared session report": (l) => l.md544c22a4f,
   "Движок не предоставляет создание сборок общей сессии": (l) => l.ma19696672d,
