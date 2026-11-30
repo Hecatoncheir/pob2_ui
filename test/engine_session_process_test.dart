@@ -1748,7 +1748,7 @@ Future<String> _cli(String executable, List<String> args) async {
 Future<void> _waitForShutdown(EngineOptions options) async {
   final record = File.fromUri(
     Directory(options.runtimeDirectory).uri
-        .resolve('pob2-engine/test/connection.json'),
+        .resolve('pob2-engine/${options.profile}/connection.json'),
   );
   final deadline = DateTime.now().add(const Duration(seconds: 8));
   while (await record.exists()) {
