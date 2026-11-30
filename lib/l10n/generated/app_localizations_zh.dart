@@ -2665,6 +2665,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m0ba4c8c62f => '僅限線上';
 
   @override
+  String get mefaf68e3d8 => '交易';
+
+  @override
   String get m1eecfcaa7b => '黑暗';
 
   @override
@@ -5654,6 +5657,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m0ba4c8c62f => '僅限線上';
+
+  @override
+  String get mefaf68e3d8 => '交易';
 
   @override
   String get m1eecfcaa7b => '黑暗';

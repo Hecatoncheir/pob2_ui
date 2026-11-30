@@ -15,6 +15,7 @@ abstract interface class BuildStorage {
     BuildReport report,
     String xml, {
     String? title,
+    String? league,
   });
   Future<LibraryState> updateAppearance(
     LibraryState state,
@@ -168,6 +169,7 @@ class BuildLibrary implements BuildStorage {
     BuildReport report,
     String xml, {
     String? title,
+    String? league,
   }) async {
     final active = state.active;
     final id = state.activeId ?? newId();
@@ -178,6 +180,7 @@ class BuildLibrary implements BuildStorage {
       level: report.level,
       updated: DateTime.now(),
       revision: newId(),
+      league: league ?? active?.league,
       appearance: active?.appearance ?? const BuildCardAppearance(),
     );
     await files.write(_revision(entry.revision!), xml);

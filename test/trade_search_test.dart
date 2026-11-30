@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pob2_ui/data/trade_leagues.dart';
 import 'package:pob2_ui/data/trade_search_repository.dart';
 import 'package:pob2_ui/domain/build_report.dart';
 import 'package:pob2_ui/ui/item_comparison_panel.dart';
@@ -76,6 +77,13 @@ class TradeEngine extends EquipmentEngine {
 }
 
 void main() {
+  test('Без сети доступны постоянные лиги', () async {
+    final leagues = TradeLeagues(
+      fetch: () => throw TimeoutException('offline'),
+    );
+    expect(await leagues.options, ['Standard', 'Hardcore']);
+  });
+
   test('Бюджет, характеристики, новая ссылка после изменения и защита повторного открытия', () async {
     final engine = TradeEngine();
     var opened = 0;
@@ -156,6 +164,7 @@ void main() {
                   context,
                   model,
                   'Ring 1',
+                  initialBase: 'Lazuli Ring',
                   openBrowser: (uri) async {
                     opened = uri;
                   },
@@ -167,6 +176,7 @@ void main() {
         );
         await tester.tap(find.text('Торговля'));
         await tester.pumpAndSettle();
+        expect(find.text('Lazuli Ring'), findsOneWidget);
         await tester.enterText(
           find.byKey(const Key('trade-league')),
           'Test League',

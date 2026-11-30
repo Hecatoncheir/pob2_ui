@@ -5130,6 +5130,12 @@ abstract class AppLocalizations {
   /// **'Online only'**
   String get m0ba4c8c62f;
 
+  /// Торговля
+  ///
+  /// In en, this message translates to:
+  /// **'Trade'**
+  String get mefaf68e3d8;
+
   /// Тёмная
   ///
   /// In en, this message translates to:

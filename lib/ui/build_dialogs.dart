@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'core/dialog_close_button.dart';
 import 'core/app_text.dart';
 
@@ -62,6 +64,24 @@ class _NewBuildDialogState extends State<_NewBuildDialog> {
   final level = TextEditingController(text: '90');
   final form = GlobalKey<FormState>();
   int? classId;
+  List<String>? leagues;
+  String? league;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_loadLeagues());
+  }
+
+  Future<void> _loadLeagues() async {
+    final options = await widget.model.tradeLeagues.options;
+    if (!mounted) return;
+    setState(() {
+      leagues = options;
+      league = options.first;
+    });
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -104,6 +124,8 @@ class _NewBuildDialogState extends State<_NewBuildDialog> {
             const SizedBox(height: 16),
             _classPicker(context),
             const SizedBox(height: 16),
+            _leaguePicker(),
+            const SizedBox(height: 16),
             TextFormField(
               controller: level,
               keyboardType: TextInputType.number,
@@ -117,8 +139,26 @@ class _NewBuildDialogState extends State<_NewBuildDialog> {
     ),
     actions: [
       const DialogCloseButton(label: 'Отмена'),
-      FilledButton(onPressed: _create, child: const AppText('Создать сборку')),
+      FilledButton(
+        onPressed: league == null ? null : _create,
+        child: const AppText('Создать сборку'),
+      ),
     ],
+  );
+
+  Widget _leaguePicker() => DropdownButtonFormField<String>(
+    key: const Key('build-league'),
+    initialValue: league,
+    isExpanded: true,
+    decoration: const InputDecoration(label: AppText('Лига')),
+    disabledHint: const LinearProgressIndicator(),
+    items: [
+      for (final option in leagues ?? const <String>[])
+        DropdownMenuItem(value: option, child: Text(option)),
+    ],
+    onChanged: leagues == null
+        ? null
+        : (value) => setState(() => league = value),
   );
   Widget _classPicker(BuildContext context) => FormField<int>(
     key: const Key('build-class'),
@@ -177,6 +217,7 @@ class _NewBuildDialogState extends State<_NewBuildDialog> {
       classId!,
       int.parse(level.text),
       name: name.text.trim(),
+      league: league,
     );
     Navigator.pop(context);
   }

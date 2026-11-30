@@ -54,6 +54,26 @@ void main() {
     expect(await existing.readAsString(), buildXml(40));
   });
 
+  test('Лига хранится в профиле и следует за переименованием сборки', () async {
+    final initial = await library.configure(builds.path);
+    final saved = await library.save(
+      initial,
+      fixture,
+      buildXml(90),
+      title: 'Сезонная сборка',
+      league: 'Runes of Aldur',
+    );
+    await library.save(saved, fixture, buildXml(91), title: 'Другая сборка');
+
+    final reopened = await PobBuildLibrary(profile).load();
+    expect(reopened.active?.title, 'Другая сборка');
+    expect(reopened.active?.league, 'Runes of Aldur');
+    expect(
+      reopened.entries.singleWhere((entry) => entry.title == 'PoB').league,
+      isNull,
+    );
+  });
+
   test(
     'Читает вложенные сборки PoB и хранит выбор без локальной копии XML',
     () async {

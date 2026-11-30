@@ -2726,6 +2726,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m0ba4c8c62f => 'Online only';
 
   @override
+  String get mefaf68e3d8 => 'Trade';
+
+  @override
   String get m1eecfcaa7b => 'Dark';
 
   @override

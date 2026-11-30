@@ -9,6 +9,7 @@ import 'dart:typed_data';
 import '../data/component_source.dart';
 import '../data/engine_session_client.dart';
 import '../data/equipment_repository.dart';
+import '../data/trade_leagues.dart';
 import '../data/trade_search_repository.dart';
 import '../data/workbench_client.dart';
 import '../data/mcp_editor_gateway.dart';
@@ -121,6 +122,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     PobWindowRepository? pobWindow,
     PobBuildLocations? buildLocations,
     PobShareLinks? shareLinks,
+    TradeLeagues? tradeLeagues,
     WorkbenchClient Function()? createEngine,
     Future<EngineConnection> Function(EngineOptions)? openEngineSession,
     EngineOptions? primaryEngine,
@@ -132,6 +134,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
        files = files ?? XmlFileService(),
        pobWindow = pobWindow ?? PobWindowRepository(),
        _shareLinks = shareLinks ?? PobShareLinks(),
+       tradeLeagues = tradeLeagues ?? TradeLeagues(),
        _openEngineSession = openEngineSession,
        _primaryEngine = primaryEngine,
        super(initialState ?? WorkshopState()) {
@@ -140,6 +143,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
         PobBuildLocations(this.pobWindow.discoverBuildFolders);
   }
   final ComponentSource components;
+  final TradeLeagues tradeLeagues;
   final Future<EngineConnection> Function(EngineOptions)? _openEngineSession;
   late final engineSession = EngineSessionCubit(
     open: _openEngineSession,
@@ -2052,12 +2056,18 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     int classId,
     int level, {
     String name = 'Новая сборка',
+    String? league,
   }) => _run(
-    () => _createBuild({'name': name, 'classId': classId, 'level': level}),
+    () => _createBuild({
+      'name': name,
+      'classId': classId,
+      'level': level,
+    }, league: league),
   );
 
-  Future<void> _createBuild(JsonMap arguments) => _opensPrimaryXml
-      ? _createPrimaryBuild(arguments)
+  Future<void> _createBuild(JsonMap arguments, {String? league}) =>
+      _opensPrimaryXml
+      ? _createPrimaryBuild(arguments, league: league)
       : _switchBuild(
           () async {
             await engine.call('pob_create_build', arguments);
@@ -2065,13 +2075,15 @@ class WorkshopCubit extends Cubit<WorkshopState> {
           },
           target: LibraryState(entries: state.library.entries),
           title: arguments['name'] as String?,
+          league: league,
         );
 
-  Future<void> _createPrimaryBuild(JsonMap arguments) {
+  Future<void> _createPrimaryBuild(JsonMap arguments, {String? league}) {
     final title = arguments['name'] as String? ?? 'Новая сборка';
     return _openPrimaryBuild(
       target: LibraryState(entries: state.library.entries),
       title: title,
+      league: league,
       create: (connection, id, requestId) => _buildFactory(connection)
           .createBuild(
             id,
@@ -2136,6 +2148,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   Future<void> _readReport({
     LibraryState? target,
     String? title,
+    String? league,
     bool persist = true,
     String? savedXml,
     String? expectedXml,
@@ -2164,6 +2177,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
             report,
             savedXml ?? attachTreeProgression(xml, progression),
             title: title,
+            league: league,
             progressionSource: progressionSource,
             expectedXml: expectedXml,
           )
@@ -2239,6 +2253,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     BuildReport report,
     String xml, {
     String? title,
+    String? league,
     TreeProgressionKey? progressionSource,
     String? expectedXml,
   }) async {
@@ -2249,10 +2264,11 @@ class WorkshopCubit extends Cubit<WorkshopState> {
         report,
         xml,
         title: title,
+        league: league,
         progressionSource: progressionSource,
         expectedXml: expectedXml,
       ),
-      null => library.save(target, report, xml, title: title),
+      null => library.save(target, report, xml, title: title, league: league),
     };
     if (sharedLibrary != null && target.activeId == null) _seenBuildXml = xml;
     if (title != null) _followEngineRename(target, builds, epoch);
@@ -2715,10 +2731,12 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     String source, {
     required LibraryState target,
     required String title,
+    String? league,
     PobBuildVersion? disk,
   }) => _openPrimaryBuild(
     target: target,
     title: title,
+    league: league,
     disk: disk,
     create: (connection, id, requestId) =>
         connection.create(id, title, requestId, xml: source),
@@ -2729,6 +2747,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     required String title,
     required Future<EngineSnapshot> Function(EngineConnection, String, String)
     create,
+    String? league,
     PobBuildVersion? disk,
   }) async {
     await _flushText();
@@ -2770,6 +2789,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
           read,
           fileXml,
           title: disk == null ? title : opened.buildName,
+          league: league,
           disk: disk,
           keepDisk: loaded.keepDisk,
         );
@@ -2811,6 +2831,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     _PrimaryXmlRead read,
     String fileXml, {
     required String title,
+    String? league,
     required PobBuildVersion? disk,
     required bool keepDisk,
   }) async {
@@ -2821,6 +2842,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
             read.report,
             fileXml,
             title: title,
+            league: league,
             expectedXml: disk?.xml,
           );
     if (read.progression case final plan?) {
@@ -3007,6 +3029,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     Future<void> Function() action, {
     required LibraryState target,
     String? title,
+    String? league,
     bool persist = true,
     bool keepWorking = true,
     TreeProgressionTransfer? progression,
@@ -3022,6 +3045,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       await _readReport(
         target: target,
         title: title,
+        league: league,
         persist: persist,
         progression: progression,
         progressionSource: progressionSource,
@@ -3066,24 +3090,31 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     final source = _storedProgressionKey;
     final title =
         '${state.library.active?.title ?? state.report!.name} · копия';
+    final league = state.library.active?.league;
     if (_opensPrimaryXml) {
       await _openPrimaryXml(
         await _exportedXml(),
         target: LibraryState(entries: state.library.entries),
         title: title,
+        league: league,
       );
       return;
     }
-    await _copyLocalBuild(title, source);
+    await _copyLocalBuild(title, source, league: league);
   });
 
-  Future<void> _copyLocalBuild(String title, TreeProgressionKey? source) async {
+  Future<void> _copyLocalBuild(
+    String title,
+    TreeProgressionKey? source, {
+    String? league,
+  }) async {
     if (sharedLibrary != null) {
       final xml = await _savedXml();
       await _switchBuild(
         () => _loadXml(xml),
         target: LibraryState(entries: state.library.entries),
         title: title,
+        league: league,
         progressionSource: source,
       );
       return;
@@ -3098,6 +3129,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       state.report!,
       xml,
       title: title,
+      league: league,
     );
     final builds = source == null
         ? await saveCopy()

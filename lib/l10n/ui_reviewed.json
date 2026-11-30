@@ -85,6 +85,7 @@
     "Эти настройки влияют на показатели сборки": "These settings affect build stats"
   },
   "terms": {
+    "Торговля": ["Trade", "Commerce", "Handel", "Comercio", "Comércio", "取引", "거래", "การค้า", "交易"],
     "Предупреждения": ["Warnings", "Avertissements", "Warnungen", "Advertencias", "Avisos", "警告", "경고", "คำเตือน", "警告"],
     "В начале — наибольший прирост DPS": ["Highest DPS gain first", "Meilleur gain de DPS en premier", "Höchster DPS-Zuwachs zuerst", "Mayor aumento de DPS primero", "Maior ganho de DPS primeiro", "DPSの増加量が高い順", "DPS 증가량이 높은 순", "เรียงตาม DPS ที่เพิ่มขึ้นสูงสุด", "DPS 增幅最高優先"],
     "В порядке выбора камней": ["In gem selection order", "Dans l’ordre de sélection des gemmes", "In der Auswahlreihenfolge der Gemmen", "En orden de selección de gemas", "Na ordem de seleção das gemas", "ジェムを選んだ順", "젬을 선택한 순서", "ตามลำดับการเลือกเจม", "依寶石選取順序"],

@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'support/legacy/component_repository.dart';
 
 import 'package:pob2_ui/data/installation_store.dart';
+import 'package:pob2_ui/data/trade_leagues.dart';
 import 'package:pob2_ui/data/workbench_client.dart';
 import 'package:pob2_ui/ui/app.dart';
 import 'package:pob2_ui/ui/build_dialogs.dart';
@@ -25,6 +26,13 @@ class _ClassPickerModel extends WorkshopCubit {
           store: InstallationStore(Directory('test-components')),
         ),
         WorkbenchClient(),
+        tradeLeagues: TradeLeagues(
+          fetch: () async => [
+            {'Value': 'Прошлая лига', 'IsCurrent': false},
+            {'Value': 'HC Новая лига', 'IsCurrent': true},
+            {'Value': 'Новая лига', 'IsCurrent': true},
+          ],
+        ),
         initialState: WorkshopState(
           classes: [
             {'id': 1, 'name': 'Witch'},
@@ -35,13 +43,18 @@ class _ClassPickerModel extends WorkshopCubit {
       );
 
   int? selectedClass;
+  String? selectedLeague;
 
   @override
   Future<void> createBuild(
     int classId,
     int level, {
     String name = 'Новая сборка',
-  }) async => selectedClass = classId;
+    String? league,
+  }) async {
+    selectedClass = classId;
+    selectedLeague = league;
+  }
 }
 
 void main() {
@@ -86,6 +99,22 @@ void main() {
     await tester.tap(submit);
     await tester.pumpAndSettle();
     expect(model.selectedClass, 4);
+    expect(model.selectedLeague, 'Новая лига');
+
+    await tester.tap(find.text('Открыть'));
+    await tester.pumpAndSettle();
+    final picker = find.byKey(const Key('build-league'));
+    await tester.ensureVisible(picker);
+    await tester.tap(picker);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Hardcore').last);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(monk);
+    await tester.tap(monk);
+    await tester.pumpAndSettle();
+    await tester.tap(submit);
+    await tester.pumpAndSettle();
+    expect(model.selectedLeague, 'Hardcore');
     expect(tester.takeException(), isNull);
   });
 

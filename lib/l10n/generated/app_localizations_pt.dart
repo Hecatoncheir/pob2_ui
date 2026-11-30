@@ -2748,6 +2748,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m0ba4c8c62f => 'Somente on-line';
 
   @override
+  String get mefaf68e3d8 => 'Comércio';
+
+  @override
   String get m1eecfcaa7b => 'Escuro';
 
   @override
@@ -5834,6 +5837,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m0ba4c8c62f => 'Somente on-line';
+
+  @override
+  String get mefaf68e3d8 => 'Comércio';
 
   @override
   String get m1eecfcaa7b => 'Escuro';

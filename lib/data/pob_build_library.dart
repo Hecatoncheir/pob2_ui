@@ -49,6 +49,7 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
   String? _active;
   bool _migrated = false;
   var _appearances = <String, BuildCardAppearance>{};
+  var _leagues = <String, String>{};
   String? get directory => _directory?.path;
   final _notes = <String, String>{};
   final _pendingNotes = <String, String>{};
@@ -87,6 +88,10 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
     _appearances = {
       for (final entry in jsonMap(saved['appearances']).entries)
         entry.key: BuildCardAppearance.fromJson(jsonMap(entry.value)),
+    };
+    _leagues = {
+      for (final entry in jsonMap(saved['leagues']).entries)
+        if (entry.value case final String league) entry.key: league,
     };
     return saved;
   }
@@ -212,6 +217,7 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
     level: document.level,
     updated: updated,
     revision: document.revision,
+    league: _leagues[path.canonicalize(file.path)],
     appearance:
         _appearances[path.canonicalize(file.path)] ??
         const BuildCardAppearance(),
@@ -335,8 +341,8 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
 
   Future<void> activate(String? id) => _write(() => _activate(id));
 
-  Future<void> _activate(String? id, {bool saveAppearance = false}) async {
-    if (_active == id && !saveAppearance) return;
+  Future<void> _activate(String? id, {bool saveMetadata = false}) async {
+    if (_active == id && !saveMetadata) return;
     _active = id;
     try {
       await _writeSettings(_root, id);
@@ -356,6 +362,7 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
       'active': active,
       'migrated': true,
       'appearances': appearances ?? _appearances,
+      if (_leagues.isNotEmpty) 'leagues': _leagues,
     }),
     backup: true,
   );
@@ -393,10 +400,19 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
     BuildReport report,
     String xml, {
     String? title,
+    String? league,
     TreeProgressionKey? progressionSource,
     String? expectedXml,
   }) => _write(
-    () => _save(state, report, xml, title, progressionSource, expectedXml),
+    () => _save(
+      state,
+      report,
+      xml,
+      title,
+      league,
+      progressionSource,
+      expectedXml,
+    ),
   );
 
   Future<LibraryState> _save(
@@ -404,6 +420,7 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
     BuildReport report,
     String xml,
     String? title,
+    String? league,
     TreeProgressionKey? progressionSource,
     String? expectedXml,
   ) async {
@@ -434,9 +451,10 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
         (folder: root.path, id: previous.id),
         (folder: root.path, id: id),
       );
-      _moveAppearance(root, previous.id, id);
+      _moveMetadata(root, previous.id, id);
     }
-    await _activate(id, saveAppearance: renamed);
+    if (league != null) _leagues[_appearanceKey(root, id)] = league;
+    await _activate(id, saveMetadata: renamed || league != null);
     final entry = _entry(root, file, document, DateTime.now());
     return LibraryState(
       entries: [
@@ -450,13 +468,16 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
     );
   }
 
-  void _moveAppearance(Directory root, String previous, String current) {
+  void _moveMetadata(Directory root, String previous, String current) {
     final oldKey = _appearanceKey(root, previous);
     final newKey = _appearanceKey(root, current);
     if (oldKey == newKey) return;
     final appearance = _appearances.remove(oldKey);
     _appearances.remove(newKey);
     if (appearance != null) _appearances[newKey] = appearance;
+    final league = _leagues.remove(oldKey);
+    _leagues.remove(newKey);
+    if (league != null) _leagues[newKey] = league;
   }
 
   Future<File> _saveExisting(
@@ -702,10 +723,12 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
     if (expected.revision != current.entry.revision) throw _conflict();
     await _retire(file, current.xml);
     await engineBindings.forget((folder: _root.path, id: id));
-    final appearance = _appearances.remove(_appearanceKey(_root, id));
+    final key = _appearanceKey(_root, id);
+    final appearance = _appearances.remove(key);
+    final league = _leagues.remove(key);
     await _activate(
       state.activeId == id ? null : _active,
-      saveAppearance: appearance != null,
+      saveMetadata: appearance != null || league != null,
     );
     return LibraryState(
       entries: state.entries.where((entry) => entry.id != id).toList(),
@@ -734,9 +757,11 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
     String? active;
     for (final entry in old.entries) {
       final id = await _migrateEntry(root, entry);
+      final key = _appearanceKey(root, id);
       if (!entry.appearance.isDefault) {
-        _appearances[_appearanceKey(root, id)] = entry.appearance;
+        _appearances[key] = entry.appearance;
       }
+      if (entry.league case final league?) _leagues[key] = league;
       if (entry.id == old.activeId) active = id;
     }
     if (old.entries.isEmpty &&

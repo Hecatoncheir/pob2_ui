@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../data/mcp_error_message.dart';
+import '../data/trade_leagues.dart';
 import '../data/trade_search_repository.dart';
 import '../domain/trade_search.dart';
 
@@ -27,10 +28,11 @@ class TradeSearchCubit extends Cubit<TradeSearchState> {
     this.slot,
     this.openBrowser, {
     this.initialBase,
+    String? initialLeague,
   }) : super((
          catalog: null,
          form: (
-           league: 'Standard',
+           league: initialLeague ?? TradeLeagues.standard,
            price: '',
            base: null,
            currency: null,

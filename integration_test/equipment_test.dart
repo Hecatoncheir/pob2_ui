@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:convert';
 import 'dart:ui' as ui;
@@ -22,6 +23,7 @@ import 'package:pob2_ui/data/trade_search_repository.dart';
 const ring =
     'Item Class: Rings\nRarity: Rare\nTide Loop\nLazuli Ring\n--------\nItem Level: 80\n--------\n+50 to maximum Life\n+20% to Fire Resistance\n';
 const wand = 'Rarity: Normal\nWithered Wand\n';
+const league = 'Runes of Aldur';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -51,6 +53,7 @@ void main() {
         witch['id'] as int,
         90,
         name: 'Проверка экипировки Lua',
+        league: league,
       );
       await tester.pumpWidget(
         RepaintBoundary(
@@ -146,18 +149,25 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
 }
 
 Future<void> _tradePreview(WidgetTester tester, WorkshopCubit model) async {
+  _isolateClipboard(tester);
   final before = await model.exportXml();
   final life = model.state.report!.stats['Life'] as num;
   final catalog = await TradeSearchRepository(model.engine).catalog('Ring 1');
   final stat = catalog.stats.firstWhere(
     (entry) => entry.type == 'explicit' && entry.label == '# to maximum Life',
   );
+  expect(find.text('Торговля'), findsOneWidget);
   await _tap(tester, find.byKey(const Key('equipment-trade')));
   await _wait(
     tester,
     () => find.byKey(const Key('trade-league')).evaluate().isNotEmpty,
   );
-  await tester.enterText(find.byKey(const Key('trade-league')), 'Standard');
+  expect(
+    tester
+        .widget<TextFormField>(find.byKey(const Key('trade-league')))
+        .initialValue,
+    league,
+  );
   await tester.enterText(find.byKey(const Key('trade-budget')), '5');
   await _tap(tester, find.byKey(const Key('trade-add-stat')));
   await tester.enterText(
@@ -179,18 +189,15 @@ Future<void> _tradePreview(WidgetTester tester, WorkshopCubit model) async {
   await tester.ensureVisible(minimum);
   await tester.enterText(minimum, '80');
   await _tap(tester, find.byKey(const Key('trade-copy')));
-  await _wait(
-    tester,
-    () =>
-        tester
-            .widget<FilledButton>(find.byKey(const Key('trade-open')))
-            .onPressed !=
-        null,
-  );
-  final link = await Clipboard.getData(Clipboard.kTextPlain);
-  final uri = Uri.parse(link!.text!);
-  expect(uri.host, 'www.pathofexile.com');
-  final query = jsonDecode(uri.queryParameters['q']!) as Map<String, dynamic>;
+  Uri? uri;
+  await _wait(tester, () async {
+    final link = await Clipboard.getData(Clipboard.kTextPlain);
+    uri = Uri.tryParse(link?.text ?? '');
+    return uri != null && validTradeLink(uri!);
+  });
+  final query = jsonDecode(uri!.queryParameters['q']!) as Map<String, dynamic>;
+  expect(uri!.pathSegments.last, league);
+  expect(query['query']['type'], 'Lazuli Ring');
   expect(query['query']['stats'][0]['filters'][0]['id'], stat.id);
   expect(query['query']['stats'][0]['filters'][0]['value']['min'], 80);
   expect(
@@ -222,6 +229,20 @@ Future<void> _tradePreview(WidgetTester tester, WorkshopCubit model) async {
   await tester.pumpAndSettle();
   debugPrint(
     'Готово: торговая ссылка, возврат предмета, примерка, применение и Undo/Redo',
+  );
+}
+
+void _isolateClipboard(WidgetTester tester) {
+  final messenger = tester.binding.defaultBinaryMessenger;
+  String? clipboard;
+  messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+    if (call.method == 'Clipboard.setData') {
+      clipboard = (call.arguments as Map)['text'] as String?;
+    }
+    return call.method == 'Clipboard.getData' ? {'text': clipboard} : null;
+  });
+  addTearDown(
+    () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
   );
 }
 
@@ -257,10 +278,10 @@ Future<void> _save(WidgetTester tester, WorkshopCubit model) async {
   await tester.pumpAndSettle();
 }
 
-Future<void> _wait(WidgetTester tester, bool Function() done) async {
+Future<void> _wait(WidgetTester tester, FutureOr<bool> Function() done) async {
   for (var attempt = 0; attempt < 900; attempt++) {
     await tester.pump(const Duration(milliseconds: 100));
-    if (done()) return;
+    if (await done()) return;
   }
   fail('Операция экипировки не завершилась');
 }

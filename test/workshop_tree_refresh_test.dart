@@ -351,6 +351,7 @@ class _PausingLibrary extends PobBuildLibrary {
     BuildReport report,
     String xml, {
     String? title,
+    String? league,
     TreeProgressionKey? progressionSource,
     String? expectedXml,
   }) async {
@@ -362,6 +363,7 @@ class _PausingLibrary extends PobBuildLibrary {
       report,
       xml,
       title: title,
+      league: league,
       progressionSource: progressionSource,
       expectedXml: expectedXml,
     );

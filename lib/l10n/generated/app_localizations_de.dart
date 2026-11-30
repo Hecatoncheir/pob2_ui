@@ -2785,6 +2785,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m0ba4c8c62f => 'Nur online';
 
   @override
+  String get mefaf68e3d8 => 'Handel';
+
+  @override
   String get m1eecfcaa7b => 'Dunkel';
 
   @override

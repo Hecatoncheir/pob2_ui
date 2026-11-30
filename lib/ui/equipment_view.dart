@@ -131,10 +131,12 @@ class _ItemsViewState extends State<ItemsView> {
       return const SurfacePanel(
         child: Center(child: AppText('Выберите ячейку экипировки')),
       );
-    final slot = widget.model.state.report!.slots.firstWhere(
-      (slot) => slot['name'] == state.slot,
-    );
+    final report = widget.model.state.report!;
+    final slot = report.slots.firstWhere((slot) => slot['name'] == state.slot);
     final filled = (slot['itemId'] as int? ?? 0) != 0;
+    final item = report.items
+        .where((item) => item['id'] == slot['itemId'])
+        .firstOrNull;
     final disabled = widget.model.state.busy || !equipment.repository.available;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -189,9 +191,10 @@ class _ItemsViewState extends State<ItemsView> {
                             context,
                             widget.model,
                             state.slot!,
+                            initialBase: item?['base'] as String?,
                           ),
                     icon: const Icon(Icons.search, size: 18),
-                    label: const AppText('Искать на рынке'),
+                    label: AppText(filled ? 'Торговля' : 'Искать на рынке'),
                   ),
                 ],
               ),

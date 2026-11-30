@@ -4491,6 +4491,11 @@
     "description": "Только в сети",
     "placeholders": {}
   },
+  "mefaf68e3d8": "Trade",
+  "@mefaf68e3d8": {
+    "description": "Торговля",
+    "placeholders": {}
+  },
   "m1eecfcaa7b": "Dark",
   "@m1eecfcaa7b": {
     "description": "Тёмная",

@@ -2676,6 +2676,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m0ba4c8c62f => 'オンラインのみ';
 
   @override
+  String get mefaf68e3d8 => '取引';
+
+  @override
   String get m1eecfcaa7b => 'ダーク';
 
   @override

@@ -18,6 +18,7 @@ Future<void> showTradeSearch(
   BuildContext context,
   WorkshopCubit model,
   String slot, {
+  String? initialBase,
   Future<void> Function(Uri)? openBrowser,
 }) async {
   final import = await sparkDialog<bool>(
@@ -25,6 +26,8 @@ Future<void> showTradeSearch(
     TradeSearchDialog(
       repository: model.tradeSearch,
       slot: slot,
+      initialBase: initialBase,
+      initialLeague: model.state.library.active?.league,
       openBrowser: openBrowser ?? TradeBrowser().open,
     ),
   );
@@ -46,6 +49,7 @@ Future<void> showProgressionTrade(
     slot: slot,
     openBrowser: TradeBrowser().open,
     initialBase: base,
+    initialLeague: model.state.library.active?.league,
     searchOnly: true,
   ),
 );
@@ -57,12 +61,14 @@ class TradeSearchDialog extends StatefulWidget {
     required this.slot,
     required this.openBrowser,
     this.initialBase,
+    this.initialLeague,
     this.searchOnly = false,
   });
   final TradeSearchRepository repository;
   final String slot;
   final Future<void> Function(Uri) openBrowser;
   final String? initialBase;
+  final String? initialLeague;
   final bool searchOnly;
   @override
   State<TradeSearchDialog> createState() => _TradeSearchDialogState();
@@ -74,6 +80,7 @@ class _TradeSearchDialogState extends State<TradeSearchDialog> {
     widget.slot,
     widget.openBrowser,
     initialBase: widget.initialBase,
+    initialLeague: widget.initialLeague,
   )..load();
   @override
   void dispose() {

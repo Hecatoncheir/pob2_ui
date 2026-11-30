@@ -2676,6 +2676,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m0ba4c8c62f => '온라인 전용';
 
   @override
+  String get mefaf68e3d8 => '거래';
+
+  @override
   String get m1eecfcaa7b => '어두움';
 
   @override

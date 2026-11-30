@@ -2701,6 +2701,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m0ba4c8c62f => 'ออนไลน์เท่านั้น';
 
   @override
+  String get mefaf68e3d8 => 'การค้า';
+
+  @override
   String get m1eecfcaa7b => 'มืด';
 
   @override

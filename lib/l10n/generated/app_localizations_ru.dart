@@ -2718,6 +2718,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m0ba4c8c62f => 'Только в сети';
 
   @override
+  String get mefaf68e3d8 => 'Торговля';
+
+  @override
   String get m1eecfcaa7b => 'Тёмная';
 
   @override
