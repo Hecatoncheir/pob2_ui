@@ -522,6 +522,7 @@ Future<void> _checkPrimaryLibrary(String executable) async {
 
 Future<void> _checkPrimaryConfirmedEdit(WorkshopCubit model, File file) async {
   final before = model.engineSession.state.snapshot!;
+  final undoCount = model.state.history.undo;
   final save = model.sharedNotesEditor(model.state.library.activeId!)!;
   await save('Правка из мастерской');
   await model.engineSession.waitForSnapshot();
@@ -534,7 +535,7 @@ Future<void> _checkPrimaryConfirmedEdit(WorkshopCubit model, File file) async {
   final xml = confirmed.snapshot.build!.xml;
   expect(PobBuildDocument(xml).notes, 'Правка из мастерской');
   expect(await file.readAsString(), xml);
-  expect(model.state.history.undo, 1);
+  expect(model.state.history.undo, undoCount + 1);
 }
 
 Future<void> _checkPrimaryWorkbenchIsolation(
