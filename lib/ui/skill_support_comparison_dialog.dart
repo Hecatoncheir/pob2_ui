@@ -48,7 +48,7 @@ class _SupportComparisonDialog extends StatefulWidget {
 
 class _SupportComparisonDialogState extends State<_SupportComparisonDialog> {
   String _search = '';
-  bool _bestFirst = true;
+  bool _bestFirst = false;
   SkillSupportComparisonCubit get comparison => widget.comparison;
 
   @override

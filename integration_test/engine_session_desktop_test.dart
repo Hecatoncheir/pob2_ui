@@ -240,15 +240,25 @@ Future<void> _openFireballComparison(WidgetTester tester) async {
   final destruction = find.byKey(
     const ValueKey('compare-result-$_destruction'),
   );
+  expect(tester.widget<DropdownButton<bool>>(order).value, isFalse);
+  expect(
+    tester.getTopLeft(pierce).dy,
+    lessThan(tester.getTopLeft(destruction).dy),
+  );
+  Future<void> chooseOrder(String label) async {
+    await tester.ensureVisible(order);
+    await tester.tap(order);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(label).last);
+    await tester.pumpAndSettle();
+  }
+
+  await chooseOrder('В начале — наибольший прирост DPS');
   expect(
     tester.getTopLeft(destruction).dy,
     lessThan(tester.getTopLeft(pierce).dy),
   );
-  await tester.ensureVisible(order);
-  await tester.tap(order);
-  await tester.pumpAndSettle();
-  await tester.tap(find.text('В порядке выбора камней').last);
-  await tester.pumpAndSettle();
+  await chooseOrder('В порядке выбора камней');
   expect(
     tester.getTopLeft(pierce).dy,
     lessThan(tester.getTopLeft(destruction).dy),
