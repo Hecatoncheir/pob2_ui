@@ -11,6 +11,7 @@ import '../domain/library_entry.dart';
 import '../domain/tree_progression.dart';
 import 'atomic_text_file.dart';
 import 'build_library.dart';
+import 'engine_library_metadata.dart';
 import 'pob_build_document.dart';
 import 'pob_engine_bindings.dart';
 import 'session_repository.dart';
@@ -31,16 +32,18 @@ class PobBuildSaveConflict extends StateError {
 }
 
 class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
-  PobBuildLibrary(this._profile)
+  PobBuildLibrary(this._profile, {EngineLibraryMetadata? metadata})
     : _settings = File(path.join(_profile.path, 'pob-builds.json')),
       _recovery = Directory(path.join(_profile.path, 'pob-build-recovery')),
       _legacy = BuildLibrary(_profile),
       _legacySession = SessionRepository(_profile),
-      engineBindings = PobEngineBindings(_profile);
+      engineBindings = PobEngineBindings(_profile),
+      _metadata = metadata;
 
   final Directory _profile;
   final PobEngineBindings engineBindings;
   final File _settings;
+  final EngineLibraryMetadata? _metadata;
   final Directory _recovery;
   final BuildLibrary _legacy;
   final SessionRepository _legacySession;
@@ -81,9 +84,10 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
   }
 
   Future<JsonMap> _restoreSettings() async {
-    final saved = jsonMap(
-      jsonDecode(await _files.read(_settings, missing: '{}')),
-    );
+    final metadata = _metadata;
+    final saved = metadata != null && await metadata.available
+        ? await metadata.read()
+        : jsonMap(jsonDecode(await _files.read(_settings, missing: '{}')));
     _migrated = saved['migrated'] == true;
     _appearances = {
       for (final entry in jsonMap(saved['appearances']).entries)
@@ -355,17 +359,21 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
     Directory root,
     String? active, {
     Map<String, BuildCardAppearance>? appearances,
-  }) => _files.write(
-    _settings,
-    jsonEncode({
+  }) async {
+    final settings = jsonEncode({
       'directory': root.path,
       'active': active,
       'migrated': true,
       'appearances': appearances ?? _appearances,
       if (_leagues.isNotEmpty) 'leagues': _leagues,
-    }),
-    backup: true,
-  );
+    });
+    final metadata = _metadata;
+    if (metadata != null && await metadata.available) {
+      await metadata.write(settings);
+      return;
+    }
+    await _files.write(_settings, settings, backup: true);
+  }
 
   @override
   Future<LibraryState> updateAppearance(

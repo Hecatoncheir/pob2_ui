@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'data/appearance_repository.dart';
 import 'data/bundled_engine.dart';
+import 'data/engine_library_metadata.dart';
 import 'domain/engine_session.dart';
 import 'installer_check.dart';
 import 'ui/appearance_bloc.dart';
@@ -41,8 +42,10 @@ Future<void> main(List<String> arguments) async {
   WidgetsFlutterBinding.ensureInitialized();
   if (!await checkUpdateEngine(arguments)) exit(1);
   final proxy = await _configureProxy(root, check);
-  Map<String, String> engineEnvironment() =>
-      check == null ? proxy.state.engineEnvironment : const {};
+  Map<String, String> engineEnvironment() => {
+    if (check == null) ...proxy.state.engineEnvironment,
+    'POB2_ENGINE_LIBRARY_DIR': root.absolute.path,
+  };
   final model = await _openWorkshop(root, check, engineEnvironment);
   final updates = AppUpdateCubit(root: model.components.store.root);
   final preferences = AppearanceRepository(model.components.store.root);
@@ -133,7 +136,10 @@ Future<WorkshopCubit> _openWorkshop(
     openEngineSession: (options) =>
         EngineSessionClient.open(options, environment: engineEnvironment()),
     pobWindow: PobWindowRepository(engineExecutable: executable),
-    library: PobBuildLibrary(root),
+    library: PobBuildLibrary(
+      root,
+      metadata: EngineLibraryMetadata(executable, root),
+    ),
     primaryEngine: _primaryEngineOptions(root, check, executable),
     deferTree: true,
   );

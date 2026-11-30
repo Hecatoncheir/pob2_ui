@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pob2_ui/data/engine_components.dart';
+import 'package:pob2_ui/data/engine_library_metadata.dart';
 import 'package:pob2_ui/data/engine_session_client.dart';
 import 'package:pob2_ui/data/installation_store.dart';
 import 'package:pob2_ui/data/pob_build_document.dart';
@@ -207,6 +208,12 @@ void main() {
     timeout: const Timeout(Duration(minutes: 2)),
   );
   test(
+    'Профиль библиотеки совпадает во Flutter, CLI и MCP',
+    () => _checkLibraryMetadata(executable!),
+    skip: _skipWorkshopRelease(canUseWorkshop),
+    timeout: const Timeout(Duration(minutes: 2)),
+  );
+  test(
     'Штатный отчёт, дерево и путь узла читаются из общей сессии',
     () => _checkWorkshopReads(executable!),
     skip:
@@ -283,6 +290,64 @@ void main() {
         : 'Для проверки спецификаций укажите POB2_ENGINE_TEST_TREE_SPECS=1 и новый движок',
     timeout: const Timeout(Duration(minutes: 2)),
   );
+}
+
+Future<void> _checkLibraryMetadata(String executable) async {
+  final root = await Directory.systemTemp.createTemp('pob2-library-metadata-');
+  addTearDown(() => removeTemporaryDirectory(root));
+  final metadata = EngineLibraryMetadata(executable, root);
+  if (!await metadata.available) return;
+  final builds = await Directory.fromUri(root.uri.resolve('builds/')).create();
+  await File('integration_test/fixtures/witch_fireball.xml')
+      .copy(builds.uri.resolve('Fireball.xml').toFilePath());
+  await File.fromUri(root.uri.resolve('pob-builds.json'))
+      .writeAsString(jsonEncode({'directory': builds.path, 'migrated': true}));
+  final library = PobBuildLibrary(root, metadata: metadata);
+  expect((await library.load()).entries.single.id, 'Fireball.xml');
+  await library.activate('Fireball.xml');
+  final options = EngineOptions(
+    executable: executable,
+    sessionId: 'main',
+    profile: 'library-test',
+    runtimeDirectory: root.uri.resolve('runtime').toFilePath(),
+    dataDirectory: root.uri.resolve('data').toFilePath(),
+  );
+  await _checkMetadataThroughMcp(root, options, metadata);
+}
+
+Future<void> _checkMetadataThroughMcp(
+  Directory root,
+  EngineOptions options,
+  EngineLibraryMetadata metadata,
+) async {
+  final connection = await EngineSessionClient.open(
+    options,
+    environment: {'POB2_ENGINE_LIBRARY_DIR': root.path},
+  );
+  addTearDown(() async {
+    await connection.close();
+    await _waitForShutdown(options);
+  });
+  await connection.create('main', 'Сборка', 'create');
+  final mcp = EngineMcpPeer(
+    await Process.start(options.executable, [
+      'mcp',
+      '--attach',
+      'main',
+      '--profile',
+      options.profile,
+      '--runtime-dir',
+      options.runtimeDirectory,
+      '--data-dir',
+      options.dataDirectory,
+    ]),
+  );
+  addTearDown(mcp.close);
+  await mcp.initialize();
+  final response = await mcp.call('get_library_metadata');
+  final local = await metadata.read();
+  expect(local['active'], 'Fireball.xml');
+  expect(response['settings'], local);
 }
 
 Future<void> _checkSharedCondition(String executable) async {

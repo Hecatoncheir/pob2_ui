@@ -274,6 +274,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       return;
     if (_engineXmlBinding != null) {
       await _acceptEngineXml(snapshot);
+      await _refreshEngineHistory(snapshot);
       return;
     }
     await _renameLocalBuild(snapshot.buildName);
@@ -860,6 +861,16 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       staleMessage: _staleProgression,
       apply: (current) async {
         _checkProgressionSource(key, source);
+        if (engineSession.supportsBuildProgression) {
+          final xml = splitTreeProgression(current.build!.xml).xml;
+          final candidate = PobBuildDocument(xml)
+              .withProgression(step, parts: parts);
+          return engineSession.applyBuildProgression(
+            current,
+            candidate,
+            parts.contains(ProgressionPart.tree) ? _progressionStarts : null,
+          );
+        }
         final candidate = await _prepareSharedProgression(current, step, parts);
         await _checkEngineFile(
           _engineXmlBinding ?? (throw StateError(_staleProgression)),
@@ -1610,30 +1621,32 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     if (source == null) return null;
     var previous = PobBuildDocument(splitTreeProgression(source).xml).notes;
     return (text) async {
-      final result = await _editSharedXml(epoch, (document) {
-        if (document.notes != previous) {
-          throw StateError('Заметки изменились. Откройте их заново.');
-        }
-        return document.withNotes(text);
-      });
+      final result = await _editSharedNotes(epoch, previous, text);
       if (!result.committed) throw StateError(result.error!);
       previous = text.replaceAll('\r\n', '\n');
     };
   }
 
-  Future<BuildEditResult> _editSharedXml(
+  Future<BuildEditResult> _editSharedNotes(
     int epoch,
-    String Function(PobBuildDocument) change,
+    String previous,
+    String text,
   ) => _applyEngineEdit(
     expectedInput: _engineXmlBinding?.inputRevision ?? 0,
     epoch: epoch,
     staleMessage: _staleBuild,
     apply: (current) {
       final (:xml, :progression) = splitTreeProgression(current.build!.xml);
-      final changed = change(PobBuildDocument(xml));
+      final document = PobBuildDocument(xml);
+      if (document.notes != previous) {
+        throw StateError('Заметки изменились. Откройте их заново.');
+      }
+      if (engineSession.supportsBuildNotes) {
+        return engineSession.editBuildNotes(current, text);
+      }
       return engineSession.replaceBuild(
         current,
-        attachTreeProgression(changed, progression),
+        attachTreeProgression(document.withNotes(text), progression),
         retryAfterCalculation: true,
       );
     },
@@ -3197,7 +3210,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     if (confirmed != null) {
       await _checkpointRename(confirmed);
       if (undoTitle != null) {
-        _recordSharedUndo(confirmed, (
+        await _recordSharedUndo(confirmed, (
           xml: xml,
           title: undoTitle,
         ), binding!.inputRevision);
@@ -3813,7 +3826,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     if (after.build!.inputRevision <= binding.inputRevision) return;
     await _mirrorEngineBuild(after, binding, backgroundTree: backgroundTree);
     if (recordUndo) {
-      _recordSharedUndo(
+      await _recordSharedUndo(
         after,
         _buildSnapshot(before),
         before.build!.inputRevision,
@@ -4070,11 +4083,15 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     title: snapshot.buildName,
   );
 
-  void _recordSharedUndo(
+  Future<void> _recordSharedUndo(
     EngineSnapshot confirmed,
     _BuildSnapshot before,
     int previousInput,
-  ) {
+  ) async {
+    if (engineSession.supportsBuildHistory) {
+      await _refreshEngineHistory(confirmed);
+      return;
+    }
     final previous = (
       sessionId: confirmed.sessionId,
       inputRevision: previousInput,
@@ -4108,9 +4125,48 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     _publishHistory();
   }
 
-  Future<void> undo() => _moveHistory(_undoHistory, _redoHistory);
+  Future<void> undo() => _usesEngineHistory
+      ? _moveEngineHistory('undo')
+      : _moveHistory(_undoHistory, _redoHistory);
 
-  Future<void> redo() => _moveHistory(_redoHistory, _undoHistory);
+  Future<void> redo() => _usesEngineHistory
+      ? _moveEngineHistory('redo')
+      : _moveHistory(_redoHistory, _undoHistory);
+
+  bool get _usesEngineHistory =>
+      hasSharedTree && engineSession.supportsBuildHistory;
+
+  Future<void> _refreshEngineHistory(EngineSnapshot snapshot) async {
+    if (!_usesEngineHistory) return;
+    final epoch = _engineBindingEpoch;
+    try {
+      final counts = await engineSession.readBuildHistory(snapshot);
+      final current = engineSession.state.snapshot;
+      if (epoch != _engineBindingEpoch ||
+          current?.sessionId != snapshot.sessionId ||
+          current?.revision != counts.revision) {
+        return;
+      }
+      _update(state.copyWith(history: (undo: counts.undo, redo: counts.redo)));
+    } on GrpcError catch (error) {
+      if (!isClosed && !_closing) addLog(engineError(error));
+    }
+  }
+
+  Future<void> _moveEngineHistory(String action) => _run(() async {
+    final edit = (await _captureSharedEdit())!;
+    final confirmed = await engineSession.moveBuildHistory(
+      edit.snapshot,
+      action,
+    );
+    if (edit.epoch != _engineBindingEpoch) throw StateError(_staleBuild);
+    if (confirmed.buildName != edit.snapshot.buildName) {
+      await _persistRename(confirmed.buildName, null, confirmed: confirmed);
+    } else {
+      await _acceptEngineEdit(edit.snapshot, confirmed, edit.binding, false);
+    }
+    await _refreshEngineHistory(confirmed);
+  });
 
   Future<void> _moveHistory(
     List<_BuildSnapshot> source,

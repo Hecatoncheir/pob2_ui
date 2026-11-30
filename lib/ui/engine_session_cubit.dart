@@ -639,6 +639,50 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
     );
   }
 
+  EngineBuildHistoryClient? get _historyClient => switch (_connection) {
+    final EngineBuildHistoryClient capability => capability,
+    _ => null,
+  };
+
+  bool get supportsBuildHistory => _historyClient?.supportsBuildHistory == true;
+  bool get supportsBuildNotes => _historyClient?.supportsBuildNotes == true;
+
+  bool get supportsBuildProgression => switch (_connection) {
+    final EngineProgressionWriter writer => writer.supportsBuildProgression,
+    _ => false,
+  };
+
+  Future<EngineSnapshot> applyBuildProgression(
+    EngineSnapshot current,
+    String candidate,
+    Set<int>? startingNodes,
+  ) => _write(
+    current,
+    (connection, id) => (connection as EngineProgressionWriter)
+        .applyBuildProgression(current, candidate, startingNodes, id),
+  );
+
+  Future<EngineBuildHistory> readBuildHistory(EngineSnapshot current) =>
+      (_connectedTo(current) as EngineBuildHistoryClient).readBuildHistory(
+        current.sessionId,
+      );
+
+  Future<EngineSnapshot> moveBuildHistory(
+    EngineSnapshot current,
+    String action,
+  ) => _write(
+    current,
+    (connection, id) => (connection as EngineBuildHistoryClient)
+        .moveBuildHistory(current, action, id),
+  );
+
+  Future<EngineSnapshot> editBuildNotes(EngineSnapshot current, String text) =>
+      _writeWithUnchangedXmlRetry(
+        current,
+        (connection, snapshot, id) => (connection as EngineBuildHistoryClient)
+            .editBuildNotes(snapshot, text, id),
+      );
+
   Future<Future<void> Function()?> openEditorBridge(
     McpEditorRequest execute,
     Future<void> Function(JsonMap) afterReply,

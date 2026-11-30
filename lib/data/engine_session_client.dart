@@ -124,6 +124,34 @@ abstract interface class EngineConnection {
   Future<void> close();
 }
 
+typedef EngineBuildHistory = ({int revision, int undo, int redo});
+
+abstract interface class EngineBuildHistoryClient {
+  bool get supportsBuildHistory;
+  bool get supportsBuildNotes;
+  Future<EngineBuildHistory> readBuildHistory(String sessionId);
+  Future<EngineSnapshot> moveBuildHistory(
+    EngineSnapshot current,
+    String action,
+    String requestId,
+  );
+  Future<EngineSnapshot> editBuildNotes(
+    EngineSnapshot current,
+    String text,
+    String requestId,
+  );
+}
+
+abstract interface class EngineProgressionWriter {
+  bool get supportsBuildProgression;
+  Future<EngineSnapshot> applyBuildProgression(
+    EngineSnapshot current,
+    String candidateXml,
+    Set<int>? startingNodes,
+    String requestId,
+  );
+}
+
 abstract interface class EngineWorkshopReader {
   Future<BuildReport?> readReport(EngineSnapshot snapshot);
   Future<ItemInspection?> readEquipmentDetails(
@@ -220,6 +248,8 @@ String engineRequestId() {
 class EngineSessionClient
     implements
         EngineConnection,
+        EngineBuildHistoryClient,
+        EngineProgressionWriter,
         EngineBuildFactory,
         EngineWorkshopReader,
         EngineSkillChoiceWriter,
@@ -1291,6 +1321,80 @@ class EngineSessionClient
       _workshopCapabilities.contains('build.skill_group');
 
   @override
+  bool get supportsBuildHistory =>
+      _workshopCapabilities.contains('build.history');
+
+  @override
+  bool get supportsBuildNotes => _workshopCapabilities.contains('build.notes');
+
+  @override
+  bool get supportsBuildProgression =>
+      _workshopCapabilities.contains('build.progression');
+
+  @override
+  Future<EngineSnapshot> applyBuildProgression(
+    EngineSnapshot current,
+    String candidateXml,
+    Set<int>? startingNodes,
+    String requestId,
+  ) async => _snapshot(
+    (await _applyEdit(
+      current,
+      builds.BuildEdit(
+        progression: builds.ProgressionEdit(
+          candidateXml: candidateXml,
+          verifyTree: startingNodes != null,
+          ignoredStartNodes: startingNodes,
+        ),
+      ),
+      requestId,
+    )).snapshot,
+  );
+
+  @override
+  Future<EngineBuildHistory> readBuildHistory(String sessionId) async {
+    final result = await _rpc.getBuildHistory(
+      pb.GetBuildHistoryRequest(sessionId: sessionId),
+      options: _timeout,
+    );
+    return (
+      revision: result.revision.toInt(),
+      undo: result.undo,
+      redo: result.redo,
+    );
+  }
+
+  @override
+  Future<EngineSnapshot> moveBuildHistory(
+    EngineSnapshot current,
+    String action,
+    String requestId,
+  ) async => _snapshot(
+    (await _rpc.applyBuild(
+      pb.ApplyBuildRequest(
+        sessionId: current.sessionId,
+        expectedRevision: Int64(current.revision),
+        requestId: requestId,
+        historyAction: action,
+      ),
+      options: _timeout,
+    )).snapshot,
+  );
+
+  @override
+  Future<EngineSnapshot> editBuildNotes(
+    EngineSnapshot current,
+    String text,
+    String requestId,
+  ) async => _snapshot(
+    (await _applyEdit(
+      current,
+      builds.BuildEdit(notes: builds.NotesEdit(text: text)),
+      requestId,
+    )).snapshot,
+  );
+
+  @override
   Future<EngineSnapshot> editSkillGroup(
     EngineSnapshot current,
     EngineSkillGroupEdit edit,
@@ -1584,6 +1688,7 @@ class EngineSessionClient
             edit.hasTreeNode() ||
             edit.hasTreeClass() ||
             edit.hasSkillGroup() ||
+            edit.hasProgression() ||
             edit.hasJewel() ||
             (edit.hasSelection() && edit.selection.sets.tree != 0)
         ? _calculationTimeout
