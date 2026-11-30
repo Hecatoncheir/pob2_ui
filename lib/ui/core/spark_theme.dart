@@ -193,6 +193,9 @@ class SparkColors {
   Color get line => theme.colorScheme.outline;
   Color get sage => theme.colorScheme.secondaryContainer;
   Color get green => theme.colorScheme.secondary;
+  Color get warning => theme.brightness == Brightness.dark
+      ? Gruvbox.orange
+      : const Color(0xFFAE4C00);
   Color get danger => theme.colorScheme.error;
   Color get treeBackground => const Color(0xFF080C11);
 }

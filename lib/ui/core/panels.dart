@@ -169,6 +169,7 @@ class DotLabel extends StatelessWidget {
     this.text, {
     super.key,
     this.active = true,
+    this.inactiveColor,
     this.maxLines,
     this.textAlign,
   });
@@ -176,6 +177,7 @@ class DotLabel extends StatelessWidget {
   final int? maxLines;
   final TextAlign? textAlign;
   final bool active;
+  final Color? inactiveColor;
   @override
   Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
@@ -184,7 +186,9 @@ class DotLabel extends StatelessWidget {
         width: 6,
         height: 6,
         decoration: BoxDecoration(
-          color: active ? Spark.of(context).green : Spark.of(context).muted,
+          color: active
+              ? Spark.of(context).green
+              : inactiveColor ?? Spark.of(context).muted,
           shape: BoxShape.circle,
         ),
       ),

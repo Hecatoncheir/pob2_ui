@@ -609,6 +609,7 @@ class _SidebarTools extends StatelessWidget {
                       ? 'PoB2Engine'
                       : 'PoB2Engine не подключён',
                   active: model.workspaceConnected,
+                  inactiveColor: Spark.of(context).warning,
                   maxLines: 2,
                   textAlign: TextAlign.center,
                 ),

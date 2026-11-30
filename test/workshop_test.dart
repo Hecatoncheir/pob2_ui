@@ -14,6 +14,7 @@ import 'package:pob2_ui/data/trade_leagues.dart';
 import 'package:pob2_ui/data/workbench_client.dart';
 import 'package:pob2_ui/ui/app.dart';
 import 'package:pob2_ui/ui/build_dialogs.dart';
+import 'package:pob2_ui/ui/core/spark_theme.dart';
 import 'package:pob2_ui/ui/workshop_cubit.dart';
 import 'package:pob2_ui/ui/workshop_state.dart';
 import 'package:pob2_ui/data/interface_scale_repository.dart';
@@ -182,6 +183,10 @@ void main() {
       expect(text.maxLines, 2);
       expect(text.textWidthBasis, TextWidthBasis.longestLine);
       final dot = find.descendant(of: status, matching: find.byType(Container));
+      final colors = Spark.of(tester.element(dot));
+      final decoration =
+          tester.widget<Container>(dot).decoration! as BoxDecoration;
+      expect(decoration.color, connected ? colors.green : colors.warning);
       final group = tester.getRect(dot).expandToInclude(tester.getRect(label));
       expect(group.center.dx, closeTo(tester.getCenter(status).dx, 0.1));
       expect(group.width, lessThan(tester.getSize(status).width));
