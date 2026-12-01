@@ -9,6 +9,7 @@ import 'package:pob2_ui/data/engine_session_client.dart';
 import 'package:pob2_ui/data/installation_store.dart';
 import 'package:pob2_ui/data/pob_build_document.dart';
 import 'package:pob2_ui/data/pob_build_library.dart';
+import 'package:pob2_ui/data/pob_share_code.dart';
 import 'package:pob2_ui/data/pob_window_repository.dart';
 import 'package:pob2_ui/data/tree_progression_exchange.dart';
 import 'package:pob2_ui/data/workbench_client.dart';
@@ -16,6 +17,7 @@ import 'package:pob2_ui/domain/build_report.dart';
 import 'package:pob2_ui/domain/condition_definition.dart';
 import 'package:pob2_ui/domain/component.dart';
 import 'package:pob2_ui/domain/engine_session.dart';
+import 'package:pob2_ui/domain/party_effect.dart';
 import 'package:pob2_ui/domain/tree_allocation_mode.dart';
 import 'package:pob2_ui/domain/tree_progression.dart';
 import 'package:pob2_ui/ui/condition_editor_cubit.dart';
@@ -204,6 +206,12 @@ void main() {
   test(
     'Штатные группы, заметки, план и Undo/Redo используют общий XML',
     () => _checkSharedWorkshopEdits(executable!),
+    skip: _skipWorkshopRelease(canUseWorkshop),
+    timeout: const Timeout(Duration(minutes: 2)),
+  );
+  test(
+    'Аура союзника меняет расчёт Lua и сохраняется в XML и истории',
+    () => _checkSharedParty(executable!),
     skip: _skipWorkshopRelease(canUseWorkshop),
     timeout: const Timeout(Duration(minutes: 2)),
   );
@@ -850,6 +858,7 @@ WorkshopCubit _primaryWorkshop(
   EngineComponents(store: InstallationStore(root), executable: executable),
   workbench ?? WorkbenchClient(executable),
   library: PobBuildLibrary(root),
+  createEngine: () => WorkbenchClient(executable),
   primaryEngine: primary,
   deferTree: deferTree,
 );
@@ -1057,6 +1066,59 @@ Future<void> _checkSharedWorkshopEdits(String executable) async {
   expect(await _cliBuildXml(executable, opened.flags), groups);
   await _checkSharedNotesHistory(executable, opened, groups);
   await _checkSharedProgression(executable, opened);
+}
+
+Future<void> _checkSharedParty(String executable) async {
+  final opened = await _startWorkshop(executable, 'witch_fireball');
+  final model = opened.model;
+  final before = model.state.report!.stats['Life'] as num;
+  final exported = await File('integration_test/fixtures/party_aura_export.xml')
+      .readAsString();
+  final code = await encodePobShareCode(exported);
+  final effects = PobBuildDocument(await decodePobShareCode(code))
+      .partyEffects(exported: true);
+  final editor = model.openPartyEditor()!;
+  final applied = await editor.apply(effects);
+  expect(applied.committed, isTrue, reason: applied.error);
+  final withAura = before + 42;
+  expect(model.state.report!.stats['Life'], withAura);
+  final xml = await opened.file.readAsString();
+  expect(PobBuildDocument(xml).partyEffects(), effects);
+  expect(await _cliBuildXml(executable, opened.flags), xml);
+  await _checkPartyHistory(model, before, withAura);
+  expect(model.openPartyEditor()!.effects, effects);
+  final invalid = await model.openPartyEditor()!.apply({
+    PartyEffect.enemyModifiers: '10|Skill:PartyFixture|FireResist|BASE|-|-|-',
+  });
+  expect(invalid.committed, isFalse);
+  expect(model.state.report!.stats['Life'], withAura);
+  expect(await opened.file.readAsString(), xml);
+  expect(await _cliBuildXml(executable, opened.flags), xml);
+  final reopened = _primaryWorkshop(
+    opened.file.parent.parent,
+    executable,
+    primary: opened.options,
+    deferTree: true,
+  );
+  await _initializePrimary(reopened);
+  expect(reopened.state.report!.stats['Life'], withAura);
+  expect(reopened.openPartyEditor()!.effects, effects);
+}
+
+Future<void> _checkPartyHistory(
+  WorkshopCubit model,
+  num before,
+  num withAura,
+) async {
+  final removed = await model.openPartyEditor()!.apply({});
+  expect(removed.committed, isTrue, reason: removed.error);
+  expect(model.state.report!.stats['Life'], before);
+  await model.undo();
+  expect(model.state.report!.stats['Life'], withAura);
+  await model.redo();
+  expect(model.state.report!.stats['Life'], before);
+  await model.undo();
+  expect(model.state.report!.stats['Life'], withAura);
 }
 
 Future<void> _checkSharedNotesHistory(

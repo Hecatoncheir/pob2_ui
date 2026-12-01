@@ -332,14 +332,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release download v0.11.0 --dir build/previous --pattern '*${{ matrix.target }}*'
-      - name: Скачать установщики предыдущих веток для проверки перехода на 1.x
+      - name: Скачать последний выпуск 1.x и выпуск 0.x для проверки обновления
         if: inputs.locked_components && !inputs.cold_install
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           TARGET: ${{ matrix.target }}
         run: |
-          for tag in v0.13.0 v1.0.14; do
+          for tag in v0.13.0 v1.0.15; do
             gh release download "$tag" --dir build/previous --pattern "*$TARGET*"
           done
       - name: Подготовить архивы адаптера для обновления старых профилей
@@ -400,7 +400,7 @@ jobs:
           fi
           if [[ "$LIVE_LINK" == true ]]; then args+=(--verify-link); fi
           if [[ "$LIVE_LINK" == true && "$COLD_INSTALL" != true ]]; then
-            args+=(--upgrade-from 0.13.0 --upgrade-from 1.0.14)
+            args+=(--upgrade-from 0.13.0 --upgrade-from 1.0.15)
           fi
           "${runner[@]}" python tool/check_installer.py "${args[@]}"
       - name: Нативные диалоги XML Windows и Linux

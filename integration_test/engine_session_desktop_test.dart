@@ -9,6 +9,7 @@ import 'package:pob2_ui/data/engine_session_client.dart';
 import 'package:pob2_ui/data/installation_store.dart';
 import 'package:pob2_ui/data/workbench_client.dart';
 import 'package:pob2_ui/data/pob_build_library.dart';
+import 'package:pob2_ui/data/pob_share_code.dart';
 import 'package:pob2_ui/domain/build_report.dart';
 import 'package:pob2_ui/domain/engine_session.dart';
 import 'package:pob2_ui/domain/tree_allocation_mode.dart';
@@ -136,6 +137,77 @@ void main() {
     skip: Platform.environment['POB2_ENGINE_TEST_SUPPORT_COMPARISON'] != '1',
     timeout: const Timeout(Duration(minutes: 4)),
   );
+  testWidgets(
+    'Эффекты союзников включаются из кода PoB и выключаются в условиях',
+    _checkPartyDialog,
+    skip: Platform.environment['POB2_ENGINE_TEST_WORKSHOP'] != '1',
+    timeout: const Timeout(Duration(minutes: 2)),
+  );
+}
+
+Future<void> _checkPartyDialog(WidgetTester tester) async {
+  _configureDesktopViewport(tester);
+  final executable = Platform.environment['POB2_ENGINE_TEST_EXECUTABLE']!;
+  final root = await Directory.systemTemp.createTemp('pob2-party-dialog-');
+  final model = await _openBuild(root);
+  addTearDown(() => removeTemporaryDirectory(root));
+  addTearDown(() => _stopEngine(executable, _profileFlags(root), root));
+  addTearDown(model.close);
+  await model.initialize();
+  await model.connectEngine(
+    EngineOptions(
+      executable: executable,
+      profile: _profile,
+      sessionId: _session,
+    ),
+    createName: _initial,
+    bindCurrentBuild: true,
+    importOpenBuild: true,
+  );
+  final before = model.state.report!.stats['Life'] as num;
+  await tester.pumpWidget(PobApp(model: model));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Условия').hitTestable().first);
+  await _enterPartyCode(tester);
+  expect(model.state.report!.stats['Life'], before + 42);
+  await _openPartyDialog(tester);
+  final aura = find.byKey(const Key('party-aura'));
+  expect(tester.widget<CheckboxListTile>(aura).value, true);
+  await tester.tap(aura);
+  await tester.pumpAndSettle();
+  await _applyPartyDialog(tester);
+  expect(model.state.report!.stats['Life'], before);
+  await tester.pumpWidget(const SizedBox.shrink());
+  await tester.pumpAndSettle();
+}
+
+Future<void> _enterPartyCode(WidgetTester tester) async {
+  await _openPartyDialog(tester);
+  final exported = await File('integration_test/fixtures/party_aura_export.xml')
+      .readAsString();
+  final code = await encodePobShareCode(exported);
+  await tester.enterText(find.byKey(const Key('party-share-code')), code);
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const Key('party-read-code')));
+  await _waitFor(tester, find.byKey(const Key('party-aura')));
+  await _applyPartyDialog(tester);
+}
+
+Future<void> _openPartyDialog(WidgetTester tester) async {
+  final button = find.byKey(const Key('party-effects'));
+  await _waitFor(tester, button);
+  await tester.tap(button);
+  await tester.pumpAndSettle();
+}
+
+Future<void> _applyPartyDialog(WidgetTester tester) async {
+  final apply = find.byKey(const Key('party-apply'));
+  await tester.tap(apply);
+  final deadline = DateTime.now().add(const Duration(seconds: 30));
+  while (apply.evaluate().isNotEmpty && DateTime.now().isBefore(deadline)) {
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+  expect(apply, findsNothing);
 }
 
 void _configureDesktopViewport(WidgetTester tester) {

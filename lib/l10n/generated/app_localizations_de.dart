@@ -227,6 +227,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m4b70491e0e => 'Attribut der Passiven';
 
   @override
+  String get m645588debd => 'Auren';
+
+  @override
   String get mc11be494c0 => 'Artikelbasis';
 
   @override
@@ -246,6 +249,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mfc52cf98ef => 'Blockieren';
+
+  @override
+  String get mcfc5b8cfb6 => 'Kriegsschreie';
 
   @override
   String get mb1ff29da2c => 'Rüstung';
@@ -277,10 +283,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mfd96d5c7e6 => 'Die Gruppe enthält keine aktiven Fertigkeiten';
 
   @override
+  String get m236f24d00f =>
+      'Der PoB-Code enthält keine exportierten Effekte von Verbündeten.';
+
+  @override
   String get m08a1e12711 => 'Höchster DPS-Zuwachs zuerst';
 
   @override
   String get meccb4de0ee => 'Die gemeinsame Sitzung enthält keine Build-XML';
+
+  @override
+  String get me6c01cf43b =>
+      'Aktiviere im Original-PoB Export Support und kopiere den Build-Code des Verbündeten. Nur exportierte Effekte sind verfügbar.';
 
   @override
   String get m5e7ae30512 => 'In der Auswahlreihenfolge der Gemmen';
@@ -1043,6 +1057,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m1711aecef4 => 'Klasse';
 
   @override
+  String get m7d2ca2f8c3 => 'PoB-Code';
+
+  @override
   String get m11e0efa7e0 => 'PoB-Code kopiert';
 
   @override
@@ -1133,6 +1150,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m22e1e2c7ad => 'Kritischer Multiplikator';
+
+  @override
+  String get m508e2fb5f5 => 'Gegnermodifikatoren';
 
   @override
   String get m13e9f80144 => 'Meine Builds';
@@ -2022,6 +2042,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mc7fc04e5df => 'Die Indikatoren ändern sich nicht';
 
   @override
+  String get me59c8375af => 'Werte des Verbündeten';
+
+  @override
   String get m53788df38a => 'Indikatoren für den aktuellen Build-Status';
 
   @override
@@ -2256,6 +2279,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mce86d859e2 => 'pob2-engine-Programm';
 
   @override
+  String get mc1cda26cd7 => 'Flüche';
+
+  @override
   String get ma567776c79 => 'Proxy';
 
   @override
@@ -2271,6 +2297,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m006f803f7b => 'Das Profil wird bereits verwendet.';
+
+  @override
+  String get md678e0479a => 'Effekte lesen';
 
   @override
   String get mee97fbe2f9 => 'Pfad A';
@@ -2694,6 +2723,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Oberflächenzustand ist veraltet. Rufen Sie snapshot erneut auf.';
 
   @override
+  String get m3ea1ec33fe => 'Gegnerzustände';
+
+  @override
   String get mbd97450c85 => 'Speichern…';
 
   @override
@@ -2881,6 +2913,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m8af375dfe7 => 'Fähigkeiten wurden noch nicht hinzugefügt';
+
+  @override
+  String get m4be56d0423 => 'Verbindungsfertigkeiten';
 
   @override
   String get m7eac5d04d3 => 'Verkleinern Sie die Schnittstelle';
@@ -3129,6 +3164,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mf83e6d742f => 'Effektive Gesundheit';
+
+  @override
+  String get md5f8b68df1 => 'Effekte von Verbündeten';
 
   @override
   String get m612d4e1470 => 'Explizite Eigenschaften';

@@ -351,6 +351,11 @@
     "description": "Атрибут пассива",
     "placeholders": {}
   },
+  "m645588debd": "Auras",
+  "@m645588debd": {
+    "description": "Ауры",
+    "placeholders": {}
+  },
   "mc11be494c0": "Item base",
   "@mc11be494c0": {
     "description": "База предмета",
@@ -384,6 +389,11 @@
   "mfc52cf98ef": "Block",
   "@mfc52cf98ef": {
     "description": "Блок",
+    "placeholders": {}
+  },
+  "mcfc5b8cfb6": "Warcries",
+  "@mcfc5b8cfb6": {
+    "description": "Боевые кличи",
     "placeholders": {}
   },
   "mb1ff29da2c": "Armour",
@@ -435,6 +445,11 @@
     "description": "В группе нет активных умений",
     "placeholders": {}
   },
+  "m236f24d00f": "The PoB code contains no exported ally effects.",
+  "@m236f24d00f": {
+    "description": "В коде PoB нет экспортированных эффектов союзника.",
+    "placeholders": {}
+  },
   "m08a1e12711": "Highest DPS gain first",
   "@m08a1e12711": {
     "description": "В начале — наибольший прирост DPS",
@@ -443,6 +458,11 @@
   "meccb4de0ee": "The shared session has no build XML",
   "@meccb4de0ee": {
     "description": "В общей сессии нет XML сборки",
+    "placeholders": {}
+  },
+  "me6c01cf43b": "In the original PoB, enable Export Support and copy the ally''s build code. Only effects included in the export are available.",
+  "@me6c01cf43b": {
+    "description": "В оригинальном PoB включите Export Support и скопируйте код сборки союзника. Доступны только эффекты из этого экспорта.",
     "placeholders": {}
   },
   "m5e7ae30512": "In gem selection order",
@@ -1647,6 +1667,11 @@
     "description": "Класс",
     "placeholders": {}
   },
+  "m7d2ca2f8c3": "PoB code",
+  "@m7d2ca2f8c3": {
+    "description": "Код PoB",
+    "placeholders": {}
+  },
   "m11e0efa7e0": "PoB code copied",
   "@m11e0efa7e0": {
     "description": "Код PoB скопирован",
@@ -1795,6 +1820,11 @@
   "m22e1e2c7ad": "Crit Multiplier",
   "@m22e1e2c7ad": {
     "description": "Множитель критического удара",
+    "placeholders": {}
+  },
+  "m508e2fb5f5": "Enemy modifiers",
+  "@m508e2fb5f5": {
+    "description": "Модификаторы противника",
     "placeholders": {}
   },
   "m13e9f80144": "My builds",
@@ -3259,6 +3289,11 @@
     "description": "Показатели не изменятся",
     "placeholders": {}
   },
+  "me59c8375af": "Ally stats",
+  "@me59c8375af": {
+    "description": "Показатели союзника",
+    "placeholders": {}
+  },
   "m53788df38a": "Indicators of the current build state",
   "@m53788df38a": {
     "description": "Показатели текущего состояния сборки",
@@ -3650,6 +3685,11 @@
     "description": "Программа pob2-engine",
     "placeholders": {}
   },
+  "mc1cda26cd7": "Curses",
+  "@mc1cda26cd7": {
+    "description": "Проклятия",
+    "placeholders": {}
+  },
   "ma567776c79": "Proxy",
   "@ma567776c79": {
     "description": "Прокси",
@@ -3677,6 +3717,11 @@
   "m006f803f7b": "The profile is already in use.",
   "@m006f803f7b": {
     "description": "Профиль уже используется.",
+    "placeholders": {}
+  },
+  "md678e0479a": "Read effects",
+  "@md678e0479a": {
+    "description": "Прочитать эффекты",
     "placeholders": {}
   },
   "mee97fbe2f9": "Path A",
@@ -4338,6 +4383,11 @@
     "description": "Состояние интерфейса устарело. Запросите snapshot заново.",
     "placeholders": {}
   },
+  "m3ea1ec33fe": "Enemy conditions",
+  "@m3ea1ec33fe": {
+    "description": "Состояния противника",
+    "placeholders": {}
+  },
   "mbd97450c85": "Saving…",
   "@mbd97450c85": {
     "description": "Сохранение…",
@@ -4647,6 +4697,11 @@
   "m8af375dfe7": "Skills have not been added yet",
   "@m8af375dfe7": {
     "description": "Умения ещё не добавлены",
+    "placeholders": {}
+  },
+  "m4be56d0423": "Link skills",
+  "@m4be56d0423": {
+    "description": "Умения связи",
     "placeholders": {}
   },
   "m7eac5d04d3": "Make the interface smaller",
@@ -5050,6 +5105,11 @@
   "mf83e6d742f": "Effective Hit Pool",
   "@mf83e6d742f": {
     "description": "Эффективное здоровье",
+    "placeholders": {}
+  },
+  "md5f8b68df1": "Ally effects",
+  "@md5f8b68df1": {
+    "description": "Эффекты союзников",
     "placeholders": {}
   },
   "m612d4e1470": "Explicit properties",

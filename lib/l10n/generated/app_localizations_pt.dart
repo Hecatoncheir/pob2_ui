@@ -217,6 +217,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m4b70491e0e => 'Atributo da passiva';
 
   @override
+  String get m645588debd => 'Auras';
+
+  @override
   String get mc11be494c0 => 'Base de itens';
 
   @override
@@ -236,6 +239,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mfc52cf98ef => 'Bloquear';
+
+  @override
+  String get mcfc5b8cfb6 => 'Gritos de guerra';
 
   @override
   String get mb1ff29da2c => 'Armadura';
@@ -267,10 +273,18 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mfd96d5c7e6 => 'O grupo não tem habilidades ativas';
 
   @override
+  String get m236f24d00f =>
+      'O código do PoB não contém efeitos de aliados exportados.';
+
+  @override
   String get m08a1e12711 => 'Maior ganho de DPS primeiro';
 
   @override
   String get meccb4de0ee => 'A sessão compartilhada não tem XML da build';
+
+  @override
+  String get me6c01cf43b =>
+      'No PoB original, ative Export Support e copie o código da build do aliado. Somente os efeitos exportados estão disponíveis.';
 
   @override
   String get m5e7ae30512 => 'Na ordem de seleção das gemas';
@@ -1013,6 +1027,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m1711aecef4 => 'Classe';
 
   @override
+  String get m7d2ca2f8c3 => 'Código do PoB';
+
+  @override
   String get m11e0efa7e0 => 'Código PoB copiado';
 
   @override
@@ -1104,6 +1121,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m22e1e2c7ad => 'Multiplicador de críticos';
+
+  @override
+  String get m508e2fb5f5 => 'Modificadores do inimigo';
 
   @override
   String get m13e9f80144 => 'Minhas builds';
@@ -1990,6 +2010,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mc7fc04e5df => 'Os indicadores não mudarão';
 
   @override
+  String get me59c8375af => 'Atributos do aliado';
+
+  @override
   String get m53788df38a => 'Indicadores do estado de construção atual';
 
   @override
@@ -2224,6 +2247,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mce86d859e2 => 'programa do mecanismo pob2';
 
   @override
+  String get mc1cda26cd7 => 'Maldições';
+
+  @override
   String get ma567776c79 => 'Proxy';
 
   @override
@@ -2239,6 +2265,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m006f803f7b => 'O perfil já está em uso.';
+
+  @override
+  String get md678e0479a => 'Ler efeitos';
 
   @override
   String get mee97fbe2f9 => 'Caminho A';
@@ -2656,6 +2685,9 @@ class AppLocalizationsPt extends AppLocalizations {
       'O estado da interface mudou. Solicite um novo snapshot.';
 
   @override
+  String get m3ea1ec33fe => 'Condições do inimigo';
+
+  @override
   String get mbd97450c85 => 'Salvando…';
 
   @override
@@ -2842,6 +2874,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m8af375dfe7 => 'Habilidades ainda não foram adicionadas';
+
+  @override
+  String get m4be56d0423 => 'Habilidades de vínculo';
 
   @override
   String get m7eac5d04d3 => 'Diminua a interface';
@@ -3089,6 +3124,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mf83e6d742f => 'Saúde eficaz';
+
+  @override
+  String get md5f8b68df1 => 'Efeitos de aliados';
 
   @override
   String get m612d4e1470 => 'Propriedades explícitas';
@@ -3317,6 +3355,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m4b70491e0e => 'Atributo da passiva';
 
   @override
+  String get m645588debd => 'Auras';
+
+  @override
   String get mc11be494c0 => 'Base de itens';
 
   @override
@@ -3336,6 +3377,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get mfc52cf98ef => 'Bloquear';
+
+  @override
+  String get mcfc5b8cfb6 => 'Gritos de guerra';
 
   @override
   String get mb1ff29da2c => 'Armadura';
@@ -3367,10 +3411,18 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mfd96d5c7e6 => 'O grupo não tem habilidades ativas';
 
   @override
+  String get m236f24d00f =>
+      'O código do PoB não contém efeitos de aliados exportados.';
+
+  @override
   String get m08a1e12711 => 'Maior ganho de DPS primeiro';
 
   @override
   String get meccb4de0ee => 'A sessão compartilhada não tem XML da build';
+
+  @override
+  String get me6c01cf43b =>
+      'No PoB original, ative Export Support e copie o código da build do aliado. Somente os efeitos exportados estão disponíveis.';
 
   @override
   String get m5e7ae30512 => 'Na ordem de seleção das gemas';
@@ -4113,6 +4165,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m1711aecef4 => 'Classe';
 
   @override
+  String get m7d2ca2f8c3 => 'Código do PoB';
+
+  @override
   String get m11e0efa7e0 => 'Código PoB copiado';
 
   @override
@@ -4204,6 +4259,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m22e1e2c7ad => 'Multiplicador de críticos';
+
+  @override
+  String get m508e2fb5f5 => 'Modificadores do inimigo';
 
   @override
   String get m13e9f80144 => 'Minhas builds';
@@ -5090,6 +5148,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mc7fc04e5df => 'Os indicadores não mudarão';
 
   @override
+  String get me59c8375af => 'Atributos do aliado';
+
+  @override
   String get m53788df38a => 'Indicadores do estado de construção atual';
 
   @override
@@ -5324,6 +5385,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mce86d859e2 => 'programa do mecanismo pob2';
 
   @override
+  String get mc1cda26cd7 => 'Maldições';
+
+  @override
   String get ma567776c79 => 'Proxy';
 
   @override
@@ -5339,6 +5403,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m006f803f7b => 'O perfil já está em uso.';
+
+  @override
+  String get md678e0479a => 'Ler efeitos';
 
   @override
   String get mee97fbe2f9 => 'Caminho A';
@@ -5756,6 +5823,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'O estado da interface mudou. Solicite um novo snapshot.';
 
   @override
+  String get m3ea1ec33fe => 'Condições do inimigo';
+
+  @override
   String get mbd97450c85 => 'Salvando…';
 
   @override
@@ -5942,6 +6012,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m8af375dfe7 => 'Habilidades ainda não foram adicionadas';
+
+  @override
+  String get m4be56d0423 => 'Habilidades de vínculo';
 
   @override
   String get m7eac5d04d3 => 'Diminua a interface';
@@ -6189,6 +6262,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get mf83e6d742f => 'Saúde eficaz';
+
+  @override
+  String get md5f8b68df1 => 'Efeitos de aliados';
 
   @override
   String get m612d4e1470 => 'Propriedades explícitas';

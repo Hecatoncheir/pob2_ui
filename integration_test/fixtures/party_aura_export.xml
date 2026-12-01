@@ -1,0 +1,8 @@
+<PathOfBuilding2>
+  <Build/>
+  <Party>
+    <ExportedBuffs name="Aura">extraAura
+40|Skill:PartyFixture|Life|BASE|-|-|-
+---</ExportedBuffs>
+  </Party>
+</PathOfBuilding2>

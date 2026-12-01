@@ -215,6 +215,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m4b70491e0e => 'คุณสมบัติพาสซีฟ';
 
   @override
+  String get m645588debd => 'ออร่า';
+
+  @override
   String get mc11be494c0 => 'ฐานรายการ';
 
   @override
@@ -234,6 +237,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get mfc52cf98ef => 'บล็อก';
+
+  @override
+  String get mcfc5b8cfb6 => 'เสียงคำราม';
 
   @override
   String get mb1ff29da2c => 'เกราะ';
@@ -265,10 +271,17 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mfd96d5c7e6 => 'กลุ่มนี้ไม่มีสกิลใช้งาน';
 
   @override
+  String get m236f24d00f => 'รหัส PoB ไม่มีผลของพันธมิตรที่ส่งออกมา';
+
+  @override
   String get m08a1e12711 => 'เรียงตาม DPS ที่เพิ่มขึ้นสูงสุด';
 
   @override
   String get meccb4de0ee => 'เซสชันที่แชร์ไม่มี XML ของบิลด์';
+
+  @override
+  String get me6c01cf43b =>
+      'เปิด Export Support ใน PoB ต้นฉบับ แล้วคัดลอกรหัสบิลด์ของพันธมิตร ใช้ได้เฉพาะผลที่ส่งออกมาเท่านั้น';
 
   @override
   String get m5e7ae30512 => 'ตามลำดับการเลือกเจม';
@@ -998,6 +1011,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m1711aecef4 => 'คลาส';
 
   @override
+  String get m7d2ca2f8c3 => 'รหัส PoB';
+
+  @override
   String get m11e0efa7e0 => 'คัดลอกโค้ด PoB แล้ว';
 
   @override
@@ -1087,6 +1103,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get m22e1e2c7ad => 'ตัวคูณคริติคอล';
+
+  @override
+  String get m508e2fb5f5 => 'ม็อดของศัตรู';
 
   @override
   String get m13e9f80144 => 'บิลด์ของฉัน';
@@ -1957,6 +1976,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mc7fc04e5df => 'ตัวบ่งชี้จะไม่เปลี่ยนแปลง';
 
   @override
+  String get me59c8375af => 'ค่าสถานะพันธมิตร';
+
+  @override
   String get m53788df38a => 'ตัวบ่งชี้สถานะการสร้างปัจจุบัน';
 
   @override
@@ -2188,6 +2210,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mce86d859e2 => 'โปรแกรมเครื่องยนต์ pob2';
 
   @override
+  String get mc1cda26cd7 => 'คำสาป';
+
+  @override
   String get ma567776c79 => 'พร็อกซี';
 
   @override
@@ -2203,6 +2228,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get m006f803f7b => 'โปรไฟล์นี้มีการใช้งานแล้ว';
+
+  @override
+  String get md678e0479a => 'อ่านผล';
 
   @override
   String get mee97fbe2f9 => 'เส้นทาง A';
@@ -2610,6 +2638,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mc152c120ef => 'สถานะหน้าจอเปลี่ยนไป โปรดขอ snapshot ใหม่';
 
   @override
+  String get m3ea1ec33fe => 'สถานะของศัตรู';
+
+  @override
   String get mbd97450c85 => 'กำลังบันทึก...';
 
   @override
@@ -2795,6 +2826,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get m8af375dfe7 => 'ทักษะยังไม่ได้เพิ่ม';
+
+  @override
+  String get m4be56d0423 => 'สกิลเชื่อมโยง';
 
   @override
   String get m7eac5d04d3 => 'ทำให้อินเทอร์เฟซเล็กลง';
@@ -3038,6 +3072,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get mf83e6d742f => 'สุขภาพที่มีประสิทธิภาพ';
+
+  @override
+  String get md5f8b68df1 => 'ผลของพันธมิตร';
 
   @override
   String get m612d4e1470 => 'คุณสมบัติที่ชัดเจน';

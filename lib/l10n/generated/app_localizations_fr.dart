@@ -223,6 +223,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m4b70491e0e => 'Attribut du passif';
 
   @override
+  String get m645588debd => 'Auras';
+
+  @override
   String get mc11be494c0 => 'Base d\'articles';
 
   @override
@@ -242,6 +245,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mfc52cf98ef => 'Bloquer';
+
+  @override
+  String get mcfc5b8cfb6 => 'Cris de guerre';
 
   @override
   String get mb1ff29da2c => 'Armure';
@@ -274,11 +280,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mfd96d5c7e6 => 'Le groupe ne contient aucune compétence active';
 
   @override
+  String get m236f24d00f =>
+      'Le code PoB ne contient aucun effet d’allié exporté.';
+
+  @override
   String get m08a1e12711 => 'Meilleur gain de DPS en premier';
 
   @override
   String get meccb4de0ee =>
       'La session partagée ne contient aucun XML de build';
+
+  @override
+  String get me6c01cf43b =>
+      'Dans le PoB d’origine, activez Export Support et copiez le code du build de l’allié. Seuls les effets exportés sont disponibles.';
 
   @override
   String get m5e7ae30512 => 'Dans l’ordre de sélection des gemmes';
@@ -1040,6 +1054,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m1711aecef4 => 'Classe';
 
   @override
+  String get m7d2ca2f8c3 => 'Code PoB';
+
+  @override
   String get m11e0efa7e0 => 'Code PoB copié';
 
   @override
@@ -1131,6 +1148,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get m22e1e2c7ad => 'Multiplicateur de critiques';
+
+  @override
+  String get m508e2fb5f5 => 'Modificateurs de l’ennemi';
 
   @override
   String get m13e9f80144 => 'Mes builds';
@@ -2020,6 +2040,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mc7fc04e5df => 'Les indicateurs ne changeront pas';
 
   @override
+  String get me59c8375af => 'Statistiques de l’allié';
+
+  @override
   String get m53788df38a => 'Indicateurs de l\'état actuel de la build';
 
   @override
@@ -2254,6 +2277,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mce86d859e2 => 'programme moteur pob2';
 
   @override
+  String get mc1cda26cd7 => 'Malédictions';
+
+  @override
   String get ma567776c79 => 'Proxy';
 
   @override
@@ -2269,6 +2295,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get m006f803f7b => 'Le profil est déjà utilisé.';
+
+  @override
+  String get md678e0479a => 'Lire les effets';
 
   @override
   String get mee97fbe2f9 => 'Chemin A';
@@ -2689,6 +2718,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'L’état de l’interface a changé. Demandez un nouveau snapshot.';
 
   @override
+  String get m3ea1ec33fe => 'États de l’ennemi';
+
+  @override
   String get mbd97450c85 => 'Enregistrement…';
 
   @override
@@ -2877,6 +2909,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get m8af375dfe7 => 'Les compétences n\'ont pas encore été ajoutées';
+
+  @override
+  String get m4be56d0423 => 'Compétences de lien';
 
   @override
   String get m7eac5d04d3 => 'Rendre l\'interface plus petite';
@@ -3125,6 +3160,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mf83e6d742f => 'Santé efficace';
+
+  @override
+  String get md5f8b68df1 => 'Effets des alliés';
 
   @override
   String get m612d4e1470 => 'Propriétés explicites';

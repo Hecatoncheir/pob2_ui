@@ -4,6 +4,7 @@ import 'package:crypto/crypto.dart';
 import 'package:xml/xml.dart';
 import 'package:xml/xpath.dart';
 
+import '../domain/party_effect.dart';
 import '../domain/tree_progression.dart';
 import 'pob_progression_loadout.dart';
 
@@ -120,6 +121,51 @@ class PobBuildDocument {
         root.children.add(condition.copy());
       }
     }
+    return _xml.toXmlString();
+  }
+
+  Map<PartyEffect, String> partyEffects({bool exported = false}) {
+    final party = _xml.rootElement.getElement('Party');
+    final nodes = party?.findElements(
+      exported ? 'ExportedBuffs' : 'ImportedBuffs',
+    );
+    return {
+      for (final effect in PartyEffect.values)
+        if (_partyEffectText(nodes, effect) case final text?) effect: text,
+    };
+  }
+
+  String? _partyEffectText(Iterable<XmlElement>? nodes, PartyEffect effect) {
+    final text = nodes
+        ?.where((node) => node.getAttribute('name') == effect.xmlName)
+        .lastOrNull
+        ?.innerText;
+    return text == null || text.trim().isEmpty ? null : text;
+  }
+
+  String withPartyEffects(Map<PartyEffect, String> effects) {
+    final root = _xml.rootElement;
+    final party =
+        root.getElement('Party') ??
+        XmlElement(const XmlName.qualified('Party'));
+    if (party.parent == null) root.children.add(party);
+    final knownNames = PartyEffect.values
+        .map((effect) => effect.xmlName)
+        .toSet();
+    party.children.removeWhere(
+      (node) =>
+          node is XmlElement &&
+          node.name.qualified == 'ImportedBuffs' &&
+          knownNames.contains(node.getAttribute('name')),
+    );
+    party.children.addAll([
+      for (final MapEntry(key: effect, value: text) in effects.entries)
+        XmlElement(
+          const XmlName.qualified('ImportedBuffs'),
+          [XmlAttribute(const XmlName.qualified('name'), effect.xmlName)],
+          [XmlText(text)],
+        ),
+    ]);
     return _xml.toXmlString();
   }
 

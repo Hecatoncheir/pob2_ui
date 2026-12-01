@@ -215,6 +215,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m4b70491e0e => 'Атрибут пассива';
 
   @override
+  String get m645588debd => 'Ауры';
+
+  @override
   String get mc11be494c0 => 'База предмета';
 
   @override
@@ -234,6 +237,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mfc52cf98ef => 'Блок';
+
+  @override
+  String get mcfc5b8cfb6 => 'Боевые кличи';
 
   @override
   String get mb1ff29da2c => 'Броня';
@@ -265,10 +271,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mfd96d5c7e6 => 'В группе нет активных умений';
 
   @override
+  String get m236f24d00f =>
+      'В коде PoB нет экспортированных эффектов союзника.';
+
+  @override
   String get m08a1e12711 => 'В начале — наибольший прирост DPS';
 
   @override
   String get meccb4de0ee => 'В общей сессии нет XML сборки';
+
+  @override
+  String get me6c01cf43b =>
+      'В оригинальном PoB включите Export Support и скопируйте код сборки союзника. Доступны только эффекты из этого экспорта.';
 
   @override
   String get m5e7ae30512 => 'В порядке выбора камней';
@@ -1003,6 +1017,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m1711aecef4 => 'Класс';
 
   @override
+  String get m7d2ca2f8c3 => 'Код PoB';
+
+  @override
   String get m11e0efa7e0 => 'Код PoB скопирован';
 
   @override
@@ -1092,6 +1109,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get m22e1e2c7ad => 'Множитель критического удара';
+
+  @override
+  String get m508e2fb5f5 => 'Модификаторы противника';
 
   @override
   String get m13e9f80144 => 'Мои сборки';
@@ -1968,6 +1988,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mc7fc04e5df => 'Показатели не изменятся';
 
   @override
+  String get me59c8375af => 'Показатели союзника';
+
+  @override
   String get m53788df38a => 'Показатели текущего состояния сборки';
 
   @override
@@ -2201,6 +2224,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mce86d859e2 => 'Программа pob2-engine';
 
   @override
+  String get mc1cda26cd7 => 'Проклятия';
+
+  @override
   String get ma567776c79 => 'Прокси';
 
   @override
@@ -2216,6 +2242,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get m006f803f7b => 'Профиль уже используется.';
+
+  @override
+  String get md678e0479a => 'Прочитать эффекты';
 
   @override
   String get mee97fbe2f9 => 'Путь A';
@@ -2626,6 +2655,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Состояние интерфейса устарело. Запросите snapshot заново.';
 
   @override
+  String get m3ea1ec33fe => 'Состояния противника';
+
+  @override
   String get mbd97450c85 => 'Сохранение…';
 
   @override
@@ -2812,6 +2844,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get m8af375dfe7 => 'Умения ещё не добавлены';
+
+  @override
+  String get m4be56d0423 => 'Умения связи';
 
   @override
   String get m7eac5d04d3 => 'Уменьшить интерфейс';
@@ -3055,6 +3090,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mf83e6d742f => 'Эффективное здоровье';
+
+  @override
+  String get md5f8b68df1 => 'Эффекты союзников';
 
   @override
   String get m612d4e1470 => 'Явные свойства';

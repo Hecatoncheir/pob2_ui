@@ -479,6 +479,12 @@ abstract class AppLocalizations {
   /// **'Passive attribute'**
   String get m4b70491e0e;
 
+  /// Ауры
+  ///
+  /// In en, this message translates to:
+  /// **'Auras'**
+  String get m645588debd;
+
   /// База предмета
   ///
   /// In en, this message translates to:
@@ -520,6 +526,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Block'**
   String get mfc52cf98ef;
+
+  /// Боевые кличи
+  ///
+  /// In en, this message translates to:
+  /// **'Warcries'**
+  String get mcfc5b8cfb6;
 
   /// Броня
   ///
@@ -575,6 +587,12 @@ abstract class AppLocalizations {
   /// **'The group has no active skills'**
   String get mfd96d5c7e6;
 
+  /// В коде PoB нет экспортированных эффектов союзника.
+  ///
+  /// In en, this message translates to:
+  /// **'The PoB code contains no exported ally effects.'**
+  String get m236f24d00f;
+
   /// В начале — наибольший прирост DPS
   ///
   /// In en, this message translates to:
@@ -586,6 +604,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The shared session has no build XML'**
   String get meccb4de0ee;
+
+  /// В оригинальном PoB включите Export Support и скопируйте код сборки союзника. Доступны только эффекты из этого экспорта.
+  ///
+  /// In en, this message translates to:
+  /// **'In the original PoB, enable Export Support and copy the ally\'\'s build code. Only effects included in the export are available.'**
+  String get me6c01cf43b;
 
   /// В порядке выбора камней
   ///
@@ -1967,6 +1991,12 @@ abstract class AppLocalizations {
   /// **'Class'**
   String get m1711aecef4;
 
+  /// Код PoB
+  ///
+  /// In en, this message translates to:
+  /// **'PoB code'**
+  String get m7d2ca2f8c3;
+
   /// Код PoB скопирован
   ///
   /// In en, this message translates to:
@@ -2146,6 +2176,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Crit Multiplier'**
   String get m22e1e2c7ad;
+
+  /// Модификаторы противника
+  ///
+  /// In en, this message translates to:
+  /// **'Enemy modifiers'**
+  String get m508e2fb5f5;
 
   /// Мои сборки
   ///
@@ -3738,6 +3774,12 @@ abstract class AppLocalizations {
   /// **'Indicators will not change'**
   String get mc7fc04e5df;
 
+  /// Показатели союзника
+  ///
+  /// In en, this message translates to:
+  /// **'Ally stats'**
+  String get me59c8375af;
+
   /// Показатели текущего состояния сборки
   ///
   /// In en, this message translates to:
@@ -4164,6 +4206,12 @@ abstract class AppLocalizations {
   /// **'pob2-engine program'**
   String get mce86d859e2;
 
+  /// Проклятия
+  ///
+  /// In en, this message translates to:
+  /// **'Curses'**
+  String get mc1cda26cd7;
+
   /// Прокси
   ///
   /// In en, this message translates to:
@@ -4193,6 +4241,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The profile is already in use.'**
   String get m006f803f7b;
+
+  /// Прочитать эффекты
+  ///
+  /// In en, this message translates to:
+  /// **'Read effects'**
+  String get md678e0479a;
 
   /// Путь A
   ///
@@ -4956,6 +5010,12 @@ abstract class AppLocalizations {
   /// **'The interface state is stale. Request a new snapshot.'**
   String get mc152c120ef;
 
+  /// Состояния противника
+  ///
+  /// In en, this message translates to:
+  /// **'Enemy conditions'**
+  String get m3ea1ec33fe;
+
   /// Сохранение…
   ///
   /// In en, this message translates to:
@@ -5309,6 +5369,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Skills have not been added yet'**
   String get m8af375dfe7;
+
+  /// Умения связи
+  ///
+  /// In en, this message translates to:
+  /// **'Link skills'**
+  String get m4be56d0423;
 
   /// Уменьшить интерфейс
   ///
@@ -5747,6 +5813,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Effective Hit Pool'**
   String get mf83e6d742f;
+
+  /// Эффекты союзников
+  ///
+  /// In en, this message translates to:
+  /// **'Ally effects'**
+  String get md5f8b68df1;
 
   /// Явные свойства
   ///

@@ -9,6 +9,8 @@ import 'core/app_text.dart';
 import 'core/language_scope.dart';
 import 'core/panels.dart';
 import 'core/spark_theme.dart';
+import 'core/ui_translation.dart';
+import 'party_effects_dialog.dart';
 import 'workshop_cubit.dart';
 import 'workshop_state.dart';
 
@@ -68,17 +70,12 @@ class _ConditionsViewState extends State<ConditionsView> {
                       'Условия расчёта',
                       subtitle: 'Эти настройки влияют на показатели сборки',
                     ),
-                    TextField(
-                      key: const Key('condition-search'),
-                      onChanged: catalog.search,
-                      decoration: const InputDecoration(
-                        hint: AppText('Найти условие'),
-                        prefixIcon: Icon(Icons.search, size: 19),
-                      ),
-                    ),
+                    _search(context),
                     const SizedBox(height: 10),
                     Wrap(
                       spacing: 8,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         ChoiceChip(
                           label: const AppText('Все'),
@@ -90,6 +87,8 @@ class _ConditionsViewState extends State<ConditionsView> {
                           selected: state.configuredOnly,
                           onSelected: (_) => catalog.configured(true),
                         ),
+                        if (!_compact(context))
+                          _partyButton(context, compact: false),
                       ],
                     ),
                     const SizedBox(height: 10),
@@ -99,6 +98,47 @@ class _ConditionsViewState extends State<ConditionsView> {
               ),
             ),
       );
+
+  bool _compact(BuildContext context) => MediaQuery.sizeOf(context).width < 620;
+
+  Widget _search(BuildContext context) => Row(
+    children: [
+      Expanded(
+        child: TextField(
+          key: const Key('condition-search'),
+          onChanged: catalog.search,
+          decoration: const InputDecoration(
+            hint: AppText('Найти условие'),
+            prefixIcon: Icon(Icons.search, size: 19),
+          ),
+        ),
+      ),
+      if (_compact(context)) ...[
+        const SizedBox(width: 4),
+        _partyButton(context, compact: true),
+      ],
+    ],
+  );
+
+  Widget _partyButton(BuildContext context, {required bool compact}) {
+    const key = Key('party-effects');
+    final open = widget.model.canEditParty
+        ? () => showPartyEffects(context, widget.model)
+        : null;
+    if (compact) {
+      return IconButton(
+        key: key,
+        tooltip: translateUi(context, 'Эффекты союзников'),
+        icon: const Icon(Icons.groups_outlined),
+        onPressed: open,
+      );
+    }
+    return OutlinedButton(
+      key: key,
+      onPressed: open,
+      child: const AppText('Эффекты союзников'),
+    );
+  }
 
   Widget _results(
     BuildContext context,

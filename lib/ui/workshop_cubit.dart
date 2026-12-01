@@ -50,6 +50,7 @@ import '../domain/build_comparison.dart';
 import '../domain/build_edit_result.dart';
 import '../domain/engine_session.dart';
 import '../domain/skill_gem.dart';
+import '../domain/party_effect.dart';
 import 'engine_session_cubit.dart';
 
 part 'workshop_skill_supports.dart';
@@ -99,6 +100,10 @@ typedef WorkshopJewelOffer = ({
   int bindingEpoch,
 });
 typedef ProgressionSourceRevision = ({int epoch, EngineSnapshot? snapshot});
+typedef PartyEditor = ({
+  Map<PartyEffect, String> effects,
+  Future<BuildEditResult> Function(Map<PartyEffect, String>) apply,
+});
 
 const _missingEngineXml = 'В общей сессии нет XML сборки';
 const _staleTree = 'Выполните предпросмотр для текущей ревизии';
@@ -1626,6 +1631,53 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       previous = text.replaceAll('\r\n', '\n');
     };
   }
+
+  bool get canEditParty =>
+      hasSharedTree &&
+      workspaceConnected &&
+      !state.busy &&
+      state.document?.stale == false &&
+      (_engineXmlBinding?.inputRevision ?? 0) > 0;
+
+  PartyEditor? openPartyEditor() {
+    final snapshot = engineSession.state.snapshot?.build;
+    if (!canEditParty || snapshot == null) return null;
+    final epoch = _engineBindingEpoch;
+    return (
+      effects: PobBuildDocument(snapshot.xml).partyEffects(),
+      apply: (effects) => _editParty(epoch, snapshot.inputRevision, effects),
+    );
+  }
+
+  Future<BuildEditResult> _editParty(
+    int epoch,
+    int inputRevision,
+    Map<PartyEffect, String> effects,
+  ) => _applyEngineEdit(
+    epoch: epoch,
+    expectedInput: inputRevision,
+    staleMessage: _staleBuild,
+    apply: (current) async {
+      final (:xml, :progression) = splitTreeProgression(current.build!.xml);
+      final candidate = PobBuildDocument(xml).withPartyEffects(effects);
+      await _withTemporaryWorkbench((client) async {
+        await client.call('pob_import_xml', {'xml': candidate});
+      });
+      await _checkEngineFile(
+        _engineXmlBinding ?? (throw StateError(_staleBuild)),
+      );
+      final source = _engineEditSource(
+        inputRevision,
+        epoch,
+        _staleBuild,
+      ).snapshot;
+      return engineSession.replaceBuild(
+        source,
+        attachTreeProgression(candidate, progression),
+        retryAfterCalculation: true,
+      );
+    },
+  );
 
   Future<BuildEditResult> _editSharedNotes(
     int epoch,

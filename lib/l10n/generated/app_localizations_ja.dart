@@ -213,6 +213,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m4b70491e0e => 'パッシブの能力値';
 
   @override
+  String get m645588debd => 'オーラ';
+
+  @override
   String get mc11be494c0 => 'アイテムベース';
 
   @override
@@ -232,6 +235,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mfc52cf98ef => 'ブロック';
+
+  @override
+  String get mcfc5b8cfb6 => 'ウォークライ';
 
   @override
   String get mb1ff29da2c => 'アーマー';
@@ -263,10 +269,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mfd96d5c7e6 => 'グループにアクティブスキルがありません';
 
   @override
+  String get m236f24d00f => 'PoB コードにエクスポートされた味方の効果が含まれていません。';
+
+  @override
   String get m08a1e12711 => 'DPSの増加量が高い順';
 
   @override
   String get meccb4de0ee => '共有セッションにビルド XML がありません';
+
+  @override
+  String get me6c01cf43b =>
+      'オリジナルの PoB で Export Support を有効にし、味方のビルドコードをコピーしてください。エクスポート済みの効果のみ使えます。';
 
   @override
   String get m5e7ae30512 => 'ジェムを選んだ順';
@@ -988,6 +1001,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m1711aecef4 => 'クラス';
 
   @override
+  String get m7d2ca2f8c3 => 'PoB コード';
+
+  @override
   String get m11e0efa7e0 => 'PoB コードをコピーしました';
 
   @override
@@ -1077,6 +1093,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m22e1e2c7ad => 'クリティカル倍率';
+
+  @override
+  String get m508e2fb5f5 => '敵のモッド';
 
   @override
   String get m13e9f80144 => 'マイビルド';
@@ -1941,6 +1960,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mc7fc04e5df => 'インジケーターは変更されません';
 
   @override
+  String get me59c8375af => '味方のステータス';
+
+  @override
   String get m53788df38a => '現在のビルド状態のインジケーター';
 
   @override
@@ -2172,6 +2194,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mce86d859e2 => 'pob2 エンジン プログラム';
 
   @override
+  String get mc1cda26cd7 => '呪い';
+
+  @override
   String get ma567776c79 => 'プロキシ';
 
   @override
@@ -2187,6 +2212,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m006f803f7b => 'プロファイルはすでに使用されています。';
+
+  @override
+  String get md678e0479a => '効果を読み込む';
 
   @override
   String get mee97fbe2f9 => 'パスA';
@@ -2585,6 +2613,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mc152c120ef => '画面の状態が変わりました。snapshotを再取得してください。';
 
   @override
+  String get m3ea1ec33fe => '敵の状態';
+
+  @override
   String get mbd97450c85 => '保存中…';
 
   @override
@@ -2768,6 +2799,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m8af375dfe7 => 'スキルはまだ追加されていません';
+
+  @override
+  String get m4be56d0423 => 'リンクスキル';
 
   @override
   String get m7eac5d04d3 => 'インターフェースを小さくする';
@@ -3004,6 +3038,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mf83e6d742f => '効果的な健康';
+
+  @override
+  String get md5f8b68df1 => '味方の効果';
 
   @override
   String get m612d4e1470 => '明示的なプロパティ';

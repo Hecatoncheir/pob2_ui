@@ -211,6 +211,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m4b70491e0e => '天賦屬性';
 
   @override
+  String get m645588debd => '光環';
+
+  @override
   String get mc11be494c0 => '物品基礎';
 
   @override
@@ -230,6 +233,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mfc52cf98ef => '塊';
+
+  @override
+  String get mcfc5b8cfb6 => '戰吼';
 
   @override
   String get mb1ff29da2c => '盔甲';
@@ -261,10 +267,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mfd96d5c7e6 => '此組別沒有主動技能';
 
   @override
+  String get m236f24d00f => 'PoB 代碼中沒有匯出的盟友效果。';
+
+  @override
   String get m08a1e12711 => 'DPS 增幅最高優先';
 
   @override
   String get meccb4de0ee => '共用工作階段沒有流派 XML';
+
+  @override
+  String get me6c01cf43b => '在原版 PoB 啟用 Export Support 並複製盟友的流派代碼。僅能使用匯出的效果。';
 
   @override
   String get m5e7ae30512 => '依寶石選取順序';
@@ -983,6 +995,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m1711aecef4 => '類別';
 
   @override
+  String get m7d2ca2f8c3 => 'PoB 代碼';
+
+  @override
   String get m11e0efa7e0 => '已複製 PoB 代碼';
 
   @override
@@ -1072,6 +1087,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m22e1e2c7ad => '爆擊倍數';
+
+  @override
+  String get m508e2fb5f5 => '敵人詞綴';
 
   @override
   String get m13e9f80144 => '我的配置';
@@ -1933,6 +1951,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mc7fc04e5df => '指標不會改變';
 
   @override
+  String get me59c8375af => '盟友數值';
+
+  @override
   String get m53788df38a => '目前建置狀態的指示器';
 
   @override
@@ -2164,6 +2185,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mce86d859e2 => 'pob2引擎程序';
 
   @override
+  String get mc1cda26cd7 => '詛咒';
+
+  @override
   String get ma567776c79 => '代理伺服器';
 
   @override
@@ -2179,6 +2203,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m006f803f7b => '該設定檔已在使用中。';
+
+  @override
+  String get md678e0479a => '讀取效果';
 
   @override
   String get mee97fbe2f9 => '路徑A';
@@ -2574,6 +2601,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mc152c120ef => '介面狀態已變更，請重新取得 snapshot。';
 
   @override
+  String get m3ea1ec33fe => '敵人狀態';
+
+  @override
   String get mbd97450c85 => '正在儲存...';
 
   @override
@@ -2757,6 +2787,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m8af375dfe7 => '技能尚未添加';
+
+  @override
+  String get m4be56d0423 => '連結技能';
 
   @override
   String get m7eac5d04d3 => '使介面更小';
@@ -2992,6 +3025,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mf83e6d742f => '有效健康';
+
+  @override
+  String get md5f8b68df1 => '盟友效果';
 
   @override
   String get m612d4e1470 => '顯式屬性';
@@ -3214,6 +3250,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m4b70491e0e => '天賦屬性';
 
   @override
+  String get m645588debd => '光環';
+
+  @override
   String get mc11be494c0 => '物品基礎';
 
   @override
@@ -3233,6 +3272,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mfc52cf98ef => '塊';
+
+  @override
+  String get mcfc5b8cfb6 => '戰吼';
 
   @override
   String get mb1ff29da2c => '盔甲';
@@ -3264,10 +3306,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mfd96d5c7e6 => '此組別沒有主動技能';
 
   @override
+  String get m236f24d00f => 'PoB 代碼中沒有匯出的盟友效果。';
+
+  @override
   String get m08a1e12711 => 'DPS 增幅最高優先';
 
   @override
   String get meccb4de0ee => '共用工作階段沒有流派 XML';
+
+  @override
+  String get me6c01cf43b => '在原版 PoB 啟用 Export Support 並複製盟友的流派代碼。僅能使用匯出的效果。';
 
   @override
   String get m5e7ae30512 => '依寶石選取順序';
@@ -3986,6 +4034,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m1711aecef4 => '類別';
 
   @override
+  String get m7d2ca2f8c3 => 'PoB 代碼';
+
+  @override
   String get m11e0efa7e0 => '已複製 PoB 代碼';
 
   @override
@@ -4075,6 +4126,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m22e1e2c7ad => '爆擊倍數';
+
+  @override
+  String get m508e2fb5f5 => '敵人詞綴';
 
   @override
   String get m13e9f80144 => '我的配置';
@@ -4936,6 +4990,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mc7fc04e5df => '指標不會改變';
 
   @override
+  String get me59c8375af => '盟友數值';
+
+  @override
   String get m53788df38a => '目前建置狀態的指示器';
 
   @override
@@ -5167,6 +5224,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mce86d859e2 => 'pob2引擎程序';
 
   @override
+  String get mc1cda26cd7 => '詛咒';
+
+  @override
   String get ma567776c79 => '代理伺服器';
 
   @override
@@ -5182,6 +5242,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m006f803f7b => '該設定檔已在使用中。';
+
+  @override
+  String get md678e0479a => '讀取效果';
 
   @override
   String get mee97fbe2f9 => '路徑A';
@@ -5577,6 +5640,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mc152c120ef => '介面狀態已變更，請重新取得 snapshot。';
 
   @override
+  String get m3ea1ec33fe => '敵人狀態';
+
+  @override
   String get mbd97450c85 => '正在儲存...';
 
   @override
@@ -5760,6 +5826,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m8af375dfe7 => '技能尚未添加';
+
+  @override
+  String get m4be56d0423 => '連結技能';
 
   @override
   String get m7eac5d04d3 => '使介面更小';
@@ -5995,6 +6064,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mf83e6d742f => '有效健康';
+
+  @override
+  String get md5f8b68df1 => '盟友效果';
 
   @override
   String get m612d4e1470 => '顯式屬性';

@@ -213,6 +213,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m4b70491e0e => '패시브 능력치';
 
   @override
+  String get m645588debd => '오라';
+
+  @override
   String get mc11be494c0 => '아이템 베이스';
 
   @override
@@ -232,6 +235,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mfc52cf98ef => '차단';
+
+  @override
+  String get mcfc5b8cfb6 => '함성';
 
   @override
   String get mb1ff29da2c => '방어구';
@@ -263,10 +269,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mfd96d5c7e6 => '그룹에 활성 스킬이 없습니다';
 
   @override
+  String get m236f24d00f => 'PoB 코드에 내보낸 아군 효과가 없습니다.';
+
+  @override
   String get m08a1e12711 => 'DPS 증가량이 높은 순';
 
   @override
   String get meccb4de0ee => '공유 세션에 빌드 XML이 없습니다';
+
+  @override
+  String get me6c01cf43b =>
+      '원본 PoB에서 Export Support를 켜고 아군 빌드 코드를 복사하세요. 내보낸 효과만 사용할 수 있습니다.';
 
   @override
   String get m5e7ae30512 => '젬을 선택한 순서';
@@ -988,6 +1001,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m1711aecef4 => '클래스';
 
   @override
+  String get m7d2ca2f8c3 => 'PoB 코드';
+
+  @override
   String get m11e0efa7e0 => 'PoB 코드를 복사했습니다';
 
   @override
@@ -1077,6 +1093,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m22e1e2c7ad => '치명타 승수';
+
+  @override
+  String get m508e2fb5f5 => '적의 속성 부여';
 
   @override
   String get m13e9f80144 => '내 빌드';
@@ -1941,6 +1960,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mc7fc04e5df => '지표는 변경되지 않습니다.';
 
   @override
+  String get me59c8375af => '아군 능력치';
+
+  @override
   String get m53788df38a => '현재 빌드 상태 표시기';
 
   @override
@@ -2172,6 +2194,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mce86d859e2 => 'pob2 엔진 프로그램';
 
   @override
+  String get mc1cda26cd7 => '저주';
+
+  @override
   String get ma567776c79 => '프록시';
 
   @override
@@ -2187,6 +2212,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m006f803f7b => '프로필이 이미 사용 중입니다.';
+
+  @override
+  String get md678e0479a => '효과 읽기';
 
   @override
   String get mee97fbe2f9 => '경로 A';
@@ -2585,6 +2613,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mc152c120ef => '인터페이스 상태가 변경되었습니다. snapshot을 다시 요청하세요.';
 
   @override
+  String get m3ea1ec33fe => '적의 상태';
+
+  @override
   String get mbd97450c85 => '저장 중…';
 
   @override
@@ -2768,6 +2799,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m8af375dfe7 => '아직 스킬이 추가되지 않았습니다';
+
+  @override
+  String get m4be56d0423 => '연결 스킬';
 
   @override
   String get m7eac5d04d3 => '인터페이스를 더 작게 만드세요';
@@ -3005,6 +3039,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mf83e6d742f => '효과적인 건강';
+
+  @override
+  String get md5f8b68df1 => '아군 효과';
 
   @override
   String get m612d4e1470 => '명시적 속성';

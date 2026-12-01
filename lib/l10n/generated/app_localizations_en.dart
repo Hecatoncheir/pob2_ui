@@ -215,6 +215,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m4b70491e0e => 'Passive attribute';
 
   @override
+  String get m645588debd => 'Auras';
+
+  @override
   String get mc11be494c0 => 'Item base';
 
   @override
@@ -234,6 +237,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mfc52cf98ef => 'Block';
+
+  @override
+  String get mcfc5b8cfb6 => 'Warcries';
 
   @override
   String get mb1ff29da2c => 'Armour';
@@ -265,10 +271,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mfd96d5c7e6 => 'The group has no active skills';
 
   @override
+  String get m236f24d00f => 'The PoB code contains no exported ally effects.';
+
+  @override
   String get m08a1e12711 => 'Highest DPS gain first';
 
   @override
   String get meccb4de0ee => 'The shared session has no build XML';
+
+  @override
+  String get me6c01cf43b =>
+      'In the original PoB, enable Export Support and copy the ally\'s build code. Only effects included in the export are available.';
 
   @override
   String get m5e7ae30512 => 'In gem selection order';
@@ -1008,6 +1021,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m1711aecef4 => 'Class';
 
   @override
+  String get m7d2ca2f8c3 => 'PoB code';
+
+  @override
   String get m11e0efa7e0 => 'PoB code copied';
 
   @override
@@ -1098,6 +1114,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m22e1e2c7ad => 'Crit Multiplier';
+
+  @override
+  String get m508e2fb5f5 => 'Enemy modifiers';
 
   @override
   String get m13e9f80144 => 'My builds';
@@ -1975,6 +1994,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mc7fc04e5df => 'Indicators will not change';
 
   @override
+  String get me59c8375af => 'Ally stats';
+
+  @override
   String get m53788df38a => 'Indicators of the current build state';
 
   @override
@@ -2206,6 +2228,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mce86d859e2 => 'pob2-engine program';
 
   @override
+  String get mc1cda26cd7 => 'Curses';
+
+  @override
   String get ma567776c79 => 'Proxy';
 
   @override
@@ -2221,6 +2246,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m006f803f7b => 'The profile is already in use.';
+
+  @override
+  String get md678e0479a => 'Read effects';
 
   @override
   String get mee97fbe2f9 => 'Path A';
@@ -2634,6 +2662,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'The interface state is stale. Request a new snapshot.';
 
   @override
+  String get m3ea1ec33fe => 'Enemy conditions';
+
+  @override
   String get mbd97450c85 => 'Saving…';
 
   @override
@@ -2820,6 +2851,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m8af375dfe7 => 'Skills have not been added yet';
+
+  @override
+  String get m4be56d0423 => 'Link skills';
 
   @override
   String get m7eac5d04d3 => 'Make the interface smaller';
@@ -3064,6 +3098,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mf83e6d742f => 'Effective Hit Pool';
+
+  @override
+  String get md5f8b68df1 => 'Ally effects';
 
   @override
   String get m612d4e1470 => 'Explicit properties';
