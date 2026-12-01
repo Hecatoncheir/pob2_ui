@@ -285,7 +285,7 @@ def check(binary, components):
         temporary = tempfile.TemporaryDirectory(prefix='pob2-native-')
         cleanup.callback(remove_native_profile, temporary)
         root = Path(temporary.name).resolve()
-        prepare_profile(root, components)
+        builds = prepare_profile(root, components)
         environment = dict(os.environ, POB2_UI_HOME=str(root), POB2_UI_CHECK_FIXTURE=str(FIXTURES / 'witch_fireball.xml'))
         environment.pop('POB2_UI_CHECK_CODE', None)
         cleanup.callback(stop_profile_engine, binary, root, environment)
@@ -304,12 +304,15 @@ def check(binary, components):
             wait_for(lambda: not ui.dialog(), 'Отмена диалога не завершилась')
             ui.choose(open_dialog(ui, 'o'), source)
             wait_for(lambda: not ui.dialog(), 'XML не открылся через нативный диалог')
-            time.sleep(8)
+            wait_for(lambda: (builds / source.name).is_file(),
+                     'Открытый XML не появился в библиотеке', timeout=120)
             ui.choose(open_dialog(ui, 's'), target)
             wait_for(lambda: target.is_file(), 'XML не сохранён через нативный диалог')
             assert allocation(source) == allocation(target), 'Диалоги изменили распределение I/II'
             ui.choose(open_dialog(ui, 'o'), target)
             wait_for(lambda: not ui.dialog(), 'Сохранённый XML не открылся')
+            wait_for(lambda: (builds / target.name).is_file(),
+                     'Повторно открытый XML не появился в библиотеке', timeout=120)
             print('Нативные Ctrl+O/Ctrl+S, отмена, кириллица и пробелы в пути, XML I/II проверены.', flush=True)
         except Exception:
             if isinstance(ui, LinuxUi):
