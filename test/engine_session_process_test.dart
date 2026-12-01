@@ -1074,9 +1074,11 @@ Future<void> _checkSharedParty(String executable) async {
   final before = model.state.report!.stats['Life'] as num;
   final exported = await File('integration_test/fixtures/party_aura_export.xml')
       .readAsString();
-  final code = await encodePobShareCode(exported);
+  final windowsXml = exported.replaceAll('\r\n', '\n').replaceAll('\n', '\r\n');
+  final code = await encodePobShareCode(windowsXml);
   final effects = PobBuildDocument(await decodePobShareCode(code))
       .partyEffects(exported: true);
+  expect(effects[PartyEffect.aura], isNot(contains('\r')));
   final editor = model.openPartyEditor()!;
   final applied = await editor.apply(effects);
   expect(applied.committed, isTrue, reason: applied.error);

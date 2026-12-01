@@ -140,7 +140,9 @@ class PobBuildDocument {
         ?.where((node) => node.getAttribute('name') == effect.xmlName)
         .lastOrNull
         ?.innerText;
-    return text == null || text.trim().isEmpty ? null : text;
+    return text == null || text.trim().isEmpty
+        ? null
+        : text.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
   }
 
   String withPartyEffects(Map<PartyEffect, String> effects) {
