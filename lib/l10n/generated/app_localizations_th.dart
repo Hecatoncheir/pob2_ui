@@ -2070,6 +2070,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m50c39b8e33 => 'แก้ไขผ่าน MCP';
 
   @override
+  String get med3572af3f => 'แก้ไขผ่าน MCP UI และ Editor';
+
+  @override
   String m1a132e5834(String p0) {
     return 'รันไทม์เกิน $p0';
   }

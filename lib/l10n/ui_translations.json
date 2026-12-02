@@ -639,6 +639,7 @@
     "m51d2753a44": "Пояс",
     "mdbe17974dd": "Правки PoB II сохранены отдельно: {p0}",
     "m50c39b8e33": "Правки через MCP",
+    "med3572af3f": "Правки через MCP UI и Editor",
     "m1a132e5834": "Превышено время выполнения {p0}",
     "m7ba6aa7f66": "Предмет из сборки",
     "m9ce35b77ce": "Предмет не подходит для этого слота",
@@ -1925,7 +1926,8 @@
     "mbaaa6e5a5f": "Paste code",
     "m508aab128d": "When checking builds, use `pob_editor_ui` via `pob2-editor` first.",
     "ma62cde2949": "Copy the command to connect to MCP",
-    "mb65e488fd6": "Copy the command to connect to MCP UI and Editor"
+    "mb65e488fd6": "Copy the command to connect to MCP UI and Editor",
+    "med3572af3f": "Edit via MCP UI and Editor"
   },
   "fr": {
     "m0c63e733f9": "Lua n'a pas renvoyé toutes les icônes",
@@ -2889,7 +2891,8 @@
     "mbaaa6e5a5f": "Coller le code",
     "m508aab128d": "Pour vérifier les builds, utilise d’abord `pob_editor_ui` via `pob2-editor`.",
     "ma62cde2949": "Copier la commande de connexion à MCP",
-    "mb65e488fd6": "Copier la commande de connexion à MCP UI et Editor"
+    "mb65e488fd6": "Copier la commande de connexion à MCP UI et Editor",
+    "med3572af3f": "Modifier via MCP UI et Editor"
   },
   "de": {
     "m0c63e733f9": "Lua hat nicht alle Symbole zurückgegeben",
@@ -3853,7 +3856,8 @@
     "mbaaa6e5a5f": "Code einfügen",
     "m508aab128d": "Verwende beim Prüfen von Builds zuerst `pob_editor_ui` über `pob2-editor`.",
     "ma62cde2949": "Befehl zum Verbinden mit MCP kopieren",
-    "mb65e488fd6": "Befehl zum Verbinden mit MCP UI und Editor kopieren"
+    "mb65e488fd6": "Befehl zum Verbinden mit MCP UI und Editor kopieren",
+    "med3572af3f": "Über MCP UI und Editor bearbeiten"
   },
   "es": {
     "m0c63e733f9": "Lua no devolvió todos los íconos",
@@ -4817,7 +4821,8 @@
     "mbaaa6e5a5f": "Pegar código",
     "m508aab128d": "Al comprobar builds, usa primero `pob_editor_ui` a través de `pob2-editor`.",
     "ma62cde2949": "Copiar el comando para conectarse a MCP",
-    "mb65e488fd6": "Copiar el comando para conectarse a MCP UI y Editor"
+    "mb65e488fd6": "Copiar el comando para conectarse a MCP UI y Editor",
+    "med3572af3f": "Editar mediante MCP UI y Editor"
   },
   "pt_BR": {
     "m0c63e733f9": "Lua não retornou todos os ícones",
@@ -5781,7 +5786,8 @@
     "mbaaa6e5a5f": "Colar código",
     "m508aab128d": "Ao verificar builds, use primeiro `pob_editor_ui` via `pob2-editor`.",
     "ma62cde2949": "Copiar o comando para se conectar ao MCP",
-    "mb65e488fd6": "Copiar o comando para se conectar ao MCP UI e Editor"
+    "mb65e488fd6": "Copiar o comando para se conectar ao MCP UI e Editor",
+    "med3572af3f": "Editar pelo MCP UI e Editor"
   },
   "ja": {
     "m0c63e733f9": "Lua はすべてのアイコンを返しませんでした",
@@ -6745,7 +6751,8 @@
     "mbaaa6e5a5f": "コードを貼り付け",
     "m508aab128d": "ビルドを確認する際は、まず `pob2-editor` 経由で `pob_editor_ui` を使ってください。",
     "ma62cde2949": "MCP に接続するコマンドをコピー",
-    "mb65e488fd6": "MCP UI と Editor に接続するコマンドをコピー"
+    "mb65e488fd6": "MCP UI と Editor に接続するコマンドをコピー",
+    "med3572af3f": "MCP UI と Editor で編集"
   },
   "ko": {
     "m0c63e733f9": "Lua이 모든 아이콘을 반환하지 않았습니다.",
@@ -7709,7 +7716,8 @@
     "mbaaa6e5a5f": "코드 붙여넣기",
     "m508aab128d": "빌드를 확인할 때는 먼저 `pob2-editor`를 통해 `pob_editor_ui`를 사용하세요.",
     "ma62cde2949": "MCP 연결 명령 복사",
-    "mb65e488fd6": "MCP UI 및 Editor 연결 명령 복사"
+    "mb65e488fd6": "MCP UI 및 Editor 연결 명령 복사",
+    "med3572af3f": "MCP UI 및 Editor로 편집"
   },
   "th": {
     "m0c63e733f9": "Lua ไม่ได้ส่งคืนไอคอนทั้งหมด",
@@ -8673,7 +8681,8 @@
     "mbaaa6e5a5f": "วางรหัส",
     "m508aab128d": "เมื่อตรวจสอบบิลด์ ให้ใช้ `pob_editor_ui` ผ่าน `pob2-editor` ก่อน",
     "ma62cde2949": "คัดลอกคำสั่งเชื่อมต่อกับ MCP",
-    "mb65e488fd6": "คัดลอกคำสั่งเชื่อมต่อกับ MCP UI และ Editor"
+    "mb65e488fd6": "คัดลอกคำสั่งเชื่อมต่อกับ MCP UI และ Editor",
+    "med3572af3f": "แก้ไขผ่าน MCP UI และ Editor"
   },
   "zh_Hant": {
     "m0c63e733f9": "Lua 未傳回所有圖標",
@@ -9637,6 +9646,7 @@
     "mbaaa6e5a5f": "貼上代碼",
     "m508aab128d": "檢查配置時，請先透過 `pob2-editor` 使用 `pob_editor_ui`。",
     "ma62cde2949": "複製連線至 MCP 的指令",
-    "mb65e488fd6": "複製連線至 MCP UI 和 Editor 的指令"
+    "mb65e488fd6": "複製連線至 MCP UI 和 Editor 的指令",
+    "med3572af3f": "透過 MCP UI 和 Editor 編輯"
   }
 }

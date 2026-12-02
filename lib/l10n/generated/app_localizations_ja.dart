@@ -2054,6 +2054,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m50c39b8e33 => 'MCP 経由で編集します';
 
   @override
+  String get med3572af3f => 'MCP UI と Editor で編集';
+
+  @override
   String m1a132e5834(String p0) {
     return 'ランタイムが $p0 を超えました';
   }

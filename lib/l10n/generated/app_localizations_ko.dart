@@ -2054,6 +2054,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m50c39b8e33 => 'MCP을 통한 수정';
 
   @override
+  String get med3572af3f => 'MCP UI 및 Editor로 편집';
+
+  @override
   String m1a132e5834(String p0) {
     return '런타임이 $p0을(를) 초과했습니다.';
   }

@@ -2104,6 +2104,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m50c39b8e33 => 'Edições via MCP';
 
   @override
+  String get med3572af3f => 'Editar pelo MCP UI e Editor';
+
+  @override
   String m1a132e5834(String p0) {
     return 'Tempo de execução excedido $p0';
   }
@@ -5263,6 +5266,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m50c39b8e33 => 'Edições via MCP';
+
+  @override
+  String get med3572af3f => 'Editar pelo MCP UI e Editor';
 
   @override
   String m1a132e5834(String p0) {

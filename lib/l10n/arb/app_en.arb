@@ -3447,6 +3447,11 @@
     "description": "Правки через MCP",
     "placeholders": {}
   },
+  "med3572af3f": "Edit via MCP UI and Editor",
+  "@med3572af3f": {
+    "description": "Правки через MCP UI и Editor",
+    "placeholders": {}
+  },
   "m1a132e5834": "Runtime exceeded {p0}",
   "@m1a132e5834": {
     "description": "Превышено время выполнения {p0}",

@@ -2082,6 +2082,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m50c39b8e33 => 'Правки через MCP';
 
   @override
+  String get med3572af3f => 'Правки через MCP UI и Editor';
+
+  @override
   String m1a132e5834(String p0) {
     return 'Превышено время выполнения $p0';
   }

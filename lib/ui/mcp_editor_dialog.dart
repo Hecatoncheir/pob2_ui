@@ -8,13 +8,21 @@ import 'core/ui_translation.dart';
 import 'mcp_editor_cubit.dart';
 import 'workshop_cubit.dart';
 
+const _mcpTitle = 'Правки через MCP';
+const _mcpUiTitle = 'Правки через MCP UI и Editor';
 const _editorUiInstruction =
     'При проверке сборок сначала используй `pob_editor_ui` через `pob2-editor`.';
 
 class McpEditorButton extends StatelessWidget {
-  const McpEditorButton(this.model, {this.outlined = false, super.key});
+  const McpEditorButton(
+    this.model, {
+    this.outlined = false,
+    this.uiAndEditor = false,
+    super.key,
+  });
   final WorkshopCubit model;
   final bool outlined;
+  final bool uiAndEditor;
 
   @override
   Widget build(BuildContext context) =>
@@ -24,8 +32,10 @@ class McpEditorButton extends StatelessWidget {
       );
 
   Widget _button(BuildContext context, McpEditorState state) {
-    const key = Key('mcp-editor-settings');
-    final tooltip = translateUi(context, 'Правки через MCP');
+    final key = Key(
+      uiAndEditor ? 'mcp-editor-ui-settings' : 'mcp-editor-settings',
+    );
+    final tooltip = translateUi(context, uiAndEditor ? _mcpUiTitle : _mcpTitle);
     final selected = state.command != null;
     final onPressed = model.state.busy || !model.mcpEditor.canEnable
         ? null
@@ -54,13 +64,16 @@ class McpEditorButton extends StatelessWidget {
     );
   }
 
-  Future<void> _show(BuildContext context) =>
-      sparkDialog<void>(context, _McpEditorDialog(model.mcpEditor));
+  Future<void> _show(BuildContext context) => sparkDialog<void>(
+    context,
+    _McpEditorDialog(model.mcpEditor, uiAndEditor: uiAndEditor),
+  );
 }
 
 class _McpEditorDialog extends StatefulWidget {
-  const _McpEditorDialog(this.editor);
+  const _McpEditorDialog(this.editor, {required this.uiAndEditor});
   final McpEditorCubit editor;
+  final bool uiAndEditor;
 
   @override
   State<_McpEditorDialog> createState() => _McpEditorDialogState();
@@ -90,55 +103,60 @@ class _McpEditorDialogState extends State<_McpEditorDialog> {
   }
 
   @override
-  Widget build(
-    BuildContext context,
-  ) => BlocBuilder<McpEditorCubit, McpEditorState>(
-    bloc: editor,
-    builder: (context, state) => AlertDialog(
-      title: const AppText('Правки через MCP'),
-      scrollable: true,
-      content: SizedBox(
-        width: 430,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SwitchListTile(
-              key: const Key('mcp-editor-permission'),
-              contentPadding: EdgeInsets.zero,
-              title: const AppText('Разрешить правки через MCP'),
-              subtitle: const AppText(
-                'MCP может править сборки, управлять библиотекой, файлами, компонентами и приложением. Если вы смените сборку вручную, доступ отключится.',
-              ),
-              value: state.command != null,
-              onChanged: state.busy
-                  ? null
-                  : (value) => value ? editor.enable() : editor.disable(),
+  Widget build(BuildContext context) =>
+      BlocBuilder<McpEditorCubit, McpEditorState>(
+        bloc: editor,
+        builder: (context, state) => AlertDialog(
+          title: AppText(widget.uiAndEditor ? _mcpUiTitle : _mcpTitle),
+          scrollable: true,
+          content: SizedBox(
+            width: 430,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SwitchListTile(
+                  key: const Key('mcp-editor-permission'),
+                  contentPadding: EdgeInsets.zero,
+                  title: const AppText('Разрешить правки через MCP'),
+                  subtitle: const AppText(
+                    'MCP может править сборки, управлять библиотекой, файлами, компонентами и приложением. Если вы смените сборку вручную, доступ отключится.',
+                  ),
+                  value: state.command != null,
+                  onChanged: state.busy
+                      ? null
+                      : (value) => value ? editor.enable() : editor.disable(),
+                ),
+                if (state.busy) const LinearProgressIndicator(),
+                if (state.error case final error?)
+                  AppText(
+                    error,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
+                if (state.command case final command?) ...[
+                  if (!widget.uiAndEditor)
+                    _copyButton(
+                      'Скопировать команду для подключения к MCP',
+                      command,
+                    ),
+                  _copyButton(
+                    'Скопировать команду для подключения к MCP UI и Editor',
+                    '$command\n\n${translateUi(context, _editorUiInstruction)}',
+                  ),
+                ],
+              ],
             ),
-            if (state.busy) const LinearProgressIndicator(),
-            if (state.error case final error?)
-              AppText(
-                error,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
-              ),
-            if (state.command case final command?) ...[
-              _copyButton('Скопировать команду для подключения к MCP', command),
-              _copyButton(
-                'Скопировать команду для подключения к MCP UI и Editor',
-                '$command\n\n${translateUi(context, _editorUiInstruction)}',
-              ),
-            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const AppText('Закрыть'),
+            ),
           ],
         ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: const AppText('Закрыть'),
-        ),
-      ],
-    ),
-  );
+      );
 
   Widget _copyButton(String label, String text) => OutlinedButton.icon(
     onPressed: () => Clipboard.setData(ClipboardData(text: text)),

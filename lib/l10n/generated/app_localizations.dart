@@ -3954,6 +3954,12 @@ abstract class AppLocalizations {
   /// **'Edits via MCP'**
   String get m50c39b8e33;
 
+  /// Правки через MCP UI и Editor
+  ///
+  /// In en, this message translates to:
+  /// **'Edit via MCP UI and Editor'**
+  String get med3572af3f;
+
   /// Превышено время выполнения {p0}
   ///
   /// In en, this message translates to:

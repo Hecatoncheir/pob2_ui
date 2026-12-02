@@ -2088,6 +2088,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m50c39b8e33 => 'Edits via MCP';
 
   @override
+  String get med3572af3f => 'Edit via MCP UI and Editor';
+
+  @override
   String m1a132e5834(String p0) {
     return 'Runtime exceeded $p0';
   }

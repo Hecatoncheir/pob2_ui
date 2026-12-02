@@ -8,13 +8,14 @@ import 'package:pob2_ui/data/installation_store.dart';
 import 'package:pob2_ui/data/workbench_client.dart';
 import 'package:pob2_ui/domain/component.dart';
 import 'package:pob2_ui/l10n/generated/app_localizations.dart';
-import 'package:pob2_ui/ui/mcp_editor_dialog.dart';
+import 'package:pob2_ui/ui/library_view.dart';
+import 'package:pob2_ui/ui/shell_bloc.dart';
 import 'package:pob2_ui/ui/workshop_cubit.dart';
 
 import 'support/temporary_directory.dart';
 
 void main() {
-  testWidgets('Две кнопки MCP копируют команду и команду с инструкцией', (
+  testWidgets('Кнопки MCP в библиотеке открывают нужный вариант копирования', (
     tester,
   ) async {
     final root = (await tester.runAsync(
@@ -31,6 +32,8 @@ void main() {
       };
     final model = WorkshopCubit(components, WorkbenchClient());
     addTearDown(model.close);
+    final shell = ShellBloc();
+    addTearDown(shell.close);
     final messenger = tester.binding.defaultBinaryMessenger;
     final copied = <String>[];
     messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
@@ -43,7 +46,7 @@ void main() {
       () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
     );
 
-    await tester.binding.setSurfaceSize(const Size(360, 600));
+    await tester.binding.setSurfaceSize(const Size(920, 600));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final locale = ValueNotifier(const Locale('ru'));
     addTearDown(locale.dispose);
@@ -59,10 +62,21 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           home: child,
         ),
-        child: Scaffold(body: McpEditorButton(model)),
+        child: Scaffold(
+          body: LibraryView(model: model, shell: shell),
+        ),
       ),
     );
-    await tester.tap(find.byKey(const Key('mcp-editor-settings')));
+    final settings = find.byKey(const Key('mcp-editor-settings'));
+    final editorSettings = find.byKey(const Key('mcp-editor-ui-settings'));
+    expect(find.text('Правки через MCP UI и Editor'), findsOneWidget);
+    expect(tester.getCenter(settings).dy, tester.getCenter(editorSettings).dy);
+    expect(
+      tester.getCenter(settings).dx,
+      lessThan(tester.getCenter(editorSettings).dx),
+    );
+    await tester.tap(settings);
+    await tester.binding.setSurfaceSize(const Size(360, 600));
     await tester.pumpAndSettle();
     final commandButton = find.text(
       'Скопировать команду для подключения к MCP',
@@ -92,10 +106,33 @@ void main() {
       find.text('Copy the command to connect to MCP UI and Editor'),
     );
 
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+    await _tapVisible(tester, editorSettings);
+    await tester.pumpAndSettle();
+    expect(
+      find.widgetWithText(AlertDialog, 'Edit via MCP UI and Editor'),
+      findsOneWidget,
+    );
+    expect(
+      tester
+          .widget<SwitchListTile>(
+            find.byKey(const Key('mcp-editor-permission')),
+          )
+          .value,
+      isTrue,
+    );
+    expect(find.text('Copy the command to connect to MCP'), findsNothing);
+    await _tapVisible(
+      tester,
+      find.text('Copy the command to connect to MCP UI and Editor'),
+    );
+
     expect(copied, [
       command,
       '$command\n\nПри проверке сборок сначала используй `pob_editor_ui` через `pob2-editor`.',
       command,
+      '$command\n\nWhen checking builds, use `pob_editor_ui` via `pob2-editor` first.',
       '$command\n\nWhen checking builds, use `pob_editor_ui` via `pob2-editor` first.',
     ]);
   });

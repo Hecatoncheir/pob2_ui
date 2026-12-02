@@ -2134,6 +2134,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m50c39b8e33 => 'Modifications via MCP';
 
   @override
+  String get med3572af3f => 'Modifier via MCP UI et Editor';
+
+  @override
   String m1a132e5834(String p0) {
     return 'Durée d\'exécution dépassée $p0';
   }

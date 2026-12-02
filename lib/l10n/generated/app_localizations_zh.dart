@@ -2045,6 +2045,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m50c39b8e33 => '通过 MCP 进行编辑';
 
   @override
+  String get med3572af3f => '透過 MCP UI 和 Editor 編輯';
+
+  @override
   String m1a132e5834(String p0) {
     return '運行時間超出 $p0';
   }
@@ -5103,6 +5106,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m50c39b8e33 => '通过 MCP 进行编辑';
+
+  @override
+  String get med3572af3f => '透過 MCP UI 和 Editor 編輯';
 
   @override
   String m1a132e5834(String p0) {
