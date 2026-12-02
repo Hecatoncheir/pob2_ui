@@ -247,6 +247,18 @@ jobs:
           }
       - name: Собрать приложение
         run: flutter build ${{ matrix.platform }} --release --no-pub
+      - name: Положить комплектный движок рядом с приложением
+        if: env.INSTALLER != 'true'
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from tool.release import stage_engine
+
+          stage_engine(os.environ['TARGET'], Path(os.environ['POB2_PACKAGED_ENGINE']),
+                       os.environ['POB2_PACKAGED_ENGINE_VERSION'])
+          PY
       - name: Собрать установщик
         if: env.INSTALLER == 'true'
         shell: bash
@@ -341,6 +353,7 @@ jobs:
         if: runner.os != 'macOS' && (env.DIALOGS == 'true' || (env.ENGINE == 'true' && !inputs.cold_install))
         shell: bash
         env:
+          POB2_ENGINE_EXECUTABLE: ''
           POB2_ENGINE_POB_GITHUB_TOKEN: ${{ github.token }}
         run: |
           runner=()
