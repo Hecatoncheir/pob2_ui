@@ -95,6 +95,10 @@ PoB2Engine `v0.0.21-rc.3` прошёл полную приёмку на Windows 
 | [**v1.0.17**](#v1017--эффекты-союзников) | Импорт и настройка эффектов союзника через исходный Lua | Выпущен | **1 декабря 2026** |
 | [**v1.0.18**](https://github.com/Hecatoncheir/pob2_ui/releases/tag/v1.0.18) | Мини-карта дерева, ячейки поддержки импортированных умений и исправление тепловой карты | Выпущен | **2 декабря 2026** |
 | [**v1.0.19**](https://github.com/Hecatoncheir/pob2_ui/releases/tag/v1.0.19) | Исправлена отрисовка окна на Linux с NVIDIA. Штатное обновление с v1.0.18 сохранило XML, заметки и настройки | [Выпущен](https://github.com/Hecatoncheir/pob2_ui/actions/runs/46922727716) | **2 декабря 2026** |
+| [**v1.0.20**](https://github.com/Hecatoncheir/pob2_ui/releases/tag/v1.0.20) | Импорт сборок из кода PoB на экране «Мои сборки» | [Выпущен](https://github.com/Hecatoncheir/pob2_ui/actions/runs/46928297513) | **2 декабря 2026** |
+| [**v1.0.21**](https://github.com/Hecatoncheir/pob2_ui/releases/tag/v1.0.21) | Переименование сборок в окне «Оформление карточки» | [Выпущен](https://github.com/Hecatoncheir/pob2_ui/actions/runs/46932987897) | **2 декабря 2026** |
+| [**v1.0.22**](https://github.com/Hecatoncheir/pob2_ui/releases/tag/v1.0.22) | Две кнопки копирования команды MCP и перевод инструкции для ИИ | [Выпущен](https://github.com/Hecatoncheir/pob2_ui/actions/runs/46941309982) | **2 декабря 2026** |
+| [**v1.0.23**](https://github.com/Hecatoncheir/pob2_ui/releases/tag/v1.0.23) | Кнопка «Правки через MCP UI и Editor» в «Моих сборках» | [Проверены установщики трёх платформ](https://github.com/Hecatoncheir/pob2_ui/actions/runs/46946632045) | **2 декабря 2026** |
 
 v0.10.0–v0.10.2 остались кандидатами; исправления опубликованы в v0.10.3. Подробности — в [истории изменений](CHANGELOG.md).
 
