@@ -1,11 +1,11 @@
 name: pob2_ui
 description: "Независимый интерфейс PoB PoE2 с исходными расчётами Lua"
 publish_to: 'none'
-version: 1.0.18+301
+version: 1.0.19+303
 
 environment:
   sdk: ^3.14.0
-  flutter: '>=3.50.0'
+  flutter: '>=3.50.1'
 
 dependencies:
   archive: 4.5.2

@@ -6,6 +6,10 @@ PoB II — настольная мастерская сборок для Path of
 
 Установщики для Windows x64, Linux x64 и macOS arm64 и файл контрольных сумм `SHA256SUMS` доступны на странице последнего стабильного выпуска. Для первой загрузки данных PoB нужен интернет. Затем сохранённые сборки можно открывать и рассчитывать офлайн. [Скачать PoB II](https://github.com/Hecatoncheir/pob2_ui/releases/latest) · [История изменений](CHANGELOG.md)
 
+### Выпуск v1.0.19
+
+На Linux с драйвером NVIDIA исправлена отрисовка окна. Если в `v1.0.18` видна только нижняя левая часть интерфейса, можно установить новый `.run` поверх текущей версии. Сборки и настройки сохраняются. [Скачать выпуск](https://github.com/Hecatoncheir/pob2_ui/releases/latest)
+
 ### Выпуск v1.0.18
 
 Мини-карта справа внизу дерева пассивных умений показывает, какая область сейчас открыта. Щёлкните по другой ветви или перетащите рамку, чтобы переместиться. Когда мини-карта в фокусе, работают клавиши со стрелками. Масштаб и выбранный узел сохраняются. [Снимок мини-карты в Linux](docs/assets/screenshots/tree-minimap-preview-linux.png)
@@ -134,7 +138,7 @@ Go передаёт сборку оригинальному Lua PoB и возв�
 
 ## Запуск на Windows
 
-Для разработки под Windows нужны Flutter (в CI закреплён 3.50.0, Dart 3.14.0) и Visual Studio с инструментами C++. Скачайте бинарник PoB2Engine для Windows x64 по тегу из `tool/engine-release.txt` и сверьте SHA-256 с `SHA256SUMS`. Поместите его в каталог из `PATH` под именем `pob2-engine.exe` или укажите полный путь в `POB2_ENGINE_EXECUTABLE`. [Выпуски движка](https://github.com/Hecatoncheir/pob2_engine/releases)
+Для разработки под Windows нужны Flutter (версия CI указана в [настройках сборки](.github/actions/setup-desktop/action.yml)) и Visual Studio с инструментами C++. Скачайте бинарник PoB2Engine для Windows x64 по тегу из `tool/engine-release.txt` и сверьте SHA-256 с `SHA256SUMS`. Поместите его в каталог из `PATH` под именем `pob2-engine.exe` или укажите полный путь в `POB2_ENGINE_EXECUTABLE`. [Выпуски движка](https://github.com/Hecatoncheir/pob2_engine/releases)
 
 ```powershell
 flutter pub get

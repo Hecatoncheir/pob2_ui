@@ -30,7 +30,7 @@ runs:
     - name: Указать версию и каталог Flutter
       shell: bash
       run: |
-        echo "FLUTTER_VERSION=3.50.0" >> "$GITHUB_ENV"
+        echo "FLUTTER_VERSION=3.50.1" >> "$GITHUB_ENV"
         echo "FLUTTER_ROOT=$RUNNER_TEMP/flutter" >> "$GITHUB_ENV"
         echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
     - name: Восстановить Flutter SDK
