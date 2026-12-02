@@ -18,7 +18,7 @@ GROUPS = {
         'lib/data/pob_progression_loadout.dart', 'lib/data/workbench_client.dart', 'lib/data/pob_window_repository.dart',
         'lib/data/xml_file_service.dart', 'windows/runner/flutter_window.*', 'linux/runner/my_application.*',
         'lib/domain/engine_session.dart', 'lib/domain/build_report.dart', 'lib/ui/engine_*.dart',
-        'lib/ui/mcp_*.dart', 'lib/main.dart', 'tool/smoke.dart', 'tool/check_native_xml.py',
+        'lib/ui/mcp_*.dart', 'lib/main.dart', 'tool/smoke.dart',
         'tool/check_mcp_lifecycle.py', 'test/engine_session_process_test.dart',
         'integration_test/engine_session_desktop_test.dart', 'integration_test/fixtures/*',
     ),
@@ -41,10 +41,13 @@ GROUPS = {
 
 def affected_groups(paths):
     paths = [path for path in paths if not path.endswith('.md')]
-    return [
+    groups = [
         group for group, patterns in GROUPS.items()
         if any(fnmatchcase(path, pattern) for path in paths for pattern in (*SHARED, *patterns))
     ]
+    if 'engine' not in groups and 'tool/check_native_xml.py' in paths:
+        groups.append('dialogs')
+    return groups
 
 
 if __name__ == '__main__':

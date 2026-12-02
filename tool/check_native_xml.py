@@ -235,11 +235,28 @@ class LinuxUi:
         self.chord('control', 'l')
         time.sleep(.3)
         self.chord('control', 'a')
-        # GTK успевает обработать временные назначения клавиш для кириллицы.
-        subprocess.run(['xdotool', 'type', '--clearmodifiers', '--delay', '100', str(file)],
-                       check=True, timeout=20)
-        time.sleep(.5)
-        self.chord(None, 'enter')
+        path = str(file).encode('utf-8')
+        subprocess.run(['xclip', '-selection', 'clipboard', '-in'], input=path,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True, timeout=5)
+        self.chord('control', 'v')
+
+        def field_matches():
+            # В X11 выделение PRIMARY содержит текст самого поля GTK.
+            self.chord('control', 'a')
+            selected = subprocess.run(['xclip', '-selection', 'primary', '-out'],
+                                      capture_output=True, timeout=5)
+            return selected.returncode == 0 and selected.stdout == path
+
+        wait_for(field_matches, f'Поле диалога GTK не приняло путь {file}', timeout=10)
+        # Первый Enter может лишь закрыть список автодополнения.
+        def accepted():
+            if self.dialog() != window:
+                return True
+            self.chord(None, 'enter')
+            time.sleep(.3)
+            return False
+
+        wait_for(accepted, f'Диалог GTK не подтвердил путь {file}', timeout=10)
 
     def capture_failure(self):
         self.gdk.gdk_get_default_root_window.restype = C.c_void_p

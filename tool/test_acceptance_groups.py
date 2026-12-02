@@ -18,11 +18,16 @@ class AcceptanceGroupsTest(unittest.TestCase):
             'windows/runner/flutter_window.cpp': ['engine', 'installer'],
             'tool/engine-release.txt': ['engine', 'installer'],
             'tool/check_installer.py': ['migration', 'installer'],
+            'tool/check_native_xml.py': ['dialogs'],
             '.github/actions/setup-desktop/action.yml': ['engine', 'migration', 'installer'],
         }.items():
             with self.subTest(path=path):
                 self.assertEqual(affected_groups([path]), groups)
 
     def test_combines_groups_without_duplicates(self):
-        paths = ['lib/data/workbench_client.dart', 'tool/engine-release.txt', 'tool/components-lock.json']
+        paths = ['tool/check_native_xml.py', 'tool/engine-release.txt', 'tool/components-lock.json']
         self.assertEqual(affected_groups(paths), ['engine', 'migration', 'installer'])
+
+    def test_runs_dialogs_alongside_installer_changes(self):
+        paths = ['tool/check_native_xml.py', 'tool/launcher.dart']
+        self.assertEqual(affected_groups(paths), ['installer', 'dialogs'])

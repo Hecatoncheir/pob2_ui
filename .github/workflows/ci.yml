@@ -1,6 +1,6 @@
 name: Проверки и установщики
 run-name: >-
-  ${{ github.event_name == 'workflow_dispatch' && inputs.locked_components &&
+  ${{ github.event_name == 'workflow_dispatch' && inputs.groups == 'full' && inputs.locked_components &&
       inputs.engine_workshop && !inputs.cold_install && inputs.engine_release != '' &&
       format('Приёмка PoB II с {0}', inputs.engine_release) || 'Проверки и установщики' }}
 
@@ -10,6 +10,11 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
+      groups:
+        description: Группа проверок
+        type: choice
+        options: [full, engine, installer, migration, dialogs]
+        default: full
       locked_components:
         description: 'Проверить пару из tool/components-lock.json'
         type: boolean
@@ -120,26 +125,24 @@ jobs:
   # Движок проверяет точные имена задач ОС и шагов ручной приёмки через API GitHub.
   desktop:
     if: github.event_name == 'workflow_dispatch' || inputs.groups != ''
+    name: &desktop-target ${{ format('{0}-{1}', matrix.platform, matrix.platform == 'macos' && 'arm64' || 'x64') }}
+    runs-on: ${{ fromJSON('{"windows":"windows-2022","linux":"ubuntu-22.04","macos":"macos-15"}')[matrix.platform] }}
     env:
+      TARGET: *desktop-target
+      DIALOGS: ${{ contains(inputs.groups, 'dialogs') }}
       FULL: ${{ inputs.groups == '' || inputs.groups == 'full' }}
       ENGINE: ${{ inputs.groups == '' || inputs.groups == 'full' || contains(inputs.groups, 'engine') }}
       INSTALLER: ${{ inputs.groups == '' || inputs.groups == 'full' || contains(inputs.groups, 'installer') || contains(inputs.groups, 'migration') }}
       MIGRATION: ${{ inputs.groups == '' || inputs.groups == 'full' || contains(inputs.groups, 'migration') }}
-    name: ${{ matrix.target }}
-    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: windows-2022
-            target: windows-x64
-            platform: windows
-          - os: ubuntu-22.04
-            target: linux-x64
-            platform: linux
-          - os: macos-15
-            target: macos-arm64
-            platform: macos
+        platform: [windows, linux, macos]
+        groups:
+          - ${{ inputs.groups || 'full' }}
+        exclude:
+          - platform: macos
+            groups: dialogs
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -150,7 +153,9 @@ jobs:
           python-version: '3.15'
       - uses: ./.github/actions/setup-desktop
       - name: Подготовить профиль прежнего выпуска для проверки обновления
-        if: (env.MIGRATION == 'true' || env.ENGINE == 'true') && inputs.cold_install != true
+        if: >-
+          (env.DIALOGS == 'true' && runner.os != 'macOS') ||
+          ((env.MIGRATION == 'true' || env.ENGINE == 'true') && !inputs.cold_install)
         shell: bash
         env:
           POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke
@@ -169,7 +174,7 @@ jobs:
         uses: ./.github/actions/bundled-engine
         with:
           tag: ${{ inputs.engine_release }}
-          target: ${{ matrix.target }}
+          target: ${{ env.TARGET }}
       - name: Проверить общую XML-сборку с опубликованным движком
         if: env.ENGINE == 'true' && inputs.cold_install != true
         shell: bash
@@ -246,11 +251,11 @@ jobs:
         if: env.INSTALLER == 'true'
         shell: bash
         run: |
-          python tool/release.py --package ${{ matrix.target }} \
+          python tool/release.py --package ${{ env.TARGET }} \
             --engine-binary "$POB2_PACKAGED_ENGINE" --engine-version "$POB2_PACKAGED_ENGINE_VERSION"
       - name: Проверить выбор установленной версии загрузчиком
         if: env.INSTALLER == 'true' && runner.os != 'macOS'
-        run: python tool/check_launcher.py --target ${{ matrix.target }}
+        run: python tool/check_launcher.py --target ${{ env.TARGET }}
       - name: Проверить игровые словари десяти языков
         if: env.FULL == 'true' && inputs.cold_install != true
         shell: bash
@@ -260,13 +265,12 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release download v0.11.0 --dir build/previous --pattern '*${{ matrix.target }}*'
+        run: gh release download v0.11.0 --dir build/previous --pattern '*${{ env.TARGET }}*'
       - name: Скачать последний выпуск 1.x и выпуск 0.x для проверки обновления
         if: env.MIGRATION == 'true' && inputs.locked_components && !inputs.cold_install
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          TARGET: ${{ matrix.target }}
         run: |
           for tag in v0.13.0 v1.0.15; do
             gh release download "$tag" --dir build/previous --pattern "*$TARGET*"
@@ -276,7 +280,6 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          TARGET: ${{ matrix.target }}
         run: |
           archive="mcp-$TARGET.zip"
           tags=(components-0.23.1-0.22.0-2)
@@ -312,8 +315,8 @@ jobs:
         run: |
           runner=()
           if [[ "$RUNNER_OS" == Linux ]]; then runner=(xvfb-run -a); fi
-          "${runner[@]}" python tool/check_mcp_lifecycle.py --target ${{ matrix.target }} \
-            --output build/review/mcp-lifecycle-${{ matrix.target }}.json
+          "${runner[@]}" python tool/check_mcp_lifecycle.py --target ${{ env.TARGET }} \
+            --output build/review/mcp-lifecycle-${{ env.TARGET }}.json
       - name: Проверить установку и восстановление сборки с Lua
         if: env.INSTALLER == 'true'
         shell: bash
@@ -324,7 +327,7 @@ jobs:
         run: |
           runner=()
           if [[ "$RUNNER_OS" == Linux ]]; then runner=(xvfb-run -a); fi
-          args=(--target ${{ matrix.target }} --build-check)
+          args=(--target ${{ env.TARGET }} --build-check)
           if [[ "$MIGRATION" == true ]]; then args+=(--previous build/previous); fi
           if [[ "$MIGRATION" == true && "$COLD_INSTALL" != true ]]; then
             args+=(--archives "$RUNNER_TEMP/pob2-lua-smoke/component-downloads")
@@ -335,8 +338,10 @@ jobs:
           fi
           "${runner[@]}" python tool/check_installer.py "${args[@]}"
       - name: Нативные диалоги XML Windows и Linux
-        if: env.ENGINE == 'true' && inputs.cold_install != true && runner.os != 'macOS'
+        if: runner.os != 'macOS' && (env.DIALOGS == 'true' || (env.ENGINE == 'true' && !inputs.cold_install))
         shell: bash
+        env:
+          POB2_ENGINE_POB_GITHUB_TOKEN: ${{ github.token }}
         run: |
           runner=()
           binary=build/windows/x64/runner/Release/pob2_ui.exe
@@ -452,7 +457,7 @@ jobs:
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
-          name: ui-${{ matrix.target }}
+          name: ui-${{ env.TARGET }}
           overwrite: true
           path: |
             build/review/*.png
@@ -463,7 +468,7 @@ jobs:
       - uses: actions/upload-artifact@v7.0.2
         if: env.INSTALLER == 'true'
         with:
-          name: installer-${{ matrix.target }}
+          name: installer-${{ env.TARGET }}
           overwrite: true
           path: build/packages/*
           if-no-files-found: error
