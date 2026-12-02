@@ -1065,6 +1065,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mf33c9a814c => '最大值';
 
   @override
+  String get m0a4d6986a6 => '輔助寶石上限：';
+
+  @override
   String get mc73618fdf4 => '魔力';
 
   @override
@@ -1081,6 +1084,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mbf2ab0ec3e => '劍';
+
+  @override
+  String get m5248490c63 => '天賦樹小地圖';
 
   @override
   String get m10808f1297 => '最小值';
@@ -1690,6 +1696,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mfcbe3ccb7f => '目前開啟的是其他配置';
+
+  @override
+  String get m14ac9b145d => '已解鎖插槽：';
 
   @override
   String get mea1f408246 => '打開';
@@ -2428,6 +2437,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mf0cd3a6033 => '光';
+
+  @override
+  String get mf873a07deb => '空插槽：';
 
   @override
   String get ma50190234a => '自己的...';
@@ -4104,6 +4116,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mf33c9a814c => '最大值';
 
   @override
+  String get m0a4d6986a6 => '輔助寶石上限：';
+
+  @override
   String get mc73618fdf4 => '魔力';
 
   @override
@@ -4120,6 +4135,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mbf2ab0ec3e => '劍';
+
+  @override
+  String get m5248490c63 => '天賦樹小地圖';
 
   @override
   String get m10808f1297 => '最小值';
@@ -4729,6 +4747,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mfcbe3ccb7f => '目前開啟的是其他配置';
+
+  @override
+  String get m14ac9b145d => '已解鎖插槽：';
 
   @override
   String get mea1f408246 => '打開';
@@ -5467,6 +5488,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mf0cd3a6033 => '光';
+
+  @override
+  String get mf873a07deb => '空插槽：';
 
   @override
   String get ma50190234a => '自己的...';

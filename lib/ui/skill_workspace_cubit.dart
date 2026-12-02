@@ -62,6 +62,7 @@ class SkillWorkspaceCubit extends Cubit<SkillWorkspaceState> {
     editor = SkillGroupCubit(
       model.catalogs,
       model.skillGroupEditor(id),
+      maxSupportGems: model.state.report?.maxSupportGems,
       groupId: id,
       group: group,
       initial: initial,

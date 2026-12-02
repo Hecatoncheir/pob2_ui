@@ -1092,6 +1092,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mf33c9a814c => 'Maximum';
 
   @override
+  String get m0a4d6986a6 => 'Support gem limit:';
+
+  @override
   String get mc73618fdf4 => 'Mana';
 
   @override
@@ -1108,6 +1111,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mbf2ab0ec3e => 'Sword';
+
+  @override
+  String get m5248490c63 => 'Passive skill tree minimap';
 
   @override
   String get m10808f1297 => 'Minimum';
@@ -1730,6 +1736,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mfcbe3ccb7f => 'A different build is open';
+
+  @override
+  String get m14ac9b145d => 'Unlocked sockets:';
 
   @override
   String get mea1f408246 => 'Open';
@@ -2478,6 +2487,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mf0cd3a6033 => 'Light';
+
+  @override
+  String get mf873a07deb => 'Free sockets:';
 
   @override
   String get ma50190234a => 'Own...';

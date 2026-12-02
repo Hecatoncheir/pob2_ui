@@ -17,14 +17,22 @@ test('Неполный, предварительный или подменённ
   assert.throws(() => releaseDownloads({ ...release, html_url: 'https://example.com' }));
   assert.throws(() => releaseDownloads({ ...release, assets: release.assets.map(asset => ({ ...asset, browser_download_url: 'javascript:alert(1)' })) }));
 });
-test('Ссылки без JavaScript и оригиналы галереи включены в сайт', () => {
+test('Без JavaScript главная предлагает версию и установщики из каталога выпусков', () => {
   const html = readFileSync(resolve(__dirname, '../docs/index.html'), 'utf8');
-  for (const url of Object.values(releaseDownloads(release).downloads)) assert.ok(html.includes(url));
+  const { version, url, downloads } = releaseDownloads(release);
+  assert.ok(html.includes(`data-release-version href="${url}">${version} ↗</a>`));
+  for (const [platform, link] of Object.entries(downloads)) {
+    assert.ok(html.includes(`data-download="${platform}" href="${link}"`), platform);
+  }
+});
+test('В галерее каждый снимок открывает оригинал с указанными размерами', () => {
   const gallery = readFileSync(resolve(__dirname, '../docs/gallery.html'), 'utf8');
+  const cards = gallery.match(/\sdata-gallery(?=[\s>])/g) || [];
   const originals = [...gallery.matchAll(
-    /<a target="_blank" rel="noopener" href="(assets\/screenshots\/[^"]+\.png)" data-gallery[^>]*><img src="([^"]+)" width="(\d+)" height="(\d+)"/g,
+    /<a target="_blank" rel="noopener" href="(assets\/(?:screenshots|acceptance)\/[^"]+\.png)" data-gallery[^>]*><img src="([^"]+)" width="(\d+)" height="(\d+)"/g,
   )];
-  assert.equal(originals.length, 38);
+  assert.ok(cards.length > 0);
+  assert.equal(originals.length, cards.length);
   assert.equal(new Set(originals.map(([, path]) => path)).size, originals.length);
   for (const [, path, preview, width, height] of originals) {
     assert.equal(preview, path);

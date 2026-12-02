@@ -24,6 +24,7 @@ import 'core/spark_theme.dart';
 import 'core/ui_translation.dart';
 import 'workshop_cubit.dart';
 import 'tree_canvas.dart';
+import 'tree_minimap.dart';
 import 'tree_class_dialog.dart';
 import 'tree_mastery_dialog.dart';
 import 'tree_jewel_artwork.dart';
@@ -70,7 +71,8 @@ class TreeView extends StatefulWidget {
 
 class _TreeViewState extends State<TreeView>
     with SingleTickerProviderStateMixin {
-  final transform = TransformationController();
+  var transform = TransformationController();
+  bool _treeMayHaveInertia = false;
   late TreeScene scene = TreeScene(widget.tree);
   int? selected;
   Future<void> Function(int)? _chooseTreeSpec;
@@ -547,53 +549,19 @@ class _TreeViewState extends State<TreeView>
               if (viewport == null) _scheduleFocus();
               viewport = size;
             }
-            return MouseRegion(
-              onHover: (event) => _hover(event.localPosition, event.position),
-              onExit: (_) => hoverModel.clear(),
-              child: GestureDetector(
-                onTapUp: _select,
-                onSecondaryTapUp: (event) => _detailsAt(event.localPosition),
-                onLongPressStart: (event) => _detailsAt(event.localPosition),
-                child: InteractiveViewer(
-                  key: const Key('passive-tree'),
-                  transformationController: transform,
-                  onInteractionStart: (_) {
-                    editorFocus.requestFocus();
-                    zoomAnimation.stop();
-                    hoverModel.clear();
-                  },
-                  constrained: false,
-                  minScale: .08,
-                  maxScale: 12,
-                  boundaryMargin: const EdgeInsets.all(500),
-                  child: TreeJewelArtwork(
+            return Stack(
+              fit: StackFit.expand,
+              children: [
+                _interactiveTree(size, progression, planHovered),
+                if (_visibleViewport case final rect? when widget.active)
+                  TreeMinimap(
                     scene: scene,
-                    report: widget.model.state.report!,
-                    child: CustomPaint(
-                      size: const Size(1800, 1800),
-                      isComplex: true,
-                      painter: TreePainter(
-                        scene,
-                        selected,
-                        hovered,
-                        query,
-                        icons,
-                        transform,
-                        size,
-                        powerArtwork?.artwork.picture ?? artwork?.picture,
-                        hoverArtwork?.picture,
-                        partialArtwork:
-                            powerArtwork == null && widget.tree.partialArtwork,
-                        matches: _matchedIds(),
-                        progression: progression,
-                        planHovered: planHovered,
-                        planPath: _planPath,
-                        comparisonPaths: _comparisonPaths(),
-                      ),
-                    ),
+                    selected: selected,
+                    viewport: rect,
+                    camera: transform,
+                    onCenter: _panFromMinimap,
                   ),
-                ),
-              ),
+              ],
             );
           },
         ),
@@ -602,6 +570,81 @@ class _TreeViewState extends State<TreeView>
     return widget.foreground == null
         ? ClipRRect(borderRadius: BorderRadius.circular(18), child: canvas)
         : canvas;
+  }
+
+  Widget _interactiveTree(
+    Size size,
+    TreeProgressionChange? progression,
+    int? planHovered,
+  ) => MouseRegion(
+    onHover: (event) => _hover(event.localPosition, event.position),
+    onExit: (_) => hoverModel.clear(),
+    child: GestureDetector(
+      key: ObjectKey(transform),
+      onTapUp: _select,
+      onSecondaryTapUp: (event) => _detailsAt(event.localPosition),
+      onLongPressStart: (event) => _detailsAt(event.localPosition),
+      child: InteractiveViewer(
+        key: const Key('passive-tree'),
+        transformationController: transform,
+        onInteractionStart: (_) {
+          editorFocus.requestFocus();
+          zoomAnimation.stop();
+          hoverModel.clear();
+        },
+        onInteractionEnd: (details) {
+          if (details.velocity != Velocity.zero || details.scaleVelocity != 0) {
+            _treeMayHaveInertia = true;
+          }
+        },
+        constrained: false,
+        minScale: .08,
+        maxScale: 12,
+        boundaryMargin: const EdgeInsets.all(500),
+        child: TreeJewelArtwork(
+          scene: scene,
+          report: widget.model.state.report!,
+          child: CustomPaint(
+            size: const Size.square(treeCanvasExtent),
+            isComplex: true,
+            painter: TreePainter(
+              scene,
+              selected,
+              hovered,
+              query,
+              icons,
+              transform,
+              size,
+              powerArtwork?.artwork.picture ?? artwork?.picture,
+              hoverArtwork?.picture,
+              partialArtwork:
+                  powerArtwork == null && widget.tree.partialArtwork,
+              matches: _matchedIds(),
+              progression: progression,
+              planHovered: planHovered,
+              planPath: _planPath,
+              comparisonPaths: _comparisonPaths(),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+
+  void _panFromMinimap(Offset point) {
+    zoomAnimation.stop();
+    hoverModel.clear();
+    _center(point, transform.value.getMaxScaleOnAxis(), animate: false);
+    if (!_treeMayHaveInertia) return;
+    // Инерцией управляет InteractiveViewer. Его оставшиеся кадры должны
+    // перемещать старую камеру, пока Flutter заменяет виджет.
+    final previous = transform..removeListener(_reportViewport);
+    setState(() {
+      _treeMayHaveInertia = false;
+      transform = TransformationController(previous.value)
+        ..addListener(_reportViewport);
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => previous.dispose());
   }
 
   Widget _pointCounters() => TreePointCounters(
@@ -803,8 +846,8 @@ class _TreeViewState extends State<TreeView>
   void _fit() {
     final size = viewport;
     if (size == null) return;
-    final scale = math.min(size.width, size.height) / 1800;
-    _center(const Offset(900, 900), scale);
+    final scale = size.shortestSide / treeCanvasExtent;
+    _center(const Offset(treeCanvasExtent / 2, treeCanvasExtent / 2), scale);
   }
 
   void _zoom(double factor) {
@@ -814,13 +857,7 @@ class _TreeViewState extends State<TreeView>
     final value = transform.value;
     final scale = (value.getMaxScaleOnAxis() * factor).clamp(.08, 12.0);
     final point = transform.toScene(center);
-    _animateTo(
-      Matrix4.diagonal3Values(scale, scale, 1)..setTranslationRaw(
-        center.dx - point.dx * scale,
-        center.dy - point.dy * scale,
-        0,
-      ),
-    );
+    _center(point, scale);
   }
 
   void _zoomFrame() {
@@ -930,7 +967,7 @@ class _TreeViewState extends State<TreeView>
   void _center(Offset point, double scale, {bool animate = true}) {
     final rect = _visibleViewport;
     if (rect == null) return;
-    final target = Matrix4.diagonal3Values(scale, scale, 1)
+    final target = Matrix4.diagonal3Values(scale, scale, scale)
       ..setTranslationRaw(
         rect.center.dx - point.dx * scale,
         rect.center.dy - point.dy * scale,

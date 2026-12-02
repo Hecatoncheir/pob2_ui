@@ -1113,6 +1113,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mf33c9a814c => 'Máximo';
 
   @override
+  String get m0a4d6986a6 => 'Límite de gemas de asistencia:';
+
+  @override
   String get mc73618fdf4 => 'Maná';
 
   @override
@@ -1129,6 +1132,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mbf2ab0ec3e => 'Espada';
+
+  @override
+  String get m5248490c63 => 'Minimapa del árbol de pasivas';
 
   @override
   String get m10808f1297 => 'Mínimo';
@@ -1756,6 +1762,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mfcbe3ccb7f => 'Hay otra configuración abierta';
+
+  @override
+  String get m14ac9b145d => 'Engarces desbloqueados:';
 
   @override
   String get mea1f408246 => 'Abrir';
@@ -2516,6 +2525,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mf0cd3a6033 => 'Luz';
+
+  @override
+  String get mf873a07deb => 'Engarces libres:';
 
   @override
   String get ma50190234a => 'Propia...';

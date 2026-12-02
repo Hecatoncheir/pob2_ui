@@ -24,6 +24,10 @@ class BuildReport {
   }
   final JsonMap raw;
   JsonMap get stats => jsonMap(raw['stats']);
+  int? get maxSupportGems => switch (raw['maxSupportGems']) {
+    final int count when count > 0 => count,
+    _ => null,
+  };
   JsonMap get snapshot => jsonMap(raw['snapshot']);
   JsonMap get character => jsonMap(snapshot['buildInfo']);
   JsonMap get config => jsonMap(raw['config']);

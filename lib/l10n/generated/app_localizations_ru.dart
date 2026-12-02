@@ -1087,6 +1087,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mf33c9a814c => 'Максимум';
 
   @override
+  String get m0a4d6986a6 => 'Максимум поддержек:';
+
+  @override
   String get mc73618fdf4 => 'Мана';
 
   @override
@@ -1103,6 +1106,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mbf2ab0ec3e => 'Меч';
+
+  @override
+  String get m5248490c63 => 'Мини-карта дерева пассивных умений';
 
   @override
   String get m10808f1297 => 'Минимум';
@@ -1723,6 +1729,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mfcbe3ccb7f => 'Открыта другая сборка';
+
+  @override
+  String get m14ac9b145d => 'Открыто ячеек:';
 
   @override
   String get mea1f408246 => 'Открыть';
@@ -2474,6 +2483,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mf0cd3a6033 => 'Светлая';
+
+  @override
+  String get mf873a07deb => 'Свободно ячеек:';
 
   @override
   String get ma50190234a => 'Свои…';

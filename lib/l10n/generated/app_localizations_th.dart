@@ -1081,6 +1081,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mf33c9a814c => 'สูงสุด';
 
   @override
+  String get m0a4d6986a6 => 'เจมเสริมสูงสุด:';
+
+  @override
   String get mc73618fdf4 => 'มานา';
 
   @override
@@ -1097,6 +1100,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get mbf2ab0ec3e => 'ดาบ';
+
+  @override
+  String get m5248490c63 => 'แผนที่ย่อของผังพาสซีฟ';
 
   @override
   String get m10808f1297 => 'ขั้นต่ำ';
@@ -1713,6 +1719,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get mfcbe3ccb7f => 'เปิดบิลด์อื่นอยู่';
+
+  @override
+  String get m14ac9b145d => 'ช่องที่ปลดล็อกแล้ว:';
 
   @override
   String get mea1f408246 => 'เปิด';
@@ -2459,6 +2468,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get mf0cd3a6033 => 'เบา';
+
+  @override
+  String get mf873a07deb => 'ช่องว่าง:';
 
   @override
   String get ma50190234a => 'เป็นเจ้าของ...';

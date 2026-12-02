@@ -1126,6 +1126,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mf33c9a814c => 'Maximum';
 
   @override
+  String get m0a4d6986a6 => 'Maximum de gemmes de soutien :';
+
+  @override
   String get mc73618fdf4 => 'Mana';
 
   @override
@@ -1142,6 +1145,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mbf2ab0ec3e => 'Épée';
+
+  @override
+  String get m5248490c63 => 'Mini-carte de l’arbre des passifs';
 
   @override
   String get m10808f1297 => 'Minimum';
@@ -1770,6 +1776,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mfcbe3ccb7f => 'Un autre build est ouvert';
+
+  @override
+  String get m14ac9b145d => 'Emplacements débloqués :';
 
   @override
   String get mea1f408246 => 'Ouvrir';
@@ -2531,6 +2540,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mf0cd3a6033 => 'Lumière';
+
+  @override
+  String get mf873a07deb => 'Emplacements libres :';
 
   @override
   String get ma50190234a => 'Propre...';

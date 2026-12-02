@@ -1071,6 +1071,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mf33c9a814c => '最大値';
 
   @override
+  String get m0a4d6986a6 => 'サポートジェムの上限：';
+
+  @override
   String get mc73618fdf4 => 'マナ';
 
   @override
@@ -1087,6 +1090,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mbf2ab0ec3e => '剣';
+
+  @override
+  String get m5248490c63 => 'パッシブスキルツリーのミニマップ';
 
   @override
   String get m10808f1297 => '最小値';
@@ -1699,6 +1705,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mfcbe3ccb7f => '別のビルドが開いています';
+
+  @override
+  String get m14ac9b145d => '解放済みソケット：';
 
   @override
   String get mea1f408246 => '開く';
@@ -2437,6 +2446,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mf0cd3a6033 => 'ライト';
+
+  @override
+  String get mf873a07deb => '空きソケット：';
 
   @override
   String get ma50190234a => '自分の...';

@@ -44,6 +44,7 @@ class SkillGroupState {
     ),
     this.selectedKey,
     this.supportTargetKey,
+    this.maxSupportGems,
   }) : catalog = List.unmodifiable(catalog),
        gems = List.unmodifiable(gems);
   final List<SkillGem> catalog;
@@ -54,27 +55,39 @@ class SkillGroupState {
   final bool showSupports, locksPrimary;
   final SupportSelection support;
   final int? selectedKey, supportTargetKey;
+  final int? maxSupportGems;
   late final List<GemDraft> activeGems = List.unmodifiable(
     gems.where((gem) => !gem.gem.support),
   );
+  Iterable<GemDraft> get supportGems =>
+      gems.where((draft) => draft.gem.support);
+  // Запрос редактора принимает до 12 камней вместе с активными умениями.
+  bool get hasRoomForGem => gems.length < 12;
   GemDraft? get supportTarget =>
       activeGems.where((gem) => gem.key == supportTargetKey).firstOrNull ??
       activeGems.firstOrNull;
   GemDraft? get selected =>
       gems.where((gem) => gem.key == selectedKey).firstOrNull ?? supportTarget;
-  bool get canSave =>
-      !saving &&
-      !support.loading &&
-      (!locksPrimary || (!loading && support.error == null)) &&
-      activeGems.isNotEmpty &&
-      (activeGems.length > 1 ||
-          gems
-              .where((gem) => gem.gem.support)
-              .every(
-                (gem) =>
-                    (locksPrimary && gem.sourceIndex != null) ||
-                    support.ids.contains(gem.gem.id),
-              ));
+  bool get canSave {
+    if (saving || support.loading) return false;
+    if (locksPrimary && (loading || support.error != null)) return false;
+    // Список совместимости относится только к выбранному активному умению.
+    return switch (activeGems.length) {
+      0 => false,
+      1 => supportGems.every(_canKeepSupport),
+      _ => true,
+    };
+  }
+
+  bool _canKeepSupport(GemDraft draft) =>
+      (locksPrimary && draft.sourceIndex != null) ||
+      support.ids.contains(draft.gem.id);
+
+  bool isAvailableSupport(SkillGem gem) =>
+      gem.support &&
+      support.ids.contains(gem.id) &&
+      gems.every((draft) => draft.gem.id != gem.id);
+
   SkillGroupState copyWith({
     List<SkillGem>? catalog,
     List<GemDraft>? gems,
@@ -100,6 +113,7 @@ class SkillGroupState {
     support: support ?? this.support,
     selectedKey: selectedKey ?? this.selectedKey,
     supportTargetKey: supportTargetKey ?? this.supportTargetKey,
+    maxSupportGems: maxSupportGems,
   );
 }
 
@@ -113,6 +127,7 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
     this.group,
     this.readSkillSupports,
     int? supportTargetKey,
+    int? maxSupportGems,
   }) : super(
          SkillGroupState(
            gems: initial,
@@ -121,6 +136,7 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
            locksPrimary: isGrantedSkillGroup(group),
            selectedKey: initial.firstOrNull?.key,
            supportTargetKey: supportTargetKey,
+           maxSupportGems: maxSupportGems,
          ),
        ) {
     _nextKey = initial.fold(
@@ -197,12 +213,7 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
       emit(state.copyWith(showSupports: value, query: ''));
   }
 
-  void add(SkillGem gem) {
-    final index = gem.support
-        ? state.gems.length
-        : state.gems.lastIndexWhere((draft) => !draft.gem.support) + 1;
-    insert(gem, index);
-  }
+  void add(SkillGem gem) => insert(gem, state.gems.length);
 
   void selectGem(int key) {
     if (state.saving) return;
@@ -224,16 +235,15 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
     if (changed) refreshSupports();
   }
 
-  bool accepts(SkillGem gem, int index) =>
-      !state.saving &&
-      supportScope != 'none' &&
-      state.gems.length < 12 &&
-      (gem.support
-          ? _isSupportSlot(index) &&
-                state.supportTarget != null &&
-                state.support.ids.contains(gem.id) &&
-                !state.gems.any((draft) => draft.gem.id == gem.id)
-          : !locksPrimary);
+  bool accepts(SkillGem gem, int index) {
+    if (state.saving || supportScope == 'none' || !state.hasRoomForGem) {
+      return false;
+    }
+    if (!gem.support) return !locksPrimary;
+    return _isSupportSlot(index) &&
+        state.supportTarget != null &&
+        state.isAvailableSupport(gem);
+  }
 
   void insert(SkillGem gem, int index) {
     if (!accepts(gem, index)) return;
@@ -440,7 +450,7 @@ class SkillGroupCubit extends Cubit<SkillGroupState> {
     // MCP принимает один активный камень для проверки в пробной сессии.
     return [
       {...gemRequest(state.supportTarget!), 'enabled': true},
-      ...state.gems.where((draft) => draft.gem.support).map(gemRequest),
+      ...state.supportGems.map(gemRequest),
     ];
   }
 

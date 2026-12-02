@@ -68,4 +68,32 @@ void main() {
       expect(find.text('Сообщение PoB'), findsOneWidget);
     },
   );
+
+  testWidgets('Свободные ячейки зависят от выбранного умения', (tester) async {
+    final gems = groupGemDrafts({
+      'gems': [
+        {'id': 'fireball', 'name': 'Fireball', 'supportSocketCount': 4},
+        {'id': 'wall', 'name': 'Flame Wall', 'supportSocketCount': 2},
+        {'id': 'on', 'name': 'A', 'support': true, 'enabled': true},
+        {'id': 'off', 'name': 'B', 'support': true, 'enabled': false},
+      ],
+    });
+    final state = SkillGroupState(gems: gems, maxSupportGems: 5);
+    Future<void> show(SkillGroupState state) => tester.pumpWidget(
+      MaterialApp(home: Scaffold(body: SkillSocketSummary(state))),
+    );
+
+    await show(state);
+    expect(find.text('Максимум поддержек:'), findsOneWidget);
+    expect(find.text('5'), findsOneWidget);
+    expect(find.text('Открыто ячеек:'), findsOneWidget);
+    expect(find.text('4'), findsOneWidget);
+    expect(find.text('Свободно ячеек:'), findsOneWidget);
+    expect(find.text('2'), findsNWidgets(2));
+    expect(find.text('Вместимость ячеек неизвестна'), findsNothing);
+
+    await show(state.copyWith(supportTargetKey: gems[1].key));
+    expect(find.text('4'), findsNothing);
+    expect(find.text('0'), findsOneWidget);
+  });
 }

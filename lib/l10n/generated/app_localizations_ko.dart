@@ -1071,6 +1071,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mf33c9a814c => '최대';
 
   @override
+  String get m0a4d6986a6 => '보조 젬 최대 수:';
+
+  @override
   String get mc73618fdf4 => '마나';
 
   @override
@@ -1087,6 +1090,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mbf2ab0ec3e => '검';
+
+  @override
+  String get m5248490c63 => '패시브 스킬 트리 미니맵';
 
   @override
   String get m10808f1297 => '최소';
@@ -1699,6 +1705,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mfcbe3ccb7f => '다른 빌드가 열려 있습니다';
+
+  @override
+  String get m14ac9b145d => '잠금 해제된 홈:';
 
   @override
   String get mea1f408246 => '열기';
@@ -2437,6 +2446,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mf0cd3a6033 => '빛';
+
+  @override
+  String get mf873a07deb => '빈 홈:';
 
   @override
   String get ma50190234a => '나만의...';

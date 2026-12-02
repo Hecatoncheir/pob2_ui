@@ -7,6 +7,7 @@ import '../domain/tree_geometry.dart';
 import '../domain/tree_progression.dart';
 import 'core/spark_theme.dart';
 
+const treeCanvasExtent = 1800.0;
 const firstTreePathColor = Color(0xFFFFB454);
 const secondTreePathColor = Color(0xFF51D9D1);
 
@@ -44,6 +45,11 @@ class TreeScene {
   late final double scale;
   final points = <int, Offset>{};
   final nodes = <int, TreeNode>{};
+
+  bool drawsEdge(int a, int b) =>
+      nodes[a]?.kind != 'ClassStart' &&
+      nodes[b]?.kind != 'ClassStart' &&
+      tree.drawsEdge(a, b);
 }
 
 class TreePainter extends CustomPainter {
@@ -132,7 +138,9 @@ class TreePainter extends CustomPainter {
           for (var index = 1; index < ids.length; index++)
             (ids[index - 1], ids[index]),
         ];
-    for (final (a, b) in edges.where((edge) => _drawsEdge(edge.$1, edge.$2))) {
+    for (final (a, b) in edges.where(
+      (edge) => scene.drawsEdge(edge.$1, edge.$2),
+    )) {
       final start = scene.points[a];
       final end = scene.points[b];
       if (start != null && end != null) canvas.drawLine(start, end, paint);
@@ -234,7 +242,7 @@ class TreePainter extends CustomPainter {
   void _connection(Canvas canvas, int a, int b, Paint line, Paint active) {
     final start = scene.points[a], end = scene.points[b];
     if (start == null || end == null) return;
-    if (!_drawsEdge(a, b)) return;
+    if (!scene.drawsEdge(a, b)) return;
     if (!visible.overlaps(Rect.fromPoints(start, end).inflate(2))) return;
     canvas.drawLine(
       start,
@@ -242,11 +250,6 @@ class TreePainter extends CustomPainter {
       scene.nodes[a]!.allocated && scene.nodes[b]!.allocated ? active : line,
     );
   }
-
-  bool _drawsEdge(int a, int b) =>
-      scene.nodes[a]?.kind != 'ClassStart' &&
-      scene.nodes[b]?.kind != 'ClassStart' &&
-      scene.tree.drawsEdge(a, b);
 
   bool _matches(TreeNode node) =>
       query.trim().isNotEmpty &&

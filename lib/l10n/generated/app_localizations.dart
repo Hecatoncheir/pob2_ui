@@ -2129,6 +2129,12 @@ abstract class AppLocalizations {
   /// **'Maximum'**
   String get mf33c9a814c;
 
+  /// Максимум поддержек:
+  ///
+  /// In en, this message translates to:
+  /// **'Support gem limit:'**
+  String get m0a4d6986a6;
+
   /// Мана
   ///
   /// In en, this message translates to:
@@ -2164,6 +2170,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sword'**
   String get mbf2ab0ec3e;
+
+  /// Мини-карта дерева пассивных умений
+  ///
+  /// In en, this message translates to:
+  /// **'Passive skill tree minimap'**
+  String get m5248490c63;
 
   /// Минимум
   ///
@@ -3275,6 +3287,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A different build is open'**
   String get mfcbe3ccb7f;
+
+  /// Открыто ячеек:
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked sockets:'**
+  String get m14ac9b145d;
 
   /// Открыть
   ///
@@ -4667,6 +4685,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Light'**
   String get mf0cd3a6033;
+
+  /// Свободно ячеек:
+  ///
+  /// In en, this message translates to:
+  /// **'Free sockets:'**
+  String get mf873a07deb;
 
   /// Свои…
   ///

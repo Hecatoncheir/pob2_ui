@@ -335,12 +335,14 @@
     "mab7d96eb1a": "Любая база",
     "m187dafbec4": "Максимальный выдерживаемый удар",
     "mf33c9a814c": "Максимум",
+    "m0a4d6986a6": "Максимум поддержек:",
     "mc73618fdf4": "Мана",
     "m6c50317db8": "Мастерская",
     "m7e5029786d": "Масштаб 100%",
     "m54f3e0a058": "Масштаб должен быть от 0.75 до 2.",
     "mbe517dba6c": "Масштаб интерфейса",
     "mbf2ab0ec3e": "Меч",
+    "m5248490c63": "Мини-карта дерева пассивных умений",
     "m10808f1297": "Минимум",
     "m22e1e2c7ad": "Множитель критического удара",
     "m508e2fb5f5": "Модификаторы противника",
@@ -526,6 +528,7 @@
     "m654046a00d": "Откройте персонажа на poe.ninja, нажмите Copy PoB code и вставьте код в PoB II.",
     "m54df7b22c7": "Откройте сборку для импорта в общую сессию",
     "mfcbe3ccb7f": "Открыта другая сборка",
+    "m14ac9b145d": "Открыто ячеек:",
     "mea1f408246": "Открыть",
     "mdccda63f51": "Открыть XML",
     "m38ec738ed2": "Открыть XML из PoB",
@@ -758,6 +761,7 @@
     "m87b737d42c": "Свернуть панель",
     "mdbd753f08d": "Свернуть результаты",
     "mf0cd3a6033": "Светлая",
+    "mf873a07deb": "Свободно ячеек:",
     "ma50190234a": "Свои…",
     "m4adb0d6692": "Связать с открытой сборкой",
     "m02578f2b24": "Связь с PoB подтверждена",
@@ -1911,7 +1915,11 @@
     "md678e0479a": "Read effects",
     "m3ea1ec33fe": "Enemy conditions",
     "m4be56d0423": "Link skills",
-    "md5f8b68df1": "Ally effects"
+    "md5f8b68df1": "Ally effects",
+    "m0a4d6986a6": "Support gem limit:",
+    "m14ac9b145d": "Unlocked sockets:",
+    "mf873a07deb": "Free sockets:",
+    "m5248490c63": "Passive skill tree minimap"
   },
   "fr": {
     "m0c63e733f9": "Lua n'a pas renvoyé toutes les icônes",
@@ -2868,7 +2876,11 @@
     "md678e0479a": "Lire les effets",
     "m3ea1ec33fe": "États de l’ennemi",
     "m4be56d0423": "Compétences de lien",
-    "md5f8b68df1": "Effets des alliés"
+    "md5f8b68df1": "Effets des alliés",
+    "m0a4d6986a6": "Maximum de gemmes de soutien :",
+    "m14ac9b145d": "Emplacements débloqués :",
+    "mf873a07deb": "Emplacements libres :",
+    "m5248490c63": "Mini-carte de l’arbre des passifs"
   },
   "de": {
     "m0c63e733f9": "Lua hat nicht alle Symbole zurückgegeben",
@@ -3825,7 +3837,11 @@
     "md678e0479a": "Effekte lesen",
     "m3ea1ec33fe": "Gegnerzustände",
     "m4be56d0423": "Verbindungsfertigkeiten",
-    "md5f8b68df1": "Effekte von Verbündeten"
+    "md5f8b68df1": "Effekte von Verbündeten",
+    "m0a4d6986a6": "Maximale Anzahl an Unterstützungsgemmen:",
+    "m14ac9b145d": "Freigeschaltete Sockel:",
+    "mf873a07deb": "Freie Sockel:",
+    "m5248490c63": "Minikarte des Passivbaums"
   },
   "es": {
     "m0c63e733f9": "Lua no devolvió todos los íconos",
@@ -4782,7 +4798,11 @@
     "md678e0479a": "Leer efectos",
     "m3ea1ec33fe": "Estados del enemigo",
     "m4be56d0423": "Habilidades de vínculo",
-    "md5f8b68df1": "Efectos de aliados"
+    "md5f8b68df1": "Efectos de aliados",
+    "m0a4d6986a6": "Límite de gemas de asistencia:",
+    "m14ac9b145d": "Engarces desbloqueados:",
+    "mf873a07deb": "Engarces libres:",
+    "m5248490c63": "Minimapa del árbol de pasivas"
   },
   "pt_BR": {
     "m0c63e733f9": "Lua não retornou todos os ícones",
@@ -5739,7 +5759,11 @@
     "md678e0479a": "Ler efeitos",
     "m3ea1ec33fe": "Condições do inimigo",
     "m4be56d0423": "Habilidades de vínculo",
-    "md5f8b68df1": "Efeitos de aliados"
+    "md5f8b68df1": "Efeitos de aliados",
+    "m0a4d6986a6": "Limite de gemas de suporte:",
+    "m14ac9b145d": "Encaixes desbloqueados:",
+    "mf873a07deb": "Encaixes livres:",
+    "m5248490c63": "Minimapa da árvore de passivas"
   },
   "ja": {
     "m0c63e733f9": "Lua はすべてのアイコンを返しませんでした",
@@ -6696,7 +6720,11 @@
     "md678e0479a": "効果を読み込む",
     "m3ea1ec33fe": "敵の状態",
     "m4be56d0423": "リンクスキル",
-    "md5f8b68df1": "味方の効果"
+    "md5f8b68df1": "味方の効果",
+    "m0a4d6986a6": "サポートジェムの上限：",
+    "m14ac9b145d": "解放済みソケット：",
+    "mf873a07deb": "空きソケット：",
+    "m5248490c63": "パッシブスキルツリーのミニマップ"
   },
   "ko": {
     "m0c63e733f9": "Lua이 모든 아이콘을 반환하지 않았습니다.",
@@ -7653,7 +7681,11 @@
     "md678e0479a": "효과 읽기",
     "m3ea1ec33fe": "적의 상태",
     "m4be56d0423": "연결 스킬",
-    "md5f8b68df1": "아군 효과"
+    "md5f8b68df1": "아군 효과",
+    "m0a4d6986a6": "보조 젬 최대 수:",
+    "m14ac9b145d": "잠금 해제된 홈:",
+    "mf873a07deb": "빈 홈:",
+    "m5248490c63": "패시브 스킬 트리 미니맵"
   },
   "th": {
     "m0c63e733f9": "Lua ไม่ได้ส่งคืนไอคอนทั้งหมด",
@@ -8610,7 +8642,11 @@
     "md678e0479a": "อ่านผล",
     "m3ea1ec33fe": "สถานะของศัตรู",
     "m4be56d0423": "สกิลเชื่อมโยง",
-    "md5f8b68df1": "ผลของพันธมิตร"
+    "md5f8b68df1": "ผลของพันธมิตร",
+    "m0a4d6986a6": "เจมเสริมสูงสุด:",
+    "m14ac9b145d": "ช่องที่ปลดล็อกแล้ว:",
+    "mf873a07deb": "ช่องว่าง:",
+    "m5248490c63": "แผนที่ย่อของผังพาสซีฟ"
   },
   "zh_Hant": {
     "m0c63e733f9": "Lua 未傳回所有圖標",
@@ -9567,6 +9603,10 @@
     "md678e0479a": "讀取效果",
     "m3ea1ec33fe": "敵人狀態",
     "m4be56d0423": "連結技能",
-    "md5f8b68df1": "盟友效果"
+    "md5f8b68df1": "盟友效果",
+    "m0a4d6986a6": "輔助寶石上限：",
+    "m14ac9b145d": "已解鎖插槽：",
+    "mf873a07deb": "空插槽：",
+    "m5248490c63": "天賦樹小地圖"
   }
 }

@@ -1099,6 +1099,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mf33c9a814c => 'Máximo';
 
   @override
+  String get m0a4d6986a6 => 'Limite de gemas de suporte:';
+
+  @override
   String get mc73618fdf4 => 'Mana';
 
   @override
@@ -1115,6 +1118,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mbf2ab0ec3e => 'Espada';
+
+  @override
+  String get m5248490c63 => 'Minimapa da árvore de passivas';
 
   @override
   String get m10808f1297 => 'Mínimo';
@@ -1741,6 +1747,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mfcbe3ccb7f => 'Outra build está aberta';
+
+  @override
+  String get m14ac9b145d => 'Encaixes desbloqueados:';
 
   @override
   String get mea1f408246 => 'Abrir';
@@ -2499,6 +2508,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mf0cd3a6033 => 'Luz';
+
+  @override
+  String get mf873a07deb => 'Encaixes livres:';
 
   @override
   String get ma50190234a => 'Próprio...';
@@ -4237,6 +4249,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mf33c9a814c => 'Máximo';
 
   @override
+  String get m0a4d6986a6 => 'Limite de gemas de suporte:';
+
+  @override
   String get mc73618fdf4 => 'Mana';
 
   @override
@@ -4253,6 +4268,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get mbf2ab0ec3e => 'Espada';
+
+  @override
+  String get m5248490c63 => 'Minimapa da árvore de passivas';
 
   @override
   String get m10808f1297 => 'Mínimo';
@@ -4879,6 +4897,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get mfcbe3ccb7f => 'Outra build está aberta';
+
+  @override
+  String get m14ac9b145d => 'Encaixes desbloqueados:';
 
   @override
   String get mea1f408246 => 'Abrir';
@@ -5637,6 +5658,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get mf0cd3a6033 => 'Luz';
+
+  @override
+  String get mf873a07deb => 'Encaixes livres:';
 
   @override
   String get ma50190234a => 'Próprio...';

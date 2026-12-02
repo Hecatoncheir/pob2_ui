@@ -6,6 +6,7 @@ class SkillGem {
     required this.name,
     this.naturalMaxLevel,
     this.support = false,
+    this.supportSocketCount,
   });
   factory SkillGem.fromJson(JsonMap json) => switch (json) {
     {'id': final String id, 'name': final String name} => SkillGem(
@@ -13,11 +14,16 @@ class SkillGem {
       name: name,
       support: json['support'] == true,
       naturalMaxLevel: (json['naturalMaxLevel'] as num?)?.toInt(),
+      supportSocketCount: switch (json['supportSocketCount']) {
+        final int count when count >= 0 => count,
+        _ => null,
+      },
     ),
     _ => throw const FormatException('Lua не вернул описание камня'),
   };
   final String id, name;
   final bool support;
+  final int? supportSocketCount;
   final int? naturalMaxLevel;
 }
 
@@ -64,30 +70,30 @@ List<JsonMap> groupGemRequests(List<GemDraft> gems, JsonMap? group) {
 }
 
 List<GemDraft> groupGemDrafts(JsonMap group) {
-  final gems = jsonRows(group['gems']);
-  final result = gems.indexed
-      .map(
-        (entry) => (
-          key: entry.$1,
-          gem: _groupGem(group, entry.$2),
-          level: '${entry.$2['level']}',
-          quality: '${entry.$2['quality']}',
-          enabled: entry.$2['enabled'] == true,
-          sourceIndex: entry.$2['sourceIndex'] as int? ?? entry.$1 + 1,
-        ),
-      )
-      .toList();
-  final active = result.where((gem) => !gem.gem.support).toList();
-  if (active.isEmpty)
+  final drafts = [
+    for (final (index, gem) in jsonRows(group['gems']).indexed)
+      (
+        key: index,
+        gem: _groupGem(group, gem),
+        level: '${gem['level']}',
+        quality: '${gem['quality']}',
+        enabled: gem['enabled'] == true,
+        sourceIndex: gem['sourceIndex'] as int? ?? index + 1,
+      ),
+  ];
+  final active = drafts.where((draft) => !draft.gem.support).toList();
+  if (active.isEmpty) {
     throw const FormatException('В группе нет активных умений');
-  if (!isGrantedSkillGroup(group)) return List.unmodifiable(result);
-  if (active.length != 1)
+  }
+  if (!isGrantedSkillGroup(group)) return List.unmodifiable(drafts);
+  if (active.length != 1) {
     throw const FormatException(
       'Редактор поддерживает одно активное умение в группе',
     );
+  }
   return List.unmodifiable([
     active.single,
-    ...result.where((gem) => gem.gem.support),
+    ...drafts.where((draft) => draft.gem.support),
   ]);
 }
 

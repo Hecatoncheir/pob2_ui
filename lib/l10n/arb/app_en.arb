@@ -1782,6 +1782,11 @@
     "description": "Максимум",
     "placeholders": {}
   },
+  "m0a4d6986a6": "Support gem limit:",
+  "@m0a4d6986a6": {
+    "description": "Максимум поддержек:",
+    "placeholders": {}
+  },
   "mc73618fdf4": "Mana",
   "@mc73618fdf4": {
     "description": "Мана",
@@ -1810,6 +1815,11 @@
   "mbf2ab0ec3e": "Sword",
   "@mbf2ab0ec3e": {
     "description": "Меч",
+    "placeholders": {}
+  },
+  "m5248490c63": "Passive skill tree minimap",
+  "@m5248490c63": {
+    "description": "Мини-карта дерева пассивных умений",
     "placeholders": {}
   },
   "m10808f1297": "Minimum",
@@ -2852,6 +2862,11 @@
   "mfcbe3ccb7f": "A different build is open",
   "@mfcbe3ccb7f": {
     "description": "Открыта другая сборка",
+    "placeholders": {}
+  },
+  "m14ac9b145d": "Unlocked sockets:",
+  "@m14ac9b145d": {
+    "description": "Открыто ячеек:",
     "placeholders": {}
   },
   "mea1f408246": "Open",
@@ -4096,6 +4111,11 @@
   "mf0cd3a6033": "Light",
   "@mf0cd3a6033": {
     "description": "Светлая",
+    "placeholders": {}
+  },
+  "mf873a07deb": "Free sockets:",
+  "@mf873a07deb": {
+    "description": "Свободно ячеек:",
     "placeholders": {}
   },
   "ma50190234a": "Own...",

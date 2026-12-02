@@ -64,6 +64,7 @@ class _SkillGroupDialogState extends State<_SkillGroupDialog> {
   late final editor = SkillGroupCubit(
     widget.model.catalogs,
     widget.model.skillGroupEditor(widget.group?['id'] as int?),
+    maxSupportGems: widget.model.state.report?.maxSupportGems,
     groupId: widget.group?['id'] as int?,
     group: widget.group,
     initial: widget.initial,
@@ -277,15 +278,10 @@ class SkillGemCatalog extends StatelessWidget {
       );
     }
     final query = state.query.trim().toLowerCase();
-    final entries = state.catalog
-        .where(
-          (gem) =>
-              '${gem.id} ${gem.name} ${translateGame(context, gem.name)}'
-                  .toLowerCase()
-                  .contains(query) &&
-              _visible(gem),
-        )
-        .toList();
+    final entries = state.catalog.where(_visible).where((gem) {
+      final names = '${gem.id} ${gem.name} ${translateGame(context, gem.name)}';
+      return names.toLowerCase().contains(query);
+    }).toList();
     return CustomScrollView(
       key: const Key('gem-catalog'),
       slivers: [
@@ -350,7 +346,7 @@ class SkillGemCatalog extends StatelessWidget {
             ],
           ),
         ),
-        _results(context, entries),
+        _results(entries),
       ],
     );
   }
@@ -360,45 +356,20 @@ class SkillGemCatalog extends StatelessWidget {
       !state.loading &&
       !state.support.loading &&
       state.support.error == null &&
-      state.gems.length < 12 &&
+      state.hasRoomForGem &&
       state.supportTarget?.enabled == true;
 
-  bool _visible(SkillGem gem) {
-    if (!supportMode) return !gem.support;
-    return gem.support &&
-        state.support.ids.contains(gem.id) &&
-        !state.gems.any((draft) => draft.gem.id == gem.id);
-  }
+  bool _visible(SkillGem gem) =>
+      supportMode ? state.isAvailableSupport(gem) : !gem.support;
 
-  Widget _results(BuildContext context, List<SkillGem> entries) {
-    if (state.loading || supportMode && state.support.loading)
-      return const SliverFillRemaining(
-        hasScrollBody: false,
-        child: Center(
-          child: CircularProgressIndicator(key: Key('gem-catalog-loading')),
-        ),
-      );
-    if (supportMode && state.support.error != null) {
+  Widget _results(List<SkillGem> entries) {
+    final status = _catalogStatus(entries.isEmpty);
+    if (status != null) {
       return SliverFillRemaining(
         hasScrollBody: false,
-        child: _loadError(
-          state.support.error!,
-          'Повторить',
-          editor.refreshSupports,
-        ),
+        child: Center(child: status),
       );
     }
-    if (state.catalog.isEmpty && state.error != null) {
-      return SliverFillRemaining(
-        hasScrollBody: false,
-        child: _loadError(state.error!, 'Повторить загрузку', editor.load),
-      );
-    }
-    if (entries.isEmpty)
-      return const SliverFillRemaining(
-        hasScrollBody: false,
-        child: Center(child: AppText('Камни не найдены')),
-      );
     if (!supportMode)
       return SliverList.separated(
         itemCount: entries.length,
@@ -418,14 +389,27 @@ class SkillGemCatalog extends StatelessWidget {
     );
   }
 
-  Widget _loadError(String error, String label, VoidCallback retry) => Center(
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        AppText(error),
-        TextButton(onPressed: retry, child: AppText(label)),
-      ],
-    ),
+  Widget? _catalogStatus(bool empty) {
+    if (state.loading || (supportMode && state.support.loading)) {
+      return const CircularProgressIndicator(key: Key('gem-catalog-loading'));
+    }
+    final supportError = state.support.error;
+    if (supportMode && supportError != null) {
+      return _loadError(supportError, 'Повторить', editor.refreshSupports);
+    }
+    final catalogError = state.error;
+    if (state.catalog.isEmpty && catalogError != null) {
+      return _loadError(catalogError, 'Повторить загрузку', editor.load);
+    }
+    return empty ? const AppText('Камни не найдены') : null;
+  }
+
+  Widget _loadError(String error, String label, VoidCallback retry) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      AppText(error),
+      TextButton(onPressed: retry, child: AppText(label)),
+    ],
   );
 
   Widget _tile(BuildContext context, SkillGem gem, {bool compact = false}) =>

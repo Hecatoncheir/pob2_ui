@@ -120,7 +120,10 @@ def check(binary, engine):
             editor.call('pob_create_build', {'classId': witch['id'], 'level': 90,
                                             'name': 'MCP lifecycle check'})
             editor.call('pob_editor_status')
-            check_support_comparison(editor)
+            socket_limits = supports_socket_limits(engine)
+            check_support_comparison(editor, socket_limits)
+            if socket_limits:
+                check_imported_socket_capacity(editor)
             check_visible_edit(editor)
             assert_window_image(editor)
             assert not (profile / 'components.json').exists()
@@ -158,18 +161,32 @@ def check_visible_edit(editor):
     assert '+10 to maximum Life' in editor.call('pob_export_xml')['xml']
 
 
-def check_support_comparison(editor):
+def supports_socket_limits(engine):
+    info = subprocess.check_output([engine, '--version', '--json'], timeout=20)
+    version = json.loads(info)['version']
+    if version == 'dev':
+        return True
+    release = version.removeprefix('v').partition('-')[0]
+    return tuple(map(int, release.split('.'))) >= (0, 0, 22)
+
+
+def check_support_comparison(editor, socket_limits):
     status = editor.call('pob_editor_status')
     xml = editor.call('pob_export_xml')['xml']
-    revision = editor.call('pob_check_build')['revision']
+    checked = editor.call('pob_check_build')
+    revision = checked['revision']
     skill = 'Metadata/Items/Gems/SkillGemFireball'
     support = 'Metadata/Items/Gems/SkillGemControlledDestructionSupport'
     draft = {'targetIndex': 1, 'gems': [{'id': skill, 'level': 8}]}
     composition = editor.call('pob_gem_supports', draft)
-    assert composition['sockets'] == {
+    expected_sockets = {
         'scope': 'group', 'supportsAllowed': True, 'supportCount': 0,
         'enabledSupportCount': 0, 'capacity': None, 'capacityStatus': 'unavailable',
-    }, composition
+    }
+    if socket_limits:
+        assert checked['report']['maxSupportGems'] == 5
+        expected_sockets['maxSupportGems'] = 5
+    assert composition['sockets'] == expected_sockets, composition
     args = dict(draft, supportIds=['unknown', support], expectedRevision=revision)
     preview = editor.call('pob_compare_supports', args)
     assert preview['xmlHash'] == hashlib.sha256(xml.encode('utf-8')).hexdigest(), preview
@@ -183,6 +200,20 @@ def check_support_comparison(editor):
     assert editor.call('pob_export_xml')['xml'] == xml
     assert editor.call('pob_check_build')['revision'] == revision
     assert editor.call('pob_editor_status')['history'] == status['history']
+
+
+def check_imported_socket_capacity(editor):
+    character = {'name': 'Witch', 'class': 'Witch', 'level': 42, 'passives': {'hashes': [54447]},
+                 'skills': [{'typeLine': 'Fireball', 'properties': [], 'gemSockets': ['W', 'W', 'W']}]}
+    editor.call('pob_import_character', {'character': character})
+    report = editor.call('pob_check_build')['report']
+    group = next(group for group in report['groups'] if group['gems'])
+    fireball = group['gems'][0]
+    assert fireball['supportSocketCount'] == 3, fireball
+    selection = {'groupId': group['id'], 'targetIndex': 1,
+                 'gems': [{'id': fireball['id'], 'sourceIndex': 1}]}
+    sockets = editor.call('pob_gem_supports', selection)['sockets']
+    assert (sockets['maxSupportGems'], sockets['capacity'], sockets['capacityStatus']) == (5, 3, 'known'), sockets
 
 
 def prepare_runtime(profile, engine, environment):

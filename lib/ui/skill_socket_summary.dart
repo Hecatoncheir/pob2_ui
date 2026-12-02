@@ -1,3 +1,5 @@
+import 'dart:math' show max;
+
 import 'package:material_ui/material_ui.dart';
 
 import 'core/app_text.dart';
@@ -11,7 +13,8 @@ class SkillSocketSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final supports = state.gems.where((draft) => draft.gem.support);
+    final supports = state.supportGems;
+    final installed = supports.length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -19,7 +22,7 @@ class SkillSocketSummary extends StatelessWidget {
           spacing: 6,
           children: [
             const AppText('Установлено поддержек:'),
-            Text('${supports.length}'),
+            Text('$installed'),
             const AppText('Включено:'),
             Text('${supports.where((draft) => draft.enabled).length}'),
             if (state.support.warnings.isNotEmpty)
@@ -32,11 +35,32 @@ class SkillSocketSummary extends StatelessWidget {
               ),
           ],
         ),
+        _capacity(installed),
+      ],
+    );
+  }
 
-        const AppTooltip(
-          message: 'PoB не предоставляет число доступных ячеек этого умения',
-          child: AppText('Вместимость ячеек неизвестна'),
-        ),
+  Widget _capacity(int installed) {
+    final open = state.supportTarget?.gem.supportSocketCount;
+    final maximum = state.maxSupportGems;
+    return Wrap(
+      spacing: 6,
+      children: [
+        if (maximum != null) ...[
+          const AppText('Максимум поддержек:'),
+          Text('$maximum'),
+        ],
+        if (open == null)
+          const AppTooltip(
+            message: 'PoB не предоставляет число доступных ячеек этого умения',
+            child: AppText('Вместимость ячеек неизвестна'),
+          )
+        else ...[
+          const AppText('Открыто ячеек:'),
+          Text('$open'),
+          const AppText('Свободно ячеек:'),
+          Text('${max(0, open - installed)}'),
+        ],
       ],
     );
   }
