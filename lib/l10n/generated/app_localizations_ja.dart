@@ -409,6 +409,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get me4c25f9a5f => 'XML を挿入';
 
   @override
+  String get mbaaa6e5a5f => 'コードを貼り付け';
+
+  @override
   String get mdc4988d0b3 => 'PoB コードを貼り付け';
 
   @override

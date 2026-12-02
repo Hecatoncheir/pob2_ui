@@ -420,6 +420,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get me4c25f9a5f => 'Insertar XML';
 
   @override
+  String get mbaaa6e5a5f => 'Pegar código';
+
+  @override
   String get mdc4988d0b3 => 'Pegar código de PoB';
 
   @override

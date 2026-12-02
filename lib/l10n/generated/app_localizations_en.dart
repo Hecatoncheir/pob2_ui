@@ -411,6 +411,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get me4c25f9a5f => 'Insert XML';
 
   @override
+  String get mbaaa6e5a5f => 'Paste code';
+
+  @override
   String get mdc4988d0b3 => 'Paste PoB code';
 
   @override

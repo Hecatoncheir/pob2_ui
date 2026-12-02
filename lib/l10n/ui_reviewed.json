@@ -85,6 +85,7 @@
     "Эти настройки влияют на показатели сборки": "These settings affect build stats"
   },
   "terms": {
+    "Вставить код": ["Paste code", "Coller le code", "Code einfügen", "Pegar código", "Colar código", "コードを貼り付け", "코드 붙여넣기", "วางรหัส", "貼上代碼"],
     "Мини-карта дерева пассивных умений": ["Passive skill tree minimap", "Mini-carte de l’arbre des passifs", "Minikarte des Passivbaums", "Minimapa del árbol de pasivas", "Minimapa da árvore de passivas", "パッシブスキルツリーのミニマップ", "패시브 스킬 트리 미니맵", "แผนที่ย่อของผังพาสซีฟ", "天賦樹小地圖"],
     "Максимум поддержек:": ["Support gem limit:", "Maximum de gemmes de soutien :", "Maximale Anzahl an Unterstützungsgemmen:", "Límite de gemas de asistencia:", "Limite de gemas de suporte:", "サポートジェムの上限：", "보조 젬 최대 수:", "เจมเสริมสูงสุด:", "輔助寶石上限："],
     "Открыто ячеек:": ["Unlocked sockets:", "Emplacements débloqués :", "Freigeschaltete Sockel:", "Engarces desbloqueados:", "Encaixes desbloqueados:", "解放済みソケット：", "잠금 해제된 홈:", "ช่องที่ปลดล็อกแล้ว:", "已解鎖插槽："],

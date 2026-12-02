@@ -31,6 +31,9 @@ Future<void> pastePobCode(WorkshopCubit model) async {
   await model.importShareCode(value?.text ?? '');
 }
 
+Future<void> showPobCodeImport(BuildContext context, WorkshopCubit model) =>
+    sparkDialog<void>(context, _PobCodeDialog(model));
+
 Future<void> copyPobCode(WorkshopCubit model) =>
     model.copyShareCode((text) => Clipboard.setData(ClipboardData(text: text)));
 
@@ -48,6 +51,81 @@ Future<void> showPobLinkImport(
   } else {
     await model.importShareLink(choice.text);
   }
+}
+
+class _PobCodeDialog extends StatefulWidget {
+  const _PobCodeDialog(this.model);
+
+  final WorkshopCubit model;
+
+  @override
+  State<_PobCodeDialog> createState() => _PobCodeDialogState();
+}
+
+class _PobCodeDialogState extends State<_PobCodeDialog> {
+  final _code = TextEditingController();
+  bool _importing = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _code.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (widget.model.state.busy) return;
+    setState(() {
+      _importing = true;
+      _error = null;
+    });
+    await widget.model.importShareCode(_code.text);
+    if (!mounted) return;
+
+    final error = widget.model.state.error;
+    if (error == null) {
+      Navigator.pop(context);
+    } else {
+      setState(() {
+        _importing = false;
+        _error = error;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    scrollable: true,
+    title: const AppText('Вставить код'),
+    content: SizedBox(
+      width: 420,
+      child: TextField(
+        key: const Key('pob-code-input'),
+        controller: _code,
+        autofocus: true,
+        enabled: !_importing,
+        minLines: 4,
+        maxLines: 8,
+        style: Spark.mono.copyWith(fontSize: 11),
+        autocorrect: false,
+        enableSuggestions: false,
+        onChanged: (_) => setState(() => _error = null),
+        decoration: InputDecoration(
+          label: const AppText('Код PoB'),
+          errorText: translateUiError(context, _error),
+          errorMaxLines: 3,
+        ),
+      ),
+    ),
+    actions: [
+      const DialogCloseButton(label: 'Отмена'),
+      FilledButton(
+        key: const Key('pob-code-import'),
+        onPressed: _importing || _code.text.trim().isEmpty ? null : _submit,
+        child: const AppText('Импортировать'),
+      ),
+    ],
+  );
 }
 
 class _NewBuildDialog extends StatefulWidget {

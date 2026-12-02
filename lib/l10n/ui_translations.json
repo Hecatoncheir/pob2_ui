@@ -124,6 +124,7 @@
     "m8d6001a308": "Всего маны",
     "mec79f4d0c8": "Вставить",
     "me4c25f9a5f": "Вставить XML",
+    "mbaaa6e5a5f": "Вставить код",
     "mdc4988d0b3": "Вставить код PoB",
     "md6ad11ba2b": "Вставить найденный предмет",
     "m6bf3b12df4": "Вставьте XML сборки. Она будет проверена и рассчитана в Lua.",
@@ -1919,7 +1920,8 @@
     "m0a4d6986a6": "Support gem limit:",
     "m14ac9b145d": "Unlocked sockets:",
     "mf873a07deb": "Free sockets:",
-    "m5248490c63": "Passive skill tree minimap"
+    "m5248490c63": "Passive skill tree minimap",
+    "mbaaa6e5a5f": "Paste code"
   },
   "fr": {
     "m0c63e733f9": "Lua n'a pas renvoyé toutes les icônes",
@@ -2880,7 +2882,8 @@
     "m0a4d6986a6": "Maximum de gemmes de soutien :",
     "m14ac9b145d": "Emplacements débloqués :",
     "mf873a07deb": "Emplacements libres :",
-    "m5248490c63": "Mini-carte de l’arbre des passifs"
+    "m5248490c63": "Mini-carte de l’arbre des passifs",
+    "mbaaa6e5a5f": "Coller le code"
   },
   "de": {
     "m0c63e733f9": "Lua hat nicht alle Symbole zurückgegeben",
@@ -3841,7 +3844,8 @@
     "m0a4d6986a6": "Maximale Anzahl an Unterstützungsgemmen:",
     "m14ac9b145d": "Freigeschaltete Sockel:",
     "mf873a07deb": "Freie Sockel:",
-    "m5248490c63": "Minikarte des Passivbaums"
+    "m5248490c63": "Minikarte des Passivbaums",
+    "mbaaa6e5a5f": "Code einfügen"
   },
   "es": {
     "m0c63e733f9": "Lua no devolvió todos los íconos",
@@ -4802,7 +4806,8 @@
     "m0a4d6986a6": "Límite de gemas de asistencia:",
     "m14ac9b145d": "Engarces desbloqueados:",
     "mf873a07deb": "Engarces libres:",
-    "m5248490c63": "Minimapa del árbol de pasivas"
+    "m5248490c63": "Minimapa del árbol de pasivas",
+    "mbaaa6e5a5f": "Pegar código"
   },
   "pt_BR": {
     "m0c63e733f9": "Lua não retornou todos os ícones",
@@ -5763,7 +5768,8 @@
     "m0a4d6986a6": "Limite de gemas de suporte:",
     "m14ac9b145d": "Encaixes desbloqueados:",
     "mf873a07deb": "Encaixes livres:",
-    "m5248490c63": "Minimapa da árvore de passivas"
+    "m5248490c63": "Minimapa da árvore de passivas",
+    "mbaaa6e5a5f": "Colar código"
   },
   "ja": {
     "m0c63e733f9": "Lua はすべてのアイコンを返しませんでした",
@@ -6724,7 +6730,8 @@
     "m0a4d6986a6": "サポートジェムの上限：",
     "m14ac9b145d": "解放済みソケット：",
     "mf873a07deb": "空きソケット：",
-    "m5248490c63": "パッシブスキルツリーのミニマップ"
+    "m5248490c63": "パッシブスキルツリーのミニマップ",
+    "mbaaa6e5a5f": "コードを貼り付け"
   },
   "ko": {
     "m0c63e733f9": "Lua이 모든 아이콘을 반환하지 않았습니다.",
@@ -7685,7 +7692,8 @@
     "m0a4d6986a6": "보조 젬 최대 수:",
     "m14ac9b145d": "잠금 해제된 홈:",
     "mf873a07deb": "빈 홈:",
-    "m5248490c63": "패시브 스킬 트리 미니맵"
+    "m5248490c63": "패시브 스킬 트리 미니맵",
+    "mbaaa6e5a5f": "코드 붙여넣기"
   },
   "th": {
     "m0c63e733f9": "Lua ไม่ได้ส่งคืนไอคอนทั้งหมด",
@@ -8646,7 +8654,8 @@
     "m0a4d6986a6": "เจมเสริมสูงสุด:",
     "m14ac9b145d": "ช่องที่ปลดล็อกแล้ว:",
     "mf873a07deb": "ช่องว่าง:",
-    "m5248490c63": "แผนที่ย่อของผังพาสซีฟ"
+    "m5248490c63": "แผนที่ย่อของผังพาสซีฟ",
+    "mbaaa6e5a5f": "วางรหัส"
   },
   "zh_Hant": {
     "m0c63e733f9": "Lua 未傳回所有圖標",
@@ -9607,6 +9616,7 @@
     "m0a4d6986a6": "輔助寶石上限：",
     "m14ac9b145d": "已解鎖插槽：",
     "mf873a07deb": "空插槽：",
-    "m5248490c63": "天賦樹小地圖"
+    "m5248490c63": "天賦樹小地圖",
+    "mbaaa6e5a5f": "貼上代碼"
   }
 }

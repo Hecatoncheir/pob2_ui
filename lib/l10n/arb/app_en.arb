@@ -675,6 +675,11 @@
     "description": "Вставить XML",
     "placeholders": {}
   },
+  "mbaaa6e5a5f": "Paste code",
+  "@mbaaa6e5a5f": {
+    "description": "Вставить код",
+    "placeholders": {}
+  },
   "mdc4988d0b3": "Paste PoB code",
   "@mdc4988d0b3": {
     "description": "Вставить код PoB",

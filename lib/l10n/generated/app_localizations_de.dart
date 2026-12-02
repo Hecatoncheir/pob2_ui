@@ -427,6 +427,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get me4c25f9a5f => 'Fügen Sie XML ein';
 
   @override
+  String get mbaaa6e5a5f => 'Code einfügen';
+
+  @override
   String get mdc4988d0b3 => 'PoB-Code einfügen';
 
   @override

@@ -415,6 +415,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get me4c25f9a5f => 'Inserir XML';
 
   @override
+  String get mbaaa6e5a5f => 'Colar código';
+
+  @override
   String get mdc4988d0b3 => 'Colar código PoB';
 
   @override
@@ -3563,6 +3566,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get me4c25f9a5f => 'Inserir XML';
+
+  @override
+  String get mbaaa6e5a5f => 'Colar código';
 
   @override
   String get mdc4988d0b3 => 'Colar código PoB';

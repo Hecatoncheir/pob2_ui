@@ -409,6 +409,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get me4c25f9a5f => '삽입 XML';
 
   @override
+  String get mbaaa6e5a5f => '코드 붙여넣기';
+
+  @override
   String get mdc4988d0b3 => 'PoB 코드 붙여넣기';
 
   @override

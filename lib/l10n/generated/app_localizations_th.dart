@@ -411,6 +411,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get me4c25f9a5f => 'แทรก XML';
 
   @override
+  String get mbaaa6e5a5f => 'วางรหัส';
+
+  @override
   String get mdc4988d0b3 => 'วางโค้ด PoB';
 
   @override

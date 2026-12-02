@@ -412,6 +412,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get me4c25f9a5f => 'Вставить XML';
 
   @override
+  String get mbaaa6e5a5f => 'Вставить код';
+
+  @override
   String get mdc4988d0b3 => 'Вставить код PoB';
 
   @override

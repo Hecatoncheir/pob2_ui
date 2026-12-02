@@ -425,6 +425,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get me4c25f9a5f => 'Insérer XML';
 
   @override
+  String get mbaaa6e5a5f => 'Coller le code';
+
+  @override
   String get mdc4988d0b3 => 'Coller le code PoB';
 
   @override

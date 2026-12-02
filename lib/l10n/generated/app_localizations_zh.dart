@@ -405,6 +405,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get me4c25f9a5f => '插入 XML';
 
   @override
+  String get mbaaa6e5a5f => '貼上代碼';
+
+  @override
   String get mdc4988d0b3 => '貼上 PoB 代碼';
 
   @override
@@ -3454,6 +3457,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get me4c25f9a5f => '插入 XML';
+
+  @override
+  String get mbaaa6e5a5f => '貼上代碼';
 
   @override
   String get mdc4988d0b3 => '貼上 PoB 代碼';

@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../domain/library_entry.dart';
 import 'build_card_appearance_dialog.dart';
 import 'build_comparison_dialog.dart';
+import 'build_dialogs.dart';
 import 'build_setup.dart';
 import 'core/motion.dart';
 import 'core/panels.dart';
@@ -125,6 +126,15 @@ class _LibraryViewState extends State<LibraryView> {
         runSpacing: 8,
         children: [
           if (step != null) BuildSetupAction(step, model),
+          if (step == null && model.ready)
+            OutlinedButton.icon(
+              key: const Key('library-paste-code'),
+              onPressed: busy || !model.workspaceConnected
+                  ? null
+                  : () => showPobCodeImport(context, model),
+              icon: const Icon(Icons.content_paste_rounded, size: 16),
+              label: const AppText('Вставить код'),
+            ),
           if (canImport) ...[
             OutlinedButton.icon(
               key: const Key('import-from-pob'),

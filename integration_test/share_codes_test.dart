@@ -30,6 +30,12 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets(
+    'Код PoB из буфера сохраняется через «Мои сборки»',
+    _pasteFromLibrary,
+    timeout: const Timeout(Duration(minutes: 3)),
+  );
+
+  testWidgets(
     'Коды PoB, расчёт Lua, сохранение и повторное открытие без сети',
     (tester) async {
       expect(Platform.environment['POB2_UI_HOME'], isNotNull);
@@ -88,6 +94,75 @@ void main() {
     },
     timeout: const Timeout(Duration(minutes: 10)),
   );
+}
+
+Future<void> _pasteFromLibrary(WidgetTester tester) async {
+  expect(Platform.environment['POB2_UI_HOME'], isNotNull);
+  final initialClipboard = await Clipboard.getData(Clipboard.kTextPlain);
+  addTearDown(
+    () => Clipboard.setData(initialClipboard ?? const ClipboardData(text: '')),
+  );
+  final root = await InstallationStore.defaultRoot().createTemp(
+    'library-code-',
+  );
+  addTearDown(() => root.delete(recursive: true));
+  final builds = await Directory.fromUri(root.uri.resolve('builds/')).create();
+  await PobBuildLibrary(root).configure(builds.path);
+  final model = await _open(tester, root, SelectPaths());
+
+  await tester.tap(find.byKey(const Key('page-library')));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const Key('library-paste-code')));
+  await tester.pumpAndSettle();
+  final input = find.byKey(const Key('pob-code-input'));
+  final submit = find.byKey(const Key('pob-code-import'));
+  expect(tester.widget<TextField>(input).minLines, greaterThan(1));
+  expect(tester.widget<FilledButton>(submit).onPressed, isNull);
+
+  await tester.enterText(input, '***');
+  await tester.pumpAndSettle();
+  await tester.tap(submit);
+  await _wait(tester, () => !model.state.busy && model.state.error != null);
+  expect(tester.widget<TextField>(input).decoration?.errorText, isNotNull);
+  expect(model.state.library.entries, isEmpty);
+
+  final code = (await File(
+    'integration_test/fixtures/witch_fireball.pobcode',
+  ).readAsString()).trim();
+  await tester.tap(input);
+  await tester.pumpAndSettle();
+  final controller = tester.widget<TextField>(input).controller!;
+  controller.selection = TextSelection(
+    baseOffset: 0,
+    extentOffset: controller.text.length,
+  );
+  await Clipboard.setData(ClipboardData(text: code));
+  final editor = find.descendant(
+    of: input,
+    matching: find.byType(EditableText),
+  );
+  await tester
+      .state<EditableTextState>(editor)
+      .pasteText(SelectionChangedCause.keyboard);
+  await tester.pumpAndSettle();
+  expect(controller.text == code, isTrue);
+  await tester.tap(submit);
+  await _wait(
+    tester,
+    () =>
+        !model.state.busy &&
+        (model.state.error != null || model.state.library.activeId != null),
+  );
+  await tester.pumpAndSettle();
+
+  expect(model.state.error, isNull);
+  expect(input, findsNothing);
+  expect(model.state.library.entries, hasLength(1));
+  expect(model.state.report?.characterClass, 'Witch');
+  expect(model.state.report?.raw['source'], 'original-lua');
+  final id = model.state.library.activeId!;
+  expect(find.byKey(ValueKey('build-card-$id')), findsOneWidget);
+  expect(await model.library.read(id), contains('<PathOfBuilding2>'));
 }
 
 Future<WorkshopCubit> _open(

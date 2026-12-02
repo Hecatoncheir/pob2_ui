@@ -863,6 +863,12 @@ abstract class AppLocalizations {
   /// **'Insert XML'**
   String get me4c25f9a5f;
 
+  /// Вставить код
+  ///
+  /// In en, this message translates to:
+  /// **'Paste code'**
+  String get mbaaa6e5a5f;
+
   /// Вставить код PoB
   ///
   /// In en, this message translates to:
