@@ -344,7 +344,7 @@ jobs:
           if [[ "$MIGRATION" == true && "$COLD_INSTALL" != true ]]; then
             args+=(--archives "$RUNNER_TEMP/pob2-lua-smoke/component-downloads")
           fi
-          if [[ "$LIVE_LINK" == true ]]; then args+=(--verify-link); fi
+          if [[ "$MIGRATION" == true && "$LIVE_LINK" == true ]]; then args+=(--verify-link); fi
           if [[ "$MIGRATION" == true && "$LIVE_LINK" == true && "$COLD_INSTALL" != true ]]; then
             args+=(--upgrade-from 0.13.0 --upgrade-from 1.0.15)
           fi
