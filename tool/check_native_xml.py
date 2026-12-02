@@ -230,6 +230,15 @@ class LinuxUi:
     def dialog(self):
         return self._find('Open') or self._find('Save')
 
+    @staticmethod
+    def selection_matches(selection, path):
+        try:
+            result = subprocess.run(['xclip', '-selection', selection, '-out'],
+                                    capture_output=True, timeout=1)
+        except subprocess.TimeoutExpired:
+            return False
+        return result.returncode == 0 and result.stdout == path
+
     def choose(self, window, file):
         self.focus(window)
         self.chord('control', 'l')
@@ -238,14 +247,14 @@ class LinuxUi:
         path = str(file).encode('utf-8')
         subprocess.run(['xclip', '-selection', 'clipboard', '-in'], input=path,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True, timeout=5)
+        wait_for(lambda: self.selection_matches('clipboard', path),
+                 f'Буфер обмена X11 не принял путь {file}', timeout=10)
         self.chord('control', 'v')
 
         def field_matches():
             # В X11 выделение PRIMARY содержит текст самого поля GTK.
             self.chord('control', 'a')
-            selected = subprocess.run(['xclip', '-selection', 'primary', '-out'],
-                                      capture_output=True, timeout=5)
-            return selected.returncode == 0 and selected.stdout == path
+            return self.selection_matches('primary', path)
 
         wait_for(field_matches, f'Поле диалога GTK не приняло путь {file}', timeout=10)
         # Первый Enter может лишь закрыть список автодополнения.
