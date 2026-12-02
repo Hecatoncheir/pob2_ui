@@ -1,22 +1,22 @@
 {
-  "tag_name": "v1.0.21",
-  "html_url": "https://github.com/Hecatoncheir/pob2_ui/releases/tag/v1.0.21",
+  "tag_name": "v1.0.22",
+  "html_url": "https://github.com/Hecatoncheir/pob2_ui/releases/tag/v1.0.22",
   "assets": [
     {
-      "name": "pob2-ui-1.0.21-linux-x64.run",
-      "browser_download_url": "https://github.com/Hecatoncheir/pob2_ui/releases/download/v1.0.21/pob2-ui-1.0.21-linux-x64.run"
+      "name": "pob2-ui-1.0.22-linux-x64.run",
+      "browser_download_url": "https://github.com/Hecatoncheir/pob2_ui/releases/download/v1.0.22/pob2-ui-1.0.22-linux-x64.run"
     },
     {
-      "name": "pob2-ui-1.0.21-macos-arm64.dmg",
-      "browser_download_url": "https://github.com/Hecatoncheir/pob2_ui/releases/download/v1.0.21/pob2-ui-1.0.21-macos-arm64.dmg"
+      "name": "pob2-ui-1.0.22-macos-arm64.dmg",
+      "browser_download_url": "https://github.com/Hecatoncheir/pob2_ui/releases/download/v1.0.22/pob2-ui-1.0.22-macos-arm64.dmg"
     },
     {
-      "name": "pob2-ui-1.0.21-windows-x64-setup.exe",
-      "browser_download_url": "https://github.com/Hecatoncheir/pob2_ui/releases/download/v1.0.21/pob2-ui-1.0.21-windows-x64-setup.exe"
+      "name": "pob2-ui-1.0.22-windows-x64-setup.exe",
+      "browser_download_url": "https://github.com/Hecatoncheir/pob2_ui/releases/download/v1.0.22/pob2-ui-1.0.22-windows-x64-setup.exe"
     },
     {
       "name": "SHA256SUMS",
-      "browser_download_url": "https://github.com/Hecatoncheir/pob2_ui/releases/download/v1.0.21/SHA256SUMS"
+      "browser_download_url": "https://github.com/Hecatoncheir/pob2_ui/releases/download/v1.0.22/SHA256SUMS"
     }
   ]
 }
