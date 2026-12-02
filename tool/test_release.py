@@ -1,25 +1,39 @@
 """Регрессии правил выпуска и упаковки."""
 
+import os
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 
-from release import TARGETS, entry, filename, prepare, stage_engine, validate, version
+from release import TARGETS, entry, filename, prepare, stage_engine, version
 
 
 class ReleaseTests(unittest.TestCase):
-    def test_versions_and_changelog_agree(self):
-        self.assertTrue(validate('v' + version()))
-        for invalid in ['main', 'v01.2.3', 'v9.9.9', 'v1.2.3-beta']:
+    def test_tag_selects_version_without_changing_pubspec(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'pubspec.yaml').write_text('version: 1.0.17+66\n')
+            with patch.dict(os.environ, POB2_RELEASE_TAG=''):
+                self.assertEqual(version(root), '1.0.17')
+            with patch.dict(os.environ, POB2_RELEASE_TAG='v1.20.30'):
+                self.assertEqual(version(root), '1.20.30')
+                self.assertEqual(version(root, tag='v1.2.3'), '1.2.3')
+
+    def test_refuses_invalid_tags(self):
+        for invalid in ['', 'main', 'v01.2.3', 'v1.02.3', 'v1.2.03', 'v9.9.9', 'v1.2.3-beta']:
             with self.subTest(tag=invalid), self.assertRaises(ValueError):
-                validate(invalid)
+                version(tag=invalid)
+        with patch.dict(os.environ, POB2_RELEASE_TAG='main'), self.assertRaises(ValueError):
+            version()
 
     def test_changelog_contains_only_requested_section(self):
         text = '## [Не выпущено]\n- Потом\n\n## [1.2.3] - 2026-11-05\n- Нужно\n\n## [1.2.2] - 2026-10-05\n- Раньше\n'
         self.assertEqual(entry(text, '1.2.3'), '- Нужно\n')
-        with self.assertRaises(ValueError):
-            entry('## [1.2.3] - 2026-11-05\n', '1.2.3')
+        self.assertEqual(entry(text.replace('\n', '\r\n'), '1.2.3'), '- Нужно\n')
+        self.assertEqual(entry(text.replace(' - 2026-11-05', ''), '1.2.3'), '- Нужно\n')
+        self.assertEqual(entry(text, '1.2.30'), '')
+        self.assertEqual(entry(text.replace('- Нужно', ''), '1.2.3'), '')
 
     @patch('release.subprocess.check_output', return_value=b'{"version":"v0.0.13-rc.2"}')
     def test_stages_engine_by_native_executable(self, command):
@@ -69,18 +83,24 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual(manifest.read_text(), 'v0.0.19\n')
 
     def test_all_three_installers_are_required(self):
-        with tempfile.TemporaryDirectory() as temporary, patch('release.validate', return_value='Описание\n'):
-            directory = Path(temporary)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            directory = root / 'packages'
+            directory.mkdir()
             with self.assertRaises(ValueError):
-                prepare('v1.2.3', directory)
+                prepare('v1.2.3', directory, root=root)
             for target in TARGETS:
                 (directory / filename('1.2.3', target)).write_bytes(target.encode())
             (directory / 'private.txt').write_text('secret')
-            prepare('v1.2.3', directory)
+            prepare('v1.2.3', directory, root=root)
+            notes = directory / 'RELEASE_NOTES.md'
+            self.assertEqual(notes.read_bytes(), b'')
+            (root / 'CHANGELOG.md').write_text('## [1.2.3]\n\nОписание\n', encoding='utf-8')
+            prepare('v1.2.3', directory, root=root)
             lines = (directory / 'SHA256SUMS').read_text().splitlines()
             self.assertEqual(len(lines), 3)
             self.assertNotIn('private', '\n'.join(lines))
-            self.assertEqual((directory / 'RELEASE_NOTES.md').read_text(encoding='utf-8'), 'Описание\n')
+            self.assertEqual(notes.read_text(encoding='utf-8'), 'Описание\n')
 
 
 if __name__ == '__main__':

@@ -18,33 +18,27 @@ ROOT = Path(__file__).resolve().parents[1]
 TARGETS = ('windows-x64', 'macos-arm64', 'linux-x64')
 
 
-def version(root=ROOT):
+def version(root=ROOT, *, tag=None):
+    if tag is None:
+        tag = os.environ.get('POB2_RELEASE_TAG') or None
+    if tag is not None:
+        if not re.fullmatch(r'v1\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)', tag):
+            raise ValueError('Нужен стабильный тег v1.X.Y')
+        return tag[1:]
     source = (root / 'pubspec.yaml').read_text(encoding='utf-8')
     match = re.search(r'^version: (\d+\.\d+\.\d+)\+(\d+)\s*$', source, re.M)
     if not match:
         raise ValueError('Нужна версия x.y.z+build в pubspec.yaml')
-    info = (root / 'lib/domain/app_info.dart').read_text(encoding='utf-8')
-    if f"const appVersion = '{match[1]}';" not in info or f'const appBuild = {match[2]};' not in info:
-        raise ValueError('Версия pubspec.yaml расходится с app_info.dart')
     return match[1]
 
 
 def entry(text, number):
-    match = re.search(r'^## \[' + re.escape(number) + r'\] - \d{4}-\d{2}-\d{2}\s*$', text, re.M)
+    heading = rf'^## \[{re.escape(number)}\](?: - \d{{4}}-\d{{2}}-\d{{2}})?[ \t]*\r?$'
+    match = re.search(heading, text, re.M)
     if not match:
-        raise ValueError('Нет раздела changelog с версией и датой')
+        return ''
     body = re.split(r'^## ', text[match.end():], maxsplit=1, flags=re.M)[0].strip()
-    if not body:
-        raise ValueError('Пустой раздел changelog')
-    return body + '\n'
-
-
-def validate(tag, root=ROOT):
-    if not re.fullmatch(r'v(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)', tag):
-        raise ValueError('Нужен стабильный тег vX.Y.Z')
-    if tag[1:] != version(root):
-        raise ValueError('Тег расходится с версией приложения')
-    return entry((root / 'CHANGELOG.md').read_text(encoding='utf-8'), tag[1:])
+    return body + '\n' if body else ''
 
 
 def filename(number, target):
@@ -52,9 +46,11 @@ def filename(number, target):
     return f'pob2-ui-{number}-{suffix[target]}'
 
 
-def prepare(tag, directory):
-    notes = validate(tag)
-    packages = [directory / filename(tag[1:], target) for target in TARGETS]
+def prepare(tag, directory, root=ROOT):
+    number = version(root, tag=tag)
+    changelog = root / 'CHANGELOG.md'
+    notes = entry(changelog.read_text(encoding='utf-8'), number) if changelog.exists() else ''
+    packages = [directory / filename(number, target) for target in TARGETS]
     for package in packages:
         if not package.is_file() or package.stat().st_size == 0:
             raise ValueError(f'Нет установщика: {package.name}')
@@ -174,11 +170,12 @@ def main():
     parser.add_argument('--artifacts', type=Path, default=ROOT / 'build/packages')
     args = parser.parse_args()
     if args.check_only:
-        validate(args.tag or 'v' + version())
+        version(tag=args.tag)
     elif args.package:
+        number = version(tag=args.tag)
         stage_engine(args.package, args.engine_binary, args.engine_version)
         args.artifacts.mkdir(parents=True, exist_ok=True)
-        {'windows-x64': windows, 'linux-x64': linux, 'macos-arm64': macos}[args.package](version(), args.artifacts.resolve())
+        {'windows-x64': windows, 'linux-x64': linux, 'macos-arm64': macos}[args.package](number, args.artifacts.resolve())
     else:
         prepare(args.tag, args.artifacts)
 

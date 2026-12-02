@@ -1,0 +1,49 @@
+name: Подготовить Flutter для настольного приложения
+description: Устанавливает закреплённый Flutter, системные библиотеки и зависимости приложения.
+inputs:
+  app-dir:
+    description: Каталог приложения относительно рабочей области.
+    required: false
+    default: '.'
+runs:
+  using: composite
+  steps:
+    - name: Подготовить Linux
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        sources="$RUNNER_TEMP/pob-ubuntu.list"
+        apt_options=(-o "Dir::Etc::sourcelist=$sources" -o Dir::Etc::sourceparts=- -o Acquire::Retries=0 -o Acquire::https::Timeout=10)
+        packages=(clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev libegl1 libegl-mesa0 libgles2 xvfb xauth xdotool)
+        source /etc/os-release
+        for mirror in https://mirrors.edge.kernel.org/ubuntu https://archive.ubuntu.com/ubuntu; do
+          for suite in "$VERSION_CODENAME" "$VERSION_CODENAME-updates" "$VERSION_CODENAME-security"; do
+            printf 'deb %s %s main universe\n' "$mirror" "$suite"
+          done > "$sources"
+          if timeout 90s sudo apt-get "${apt_options[@]}" update --error-on=any &&
+             timeout 90s sudo apt-get "${apt_options[@]}" install -y --download-only "${packages[@]}"; then
+            sudo apt-get "${apt_options[@]}" install -y --no-download "${packages[@]}"
+            exit 0
+          fi
+        done
+        exit 1
+    - name: Указать версию и каталог Flutter
+      shell: bash
+      run: |
+        echo "FLUTTER_VERSION=3.50.0" >> "$GITHUB_ENV"
+        echo "FLUTTER_ROOT=$RUNNER_TEMP/flutter" >> "$GITHUB_ENV"
+        echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+    - name: Восстановить Flutter SDK
+      id: sdk
+      uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+      with:
+        path: ${{ env.FLUTTER_ROOT }}
+        key: flutter-${{ env.FLUTTER_VERSION }}-${{ runner.os }}-${{ runner.arch }}
+    - name: Загрузить Flutter
+      if: steps.sdk.outputs.cache-hit != 'true'
+      shell: bash
+      run: git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$FLUTTER_ROOT"
+    - name: Загрузить зависимости приложения
+      working-directory: ${{ inputs.app-dir }}
+      shell: bash
+      run: flutter pub get

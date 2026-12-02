@@ -8,7 +8,7 @@ PoB II — настольный интерфейс на Flutter для Path of B
 
 ## Сборка и запуск
 
-- `flutter pub get` загружает зависимости. Версия Flutter закреплена в `.github/workflows/ci.yml`.
+- `flutter pub get` загружает зависимости. Версия Flutter закреплена в `.github/actions/setup-desktop/action.yml`.
 - `flutter run -d windows` запускает приложение локально. На Linux и macOS укажите `linux` или `macos` соответственно.
 - `flutter build windows --release` собирает выпуск для Windows. GitHub Actions также собирает Linux и macOS.
 - `dart format --output=none --set-exit-if-changed lib test tool integration_test test_driver` проверяет форматирование, а `flutter analyze` запускает статический анализ.

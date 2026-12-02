@@ -1,0 +1,50 @@
+name: Загрузить комплектный PoB2Engine
+description: Проверяет SHA-256 опубликованного движка и передаёт его путь следующим шагам.
+inputs:
+  target:
+    description: Целевая платформа (linux-x64, windows-x64 или macos-arm64).
+    required: true
+  tag:
+    description: Тег движка. По умолчанию берётся из tool/engine-release.txt.
+    required: false
+    default: ''
+  app-dir:
+    description: Каталог приложения относительно рабочей области.
+    required: false
+    default: '.'
+runs:
+  using: composite
+  steps:
+    - name: Скачать и проверить движок
+      working-directory: ${{ inputs.app-dir }}
+      shell: bash
+      env:
+        ENGINE_TAG: ${{ inputs.tag }}
+        TARGET: ${{ inputs.target }}
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        tag="${ENGINE_TAG:-$(cat tool/engine-release.txt)}"
+        [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$ ]]
+        case "$TARGET" in
+          linux-x64) suffix=linux_amd64 ;;
+          windows-x64) suffix=windows_amd64.exe ;;
+          macos-arm64) suffix=darwin_arm64 ;;
+          *) echo "Неизвестная платформа $TARGET" >&2; exit 1 ;;
+        esac
+        binary="pob2_engine_${tag}_$suffix"
+        engine_dir="$RUNNER_TEMP/pob2-engine-$tag-$TARGET"
+        gh release download "$tag" --repo Hecatoncheir/pob2_engine \
+          --pattern "$binary" --pattern SHA256SUMS --dir "$engine_dir" --clobber
+        cd "$engine_dir" || exit 1
+        awk -v file="$binary" '$2 == file || $2 == "*" file { print $1 "  " file }' SHA256SUMS > engine.sha256
+        if [[ "$RUNNER_OS" == macOS ]]; then
+          shasum -a 256 -c engine.sha256
+        else
+          sha256sum -c engine.sha256
+        fi
+        chmod +x "$binary"
+        {
+          echo "POB2_PACKAGED_ENGINE=$engine_dir/$binary"
+          echo "POB2_ENGINE_EXECUTABLE=$engine_dir/$binary"
+          echo "POB2_PACKAGED_ENGINE_VERSION=$tag"
+        } >> "$GITHUB_ENV"

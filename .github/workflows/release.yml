@@ -1,4 +1,5 @@
-name: Публикация релиза
+name: Выпуск PoB II
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('Пробный выпуск {0}', inputs.tag) || format('Выпуск {0}', github.ref_name) }}
 
 on:
   push:
@@ -6,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Существующий стабильный тег vX.Y.Z'
+        description: Существующий тег v1.X.Y для проверки без публикации
         type: string
         required: true
 
@@ -17,15 +18,17 @@ env:
   PYTHONUTF8: '1'
 
 concurrency:
-  group: release-${{ inputs.tag || github.ref_name }}
+  group: release-${{ github.event_name }}-${{ inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
   metadata:
+    name: Проверить тег и определить версию
     runs-on: ubuntu-22.04
     outputs:
       tag: ${{ steps.version.outputs.tag }}
       commit: ${{ steps.version.outputs.commit }}
+      build: ${{ steps.version.outputs.build }}
       engine: ${{ steps.version.outputs.engine }}
     env:
       RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
@@ -34,120 +37,150 @@ jobs:
         with:
           ref: refs/tags/${{ env.RELEASE_TAG }}
           fetch-depth: 0
-      - name: Проверить линию выпуска 1.x
+      - id: version
         shell: bash
         run: |
-          [[ "$RELEASE_TAG" =~ ^v1\.[0-9]+\.[0-9]+$ ]] || { echo 'Нужен тег v1.X.Y'; exit 1; }
-          git merge-base --is-ancestor HEAD origin/main || { echo 'Тег не входит в историю main'; exit 1; }
-      - uses: actions/setup-python@v7.1.0
-        with:
-          python-version: '3.15'
-      - id: version
-        run: |
-          python tool/release.py --tag "$RELEASE_TAG" --check-only
-          echo "tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
-          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          [[ "$RELEASE_TAG" =~ ^v1\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          commit=$(git rev-parse HEAD)
+          git merge-base --is-ancestor "$commit" origin/main
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            [[ "$(git rev-parse "$GITHUB_SHA^{commit}")" == "$commit" ]]
+          fi
           engine=$(cat tool/engine-release.txt)
           [[ "$engine" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          echo "engine=$engine" >> "$GITHUB_OUTPUT"
-  checks:
+          build=$(git rev-list --count HEAD)
+          # Старый интерфейс читал номер из исходников, включая пробный v1.0.17.
+          if ! grep -q FLUTTER_BUILD_NUMBER lib/domain/app_info.dart; then
+            build=$(sed -nE 's/^version: [0-9.]+\+([0-9]+)[[:space:]]*$/\1/p' pubspec.yaml)
+            [[ "$build" =~ ^[0-9]+$ ]]
+          fi
+          {
+            echo "tag=$RELEASE_TAG"
+            echo "commit=$commit"
+            echo "build=$build"
+            echo "engine=$engine"
+          } >> "$GITHUB_OUTPUT"
+
+  tests:
     needs: metadata
-    uses: ./.github/workflows/ci.yml
+    uses: ./.github/workflows/quick.yml
     with:
       ref: ${{ needs.metadata.outputs.commit }}
-      locked_components: true
-      engine_release: ${{ needs.metadata.outputs.engine }}
-      engine_workshop: true
-  publish:
-    needs: [metadata, checks]
-    runs-on: ubuntu-22.04
-    permissions:
-      contents: write
+
+  installers:
+    name: Установщик ${{ matrix.target }}
+    needs: metadata
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-2022, platform: windows, target: windows-x64}
+          - {os: ubuntu-22.04, platform: linux, target: linux-x64}
+          - {os: macos-15, platform: macos, target: macos-arm64}
+    defaults:
+      run:
+        shell: bash
+        working-directory: app
     env:
-      GH_TOKEN: ${{ github.token }}
-      RELEASE_TAG: ${{ needs.metadata.outputs.tag }}
-      RELEASE_COMMIT: ${{ needs.metadata.outputs.commit }}
+      POB2_RELEASE_TAG: ${{ needs.metadata.outputs.tag }}
+      BUILD_NUMBER: ${{ needs.metadata.outputs.build }}
+      TARGET: ${{ matrix.target }}
+      PLATFORM: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ env.RELEASE_COMMIT }}
+          ref: ${{ github.workflow_sha }}
+          sparse-checkout: .github/actions
+          persist-credentials: false
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ needs.metadata.outputs.commit }}
+          path: app
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15'
+      - uses: ./.github/actions/setup-desktop
+        with:
+          app-dir: app
+      - uses: ./.github/actions/bundled-engine
+        with:
+          app-dir: app
+          target: ${{ matrix.target }}
+          tag: ${{ needs.metadata.outputs.engine }}
+      - name: Собрать приложение и упаковать движок
+        run: |
+          flutter build "$PLATFORM" --release --no-pub --build-name="${POB2_RELEASE_TAG#v}" --build-number="$BUILD_NUMBER"
+          python tool/release.py --package "$TARGET" --engine-binary "$POB2_PACKAGED_ENGINE" --engine-version "$POB2_PACKAGED_ENGINE_VERSION"
+      - name: Проверить установленное приложение и комплектный движок
+        env:
+          POB2_ENGINE_POB_GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          runner=()
+          if [[ "$RUNNER_OS" == Linux ]]; then runner=(xvfb-run -a); fi
+          "${runner[@]}" python tool/check_installer.py --target "$TARGET"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: release-files-${{ matrix.target }}
+          path: app/build/packages/*
+          if-no-files-found: error
+          overwrite: true
+          compression-level: 0
+
+  assemble:
+    name: Подготовить суммы и примечания
+    needs: [metadata, installers]
+    runs-on: ubuntu-22.04
+    env:
+      RELEASE_TAG: ${{ needs.metadata.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ needs.metadata.outputs.commit }}
+          persist-credentials: false
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.15'
       - uses: actions/download-artifact@v8.0.2
         with:
-          pattern: installer-*
+          pattern: release-files-*
           merge-multiple: true
           path: build/packages
-      - name: Проверить комплект и записать SHA-256
-        run: python tool/release.py --tag "$RELEASE_TAG" --artifacts build/packages
-      - name: Опубликовать неизменяемый выпуск
-        shell: bash
-        run: |
-          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            echo 'Выпуск уже существует; файлы не будут заменены.'
-            exit 0
-          fi
-          tag_ref="refs/tags/$RELEASE_TAG"
-          remote_commit=$(git ls-remote --exit-code origin "$tag_ref" "$tag_ref^{}" |
-            awk '$2 ~ /\^\{\}$/ {peeled=$1; next} {direct=$1} END {print peeled ? peeled : direct}')
-          if [[ "$remote_commit" != "$RELEASE_COMMIT" ]]; then
-            echo 'Тег выпуска указывает на другой коммит.' >&2
-            exit 1
-          fi
-          gh release create "$RELEASE_TAG" build/packages/*.exe build/packages/*.dmg build/packages/*.run build/packages/SHA256SUMS \
-            --verify-tag --title "$RELEASE_TAG — PoB II" --notes-file build/packages/RELEASE_NOTES.md
+      - run: python tool/release.py --tag "$RELEASE_TAG" --artifacts build/packages
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: release-metadata
+          path: |
+            build/packages/SHA256SUMS
+            build/packages/RELEASE_NOTES.md
+          if-no-files-found: error
+          overwrite: true
 
-  verify:
-    name: Проверить скачанный установщик ${{ matrix.target }}
-    needs: [metadata, publish]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: windows-2022
-            target: windows-x64
-          - os: ubuntu-22.04
-            target: linux-x64
-          - os: macos-15
-            target: macos-arm64
-    env:
-      GH_TOKEN: ${{ github.token }}
-      RELEASE_TAG: ${{ needs.metadata.outputs.tag }}
-      TARGET: ${{ matrix.target }}
-      POB2_PACKAGED_ENGINE_VERSION: ${{ needs.metadata.outputs.engine }}
-      POB2_ENGINE_POB_GITHUB_TOKEN: ${{ github.token }}
+  publish:
+    name: Опубликовать проверенные установщики
+    if: github.event_name == 'push'
+    needs: [metadata, tests, assemble]
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs.metadata.outputs.commit }}
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.15'
-      - name: Подготовить Linux
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y xvfb libgtk-3-0 libegl1 libegl-mesa0 libgles2
-      - name: Скачать выпуск, сверить SHA-256 и проверить установку
-        shell: bash
-        run: |
-          installer=$(python -c 'from tool.release import filename, version; import os; print(filename(version(), os.environ["TARGET"]))')
-          gh release download "$RELEASE_TAG" --pattern "$installer" --pattern SHA256SUMS --dir published
-          python - "$installer" <<'PY'
-          from hashlib import file_digest
-          from pathlib import Path
-          from sys import argv
-
-          root = Path("published")
-          expected = {name.lstrip("*"): digest for digest, name in (line.split() for line in (root / "SHA256SUMS").read_text().splitlines())}
-          package = root / argv[1]
-          with package.open("rb") as stream:
-              if file_digest(stream, "sha256").hexdigest() != expected[package.name]:
-                  raise SystemExit("SHA-256 установщика не совпадает с выпуском")
-          PY
-          runner=()
-          if [[ "$RUNNER_OS" == Linux ]]; then runner=(xvfb-run -a); fi
-          "${runner[@]}" python tool/check_installer.py --target "$TARGET" --package "published/$installer" --build-check
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          pattern: release-*
+          merge-multiple: true
+          path: build/packages
+      - name: Опубликовать выпуск и сверить SHA-256 на GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.metadata.outputs.tag }}
+          RELEASE_COMMIT: ${{ needs.metadata.outputs.commit }}
+        run: python tool/publish_release.py "$RELEASE_TAG" "$RELEASE_COMMIT" build/packages

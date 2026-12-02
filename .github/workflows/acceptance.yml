@@ -1,0 +1,44 @@
+name: Приёмка изменений
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '**/*.md']
+  pull_request:
+    paths-ignore: ['docs/**', '**/*.md']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: acceptance-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: Выбрать проверки
+    runs-on: ubuntu-22.04
+    outputs:
+      groups: ${{ steps.select.outputs.groups }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - id: select
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            BASE=$(git hash-object -w -t tree /dev/null)
+          fi
+          groups=$(git diff --name-only --no-renames -z "$BASE" HEAD | python3 tool/acceptance_groups.py)
+          echo "groups=$groups" >> "$GITHUB_OUTPUT"
+  acceptance:
+    needs: changes
+    if: needs.changes.outputs.groups != ''
+    uses: ./.github/workflows/ci.yml
+    with:
+      groups: ${{ needs.changes.outputs.groups }}
+      locked_components: true
+      engine_workshop: ${{ contains(needs.changes.outputs.groups, 'engine') }}

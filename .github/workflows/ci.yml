@@ -6,7 +6,7 @@ run-name: >-
 
 on:
   push:
-    branches: ['**']
+    branches: [main]
   pull_request:
   workflow_dispatch:
     inputs:
@@ -60,6 +60,10 @@ on:
       locked_components:
         type: boolean
         default: false
+      groups:
+        description: Группы адресной приёмки или full для полной матрицы
+        type: string
+        default: full
 
 permissions:
   contents: read
@@ -68,50 +72,59 @@ env:
   PYTHONUTF8: '1'
 
 jobs:
-  complexity:
-    name: Когнитивная сложность Dart
-    runs-on: ubuntu-22.04
+  quick:
+    if: inputs.groups == '' || inputs.groups == 'full'
+    uses: ./.github/workflows/quick.yml
+    with:
+      ref: ${{ inputs.ref || github.sha }}
+      base: ${{ github.event.pull_request.base.sha || (github.ref_type == 'branch' && github.event.before) || '' }}
+
+  platform:
+    name: Платформенные тесты ${{ matrix.platform }}
+    if: inputs.groups == '' || inputs.groups == 'full'
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            platform: Windows
+          - os: macos-15
+            platform: macOS
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ inputs.ref || github.ref }}
-          fetch-depth: 0
-      - uses: actions/setup-python@v7.1.0
-        with:
-          python-version: '3.15'
-      - uses: rhysd/action-setup-vim@febef33995d6649302e9d88dda81e071b68f16a7
-        with:
-          neovim: true
-          version: v0.12.6
-      - name: Проверить предел 10 и показать рост сложности
+          ref: ${{ inputs.ref || github.sha }}
+      - &prepare-actions
+        name: Подготовить действия CI для прежней ревизии
+        if: inputs.ref && inputs.ref != github.workflow_sha
         shell: bash
         env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-          REF_TYPE: ${{ github.ref_type }}
-          EVENT: ${{ github.event_name }}
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
         run: |
-          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then
-            BASE=''
-            if [[ "$EVENT" == push && "$REF_TYPE" == branch ]]; then
-              BASE=$(git merge-base HEAD "origin/$DEFAULT_BRANCH")
-            fi
-          fi
-          if [[ -n "$BASE" ]]; then
-            git cat-file -e "$BASE^{commit}" 2>/dev/null || git fetch --depth=1 origin "$BASE"
-            python tool/check_complexity.py --base "$BASE"
-          else
-            python tool/check_complexity.py
-          fi
-      - uses: actions/upload-artifact@v7.0.2
-        if: always()
-        with:
-          name: complexity-report
-          path: |
-            build/complexity/report.json
-            build/complexity/changes.json
+          git fetch --no-tags --depth=1 origin "$WORKFLOW_SHA"
+          git archive "$WORKFLOW_SHA" .github/actions | tar -xf -
+      - uses: ./.github/actions/setup-desktop
+      - name: Проверить процессы и файлы профиля ОС
+        shell: bash
+        run: |
+          flutter test --no-pub test/process_service_test.dart test/component_archive_install_test.dart \
+            test/profile_cleanup_test.dart test/proxy_settings_test.dart
+      - name: Проверить установку компонентов Windows
+        if: runner.os == 'Windows'
+        run: flutter test --no-pub test/component_repository_test.dart
+      - name: Проверить сочетания клавиш macOS
+        if: runner.os == 'macOS'
+        run: flutter test --no-pub test/workspace_preferences_test.dart
 
+  # Движок проверяет точные имена задач ОС и шагов ручной приёмки через API GitHub.
   desktop:
+    if: github.event_name == 'workflow_dispatch' || inputs.groups != ''
+    env:
+      FULL: ${{ inputs.groups == '' || inputs.groups == 'full' }}
+      ENGINE: ${{ inputs.groups == '' || inputs.groups == 'full' || contains(inputs.groups, 'engine') }}
+      INSTALLER: ${{ inputs.groups == '' || inputs.groups == 'full' || contains(inputs.groups, 'installer') || contains(inputs.groups, 'migration') }}
+      MIGRATION: ${{ inputs.groups == '' || inputs.groups == 'full' || contains(inputs.groups, 'migration') }}
     name: ${{ matrix.target }}
     runs-on: ${{ matrix.os }}
     strategy:
@@ -130,58 +143,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ inputs.ref || github.ref }}
+          ref: ${{ inputs.ref || github.sha }}
+      - *prepare-actions
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.15'
-      - uses: actions/setup-node@v7.1.0
-        with:
-          node-version: '26'
-      - name: Подготовить Linux
-        if: runner.os == 'Linux'
-        shell: bash
-        timeout-minutes: 8
-        run: |
-          sources="$RUNNER_TEMP/pob-ubuntu.list"
-          apt_options=(-o "Dir::Etc::sourcelist=$sources" -o Dir::Etc::sourceparts=- -o Acquire::Retries=0 -o Acquire::https::Timeout=10)
-          packages=(clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev xvfb xdotool)
-          for mirror in https://mirrors.edge.kernel.org/ubuntu https://archive.ubuntu.com/ubuntu; do
-            for suite in jammy jammy-updates jammy-security; do
-              printf 'deb %s %s main universe\n' "$mirror" "$suite"
-            done > "$sources"
-            if timeout 90s sudo apt-get "${apt_options[@]}" update --error-on=any &&
-               timeout 90s sudo apt-get "${apt_options[@]}" install -y --download-only "${packages[@]}"; then
-              sudo apt-get "${apt_options[@]}" install -y --no-download "${packages[@]}"
-              exit 0
-            fi
-          done
-          exit 1
-      - name: Загрузить закреплённый Flutter
-        shell: bash
-        run: |
-          git clone --depth 1 --branch 3.50.0 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
-          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-      - name: Зависимости
-        run: flutter pub get
-      - name: Форматирование
-        run: dart format --output=none --set-exit-if-changed lib test tool integration_test test_driver
-      - name: Проверить перенос SVG
-        shell: bash
-        run: |
-          python tool/generate_vectors.py
-          dart format lib/ui/core/vector_drawings.dart
-          git diff --exit-code -- lib/ui/core/vector_drawings.dart
-      - name: Анализ
-        run: flutter analyze
-      - name: Проверить каталоги языков
-        shell: bash
-        run: |
-          python tool/localize_ui.py
-          flutter gen-l10n
-          dart format lib/l10n lib/ui/core/ui_messages.g.dart
-          git diff --exit-code -- lib/l10n lib/ui/core/ui_messages.g.dart
+      - uses: ./.github/actions/setup-desktop
       - name: Подготовить профиль прежнего выпуска для проверки обновления
-        if: inputs.cold_install != true
+        if: (env.MIGRATION == 'true' || env.ENGINE == 'true') && inputs.cold_install != true
         shell: bash
         env:
           POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke
@@ -197,43 +166,12 @@ jobs:
           fi
           dart run tool/prepare_legacy_profile.dart "${args[@]}" | tee build/review/components.json
       - name: Загрузить комплектный движок
-        shell: bash
-        env:
-          ENGINE_TAG: ${{ inputs.engine_release }}
-          GH_TOKEN: ${{ github.token }}
-          TARGET: ${{ matrix.target }}
-        run: |
-          ENGINE_TAG="${ENGINE_TAG:-$(cat tool/engine-release.txt)}"
-          [[ "$ENGINE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$ ]]
-          case "$TARGET" in
-            windows-x64) suffix=windows_amd64.exe ;;
-            linux-x64) suffix=linux_amd64 ;;
-            macos-arm64) suffix=darwin_arm64 ;;
-            *) exit 1 ;;
-          esac
-          binary="pob2_engine_${ENGINE_TAG}_$suffix"
-          engine_dir="$RUNNER_TEMP/shared-engine"
-          gh release download "$ENGINE_TAG" --repo Hecatoncheir/pob2_engine \
-            --pattern "$binary" --pattern SHA256SUMS --dir "$engine_dir"
-          python - "$engine_dir" "$binary" <<'PY'
-          from hashlib import sha256
-          from pathlib import Path
-          from sys import argv
-
-          root, name = Path(argv[1]), argv[2]
-          expected = dict(
-              (filename.lstrip('*'), digest)
-              for digest, filename in (line.split() for line in (root / 'SHA256SUMS').read_text().splitlines())
-          )
-          if sha256((root / name).read_bytes()).hexdigest() != expected[name]:
-              raise SystemExit('Не совпадает SHA-256 движка')
-          PY
-          chmod +x "$engine_dir/$binary"
-          echo "POB2_PACKAGED_ENGINE=$engine_dir/$binary" >> "$GITHUB_ENV"
-          echo "POB2_ENGINE_EXECUTABLE=$engine_dir/$binary" >> "$GITHUB_ENV"
-          echo "POB2_PACKAGED_ENGINE_VERSION=$ENGINE_TAG" >> "$GITHUB_ENV"
+        uses: ./.github/actions/bundled-engine
+        with:
+          tag: ${{ inputs.engine_release }}
+          target: ${{ matrix.target }}
       - name: Проверить общую XML-сборку с опубликованным движком
-        if: inputs.cold_install != true
+        if: env.ENGINE == 'true' && inputs.cold_install != true
         shell: bash
         env:
           POB2_ENGINE_TEST_SUPPORT: ${{ (inputs.engine_support || inputs.engine_workshop || !inputs.engine_release) && '1' || '0' }}
@@ -265,7 +203,7 @@ jobs:
           if [[ "$RUNNER_OS" == Linux ]]; then runner=(xvfb-run -a); fi
           "${runner[@]}" flutter test --no-pub integration_test/engine_session_desktop_test.dart -d "${{ matrix.platform }}"
       - name: Проверить мост оригинального PoB на Windows
-        if: runner.os == 'Windows' && inputs.engine_workshop && inputs.cold_install != true
+        if: env.ENGINE == 'true' && runner.os == 'Windows' && inputs.engine_workshop && inputs.cold_install != true
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -302,38 +240,29 @@ jobs:
               if ($LASTEXITCODE -ne 0) { throw 'PoB не завершился' }
             }
           }
-      - name: Тесты приложения
-        run: flutter test
-      - name: Проверки релиза и прототипа
-        shell: bash
-        run: |
-          python -m unittest discover -s tool -p 'test_*.py' -v
-          python tool/release.py --check-only
-          node --test tool/design_state_test.cjs
       - name: Собрать приложение
-        run: flutter build ${{ matrix.platform }} --release
+        run: flutter build ${{ matrix.platform }} --release --no-pub
       - name: Собрать установщик
+        if: env.INSTALLER == 'true'
         shell: bash
         run: |
-          args=(--package ${{ matrix.target }})
-          if [[ -n "${POB2_PACKAGED_ENGINE:-}" ]]; then
-            args+=(--engine-binary "$POB2_PACKAGED_ENGINE" --engine-version "$POB2_PACKAGED_ENGINE_VERSION")
-          fi
-          python tool/release.py "${args[@]}"
+          python tool/release.py --package ${{ matrix.target }} \
+            --engine-binary "$POB2_PACKAGED_ENGINE" --engine-version "$POB2_PACKAGED_ENGINE_VERSION"
       - name: Проверить выбор установленной версии загрузчиком
-        if: runner.os != 'macOS'
+        if: env.INSTALLER == 'true' && runner.os != 'macOS'
         run: python tool/check_launcher.py --target ${{ matrix.target }}
       - name: Проверить игровые словари десяти языков
-        if: inputs.cold_install != true
+        if: env.FULL == 'true' && inputs.cold_install != true
         shell: bash
         run: dart run tool/check_languages.dart "$RUNNER_TEMP/pob2-lua-smoke"
       - name: Скачать установщик v0.11.0 для проверки обновления
+        if: env.MIGRATION == 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release download v0.11.0 --dir build/previous --pattern '*${{ matrix.target }}*'
       - name: Скачать последний выпуск 1.x и выпуск 0.x для проверки обновления
-        if: inputs.locked_components && !inputs.cold_install
+        if: env.MIGRATION == 'true' && inputs.locked_components && !inputs.cold_install
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -343,7 +272,7 @@ jobs:
             gh release download "$tag" --dir build/previous --pattern "*$TARGET*"
           done
       - name: Подготовить архивы адаптера для обновления старых профилей
-        if: inputs.cold_install != true
+        if: env.MIGRATION == 'true' && inputs.cold_install != true
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -376,7 +305,7 @@ jobs:
           PY
           done
       - name: Проверить фактическое завершение через MCP
-        if: inputs.cold_install != true
+        if: env.ENGINE == 'true' && inputs.cold_install != true
         shell: bash
         env:
           POB2_ENGINE_POB_GITHUB_TOKEN: ${{ github.token }}
@@ -386,6 +315,7 @@ jobs:
           "${runner[@]}" python tool/check_mcp_lifecycle.py --target ${{ matrix.target }} \
             --output build/review/mcp-lifecycle-${{ matrix.target }}.json
       - name: Проверить установку и восстановление сборки с Lua
+        if: env.INSTALLER == 'true'
         shell: bash
         env:
           COLD_INSTALL: ${{ inputs.cold_install || false }}
@@ -394,17 +324,18 @@ jobs:
         run: |
           runner=()
           if [[ "$RUNNER_OS" == Linux ]]; then runner=(xvfb-run -a); fi
-          args=(--target ${{ matrix.target }} --build-check --previous build/previous)
-          if [[ "$COLD_INSTALL" != true ]]; then
+          args=(--target ${{ matrix.target }} --build-check)
+          if [[ "$MIGRATION" == true ]]; then args+=(--previous build/previous); fi
+          if [[ "$MIGRATION" == true && "$COLD_INSTALL" != true ]]; then
             args+=(--archives "$RUNNER_TEMP/pob2-lua-smoke/component-downloads")
           fi
           if [[ "$LIVE_LINK" == true ]]; then args+=(--verify-link); fi
-          if [[ "$LIVE_LINK" == true && "$COLD_INSTALL" != true ]]; then
+          if [[ "$MIGRATION" == true && "$LIVE_LINK" == true && "$COLD_INSTALL" != true ]]; then
             args+=(--upgrade-from 0.13.0 --upgrade-from 1.0.15)
           fi
           "${runner[@]}" python tool/check_installer.py "${args[@]}"
       - name: Нативные диалоги XML Windows и Linux
-        if: inputs.cold_install != true && runner.os != 'macOS'
+        if: env.ENGINE == 'true' && inputs.cold_install != true && runner.os != 'macOS'
         shell: bash
         run: |
           runner=()
@@ -415,14 +346,14 @@ jobs:
           fi
           "${runner[@]}" python tool/check_native_xml.py --binary "$binary" --components "$RUNNER_TEMP/pob2-lua-smoke/components.json"
       - name: Предпросмотр и очистка профиля
-        if: inputs.cold_install != true
+        if: env.MIGRATION == 'true' && inputs.cold_install != true
         shell: bash
         run: |
           runner=()
           if [[ "$RUNNER_OS" == Linux ]]; then runner=(xvfb-run -a); fi
           "${runner[@]}" flutter test integration_test/profile_cleanup_test.dart -d ${{ matrix.platform }} --no-pub
       - name: Сравнение путей дерева с настоящим Lua
-        if: inputs.cold_install != true
+        if: env.FULL == 'true' && inputs.cold_install != true
         shell: bash
         env:
           POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke
@@ -432,41 +363,41 @@ jobs:
           if [[ "$RUNNER_OS" == Linux ]]; then runner=(xvfb-run -a); fi
           "${runner[@]}" flutter test integration_test/tree_path_comparison_test.dart -d ${{ matrix.platform }} --no-pub
       - name: Новый интерфейс с настоящим Lua
-        if: inputs.cold_install != true && runner.os != 'Linux'
+        if: env.FULL == 'true' && inputs.cold_install != true && runner.os != 'Linux'
         env:
           POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke
           POB2_UI_SCREENSHOT: ${{ github.workspace }}/build/review/flutter-${{ matrix.platform }}.png
         run: flutter test integration_test/workspace_test.dart -d ${{ matrix.platform }} --no-pub
       - name: Новый интерфейс с настоящим Lua
-        if: inputs.cold_install != true && runner.os == 'Linux'
+        if: env.FULL == 'true' && inputs.cold_install != true && runner.os == 'Linux'
         env:
           POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke
           POB2_UI_SCREENSHOT: ${{ github.workspace }}/build/review/flutter-linux.png
         run: xvfb-run -a flutter test integration_test/workspace_test.dart -d linux --no-pub
       - name: Редакторы умений и условий с настоящим Lua
-        if: inputs.cold_install != true && runner.os != 'Linux'
+        if: env.FULL == 'true' && inputs.cold_install != true && runner.os != 'Linux'
         env:
           POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke
           POB2_UI_SCREENSHOT: ${{ github.workspace }}/build/review/editors-${{ matrix.platform }}.png
         run: flutter test integration_test/editors_test.dart -d ${{ matrix.platform }} --no-pub
       - name: Редакторы умений и условий с настоящим Lua
-        if: inputs.cold_install != true && runner.os == 'Linux'
+        if: env.FULL == 'true' && inputs.cold_install != true && runner.os == 'Linux'
         env:
           POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke
           POB2_UI_SCREENSHOT: ${{ github.workspace }}/build/review/editors-linux.png
         run: xvfb-run -a flutter test integration_test/editors_test.dart -d linux --no-pub
       - name: Обмен кодами с исходным PoB
-        if: inputs.cold_install != true && runner.os != 'Linux'
+        if: env.FULL == 'true' && inputs.cold_install != true && runner.os != 'Linux'
         env:
           POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke
         run: flutter test integration_test/share_codes_test.dart -d ${{ matrix.platform }} --no-pub
       - name: Обмен кодами с исходным PoB
-        if: inputs.cold_install != true && runner.os == 'Linux'
+        if: env.FULL == 'true' && inputs.cold_install != true && runner.os == 'Linux'
         env:
           POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke
         run: xvfb-run -a flutter test integration_test/share_codes_test.dart -d linux --no-pub
       - name: Импорт ссылок pobb.in с настоящим Lua
-        if: inputs.cold_install != true
+        if: env.FULL == 'true' && inputs.cold_install != true
         shell: bash
         env:
           POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke
@@ -476,35 +407,38 @@ jobs:
           "${runner[@]}" flutter test integration_test/share_links_test.dart -d ${{ matrix.platform }} --no-pub \
             --dart-define=POB2_LIVE_SHARE_LINK=${{ inputs.locked_components || false }}
       - name: Редактор экипировки с настоящим Lua
-        if: inputs.cold_install != true && runner.os != 'Linux'
+        if: env.FULL == 'true' && inputs.cold_install != true && runner.os != 'Linux'
         env:
           POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke
           POB2_UI_SCREENSHOT: ${{ github.workspace }}/build/review/equipment-${{ matrix.platform }}.png
         run: flutter test integration_test/equipment_test.dart -d ${{ matrix.platform }} --no-pub
       - name: Редактор экипировки с настоящим Lua
-        if: inputs.cold_install != true && runner.os == 'Linux'
+        if: env.FULL == 'true' && inputs.cold_install != true && runner.os == 'Linux'
         env:
           POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke
           POB2_UI_SCREENSHOT: ${{ github.workspace }}/build/review/equipment-linux.png
         run: xvfb-run -a flutter test integration_test/equipment_test.dart -d linux --no-pub
+      - name: Подготовить Debug для проверки DLL Windows
+        if: env.INSTALLER == 'true' && env.MIGRATION != 'true' && runner.os == 'Windows'
+        run: flutter build windows --debug --no-pub
       - name: Проверить переключение Release → Debug
-        if: inputs.cold_install != true && runner.os == 'Windows'
+        if: env.INSTALLER == 'true' && inputs.cold_install != true && runner.os == 'Windows'
         shell: bash
-        run: python tool/check_windows_engine.py --flutter-root "$RUNNER_TEMP/flutter"
+        run: python tool/check_windows_engine.py --flutter-root "$FLUTTER_ROOT"
       - name: Правки открытой сборки через MCP и Undo/Redo
-        if: inputs.cold_install != true && runner.os != 'Linux'
+        if: env.FULL == 'true' && inputs.cold_install != true && runner.os != 'Linux'
         env:
           POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke
           POB2_UI_REQUIRE_SKILL_CONTROLS: ${{ inputs.locked_components || false }}
         run: flutter test integration_test/mcp_editor_test.dart -d ${{ matrix.platform }} --no-pub
       - name: Правки открытой сборки через MCP и Undo/Redo
-        if: inputs.cold_install != true && runner.os == 'Linux'
+        if: env.FULL == 'true' && inputs.cold_install != true && runner.os == 'Linux'
         env:
           POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke
           POB2_UI_REQUIRE_SKILL_CONTROLS: ${{ inputs.locked_components || false }}
         run: xvfb-run -a flutter test integration_test/mcp_editor_test.dart -d linux --no-pub
       - name: Названия предметов и десять языков с настоящим Lua
-        if: inputs.cold_install != true
+        if: env.FULL == 'true' && inputs.cold_install != true
         shell: bash
         env:
           POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke
@@ -513,7 +447,7 @@ jobs:
           if [[ "$RUNNER_OS" == Linux ]]; then runner=(xvfb-run -a); fi
           "${runner[@]}" flutter test integration_test/item_names_test.dart -d ${{ matrix.platform }} --no-pub
       - name: Проверить сохранение окна
-        if: inputs.cold_install != true && runner.os == 'Windows'
+        if: env.INSTALLER == 'true' && inputs.cold_install != true && runner.os == 'Windows'
         run: python -X utf8 tool/check_window_state.py
       - uses: actions/upload-artifact@v7.0.2
         if: always()
@@ -527,6 +461,7 @@ jobs:
             build/review/*installer-progress*.jsonl
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v7.0.2
+        if: env.INSTALLER == 'true'
         with:
           name: installer-${{ matrix.target }}
           overwrite: true

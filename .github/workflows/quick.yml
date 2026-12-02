@@ -1,0 +1,85 @@
+name: Быстрые проверки PoB II
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        default: ''
+      base:
+        description: Коммит для сравнения сложности
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  quick:
+    name: Анализ и общие тесты
+    runs-on: ubuntu-22.04
+    defaults:
+      run:
+        working-directory: app
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          sparse-checkout: .github/actions
+          persist-credentials: false
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          path: app
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15'
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '26'
+      - uses: ./.github/actions/setup-desktop
+        with:
+          app-dir: app
+      - uses: rhysd/action-setup-vim@febef33995d6649302e9d88dda81e071b68f16a7
+        with:
+          neovim: true
+          version: v0.12.6
+      - name: Проверить когнитивную сложность
+        env:
+          BASE: ${{ inputs.base }}
+        run: |
+          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then
+            python tool/check_complexity.py
+          else
+            git cat-file -e "$BASE^{commit}" 2>/dev/null || git fetch --depth=1 origin "$BASE"
+            python tool/check_complexity.py --base "$BASE"
+          fi
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: complexity-report
+          path: |
+            app/build/complexity/report.json
+            app/build/complexity/changes.json
+      - name: Проверить форматирование
+        run: dart format --output=none --set-exit-if-changed lib test tool integration_test test_driver
+      - name: Проверить сгенерированные ресурсы и переводы
+        run: |
+          python tool/generate_vectors.py
+          python tool/localize_ui.py
+          flutter gen-l10n
+          dart format lib/ui/core/vector_drawings.dart lib/l10n lib/ui/core/ui_messages.g.dart
+          git diff --exit-code -- lib/ui/core/vector_drawings.dart lib/l10n lib/ui/core/ui_messages.g.dart
+      - name: Статический анализ Dart
+        run: flutter analyze --no-pub
+      - name: Проверить сценарии выпуска и сайт
+        run: |
+          python -m unittest discover -s tool -p 'test_*.py' -v
+          python tool/release.py --check-only
+          node --test tool/*_test.cjs
+      - name: Тесты приложения
+        run: flutter test --no-pub
