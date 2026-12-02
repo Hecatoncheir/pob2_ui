@@ -29,17 +29,20 @@ class LibraryEntry {
   final String? league;
   final BuildCardAppearance appearance;
 
-  LibraryEntry copyWith({String? revision, BuildCardAppearance? appearance}) =>
-      LibraryEntry(
-        id: id,
-        title: title,
-        characterClass: characterClass,
-        level: level,
-        updated: updated,
-        revision: revision ?? this.revision,
-        league: league,
-        appearance: appearance ?? this.appearance,
-      );
+  LibraryEntry copyWith({
+    String? title,
+    String? revision,
+    BuildCardAppearance? appearance,
+  }) => LibraryEntry(
+    id: id,
+    title: title ?? this.title,
+    characterClass: characterClass,
+    level: level,
+    updated: updated,
+    revision: revision ?? this.revision,
+    league: league,
+    appearance: appearance ?? this.appearance,
+  );
   JsonMap toJson() => {
     'id': id,
     'title': title,
@@ -65,16 +68,21 @@ class LibraryState {
       entries.where((entry) => entry.id == activeId).firstOrNull;
 
   LibraryState withAppearance(String id, BuildCardAppearance appearance) {
-    if (!entries.any((entry) => entry.id == id)) {
-      throw const FormatException('Сборка не найдена');
-    }
-    return LibraryState(
-      entries: [
-        for (final entry in entries)
-          entry.id == id ? entry.copyWith(appearance: appearance) : entry,
-      ],
-      activeId: activeId,
-      skipSessionRecovery: skipSessionRecovery,
-    );
+    final entry = requireEntry(id);
+    return replaceEntry(id, entry.copyWith(appearance: appearance));
   }
+
+  LibraryEntry requireEntry(String id) =>
+      entries.where((entry) => entry.id == id).firstOrNull ??
+      (throw const FormatException('Сборка не найдена'));
+
+  LibraryState replaceEntry(String id, LibraryEntry replacement) =>
+      LibraryState(
+        entries: [
+          for (final entry in entries)
+            if (entry.id == id) replacement else entry,
+        ],
+        activeId: activeId == id ? replacement.id : activeId,
+        skipSessionRecovery: skipSessionRecovery,
+      );
 }

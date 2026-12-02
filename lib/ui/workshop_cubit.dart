@@ -400,6 +400,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       ),
       fileHash: PobEngineBindings.hash(disk.xml),
       engineHash: null,
+      pendingTitle: null,
     );
     await shared.engineBindings.write(key, binding);
     return binding;
@@ -429,6 +430,25 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   }
 
   Future<_PrimarySnapshot> _restorePrimarySession(
+    EngineConnection connection,
+    SavedEngineBinding saved,
+    PobBuildVersion disk,
+    int epoch,
+  ) async {
+    final loaded = await _restorePrimaryXml(connection, saved, disk, epoch);
+    final title = saved.pendingTitle;
+    if (title == null || loaded.snapshot.buildName == title) return loaded;
+    await _checkBuildFile(disk.entry, xml: disk.xml);
+    _checkPrimaryEpoch(epoch);
+    final renamed = await connection.rename(
+      loaded.snapshot,
+      title,
+      engineRequestId(),
+    );
+    return (snapshot: renamed, keepDisk: loaded.keepDisk);
+  }
+
+  Future<_PrimarySnapshot> _restorePrimaryXml(
     EngineConnection connection,
     SavedEngineBinding saved,
     PobBuildVersion disk,
@@ -476,7 +496,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       return (snapshot: created, keepDisk: true);
     } on GrpcError catch (error) {
       if (error.code != StatusCode.alreadyExists) rethrow;
-      return _restorePrimarySession(connection, saved, disk, epoch);
+      return _restorePrimaryXml(connection, saved, disk, epoch);
     }
   }
 
@@ -509,6 +529,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
         sessionId: snapshot.sessionId,
         fileHash: PobEngineBindings.hash(diskXml),
         engineHash: PobEngineBindings.hash(snapshot.build!.xml),
+        pendingTitle: null,
       ));
     } on FileSystemException catch (error) {
       addLog(error.toString());
@@ -3045,17 +3066,68 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     }
   }
 
-  Future<void> updateBuildAppearance(
+  Future<void> updateBuildCard(
     String id,
+    BuildCardAppearance appearance, {
+    String? title,
+  }) {
+    if (title == null) return _run(() => _storeBuildAppearance(id, appearance));
+    if (id != state.library.activeId || state.report == null) {
+      return _run(() => _renameSavedCard(id, title, appearance));
+    }
+    if (hasSharedTree) return _renameSharedBuild(title, appearance: appearance);
+    if (_engineBinding == null) {
+      return _renameLocalBuild(title, appearance: appearance);
+    }
+    return _renameBoundCard(title, appearance);
+  }
+
+  Future<void> _renameSavedCard(
+    String id,
+    String title,
     BuildCardAppearance appearance,
-  ) => _run(() async {
+  ) async {
+    await _flushText();
+    final (:builds, :entry) = await library.renameSaved(
+      state.library,
+      id,
+      title,
+    );
+    _update(state.copyWith(library: builds));
+    await _storeBuildAppearance(entry.id, appearance);
+  }
+
+  Future<void> _renameBoundCard(
+    String title,
+    BuildCardAppearance appearance,
+  ) async {
+    if (state.busy || isClosed) return;
+    final epoch = _engineBindingEpoch;
+    await renameBuild(title);
+    if (state.error != null) return;
+    await engineSession.waitForSnapshot();
+    final active = state.library.active;
+    if (epoch != _engineBindingEpoch || active == null || state.error != null) {
+      return;
+    }
+    await _run(() => _storeBuildAppearance(active.id, appearance));
+  }
+
+  Future<void> _storeBuildAppearance(
+    String id,
+    BuildCardAppearance? appearance,
+  ) async {
+    if (appearance == null ||
+        state.library.requireEntry(id).appearance == appearance) {
+      return;
+    }
     final builds = await library.updateAppearance(
       state.library,
       id,
       appearance,
     );
     _update(state.copyWith(library: builds));
-  });
+  }
 
   Future<void> deleteBuild(String id) => _run(() async {
     await _flushText();
@@ -3217,30 +3289,49 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     return _renameLocalBuild(title);
   }
 
-  Future<void> _renameSharedBuild(String title) => _run(() async {
-    if (title.isEmpty || title == state.library.active!.title) return;
+  Future<void> _renameSharedBuild(
+    String title, {
+    BuildCardAppearance? appearance,
+  }) => _run(() async {
+    if (title.isEmpty) return;
+    final active = state.library.active!;
+    final name = await sharedLibrary?.prepareRename(active.id, title) ?? title;
+    if (name == active.title) {
+      await _storeBuildAppearance(active.id, appearance);
+      return;
+    }
     final source = (await _captureSharedEdit())!;
-    final confirmed = await engineSession.renameShared(source.snapshot, title);
+    final confirmed = await engineSession.renameShared(source.snapshot, name);
     if (source.epoch != _engineBindingEpoch) throw StateError(_staleBuild);
     await _persistRename(
       confirmed.buildName,
       source.snapshot.buildName,
       confirmed: confirmed,
+      appearance: appearance,
     );
   });
 
-  Future<void> _renameLocalBuild(String title, {EngineSnapshot? confirmed}) =>
-      _run(() async {
-        if (state.report == null || title.trim().isEmpty) return;
-        final previousTitle = state.library.active?.title ?? state.report!.name;
-        if (previousTitle == title.trim()) return;
-        await _persistRename(title.trim(), previousTitle, confirmed: confirmed);
-      });
+  Future<void> _renameLocalBuild(
+    String title, {
+    EngineSnapshot? confirmed,
+    BuildCardAppearance? appearance,
+  }) => _run(() async {
+    if (state.report == null || title.trim().isEmpty) return;
+    final previousTitle = state.library.active?.title ?? state.report!.name;
+    if (previousTitle == title.trim()) return;
+    await _persistRename(
+      title.trim(),
+      previousTitle,
+      confirmed: confirmed,
+      appearance: appearance,
+    );
+  });
 
   Future<void> _persistRename(
     String title,
     String? undoTitle, {
     EngineSnapshot? confirmed,
+    BuildCardAppearance? appearance,
   }) async {
     final epoch = _engineBindingEpoch;
     final binding = confirmed == null ? null : _engineXmlBinding!;
@@ -3270,6 +3361,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     } else if (undoTitle != null) {
       _pushUndo(xml, title: undoTitle);
     }
+    await _storeBuildAppearance(builds.activeId!, appearance);
   }
 
   Future<void> _checkpointRename(EngineSnapshot snapshot) async {

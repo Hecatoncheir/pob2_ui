@@ -33,13 +33,16 @@ class PobBuildDocument {
   XmlElement? get _build => _xml.rootElement.getElement('Build');
   XmlElement? get _notes => _xml.rootElement.getElement('Notes');
 
-  XmlElement get _activeSpec {
+  XmlElement? get _selectedSpec {
     final tree = _xml.rootElement.getElement('Tree');
     final index = int.tryParse(tree?.getAttribute('activeSpec') ?? '1');
     final specs = tree?.findElements('Spec').toList() ?? [];
-    if (index == null || index < 1 || index > specs.length) throw _invalidTree;
+    if (index == null || index < 1 || index > specs.length) return null;
     return specs[index - 1];
   }
+
+  XmlElement get _activeSpec => _selectedSpec ?? (throw _invalidTree);
+  String? get treeVersion => _selectedSpec?.getAttribute('treeVersion');
 
   Set<int> get allocatedNodes =>
       _nodeIds(_activeSpec.getAttribute('nodes') ?? '');

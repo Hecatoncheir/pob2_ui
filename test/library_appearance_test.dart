@@ -102,6 +102,54 @@ void main() {
     expect(gem, findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('Название меняется прямо в оформлении закрытой сборки', (
+    tester,
+  ) async {
+    final library = _WidgetLibrary(root);
+    final model = WorkshopCubit(
+      ComponentRepository(store: InstallationStore(root)),
+      WorkbenchClient(),
+      library: library,
+      initialState: WorkshopState(library: initial),
+    );
+    addTearDown(model.close);
+    final active = initial.activeId;
+    final edited = initial.entries.last.id;
+    final edit = find.byKey(ValueKey('build-appearance-$edited'));
+    final field = find.byKey(const Key('card-build-title'));
+    final save = find.widgetWithText(FilledButton, 'Сохранить');
+
+    await tester.pumpWidget(PobApp(model: model));
+    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(const ValueKey('page-library')));
+    await _tap(tester, edit);
+    expect(tester.widget<TextField>(field).controller!.text, 'Огненная ведьма');
+    await tester.enterText(field, '  ');
+    await tester.pumpAndSettle();
+    expect(tester.widget<FilledButton>(save).onPressed, isNull);
+
+    await tester.enterText(field, 'Черновик названия');
+    await _tap(tester, find.text('Отмена'));
+    expect(model.state.library.requireEntry(edited).title, 'Огненная ведьма');
+
+    await _tap(tester, edit);
+    await tester.enterText(field, '  Ведьма с огненным шаром  ');
+    await _tap(tester, find.byKey(const ValueKey('build-icon-fire')));
+    await _tap(tester, save);
+
+    expect(model.state.error, isNull);
+    expect(model.state.library.activeId, active);
+    expect(
+      library.saved!.requireEntry(edited).title,
+      'Ведьма с огненным шаром',
+    );
+    expect(
+      library.saved!.requireEntry(edited).appearance.icon,
+      BuildCardIcon.fire,
+    );
+    expect(find.text('Ведьма с огненным шаром'), findsOneWidget);
+  });
 }
 
 Future<void> _tap(WidgetTester tester, Finder target) async {

@@ -402,6 +402,78 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
     });
   }
 
+  Future<String> prepareRename(String id, String title) async {
+    final source = _buildPath(_root, id);
+    final stem = _stem(title);
+    final target = _renameTarget(source, stem);
+    if (source.path != target.path &&
+        await _occupied(target) &&
+        !await _sameBuild(source, target)) {
+      throw StateError('Сборка с таким именем уже существует.');
+    }
+    return stem;
+  }
+
+  @override
+  Future<({LibraryState builds, LibraryEntry entry})> renameSaved(
+    LibraryState state,
+    String id,
+    String title,
+  ) {
+    final root = _root;
+    return _write(() async {
+      if (!path.equals(root.path, _root.path)) {
+        throw StateError('Папка сборок PoB изменилась.');
+      }
+      state.requireEntry(id);
+      final file = await _file(root, id);
+      final saved = await _readFile(root, file);
+      final stem = _stem(title);
+      if (stem == saved.entry.title) {
+        return (
+          builds: state.replaceEntry(id, saved.entry),
+          entry: saved.entry,
+        );
+      }
+      final renamed = await _rename(
+        file,
+        saved.xml,
+        stem,
+        saved.xml,
+        _savedProgressionKey(root, saved),
+      );
+      final nextId = path.relative(renamed.path, from: root.path);
+      await _moveBuildMetadata(root, id, nextId, pendingTitle: stem);
+      final entry = _entry(
+        root,
+        renamed,
+        saved.document,
+        await renamed.lastModified(),
+      );
+      final builds = state.replaceEntry(id, entry);
+      await _activate(builds.activeId, saveMetadata: true);
+      return (builds: builds, entry: entry);
+    });
+  }
+
+  TreeProgressionKey? _savedProgressionKey(
+    Directory root,
+    PobBuildVersion saved,
+  ) {
+    final version = saved.document.treeVersion;
+    if (version == null ||
+        version.isEmpty ||
+        saved.entry.characterClass.isEmpty) {
+      return null;
+    }
+    return (
+      folder: root.path,
+      build: saved.entry.id,
+      version: version,
+      characterClass: saved.entry.characterClass,
+    );
+  }
+
   @override
   Future<LibraryState> save(
     LibraryState state,
@@ -454,13 +526,7 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
           );
     final id = path.relative(file.path, from: root.path);
     final renamed = previous != null && previous.id != id;
-    if (renamed) {
-      await engineBindings.move(
-        (folder: root.path, id: previous.id),
-        (folder: root.path, id: id),
-      );
-      _moveMetadata(root, previous.id, id);
-    }
+    if (renamed) await _moveBuildMetadata(root, previous.id, id);
     if (league != null) _leagues[_appearanceKey(root, id)] = league;
     await _activate(id, saveMetadata: renamed || league != null);
     final entry = _entry(root, file, document, DateTime.now());
@@ -474,6 +540,22 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
       activeId: entry.id,
       skipSessionRecovery: true,
     );
+  }
+
+  Future<void> _moveBuildMetadata(
+    Directory root,
+    String from,
+    String to, {
+    String? pendingTitle,
+  }) async {
+    await engineBindings.move(
+      (folder: root.path, id: from),
+      (folder: root.path, id: to),
+      pendingTitle: pendingTitle,
+    );
+    _moveMetadata(root, from, to);
+    _notes.remove(from);
+    _notes.remove(to);
   }
 
   void _moveMetadata(Directory root, String previous, String current) {
@@ -562,17 +644,12 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
     String xml,
     TreeProgressionKey? progressionSource,
   ) async {
-    final renamed = File(path.join(source.parent.path, '$stem.xml'));
+    final renamed = _renameTarget(source, stem);
     if (source.path == renamed.path) {
       await _replace(source, before, xml);
       return source;
     }
-    final sameName =
-        path.basename(source.path).toLowerCase() ==
-        path.basename(renamed.path).toLowerCase();
-    if (sameName &&
-        await _occupied(renamed) &&
-        await FileSystemEntity.identical(source.path, renamed.path)) {
+    if (await _occupied(renamed) && await _sameBuild(source, renamed)) {
       return _renameCase(source, renamed, before, xml, progressionSource);
     }
     await _writeNew(renamed, xml);
@@ -598,6 +675,14 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
       rethrow;
     }
   }
+
+  File _renameTarget(File source, String stem) =>
+      File(path.join(source.parent.path, '$stem.xml'));
+
+  Future<bool> _sameBuild(File source, File target) async =>
+      path.basename(source.path).toLowerCase() ==
+          path.basename(target.path).toLowerCase() &&
+      await FileSystemEntity.identical(source.path, target.path);
 
   Future<File> _renameCase(
     File source,

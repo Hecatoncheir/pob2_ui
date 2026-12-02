@@ -12,11 +12,13 @@ import 'core/ui_translation.dart';
 import 'workshop_cubit.dart';
 import 'workshop_state.dart';
 
-Future<BuildCardAppearance?> showBuildCardAppearance(
+typedef BuildCardEdit = ({String? title, BuildCardAppearance appearance});
+
+Future<BuildCardEdit?> showBuildCardAppearance(
   BuildContext context,
   WorkshopCubit model,
   LibraryEntry entry,
-) => sparkDialog<BuildCardAppearance>(
+) => sparkDialog<BuildCardEdit>(
   context,
   _BuildCardAppearanceDialog(model: model, entry: entry),
 );
@@ -35,6 +37,29 @@ class _BuildCardAppearanceDialog extends StatefulWidget {
 class _BuildCardAppearanceDialogState
     extends State<_BuildCardAppearanceDialog> {
   late BuildCardAppearance _appearance = widget.entry.appearance;
+  late final _title = TextEditingController(text: widget.entry.title);
+
+  String? get _newTitle {
+    final title = _title.text.trim();
+    return _title.text == widget.entry.title || title == widget.entry.title
+        ? null
+        : title;
+  }
+
+  bool get _changed =>
+      _newTitle != '' &&
+      (_newTitle != null || _appearance != widget.entry.appearance);
+
+  @override
+  void dispose() {
+    _title.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    if (!_changed || widget.model.state.busy) return;
+    Navigator.of(context).pop((title: _newTitle, appearance: _appearance));
+  }
 
   @override
   Widget build(BuildContext context) => AlertDialog(
@@ -85,9 +110,7 @@ class _BuildCardAppearanceDialogState
         bloc: widget.model,
         selector: (state) => state.busy,
         builder: (context, busy) => FilledButton(
-          onPressed: busy || _appearance == widget.entry.appearance
-              ? null
-              : () => Navigator.of(context).pop(_appearance),
+          onPressed: busy || !_changed ? null : _save,
           child: const AppText('Сохранить'),
         ),
       ),
@@ -106,11 +129,17 @@ class _BuildCardAppearanceDialogState
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: AppText(
-            widget.entry.title,
-            localize: false,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
+          child: TextField(
+            key: const Key('card-build-title'),
+            controller: _title,
+            maxLength: 80,
+            onChanged: (_) => setState(() {}),
+            onSubmitted: (_) => _save(),
+            decoration: const InputDecoration(
+              label: AppText('Название сборки'),
+              counterText: '',
+              isDense: true,
+            ),
           ),
         ),
       ],

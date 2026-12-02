@@ -10,6 +10,7 @@ typedef SavedEngineBinding = ({
   String sessionId,
   String? fileHash,
   String? engineHash,
+  String? pendingTitle,
 });
 
 class PobEngineBindings {
@@ -41,15 +42,29 @@ class PobEngineBindings {
       'fileHash': final String? file,
       'engineHash': final String? engine,
     }) {
-      return (sessionId: session, fileHash: file, engineHash: engine);
+      return (
+        sessionId: session,
+        fileHash: file,
+        engineHash: engine,
+        pendingTitle: raw['pendingTitle'] as String?,
+      );
     }
     throw const FormatException('Повреждена привязка сборки к движку');
   }
 
-  Future<void> move(EngineBindingKey previous, EngineBindingKey next) async {
+  Future<void> move(
+    EngineBindingKey previous,
+    EngineBindingKey next, {
+    String? pendingTitle,
+  }) async {
     final value = await read(previous);
     if (value == null) return;
-    await write(next, value);
+    await write(next, (
+      sessionId: value.sessionId,
+      fileHash: value.fileHash,
+      engineHash: value.engineHash,
+      pendingTitle: pendingTitle ?? value.pendingTitle,
+    ));
     await forget(previous);
   }
 
@@ -66,6 +81,7 @@ class PobEngineBindings {
           'session': value.sessionId,
           'fileHash': value.fileHash,
           'engineHash': value.engineHash,
+          if (value.pendingTitle != null) 'pendingTitle': value.pendingTitle,
         }),
         backup: true,
       );

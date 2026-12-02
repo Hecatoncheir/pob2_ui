@@ -331,10 +331,10 @@ class _BuildCard extends StatelessWidget {
 
   Future<void> _editAppearance(BuildContext context) async {
     final folder = model.sharedLibrary?.directory;
-    final appearance = await showBuildCardAppearance(context, model, entry);
-    if (appearance == null || !context.mounted) return;
+    final edit = await showBuildCardAppearance(context, model, entry);
+    if (edit == null || !context.mounted) return;
     if (folder != model.sharedLibrary?.directory) return;
-    await model.updateBuildAppearance(entry.id, appearance);
+    await model.updateBuildCard(entry.id, edit.appearance, title: edit.title);
   }
 
   Future<void> _confirmDelete(BuildContext context) async {

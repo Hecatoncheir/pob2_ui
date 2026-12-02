@@ -6,8 +6,10 @@ import 'package:pob2_ui/data/build_library.dart';
 import 'package:pob2_ui/data/pob_build_library.dart';
 import 'package:pob2_ui/data/pob_build_document.dart';
 import 'package:pob2_ui/data/session_repository.dart';
+import 'package:pob2_ui/data/tree_progression_repository.dart';
 import 'package:pob2_ui/domain/build_card_appearance.dart';
 import 'package:pob2_ui/domain/library_entry.dart';
+import 'package:pob2_ui/domain/tree_progression.dart';
 
 import 'support/temporary_directory.dart';
 import 'support/workshop_fixture.dart';
@@ -272,4 +274,73 @@ void main() {
       );
     },
   );
+
+  test('Переименование закрытой сборки переносит её данные и план', () async {
+    final initial = await library.configure(builds.path);
+    final activeId = initial.entries.single.id;
+    final xml = buildXml(62).replaceFirst(
+      '<Notes/>',
+      '<Tree activeSpec="2"><Spec treeVersion="0_4"/><Spec treeVersion="0_5"/></Tree>'
+          '<Notes>Сохранённая заметка</Notes>',
+    );
+    final added = await library.save(
+      LibraryState(entries: initial.entries),
+      fixture,
+      xml,
+      title: 'Закрытая сборка',
+      league: 'Runes of Aldur',
+    );
+    final id = added.activeId!;
+    await library.activate(activeId);
+    final styled = await library.updateAppearance(
+      await library.scan(),
+      id,
+      cardAppearance,
+    );
+    final oldKey = (folder: library.directory!, id: id);
+    await library.engineBindings.write(oldKey, (
+      sessionId: 'original',
+      fileHash: null,
+      engineHash: null,
+      pendingTitle: null,
+    ));
+    TreeProgressionRepository plan(String id) =>
+        TreeProgressionRepository(profile, (
+          folder: library.directory!,
+          build: id,
+          version: '0_5',
+          characterClass: 'Witch',
+        ));
+    await plan(id).save([
+      TreeProgressionStep(62, [1]),
+    ]);
+
+    await expectLater(library.renameSaved(styled, id, 'PoB'), throwsStateError);
+    expect(await library.read(id), xml);
+    expect(await existing.readAsString(), buildXml(40));
+
+    final (builds: renamed, :entry) = await library.renameSaved(
+      styled,
+      id,
+      'Новый заголовок',
+    );
+    expect(renamed.activeId, activeId);
+    expect(entry.title, 'Новый заголовок');
+    final reopened = PobBuildLibrary(profile);
+    final restored = await reopened.load();
+    expect(restored.activeId, activeId);
+    expect(restored.entries.any((item) => item.id == id), isFalse);
+    expect(restored.requireEntry(entry.id).appearance, cardAppearance);
+    expect(restored.requireEntry(entry.id).league, 'Runes of Aldur');
+    expect(await reopened.read(entry.id), xml);
+    expect((await plan(entry.id).load()).single.level, 62);
+    expect(await plan(id).load(), isEmpty);
+    expect(await reopened.engineBindings.read(oldKey), isNull);
+    final binding = await reopened.engineBindings.read((
+      folder: oldKey.folder,
+      id: entry.id,
+    ));
+    expect(binding?.sessionId, 'original');
+    expect(binding?.pendingTitle, 'Новый заголовок');
+  });
 }

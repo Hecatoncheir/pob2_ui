@@ -22,6 +22,11 @@ abstract interface class BuildStorage {
     String id,
     BuildCardAppearance appearance,
   );
+  Future<({LibraryState builds, LibraryEntry entry})> renameSaved(
+    LibraryState state,
+    String id,
+    String title,
+  );
   Future<LibraryState> remove(LibraryState state, String id);
   Future<String> read(String id);
 }
@@ -202,6 +207,18 @@ class BuildLibrary implements BuildStorage {
     final next = state.withAppearance(id, appearance);
     await writeIndex(next);
     return next;
+  }
+
+  @override
+  Future<({LibraryState builds, LibraryEntry entry})> renameSaved(
+    LibraryState state,
+    String id,
+    String title,
+  ) async {
+    final entry = state.requireEntry(id).copyWith(title: title);
+    final builds = state.replaceEntry(id, entry);
+    await writeIndex(builds);
+    return (builds: builds, entry: entry);
   }
 
   Future<LibraryState> remove(LibraryState state, String id) async {
