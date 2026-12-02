@@ -2104,6 +2104,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mc0aa51ea34 => '先前的計算';
 
   @override
+  String get m508aab128d => '檢查配置時，請先透過 `pob2-editor` 使用 `pob_editor_ui`。';
+
+  @override
   String get mbfb85a0178 => '放大';
 
   @override
@@ -2520,7 +2523,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m5dc92cdf64 => '複製 PoB 代碼';
 
   @override
-  String get m99e87c373f => '复制Codex连接命令';
+  String get ma62cde2949 => '複製連線至 MCP 的指令';
+
+  @override
+  String get mb65e488fd6 => '複製連線至 MCP UI 和 Editor 的指令';
 
   @override
   String get m8d81013698 => '複製鏈接';
@@ -5158,6 +5164,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mc0aa51ea34 => '先前的計算';
 
   @override
+  String get m508aab128d => '檢查配置時，請先透過 `pob2-editor` 使用 `pob_editor_ui`。';
+
+  @override
   String get mbfb85a0178 => '放大';
 
   @override
@@ -5574,7 +5583,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m5dc92cdf64 => '複製 PoB 代碼';
 
   @override
-  String get m99e87c373f => '复制Codex连接命令';
+  String get ma62cde2949 => '複製連線至 MCP 的指令';
+
+  @override
+  String get mb65e488fd6 => '複製連線至 MCP UI 和 Editor 的指令';
 
   @override
   String get m8d81013698 => '複製鏈接';

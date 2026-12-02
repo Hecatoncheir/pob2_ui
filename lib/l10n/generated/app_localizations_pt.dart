@@ -2164,6 +2164,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mc0aa51ea34 => 'Cálculo anterior';
 
   @override
+  String get m508aab128d =>
+      'Ao verificar builds, use primeiro `pob_editor_ui` via `pob2-editor`.';
+
+  @override
   String get mbfb85a0178 => 'Aumentar o zoom';
 
   @override
@@ -2597,7 +2601,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m5dc92cdf64 => 'Copiar código PoB';
 
   @override
-  String get m99e87c373f => 'Copiar comando de conexão Codex';
+  String get ma62cde2949 => 'Copiar o comando para se conectar ao MCP';
+
+  @override
+  String get mb65e488fd6 =>
+      'Copiar o comando para se conectar ao MCP UI e Editor';
 
   @override
   String get m8d81013698 => 'Copiar link';
@@ -5317,6 +5325,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mc0aa51ea34 => 'Cálculo anterior';
 
   @override
+  String get m508aab128d =>
+      'Ao verificar builds, use primeiro `pob_editor_ui` via `pob2-editor`.';
+
+  @override
   String get mbfb85a0178 => 'Aumentar o zoom';
 
   @override
@@ -5750,7 +5762,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m5dc92cdf64 => 'Copiar código PoB';
 
   @override
-  String get m99e87c373f => 'Copiar comando de conexão Codex';
+  String get ma62cde2949 => 'Copiar o comando para se conectar ao MCP';
+
+  @override
+  String get mb65e488fd6 =>
+      'Copiar o comando para se conectar ao MCP UI e Editor';
 
   @override
   String get m8d81013698 => 'Copiar link';

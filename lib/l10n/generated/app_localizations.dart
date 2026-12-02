@@ -4056,6 +4056,12 @@ abstract class AppLocalizations {
   /// **'Previous calculation'**
   String get mc0aa51ea34;
 
+  /// При проверке сборок сначала используй `pob_editor_ui` через `pob2-editor`.
+  ///
+  /// In en, this message translates to:
+  /// **'When checking builds, use `pob_editor_ui` via `pob2-editor` first.'**
+  String get m508aab128d;
+
   /// Приблизить
   ///
   /// In en, this message translates to:
@@ -4848,11 +4854,17 @@ abstract class AppLocalizations {
   /// **'Copy PoB code'**
   String get m5dc92cdf64;
 
-  /// Скопировать команду подключения Codex
+  /// Скопировать команду для подключения к MCP
   ///
   /// In en, this message translates to:
-  /// **'Copy Codex connection command'**
-  String get m99e87c373f;
+  /// **'Copy the command to connect to MCP'**
+  String get ma62cde2949;
+
+  /// Скопировать команду для подключения к MCP UI и Editor
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the command to connect to MCP UI and Editor'**
+  String get mb65e488fd6;
 
   /// Скопировать ссылку
   ///

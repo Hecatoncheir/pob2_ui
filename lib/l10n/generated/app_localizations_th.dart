@@ -2129,6 +2129,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mc0aa51ea34 => 'การคำนวณก่อนหน้า';
 
   @override
+  String get m508aab128d =>
+      'เมื่อตรวจสอบบิลด์ ให้ใช้ `pob_editor_ui` ผ่าน `pob2-editor` ก่อน';
+
+  @override
   String get mbfb85a0178 => 'Zoom in';
 
   @override
@@ -2553,7 +2557,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m5dc92cdf64 => 'คัดลอกโค้ด PoB';
 
   @override
-  String get m99e87c373f => 'คัดลอกคำสั่งการเชื่อมต่อ Codex';
+  String get ma62cde2949 => 'คัดลอกคำสั่งเชื่อมต่อกับ MCP';
+
+  @override
+  String get mb65e488fd6 => 'คัดลอกคำสั่งเชื่อมต่อกับ MCP UI และ Editor';
 
   @override
   String get m8d81013698 => 'คัดลอกลิงก์';

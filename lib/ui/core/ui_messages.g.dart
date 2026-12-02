@@ -1251,6 +1251,10 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Previous results · recalculation Lua": (l) => l.mec5dbc31fc,
   "Предыдущий расчёт": (l) => l.mc0aa51ea34,
   "Previous calculation": (l) => l.mc0aa51ea34,
+  "При проверке сборок сначала используй `pob_editor_ui` через `pob2-editor`.":
+      (l) => l.m508aab128d,
+  "When checking builds, use `pob_editor_ui` via `pob2-editor` first.": (l) =>
+      l.m508aab128d,
   "Приблизить": (l) => l.mbfb85a0178,
   "Zoom in": (l) => l.mbfb85a0178,
   "Применить": (l) => l.me15f960d93,
@@ -1512,8 +1516,10 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Copy diagnostics": (l) => l.m1fbb2aeab9,
   "Скопировать код PoB": (l) => l.m5dc92cdf64,
   "Copy PoB code": (l) => l.m5dc92cdf64,
-  "Скопировать команду подключения Codex": (l) => l.m99e87c373f,
-  "Copy Codex connection command": (l) => l.m99e87c373f,
+  "Скопировать команду для подключения к MCP": (l) => l.ma62cde2949,
+  "Copy the command to connect to MCP": (l) => l.ma62cde2949,
+  "Скопировать команду для подключения к MCP UI и Editor": (l) => l.mb65e488fd6,
+  "Copy the command to connect to MCP UI and Editor": (l) => l.mb65e488fd6,
   "Скопировать ссылку": (l) => l.m8d81013698,
   "Copy link": (l) => l.m8d81013698,
   "Скопируйте предмет из игры или PoB": (l) => l.m052e3a8cc9,

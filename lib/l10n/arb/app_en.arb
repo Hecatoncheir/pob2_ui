@@ -3548,6 +3548,11 @@
     "description": "Предыдущий расчёт",
     "placeholders": {}
   },
+  "m508aab128d": "When checking builds, use `pob_editor_ui` via `pob2-editor` first.",
+  "@m508aab128d": {
+    "description": "При проверке сборок сначала используй `pob_editor_ui` через `pob2-editor`.",
+    "placeholders": {}
+  },
   "mbfb85a0178": "Zoom in",
   "@mbfb85a0178": {
     "description": "Приблизить",
@@ -4248,9 +4253,14 @@
     "description": "Скопировать код PoB",
     "placeholders": {}
   },
-  "m99e87c373f": "Copy Codex connection command",
-  "@m99e87c373f": {
-    "description": "Скопировать команду подключения Codex",
+  "ma62cde2949": "Copy the command to connect to MCP",
+  "@ma62cde2949": {
+    "description": "Скопировать команду для подключения к MCP",
+    "placeholders": {}
+  },
+  "mb65e488fd6": "Copy the command to connect to MCP UI and Editor",
+  "@mb65e488fd6": {
+    "description": "Скопировать команду для подключения к MCP UI и Editor",
     "placeholders": {}
   },
   "m8d81013698": "Copy link",

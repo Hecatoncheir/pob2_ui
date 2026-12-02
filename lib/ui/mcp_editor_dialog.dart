@@ -8,6 +8,9 @@ import 'core/ui_translation.dart';
 import 'mcp_editor_cubit.dart';
 import 'workshop_cubit.dart';
 
+const _editorUiInstruction =
+    'При проверке сборок сначала используй `pob_editor_ui` через `pob2-editor`.';
+
 class McpEditorButton extends StatelessWidget {
   const McpEditorButton(this.model, {this.outlined = false, super.key});
   final WorkshopCubit model;
@@ -93,6 +96,7 @@ class _McpEditorDialogState extends State<_McpEditorDialog> {
     bloc: editor,
     builder: (context, state) => AlertDialog(
       title: const AppText('Правки через MCP'),
+      scrollable: true,
       content: SizedBox(
         width: 430,
         child: Column(
@@ -117,13 +121,13 @@ class _McpEditorDialogState extends State<_McpEditorDialog> {
                 error,
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
-            if (state.command case final command?)
-              OutlinedButton.icon(
-                onPressed: () =>
-                    Clipboard.setData(ClipboardData(text: command)),
-                icon: const Icon(Icons.copy_rounded, size: 16),
-                label: const AppText('Скопировать команду подключения Codex'),
+            if (state.command case final command?) ...[
+              _copyButton('Скопировать команду для подключения к MCP', command),
+              _copyButton(
+                'Скопировать команду для подключения к MCP UI и Editor',
+                '$command\n\n${translateUi(context, _editorUiInstruction)}',
               ),
+            ],
           ],
         ),
       ),
@@ -134,5 +138,11 @@ class _McpEditorDialogState extends State<_McpEditorDialog> {
         ),
       ],
     ),
+  );
+
+  Widget _copyButton(String label, String text) => OutlinedButton.icon(
+    onPressed: () => Clipboard.setData(ClipboardData(text: text)),
+    icon: const Icon(Icons.copy_rounded, size: 16),
+    label: AppText(label),
   );
 }

@@ -2142,6 +2142,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mc0aa51ea34 => 'Предыдущий расчёт';
 
   @override
+  String get m508aab128d =>
+      'При проверке сборок сначала используй `pob_editor_ui` через `pob2-editor`.';
+
+  @override
   String get mbfb85a0178 => 'Приблизить';
 
   @override
@@ -2569,7 +2573,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m5dc92cdf64 => 'Скопировать код PoB';
 
   @override
-  String get m99e87c373f => 'Скопировать команду подключения Codex';
+  String get ma62cde2949 => 'Скопировать команду для подключения к MCP';
+
+  @override
+  String get mb65e488fd6 =>
+      'Скопировать команду для подключения к MCP UI и Editor';
 
   @override
   String get m8d81013698 => 'Скопировать ссылку';

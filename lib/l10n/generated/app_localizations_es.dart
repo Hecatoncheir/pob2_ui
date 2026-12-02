@@ -2179,6 +2179,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mc0aa51ea34 => 'Cálculo anterior';
 
   @override
+  String get m508aab128d =>
+      'Al comprobar builds, usa primero `pob_editor_ui` a través de `pob2-editor`.';
+
+  @override
   String get mbfb85a0178 => 'Acercar';
 
   @override
@@ -2615,7 +2619,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m5dc92cdf64 => 'Copiar código de PoB';
 
   @override
-  String get m99e87c373f => 'Copiar comando de conexión del Codex';
+  String get ma62cde2949 => 'Copiar el comando para conectarse a MCP';
+
+  @override
+  String get mb65e488fd6 =>
+      'Copiar el comando para conectarse a MCP UI y Editor';
 
   @override
   String get m8d81013698 => 'Copiar enlace';
