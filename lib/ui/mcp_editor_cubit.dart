@@ -1,6 +1,7 @@
 import '../data/bundled_engine.dart';
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,6 +13,7 @@ import 'shell_bloc.dart';
 import 'workshop_cubit.dart';
 import 'mcp_editor_commands.dart';
 import 'mcp_activity_cubit.dart';
+import 'mcp_activity_result.dart';
 
 typedef McpEditorChange = ({WorkshopTab tab, int? node, int revision});
 typedef McpEditorState = ({
@@ -23,6 +25,9 @@ typedef McpEditorState = ({
 
 const _off = (busy: false, command: null, error: null, change: null);
 const _create = 'pob_create_build';
+const _engineActivity = 'pob_editor_engine_activity';
+const _engineEdits = {'edit_build', 'import_build', 'move_build_history'};
+typedef _NativeCall = ({int id, String tool, String session, String? build});
 const _reads = {
   'pob_catalog',
   'pob_check_build',
@@ -76,6 +81,8 @@ class McpEditorCubit extends Cubit<McpEditorState> {
   bool _creating = false;
   bool remoteChanging = false;
   bool _executing = false;
+  _NativeCall? _nativeCall;
+  Timer? _nativeDeadline;
   int _uiChanges = 0;
   Future<void>? _jobFuture;
   JsonMap _job = const {'state': 'idle'};
@@ -106,7 +113,7 @@ class McpEditorCubit extends Cubit<McpEditorState> {
 
   Future<void> _start(String? id) async {
     try {
-      final command = _connectionCommand();
+      final command = _connectionText();
       if (_closing || !_matches(id)) {
         if (!_closing) emit(_off);
         return;
@@ -127,7 +134,7 @@ class McpEditorCubit extends Cubit<McpEditorState> {
         emit((
           busy: false,
           command: null,
-          error: 'Не удалось включить правки через MCP. Проверьте, что установлен обновлённый MCP.',
+          error: 'Не удалось включить правки через pob2mcp. Проверьте установку PoB2Engine.',
           change: null,
         ));
       }
@@ -181,10 +188,24 @@ class McpEditorCubit extends Cubit<McpEditorState> {
   void checkBuild() {
     if (!enabled || remoteChanging || _uiChanges > 0 || _creating && canEnable)
       return;
-    if (!_matches(_buildId)) unawaited(disable());
+    if (_matches(_buildId)) return;
+    if (_followsNativeRename()) {
+      _buildId = model.state.library.activeId;
+    } else {
+      unawaited(disable());
+    }
+  }
+
+  bool _followsNativeRename() {
+    final snapshot = model.engineSession.state.snapshot;
+    final call = _nativeCall;
+    return call?.tool == 'rename_build' &&
+        snapshot?.sessionId == call?.session &&
+        snapshot?.buildName == model.state.library.active?.title;
   }
 
   Future<void> disable() async {
+    _clearNativeCall();
     activity.clear();
     _buildId = null;
     _bridgeGeneration++;
@@ -204,19 +225,14 @@ class McpEditorCubit extends Cubit<McpEditorState> {
     _closeBridge = null;
   }
 
-  String _connectionCommand() => _command([
-    model.components.engineExecutable ?? defaultEngineExecutable(),
-    'editor',
-    '--endpoint',
-    _gateway.endpoint.path,
-  ]);
-
-  String _command(List<String> arguments) =>
-      'codex mcp add pob2-editor -- ${arguments.map(_quote).join(' ')}';
-
-  String _quote(String argument) {
-    if (Platform.isWindows) return "'${argument.replaceAll("'", "''")}'";
-    return "'${argument.replaceAll("'", "'\"'\"'")}'";
+  String _connectionText() {
+    final engine =
+        model.components.engineExecutable ?? defaultEngineExecutable();
+    final settings = const JsonEncoder.withIndent('  ').convert({
+      'command': mcpExecutable(engine),
+      'args': ['--endpoint', _gateway.endpoint.path],
+    });
+    return 'add mcp pob2mcp\n$settings';
   }
 
   Future<JsonMap> _execute(
@@ -224,14 +240,121 @@ class McpEditorCubit extends Cubit<McpEditorState> {
     JsonMap arguments,
     int? revision,
   ) async {
+    if (tool == _engineActivity) return _handleEngineActivity(arguments);
     final appRead = mcpApplicationRead(tool, arguments);
     _checkAccess(tool, appRead || _reads.contains(tool), arguments);
+    if (_nativeCall != null) {
+      if (appRead &&
+          (tool == 'pob_editor_status' ||
+              tool == 'pob_editor_job' ||
+              tool == 'pob_editor_ui')) {
+        return _dispatch(tool, arguments, revision, appRead);
+      }
+      _throwBusy();
+    }
     return activity.track(
       tool,
       arguments,
       () => _dispatch(tool, arguments, revision, appRead),
+      summarize: (reply) => _summarize(tool, arguments, reply),
+      build: () => model.state.library.active?.title,
     );
   }
+
+  McpActivityResult? _summarize(String tool, JsonMap args, JsonMap reply) {
+    final build = model.state.library.active?.title;
+    if (tool == 'pob_editor_library' && args['action'] == 'copy') {
+      return McpActivityResult(build: build, message: 'Создана копия сборки.');
+    }
+    return McpActivityResult.fromResult(
+      jsonMap(reply['result']),
+      build,
+      editedReport: (_edits.containsKey(tool) || tool == _create)
+          ? model.state.report?.raw
+          : null,
+    );
+  }
+
+  Future<JsonMap> _handleEngineActivity(JsonMap args) async {
+    if (!enabled) _checkAccess('pob_editor_status', true, args);
+    return switch (args['action']) {
+      'begin' => _beginEngineActivity(args),
+      'finish' => _finishEngineActivity(args),
+      _ => throw const McpEditorFault(
+        'INVALID_REQUEST',
+        'Неизвестная команда.',
+      ),
+    };
+  }
+
+  JsonMap _beginEngineActivity(JsonMap args) {
+    final tool = mcpRequiredText(args, 'tool');
+    _checkAccess(tool, args['write'] == false, args);
+    if (_executing || _nativeCall != null || _uiChanges > 0) _throwBusy();
+    final session = model.engineSession.state;
+    final snapshot = session.snapshot;
+    if (snapshot == null || !session.connected || !model.hasSharedTree) {
+      throw const McpEditorFault(
+        'ENGINE_DISCONNECTED',
+        'Откройте сборку в PoB II.',
+      );
+    }
+    final id = activity.begin(tool);
+    _nativeCall = (
+      id: id,
+      tool: tool,
+      session: snapshot.sessionId,
+      build: model.state.library.active?.title,
+    );
+    _nativeDeadline = Timer(
+      const Duration(minutes: 7),
+      () => unawaited(_finishEngineActivity({'operation': id, 'failed': true})),
+    );
+    return _reply({
+      'operation': id,
+      'session': snapshot.sessionId,
+      'profile': session.options.profile,
+      'runtimeDirectory': session.options.runtimeDirectory,
+      'dataDirectory': session.options.dataDirectory,
+    });
+  }
+
+  Future<JsonMap> _finishEngineActivity(JsonMap args) async {
+    final call = _nativeCall;
+    if (call == null || call.id != args['operation']) return _reply({});
+    if (args['revision'] case final int revision) {
+      await model.engineSession.waitForRevision(call.session, revision);
+    }
+    if (_nativeCall != call) return _reply({});
+    _clearNativeCall();
+    _syncRevision();
+    final build = model.engineSession.state.snapshot?.sessionId == call.session
+        ? model.state.library.active?.title
+        : call.build;
+    final summary = args['failed'] == true
+        ? McpActivityResult(
+            build: build,
+            message: 'Команда MCP завершилась ошибкой.',
+          )
+        : McpActivityResult.fromResult(
+            jsonMap(args['summary']),
+            build,
+            editedReport: _engineEdits.contains(call.tool)
+                ? model.state.report?.raw
+                : null,
+          );
+    activity.finish(call.id, summary);
+    return _reply({});
+  }
+
+  void _clearNativeCall() {
+    _nativeDeadline?.cancel();
+    _nativeDeadline = null;
+    _nativeCall = null;
+  }
+
+  Never _throwBusy() =>
+      throw const McpEditorFault('APP_BUSY', 'Выполняется другая команда MCP.');
 
   Future<JsonMap> _dispatch(
     String tool,
@@ -245,8 +368,7 @@ class McpEditorCubit extends Cubit<McpEditorState> {
     if (_uiInteraction(tool, arguments)) {
       return _uiTool(tool, arguments, revision);
     }
-    if (_executing)
-      throw const McpEditorFault('APP_BUSY', 'Выполняется другая команда MCP.');
+    if (_executing) _throwBusy();
     if (_background(tool, arguments)) {
       _checkRevision(revision, arguments['expectedRevision']);
       return _startJob(tool, arguments);
@@ -361,7 +483,8 @@ class McpEditorCubit extends Cubit<McpEditorState> {
     'enabled': enabled,
     'connectionCommand': state.command,
     'connected': model.workspaceConnected,
-    'busy': model.state.busy || _executing || _uiChanges > 0,
+    'busy':
+        model.state.busy || _executing || _nativeCall != null || _uiChanges > 0,
     'dialogOpen': model.modalOpen?.call() ?? false,
     'canCloseDialog': model.modalOpen?.call() ?? false,
     'activeBuild': model.state.library.activeId,
@@ -535,7 +658,7 @@ class McpEditorCubit extends Cubit<McpEditorState> {
     if (!enabled || !_matches(_buildId)) {
       throw const McpEditorFault(
         'EDITOR_DISABLED',
-        'Включите правки через MCP.',
+        'Включите правки через pob2mcp.',
       );
     }
     if (tool == 'pob_editor_status' || tool == 'pob_editor_job') return;

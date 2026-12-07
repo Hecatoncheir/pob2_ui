@@ -107,10 +107,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m3717fab485 => 'O Lua aplicou condições de cálculo diferentes';
 
   @override
-  String get m9f82e876bd =>
-      'MCP pode editar montagens, gerenciar a biblioteca, arquivos, componentes e aplicativos. Se você alterar a compilação manualmente, o acesso será desabilitado.';
-
-  @override
   String get mcdf95e40cd => 'PoB II · Oficina';
 
   @override
@@ -163,6 +159,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get me097dcd9f8 => 'XML salvo';
+
+  @override
+  String get m48b85b75c4 =>
+      'O pob2mcp pode editar builds e gerenciar a biblioteca, arquivos, componentes e o aplicativo. Trocar de build manualmente desativa o acesso.';
 
   @override
   String m613198439d(String p0) {
@@ -358,7 +358,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mabc4967822 => 'Ativado:';
 
   @override
-  String get m79741659f7 => 'Ative a edição pelo MCP.';
+  String get mb1901c0b24 => 'Habilite a edição pelo pob2mcp.';
 
   @override
   String get m3dcf849f05 => 'A capacidade do soquete é desconhecida';
@@ -1048,6 +1048,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m9ca9ef70fe => 'Anel III';
 
   @override
+  String get m2120553b29 => 'O comando MCP falhou.';
+
+  @override
   String get m4d1b5babac => 'O comando não está disponível no editor PoB II.';
 
   @override
@@ -1246,8 +1249,8 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m3427d6812f => 'Não reconhecido Lua';
 
   @override
-  String get ma2cd5e5b0a =>
-      'Falha ao ativar edições via MCP. Verifique se o MCP atualizado está instalado.';
+  String get ma4994eb416 =>
+      'Não foi possível habilitar a edição pelo pob2mcp. Verifique a instalação do PoB2Engine.';
 
   @override
   String mcf4205d2e9(String p0) {
@@ -1745,6 +1748,9 @@ class AppLocalizationsPt extends AppLocalizations {
       'Abra o personagem no poe.ninja, selecione Copy PoB code e cole o código no PoB II.';
 
   @override
+  String get m7bfeb3b16e => 'Abra uma build no PoB II.';
+
+  @override
   String get m54df7b22c7 =>
       'Abra uma build para importá-la na sessão compartilhada';
 
@@ -2101,10 +2107,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get m50c39b8e33 => 'Edições via MCP';
-
-  @override
-  String get med3572af3f => 'Editar pelo MCP UI e Editor';
+  String get m0e33f0c5c1 => 'Editar pelo pob2mcp';
 
   @override
   String m1a132e5834(String p0) {
@@ -2165,10 +2168,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mc0aa51ea34 => 'Cálculo anterior';
-
-  @override
-  String get m508aab128d =>
-      'Ao verificar builds, use primeiro `pob_editor_ui` via `pob2-editor`.';
 
   @override
   String get mbfb85a0178 => 'Aumentar o zoom';
@@ -2337,7 +2336,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m93ea4e89b1 => 'Variação';
 
   @override
-  String get m13601ffe54 => 'Permitir edições via MCP';
+  String get mf37e6a26e7 => 'Permitir edição pelo pob2mcp';
 
   @override
   String get mde6527a5fe => 'Distância até o nó';
@@ -2360,7 +2359,13 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get mad1ee5e218 => 'O cálculo foi concluído parcialmente.';
+
+  @override
   String get m113fcbe1d4 => 'Cálculo não suportado';
+
+  @override
+  String get ma98e2db07a => 'O cálculo não está disponível para esta build.';
 
   @override
   String get mf59bc90ee5 => 'Cálculo salvo';
@@ -2604,11 +2609,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m5dc92cdf64 => 'Copiar código PoB';
 
   @override
-  String get ma62cde2949 => 'Copiar o comando para se conectar ao MCP';
-
-  @override
-  String get mb65e488fd6 =>
-      'Copiar o comando para se conectar ao MCP UI e Editor';
+  String get m0b087c396a => 'Copiar as configurações de conexão do pob2mcp';
 
   @override
   String get m8d81013698 => 'Copiar link';
@@ -2689,6 +2690,9 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get mb724f3e4cd =>
       'Crie um personagem ou desbloqueie XML do PoB. Os cálculos bem-sucedidos são salvos automaticamente.';
+
+  @override
+  String get m854b38a710 => 'Uma cópia da build foi criada.';
 
   @override
   String get mc42ccf5a81 => 'Crie uma cópia';
@@ -3271,10 +3275,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m3717fab485 => 'O Lua aplicou condições de cálculo diferentes';
 
   @override
-  String get m9f82e876bd =>
-      'MCP pode editar montagens, gerenciar a biblioteca, arquivos, componentes e aplicativos. Se você alterar a compilação manualmente, o acesso será desabilitado.';
-
-  @override
   String get mcdf95e40cd => 'PoB II · Oficina';
 
   @override
@@ -3327,6 +3327,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get me097dcd9f8 => 'XML salvo';
+
+  @override
+  String get m48b85b75c4 =>
+      'O pob2mcp pode editar builds e gerenciar a biblioteca, arquivos, componentes e o aplicativo. Trocar de build manualmente desativa o acesso.';
 
   @override
   String m613198439d(String p0) {
@@ -3522,7 +3526,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mabc4967822 => 'Ativado:';
 
   @override
-  String get m79741659f7 => 'Ative a edição pelo MCP.';
+  String get mb1901c0b24 => 'Habilite a edição pelo pob2mcp.';
 
   @override
   String get m3dcf849f05 => 'A capacidade do soquete é desconhecida';
@@ -4212,6 +4216,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m9ca9ef70fe => 'Anel III';
 
   @override
+  String get m2120553b29 => 'O comando MCP falhou.';
+
+  @override
   String get m4d1b5babac => 'O comando não está disponível no editor PoB II.';
 
   @override
@@ -4410,8 +4417,8 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m3427d6812f => 'Não reconhecido Lua';
 
   @override
-  String get ma2cd5e5b0a =>
-      'Falha ao ativar edições via MCP. Verifique se o MCP atualizado está instalado.';
+  String get ma4994eb416 =>
+      'Não foi possível habilitar a edição pelo pob2mcp. Verifique a instalação do PoB2Engine.';
 
   @override
   String mcf4205d2e9(String p0) {
@@ -4909,6 +4916,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Abra o personagem no poe.ninja, selecione Copy PoB code e cole o código no PoB II.';
 
   @override
+  String get m7bfeb3b16e => 'Abra uma build no PoB II.';
+
+  @override
   String get m54df7b22c7 =>
       'Abra uma build para importá-la na sessão compartilhada';
 
@@ -5265,10 +5275,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
-  String get m50c39b8e33 => 'Edições via MCP';
-
-  @override
-  String get med3572af3f => 'Editar pelo MCP UI e Editor';
+  String get m0e33f0c5c1 => 'Editar pelo pob2mcp';
 
   @override
   String m1a132e5834(String p0) {
@@ -5329,10 +5336,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get mc0aa51ea34 => 'Cálculo anterior';
-
-  @override
-  String get m508aab128d =>
-      'Ao verificar builds, use primeiro `pob_editor_ui` via `pob2-editor`.';
 
   @override
   String get mbfb85a0178 => 'Aumentar o zoom';
@@ -5501,7 +5504,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m93ea4e89b1 => 'Variação';
 
   @override
-  String get m13601ffe54 => 'Permitir edições via MCP';
+  String get mf37e6a26e7 => 'Permitir edição pelo pob2mcp';
 
   @override
   String get mde6527a5fe => 'Distância até o nó';
@@ -5524,7 +5527,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
+  String get mad1ee5e218 => 'O cálculo foi concluído parcialmente.';
+
+  @override
   String get m113fcbe1d4 => 'Cálculo não suportado';
+
+  @override
+  String get ma98e2db07a => 'O cálculo não está disponível para esta build.';
 
   @override
   String get mf59bc90ee5 => 'Cálculo salvo';
@@ -5768,11 +5777,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m5dc92cdf64 => 'Copiar código PoB';
 
   @override
-  String get ma62cde2949 => 'Copiar o comando para se conectar ao MCP';
-
-  @override
-  String get mb65e488fd6 =>
-      'Copiar o comando para se conectar ao MCP UI e Editor';
+  String get m0b087c396a => 'Copiar as configurações de conexão do pob2mcp';
 
   @override
   String get m8d81013698 => 'Copiar link';
@@ -5853,6 +5858,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get mb724f3e4cd =>
       'Crie um personagem ou desbloqueie XML do PoB. Os cálculos bem-sucedidos são salvos automaticamente.';
+
+  @override
+  String get m854b38a710 => 'Uma cópia da build foi criada.';
 
   @override
   String get mc42ccf5a81 => 'Crie uma cópia';

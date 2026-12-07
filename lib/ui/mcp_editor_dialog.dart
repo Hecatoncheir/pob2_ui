@@ -8,21 +8,12 @@ import 'core/ui_translation.dart';
 import 'mcp_editor_cubit.dart';
 import 'workshop_cubit.dart';
 
-const _mcpTitle = 'Правки через MCP';
-const _mcpUiTitle = 'Правки через MCP UI и Editor';
-const _editorUiInstruction =
-    'При проверке сборок сначала используй `pob_editor_ui` через `pob2-editor`.';
+const _mcpTitle = 'Правки через pob2mcp';
 
 class McpEditorButton extends StatelessWidget {
-  const McpEditorButton(
-    this.model, {
-    this.outlined = false,
-    this.uiAndEditor = false,
-    super.key,
-  });
+  const McpEditorButton(this.model, {this.outlined = false, super.key});
   final WorkshopCubit model;
   final bool outlined;
-  final bool uiAndEditor;
 
   @override
   Widget build(BuildContext context) =>
@@ -32,10 +23,8 @@ class McpEditorButton extends StatelessWidget {
       );
 
   Widget _button(BuildContext context, McpEditorState state) {
-    final key = Key(
-      uiAndEditor ? 'mcp-editor-ui-settings' : 'mcp-editor-settings',
-    );
-    final tooltip = translateUi(context, uiAndEditor ? _mcpUiTitle : _mcpTitle);
+    const key = Key('mcp-editor-settings');
+    final tooltip = translateUi(context, _mcpTitle);
     final selected = state.command != null;
     final onPressed = model.state.busy || !model.mcpEditor.canEnable
         ? null
@@ -64,16 +53,13 @@ class McpEditorButton extends StatelessWidget {
     );
   }
 
-  Future<void> _show(BuildContext context) => sparkDialog<void>(
-    context,
-    _McpEditorDialog(model.mcpEditor, uiAndEditor: uiAndEditor),
-  );
+  Future<void> _show(BuildContext context) =>
+      sparkDialog<void>(context, _McpEditorDialog(model.mcpEditor));
 }
 
 class _McpEditorDialog extends StatefulWidget {
-  const _McpEditorDialog(this.editor, {required this.uiAndEditor});
+  const _McpEditorDialog(this.editor);
   final McpEditorCubit editor;
-  final bool uiAndEditor;
 
   @override
   State<_McpEditorDialog> createState() => _McpEditorDialogState();
@@ -107,7 +93,7 @@ class _McpEditorDialogState extends State<_McpEditorDialog> {
       BlocBuilder<McpEditorCubit, McpEditorState>(
         bloc: editor,
         builder: (context, state) => AlertDialog(
-          title: AppText(widget.uiAndEditor ? _mcpUiTitle : _mcpTitle),
+          title: const AppText(_mcpTitle),
           scrollable: true,
           content: SizedBox(
             width: 430,
@@ -118,9 +104,9 @@ class _McpEditorDialogState extends State<_McpEditorDialog> {
                 SwitchListTile(
                   key: const Key('mcp-editor-permission'),
                   contentPadding: EdgeInsets.zero,
-                  title: const AppText('Разрешить правки через MCP'),
+                  title: const AppText('Разрешить правки через pob2mcp'),
                   subtitle: const AppText(
-                    'MCP может править сборки, управлять библиотекой, файлами, компонентами и приложением. Если вы смените сборку вручную, доступ отключится.',
+                    'pob2mcp может править сборки, управлять библиотекой, файлами, компонентами и приложением. Если вы смените сборку вручную, доступ отключится.',
                   ),
                   value: state.command != null,
                   onChanged: state.busy
@@ -135,17 +121,15 @@ class _McpEditorDialogState extends State<_McpEditorDialog> {
                       color: Theme.of(context).colorScheme.error,
                     ),
                   ),
-                if (state.command case final command?) ...[
-                  if (!widget.uiAndEditor)
-                    _copyButton(
-                      'Скопировать команду для подключения к MCP',
-                      command,
+                if (state.command case final command?)
+                  OutlinedButton.icon(
+                    onPressed: () =>
+                        Clipboard.setData(ClipboardData(text: command)),
+                    icon: const Icon(Icons.copy_rounded, size: 16),
+                    label: const AppText(
+                      'Скопировать параметры подключения к pob2mcp',
                     ),
-                  _copyButton(
-                    'Скопировать команду для подключения к MCP UI и Editor',
-                    '$command\n\n${translateUi(context, _editorUiInstruction)}',
                   ),
-                ],
               ],
             ),
           ),
@@ -157,10 +141,4 @@ class _McpEditorDialogState extends State<_McpEditorDialog> {
           ],
         ),
       );
-
-  Widget _copyButton(String label, String text) => OutlinedButton.icon(
-    onPressed: () => Clipboard.setData(ClipboardData(text: text)),
-    icon: const Icon(Icons.copy_rounded, size: 16),
-    label: AppText(label),
-  );
 }

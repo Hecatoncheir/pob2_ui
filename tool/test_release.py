@@ -2,6 +2,7 @@
 
 import os
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -35,8 +36,9 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(entry(text, '1.2.30'), '')
         self.assertEqual(entry(text.replace('- Нужно', ''), '1.2.3'), '')
 
+    @patch('release.subprocess.run', return_value=subprocess.CompletedProcess([], 0))
     @patch('release.subprocess.check_output', return_value=b'{"version":"v0.0.13-rc.2"}')
-    def test_stages_engine_by_native_executable(self, command):
+    def test_stages_engine_by_native_executable(self, command, probe):
         folders = {
             'windows-x64': ('build/windows/x64/runner/Release', 'pob2-engine.exe'),
             'linux-x64': ('build/linux/x64/release/bundle', 'pob2-engine'),
@@ -56,9 +58,26 @@ class ReleaseTests(unittest.TestCase):
                     manifest_dir.mkdir(exist_ok=True)
                     stage_engine(target, binary, 'v0.0.13-rc.2', root=root)
                     self.assertEqual((directory / name).read_bytes(), b'engine')
+                    mcp = directory / ('pob2mcp.exe' if target == 'windows-x64' else 'pob2mcp')
+                    self.assertEqual(mcp.read_bytes(), b'engine')
                     self.assertEqual((manifest_dir / 'pob2-engine.version').read_text().strip(), 'v0.0.13-rc.2')
                     stage_engine(target, root=root)
                     self.assertEqual(command.call_args.args[0], [directory / name, '--version'])
+                    self.assertEqual(Path(probe.call_args.args[0][0]).name, mcp.name)
+
+    def test_does_not_stage_mcp_for_older_engine(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            directory = root / 'build/linux/x64/release/bundle'
+            directory.mkdir(parents=True)
+            binary = root / 'verified'
+            binary.write_bytes(b'engine')
+            mcp = directory / 'pob2mcp'
+            mcp.write_bytes(b'previous mcp')
+            with patch('release.subprocess.check_output', return_value=b'{"version":"v0.0.22"}'), \
+                    patch('release.subprocess.run', return_value=subprocess.CompletedProcess([], 2)):
+                stage_engine('linux-x64', binary, 'v0.0.22', root=root)
+            self.assertFalse(mcp.exists())
 
     def test_refuses_missing_or_mismatched_engine(self):
         with tempfile.TemporaryDirectory() as temporary:

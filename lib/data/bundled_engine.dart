@@ -15,6 +15,14 @@ String defaultEngineExecutable() {
   return bundled.existsSync() ? bundled.path : bundled.uri.pathSegments.last;
 }
 
+String mcpExecutable(String engine) {
+  final name = Platform.isWindows ? 'pob2mcp.exe' : 'pob2mcp';
+  final executable = File(engine);
+  if (!executable.isAbsolute) return name;
+  final bundled = File.fromUri(executable.parent.uri.resolve(name));
+  return bundled.existsSync() ? bundled.path : name;
+}
+
 File _bundledVersionFile() {
   final executable = bundledEngineFile();
   final directory = Platform.isMacOS

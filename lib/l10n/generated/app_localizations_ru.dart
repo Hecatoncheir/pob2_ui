@@ -106,10 +106,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m3717fab485 => 'Lua применил разные условия расчёта';
 
   @override
-  String get m9f82e876bd =>
-      'MCP может править сборки, управлять библиотекой, файлами, компонентами и приложением. Если вы смените сборку вручную, доступ отключится.';
-
-  @override
   String get mcdf95e40cd => 'PoB II · Мастерская';
 
   @override
@@ -161,6 +157,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get me097dcd9f8 => 'XML сохранён';
+
+  @override
+  String get m48b85b75c4 =>
+      'pob2mcp может править сборки, управлять библиотекой, файлами, компонентами и приложением. Если вы смените сборку вручную, доступ отключится.';
 
   @override
   String m613198439d(String p0) {
@@ -355,7 +355,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mabc4967822 => 'Включено:';
 
   @override
-  String get m79741659f7 => 'Включите правки через MCP.';
+  String get mb1901c0b24 => 'Включите правки через pob2mcp.';
 
   @override
   String get m3dcf849f05 => 'Вместимость ячеек неизвестна';
@@ -1038,6 +1038,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m9ca9ef70fe => 'Кольцо III';
 
   @override
+  String get m2120553b29 => 'Команда MCP завершилась ошибкой.';
+
+  @override
   String get m4d1b5babac => 'Команда недоступна в редакторе PoB II.';
 
   @override
@@ -1234,8 +1237,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m3427d6812f => 'Не распознано Lua';
 
   @override
-  String get ma2cd5e5b0a =>
-      'Не удалось включить правки через MCP. Проверьте, что установлен обновлённый MCP.';
+  String get ma4994eb416 =>
+      'Не удалось включить правки через pob2mcp. Проверьте установку PoB2Engine.';
 
   @override
   String mcf4205d2e9(String p0) {
@@ -1728,6 +1731,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Откройте персонажа на poe.ninja, нажмите Copy PoB code и вставьте код в PoB II.';
 
   @override
+  String get m7bfeb3b16e => 'Откройте сборку в PoB II.';
+
+  @override
   String get m54df7b22c7 => 'Откройте сборку для импорта в общую сессию';
 
   @override
@@ -2079,10 +2085,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get m50c39b8e33 => 'Правки через MCP';
-
-  @override
-  String get med3572af3f => 'Правки через MCP UI и Editor';
+  String get m0e33f0c5c1 => 'Правки через pob2mcp';
 
   @override
   String m1a132e5834(String p0) {
@@ -2143,10 +2146,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mc0aa51ea34 => 'Предыдущий расчёт';
-
-  @override
-  String get m508aab128d =>
-      'При проверке сборок сначала используй `pob_editor_ui` через `pob2-editor`.';
 
   @override
   String get mbfb85a0178 => 'Приблизить';
@@ -2314,7 +2313,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m93ea4e89b1 => 'Разница';
 
   @override
-  String get m13601ffe54 => 'Разрешить правки через MCP';
+  String get mf37e6a26e7 => 'Разрешить правки через pob2mcp';
 
   @override
   String get mde6527a5fe => 'Расстояние до узла';
@@ -2337,7 +2336,13 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get mad1ee5e218 => 'Расчёт выполнен частично.';
+
+  @override
   String get m113fcbe1d4 => 'Расчёт не поддерживается';
+
+  @override
+  String get ma98e2db07a => 'Расчёт недоступен для этой сборки.';
 
   @override
   String get mf59bc90ee5 => 'Расчёт сохранён';
@@ -2576,11 +2581,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m5dc92cdf64 => 'Скопировать код PoB';
 
   @override
-  String get ma62cde2949 => 'Скопировать команду для подключения к MCP';
-
-  @override
-  String get mb65e488fd6 =>
-      'Скопировать команду для подключения к MCP UI и Editor';
+  String get m0b087c396a => 'Скопировать параметры подключения к pob2mcp';
 
   @override
   String get m8d81013698 => 'Скопировать ссылку';
@@ -2660,6 +2661,9 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get mb724f3e4cd =>
       'Создайте персонажа или откройте XML из PoB. Успешные расчёты сохраняются автоматически.';
+
+  @override
+  String get m854b38a710 => 'Создана копия сборки.';
 
   @override
   String get mc42ccf5a81 => 'Создать копию';

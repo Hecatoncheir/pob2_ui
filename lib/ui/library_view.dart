@@ -146,15 +146,7 @@ class _LibraryViewState extends State<LibraryView> {
             ),
             PobCharacterImportButton(model),
           ],
-          if (canEdit)
-            Wrap(
-              spacing: 10,
-              runSpacing: 8,
-              children: [
-                McpEditorButton(model, outlined: true),
-                McpEditorButton(model, outlined: true, uiAndEditor: true),
-              ],
-            ),
+          if (canEdit) McpEditorButton(model, outlined: true),
           if (model.ready) BuildComparisonButton(model),
           if (hasFolder)
             OutlinedButton.icon(

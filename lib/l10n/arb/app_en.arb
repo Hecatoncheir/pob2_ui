@@ -154,11 +154,6 @@
     "description": "Lua применил разные условия расчёта",
     "placeholders": {}
   },
-  "m9f82e876bd": "MCP can edit builds and manage the library, files, components and application. Switching builds manually disables access.",
-  "@m9f82e876bd": {
-    "description": "MCP может править сборки, управлять библиотекой, файлами, компонентами и приложением. Если вы смените сборку вручную, доступ отключится.",
-    "placeholders": {}
-  },
   "mcdf95e40cd": "PoB II · Workshop",
   "@mcdf95e40cd": {
     "description": "PoB II · Мастерская",
@@ -242,6 +237,11 @@
   "me097dcd9f8": "XML saved",
   "@me097dcd9f8": {
     "description": "XML сохранён",
+    "placeholders": {}
+  },
+  "m48b85b75c4": "pob2mcp can edit builds and manage the library, files, components and application. Switching builds manually disables access.",
+  "@m48b85b75c4": {
+    "description": "pob2mcp может править сборки, управлять библиотекой, файлами, компонентами и приложением. Если вы смените сборку вручную, доступ отключится.",
     "placeholders": {}
   },
   "m613198439d": "{p0} · copy",
@@ -580,9 +580,9 @@
     "description": "Включено:",
     "placeholders": {}
   },
-  "m79741659f7": "Enable editing through MCP.",
-  "@m79741659f7": {
-    "description": "Включите правки через MCP.",
+  "mb1901c0b24": "Enable editing via pob2mcp.",
+  "@mb1901c0b24": {
+    "description": "Включите правки через pob2mcp.",
     "placeholders": {}
   },
   "m3dcf849f05": "Socket capacity is unknown",
@@ -1702,6 +1702,11 @@
     "description": "Кольцо III",
     "placeholders": {}
   },
+  "m2120553b29": "The MCP command failed.",
+  "@m2120553b29": {
+    "description": "Команда MCP завершилась ошибкой.",
+    "placeholders": {}
+  },
   "m4d1b5babac": "The command is not available in the PoB II editor.",
   "@m4d1b5babac": {
     "description": "Команда недоступна в редакторе PoB II.",
@@ -2027,9 +2032,9 @@
     "description": "Не распознано Lua",
     "placeholders": {}
   },
-  "ma2cd5e5b0a": "Failed to enable edits via MCP. Check that the updated MCP is installed.",
-  "@ma2cd5e5b0a": {
-    "description": "Не удалось включить правки через MCP. Проверьте, что установлен обновлённый MCP.",
+  "ma4994eb416": "Could not enable editing via pob2mcp. Check the PoB2Engine installation.",
+  "@ma4994eb416": {
+    "description": "Не удалось включить правки через pob2mcp. Проверьте установку PoB2Engine.",
     "placeholders": {}
   },
   "mcf4205d2e9": "Failed to restore state after error: {p0}",
@@ -2859,6 +2864,11 @@
     "description": "Откройте персонажа на poe.ninja, нажмите Copy PoB code и вставьте код в PoB II.",
     "placeholders": {}
   },
+  "m7bfeb3b16e": "Open a build in PoB II.",
+  "@m7bfeb3b16e": {
+    "description": "Откройте сборку в PoB II.",
+    "placeholders": {}
+  },
   "m54df7b22c7": "Open a build to import into the shared session",
   "@m54df7b22c7": {
     "description": "Откройте сборку для импорта в общую сессию",
@@ -3442,14 +3452,9 @@
       }
     }
   },
-  "m50c39b8e33": "Edits via MCP",
-  "@m50c39b8e33": {
-    "description": "Правки через MCP",
-    "placeholders": {}
-  },
-  "med3572af3f": "Edit via MCP UI and Editor",
-  "@med3572af3f": {
-    "description": "Правки через MCP UI и Editor",
+  "m0e33f0c5c1": "Edit via pob2mcp",
+  "@m0e33f0c5c1": {
+    "description": "Правки через pob2mcp",
     "placeholders": {}
   },
   "m1a132e5834": "Runtime exceeded {p0}",
@@ -3551,11 +3556,6 @@
   "mc0aa51ea34": "Previous calculation",
   "@mc0aa51ea34": {
     "description": "Предыдущий расчёт",
-    "placeholders": {}
-  },
-  "m508aab128d": "When checking builds, use `pob_editor_ui` via `pob2-editor` first.",
-  "@m508aab128d": {
-    "description": "При проверке сборок сначала используй `pob_editor_ui` через `pob2-editor`.",
     "placeholders": {}
   },
   "mbfb85a0178": "Zoom in",
@@ -3833,9 +3833,9 @@
     "description": "Разница",
     "placeholders": {}
   },
-  "m13601ffe54": "Allow edits via MCP",
-  "@m13601ffe54": {
-    "description": "Разрешить правки через MCP",
+  "mf37e6a26e7": "Allow editing via pob2mcp",
+  "@mf37e6a26e7": {
+    "description": "Разрешить правки через pob2mcp",
     "placeholders": {}
   },
   "mde6527a5fe": "Distance to node",
@@ -3872,9 +3872,19 @@
       }
     }
   },
+  "mad1ee5e218": "Calculation completed partially.",
+  "@mad1ee5e218": {
+    "description": "Расчёт выполнен частично.",
+    "placeholders": {}
+  },
   "m113fcbe1d4": "Calculation not supported",
   "@m113fcbe1d4": {
     "description": "Расчёт не поддерживается",
+    "placeholders": {}
+  },
+  "ma98e2db07a": "Calculation is unavailable for this build.",
+  "@ma98e2db07a": {
+    "description": "Расчёт недоступен для этой сборки.",
     "placeholders": {}
   },
   "mf59bc90ee5": "Calculation saved",
@@ -4258,14 +4268,9 @@
     "description": "Скопировать код PoB",
     "placeholders": {}
   },
-  "ma62cde2949": "Copy the command to connect to MCP",
-  "@ma62cde2949": {
-    "description": "Скопировать команду для подключения к MCP",
-    "placeholders": {}
-  },
-  "mb65e488fd6": "Copy the command to connect to MCP UI and Editor",
-  "@mb65e488fd6": {
-    "description": "Скопировать команду для подключения к MCP UI и Editor",
+  "m0b087c396a": "Copy the connection settings for pob2mcp",
+  "@m0b087c396a": {
+    "description": "Скопировать параметры подключения к pob2mcp",
     "placeholders": {}
   },
   "m8d81013698": "Copy link",
@@ -4391,6 +4396,11 @@
   "mb724f3e4cd": "Create a character or open an XML build from PoB. Successful calculations are saved automatically.",
   "@mb724f3e4cd": {
     "description": "Создайте персонажа или откройте XML из PoB. Успешные расчёты сохраняются автоматически.",
+    "placeholders": {}
+  },
+  "m854b38a710": "Build copy created.",
+  "@m854b38a710": {
+    "description": "Создана копия сборки.",
     "placeholders": {}
   },
   "mc42ccf5a81": "Create a copy",

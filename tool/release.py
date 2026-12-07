@@ -130,6 +130,19 @@ def verify_engine(binary, tag):
         raise ValueError(f'Бинарник PoB2Engine не подтвердил версию {tag}')
 
 
+def stage_mcp(engine):
+    mcp = engine.with_name('pob2mcp' + engine.suffix)
+    help_result = subprocess.run([engine, 'pob2mcp', '--help'], capture_output=True, timeout=10)
+    if help_result.returncode != 0:
+        mcp.unlink(missing_ok=True)
+        return
+    with tempfile.TemporaryDirectory(dir=engine.parent) as temporary:
+        staged = Path(temporary) / mcp.name
+        shutil.copy2(engine, staged)
+        subprocess.run([staged, '--help'], check=True, capture_output=True, timeout=10)
+        staged.replace(mcp)
+
+
 def stage_engine(target, binary=None, tag=None, root=ROOT):
     folders = {
         'windows-x64': 'build/windows/x64/runner/Release',
@@ -150,6 +163,7 @@ def stage_engine(target, binary=None, tag=None, root=ROOT):
         if manifest.read_text(encoding='utf-8').strip() != tag:
             raise ValueError('Версия в pob2-engine.version расходится с ожидаемой. Укажите --engine-binary.')
         verify_engine(destination, tag)
+        stage_mcp(destination)
         return
     with tempfile.TemporaryDirectory(dir=destination.parent) as temporary:
         staged = Path(temporary) / name
@@ -157,6 +171,7 @@ def stage_engine(target, binary=None, tag=None, root=ROOT):
         staged.chmod(0o755)
         verify_engine(staged, tag)
         staged.replace(destination)
+    stage_mcp(destination)
     manifest.write_text(tag + '\n', encoding='utf-8')
 
 

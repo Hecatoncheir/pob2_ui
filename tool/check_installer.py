@@ -422,6 +422,11 @@ def check_bundled_engine(executable, base, environment):
     info = subprocess.check_output([engine, '--version', '--json'], timeout=20)
     if json.loads(info)['version'] != expected:
         raise ValueError('Версия установленного движка расходится с комплектом')
+    if subprocess.run([engine, 'pob2mcp', '--help'], capture_output=True, timeout=20).returncode == 0:
+        mcp = engine.with_name('pob2mcp' + engine.suffix)
+        if json.loads(subprocess.check_output([mcp, '--version'], timeout=20))['version'] != expected:
+            raise ValueError('Версия установленного pob2mcp расходится с комплектом')
+        subprocess.check_output([mcp, '--help'], stderr=subprocess.STDOUT, timeout=20)
     flags = ['--profile', 'installer', '--runtime-dir', base / 'engine-runtime', '--data-dir', base / 'engine-data']
     env = environment
     try:

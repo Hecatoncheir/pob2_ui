@@ -106,10 +106,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m3717fab485 => 'Lua applied different calculation settings';
 
   @override
-  String get m9f82e876bd =>
-      'MCP can edit builds and manage the library, files, components and application. Switching builds manually disables access.';
-
-  @override
   String get mcdf95e40cd => 'PoB II · Workshop';
 
   @override
@@ -161,6 +157,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get me097dcd9f8 => 'XML saved';
+
+  @override
+  String get m48b85b75c4 =>
+      'pob2mcp can edit builds and manage the library, files, components and application. Switching builds manually disables access.';
 
   @override
   String m613198439d(String p0) {
@@ -354,7 +354,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mabc4967822 => 'Enabled:';
 
   @override
-  String get m79741659f7 => 'Enable editing through MCP.';
+  String get mb1901c0b24 => 'Enable editing via pob2mcp.';
 
   @override
   String get m3dcf849f05 => 'Socket capacity is unknown';
@@ -1042,6 +1042,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m9ca9ef70fe => 'Ring III';
 
   @override
+  String get m2120553b29 => 'The MCP command failed.';
+
+  @override
   String get m4d1b5babac =>
       'The command is not available in the PoB II editor.';
 
@@ -1239,8 +1242,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m3427d6812f => 'Not recognized by Lua';
 
   @override
-  String get ma2cd5e5b0a =>
-      'Failed to enable edits via MCP. Check that the updated MCP is installed.';
+  String get ma4994eb416 =>
+      'Could not enable editing via pob2mcp. Check the PoB2Engine installation.';
 
   @override
   String mcf4205d2e9(String p0) {
@@ -1735,6 +1738,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Open the character on poe.ninja, select Copy PoB code, then paste the code into PoB II.';
 
   @override
+  String get m7bfeb3b16e => 'Open a build in PoB II.';
+
+  @override
   String get m54df7b22c7 => 'Open a build to import into the shared session';
 
   @override
@@ -2085,10 +2091,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get m50c39b8e33 => 'Edits via MCP';
-
-  @override
-  String get med3572af3f => 'Edit via MCP UI and Editor';
+  String get m0e33f0c5c1 => 'Edit via pob2mcp';
 
   @override
   String m1a132e5834(String p0) {
@@ -2148,10 +2151,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mc0aa51ea34 => 'Previous calculation';
-
-  @override
-  String get m508aab128d =>
-      'When checking builds, use `pob_editor_ui` via `pob2-editor` first.';
 
   @override
   String get mbfb85a0178 => 'Zoom in';
@@ -2318,7 +2317,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m93ea4e89b1 => 'Change';
 
   @override
-  String get m13601ffe54 => 'Allow edits via MCP';
+  String get mf37e6a26e7 => 'Allow editing via pob2mcp';
 
   @override
   String get mde6527a5fe => 'Distance to node';
@@ -2341,7 +2340,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get mad1ee5e218 => 'Calculation completed partially.';
+
+  @override
   String get m113fcbe1d4 => 'Calculation not supported';
+
+  @override
+  String get ma98e2db07a => 'Calculation is unavailable for this build.';
 
   @override
   String get mf59bc90ee5 => 'Calculation saved';
@@ -2581,10 +2586,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m5dc92cdf64 => 'Copy PoB code';
 
   @override
-  String get ma62cde2949 => 'Copy the command to connect to MCP';
-
-  @override
-  String get mb65e488fd6 => 'Copy the command to connect to MCP UI and Editor';
+  String get m0b087c396a => 'Copy the connection settings for pob2mcp';
 
   @override
   String get m8d81013698 => 'Copy link';
@@ -2665,6 +2667,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mb724f3e4cd =>
       'Create a character or open an XML build from PoB. Successful calculations are saved automatically.';
+
+  @override
+  String get m854b38a710 => 'Build copy created.';
 
   @override
   String get mc42ccf5a81 => 'Create a copy';

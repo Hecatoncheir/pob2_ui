@@ -105,9 +105,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m3717fab485 => 'Lua 套用了不同的計算條件';
 
   @override
-  String get m9f82e876bd => 'MCP 可以編輯組件、管理庫、檔案、元件和應用程式。如果您手動變更版本，存取將被停用。';
-
-  @override
   String get mcdf95e40cd => 'PoB II · 研討會';
 
   @override
@@ -157,6 +154,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get me097dcd9f8 => 'XML 已儲存';
+
+  @override
+  String get m48b85b75c4 => 'pob2mcp 可編輯配置並管理收藏庫、檔案、元件和應用程式。手動切換配置會停用存取權。';
 
   @override
   String m613198439d(String p0) {
@@ -348,7 +348,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mabc4967822 => '已啟用：';
 
   @override
-  String get m79741659f7 => '請啟用透過 MCP 編輯。';
+  String get mb1901c0b24 => '請啟用透過 pob2mcp 編輯。';
 
   @override
   String get m3dcf849f05 => '套接字容量未知';
@@ -1016,6 +1016,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m9ca9ef70fe => '環 III';
 
   @override
+  String get m2120553b29 => 'MCP 指令失敗。';
+
+  @override
   String get m4d1b5babac => '此指令在 PoB II 編輯器中不可用。';
 
   @override
@@ -1209,7 +1212,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m3427d6812f => '無法辨識Lua';
 
   @override
-  String get ma2cd5e5b0a => '无法通过 MCP 启用编辑。检查是否已安装更新的 MCP。';
+  String get ma4994eb416 => '無法啟用透過 pob2mcp 編輯。請檢查 PoB2Engine 的安裝。';
 
   @override
   String mcf4205d2e9(String p0) {
@@ -1695,6 +1698,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m654046a00d => '在 poe.ninja 開啟角色，點選 Copy PoB code，再將代碼貼到 PoB II。';
 
   @override
+  String get m7bfeb3b16e => '請在 PoB II 開啟配置。';
+
+  @override
   String get m54df7b22c7 => '開啟要匯入共用工作階段的配置';
 
   @override
@@ -2042,10 +2048,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get m50c39b8e33 => '通过 MCP 进行编辑';
-
-  @override
-  String get med3572af3f => '透過 MCP UI 和 Editor 編輯';
+  String get m0e33f0c5c1 => '透過 pob2mcp 編輯';
 
   @override
   String m1a132e5834(String p0) {
@@ -2105,9 +2108,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mc0aa51ea34 => '先前的計算';
-
-  @override
-  String get m508aab128d => '檢查配置時，請先透過 `pob2-editor` 使用 `pob_editor_ui`。';
 
   @override
   String get mbfb85a0178 => '放大';
@@ -2273,7 +2273,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m93ea4e89b1 => '差異';
 
   @override
-  String get m13601ffe54 => '允许通过 MCP 进行编辑';
+  String get mf37e6a26e7 => '允許透過 pob2mcp 編輯';
 
   @override
   String get mde6527a5fe => '到節點的距離';
@@ -2296,7 +2296,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get mad1ee5e218 => '計算已部分完成。';
+
+  @override
   String get m113fcbe1d4 => '不支援此計算';
+
+  @override
+  String get ma98e2db07a => '此配置無法計算。';
 
   @override
   String get mf59bc90ee5 => '已儲存計算結果';
@@ -2526,10 +2532,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m5dc92cdf64 => '複製 PoB 代碼';
 
   @override
-  String get ma62cde2949 => '複製連線至 MCP 的指令';
-
-  @override
-  String get mb65e488fd6 => '複製連線至 MCP UI 和 Editor 的指令';
+  String get m0b087c396a => '複製 pob2mcp 連線設定';
 
   @override
   String get m8d81013698 => '複製鏈接';
@@ -2605,6 +2608,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mb724f3e4cd => '建立角色或從 PoB 解鎖 XML。成功的計算會自動儲存。';
+
+  @override
+  String get m854b38a710 => '已建立配置副本。';
 
   @override
   String get mc42ccf5a81 => '建立副本';
@@ -3168,9 +3174,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m3717fab485 => 'Lua 套用了不同的計算條件';
 
   @override
-  String get m9f82e876bd => 'MCP 可以編輯組件、管理庫、檔案、元件和應用程式。如果您手動變更版本，存取將被停用。';
-
-  @override
   String get mcdf95e40cd => 'PoB II · 研討會';
 
   @override
@@ -3220,6 +3223,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get me097dcd9f8 => 'XML 已儲存';
+
+  @override
+  String get m48b85b75c4 => 'pob2mcp 可編輯配置並管理收藏庫、檔案、元件和應用程式。手動切換配置會停用存取權。';
 
   @override
   String m613198439d(String p0) {
@@ -3411,7 +3417,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mabc4967822 => '已啟用：';
 
   @override
-  String get m79741659f7 => '請啟用透過 MCP 編輯。';
+  String get mb1901c0b24 => '請啟用透過 pob2mcp 編輯。';
 
   @override
   String get m3dcf849f05 => '套接字容量未知';
@@ -4079,6 +4085,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m9ca9ef70fe => '環 III';
 
   @override
+  String get m2120553b29 => 'MCP 指令失敗。';
+
+  @override
   String get m4d1b5babac => '此指令在 PoB II 編輯器中不可用。';
 
   @override
@@ -4272,7 +4281,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m3427d6812f => '無法辨識Lua';
 
   @override
-  String get ma2cd5e5b0a => '无法通过 MCP 启用编辑。检查是否已安装更新的 MCP。';
+  String get ma4994eb416 => '無法啟用透過 pob2mcp 編輯。請檢查 PoB2Engine 的安裝。';
 
   @override
   String mcf4205d2e9(String p0) {
@@ -4758,6 +4767,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m654046a00d => '在 poe.ninja 開啟角色，點選 Copy PoB code，再將代碼貼到 PoB II。';
 
   @override
+  String get m7bfeb3b16e => '請在 PoB II 開啟配置。';
+
+  @override
   String get m54df7b22c7 => '開啟要匯入共用工作階段的配置';
 
   @override
@@ -5105,10 +5117,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get m50c39b8e33 => '通过 MCP 进行编辑';
-
-  @override
-  String get med3572af3f => '透過 MCP UI 和 Editor 編輯';
+  String get m0e33f0c5c1 => '透過 pob2mcp 編輯';
 
   @override
   String m1a132e5834(String p0) {
@@ -5168,9 +5177,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mc0aa51ea34 => '先前的計算';
-
-  @override
-  String get m508aab128d => '檢查配置時，請先透過 `pob2-editor` 使用 `pob_editor_ui`。';
 
   @override
   String get mbfb85a0178 => '放大';
@@ -5336,7 +5342,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m93ea4e89b1 => '差異';
 
   @override
-  String get m13601ffe54 => '允许通过 MCP 进行编辑';
+  String get mf37e6a26e7 => '允許透過 pob2mcp 編輯';
 
   @override
   String get mde6527a5fe => '到節點的距離';
@@ -5359,7 +5365,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get mad1ee5e218 => '計算已部分完成。';
+
+  @override
   String get m113fcbe1d4 => '不支援此計算';
+
+  @override
+  String get ma98e2db07a => '此配置無法計算。';
 
   @override
   String get mf59bc90ee5 => '已儲存計算結果';
@@ -5589,10 +5601,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m5dc92cdf64 => '複製 PoB 代碼';
 
   @override
-  String get ma62cde2949 => '複製連線至 MCP 的指令';
-
-  @override
-  String get mb65e488fd6 => '複製連線至 MCP UI 和 Editor 的指令';
+  String get m0b087c396a => '複製 pob2mcp 連線設定';
 
   @override
   String get m8d81013698 => '複製鏈接';
@@ -5668,6 +5677,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mb724f3e4cd => '建立角色或從 PoB 解鎖 XML。成功的計算會自動儲存。';
+
+  @override
+  String get m854b38a710 => '已建立配置副本。';
 
   @override
   String get mc42ccf5a81 => '建立副本';

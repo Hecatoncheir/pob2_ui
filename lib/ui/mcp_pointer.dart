@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/ui_translation.dart';
 import 'mcp_activity_cubit.dart';
+import 'mcp_activity_result.dart';
 
 /// Показывает точку действия MCP в координатах снимка окна.
 class McpPointer extends ValueNotifier<Offset?> {
@@ -85,38 +87,72 @@ class McpInteractionOverlay extends StatelessWidget {
         bottom: 8,
         child: IgnorePointer(
           child: ExcludeSemantics(
-            child: BlocBuilder<McpActivityCubit, String?>(
+            child: BlocBuilder<McpActivityCubit, McpActivityState>(
               bloc: activity,
-              builder: (context, command) {
-                if (command == null) return const SizedBox.shrink();
-                final colors = Theme.of(context).colorScheme;
-                return Align(
-                  alignment: Alignment.bottomLeft,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: colors.inverseSurface,
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 9,
-                        vertical: 4,
-                      ),
-                      child: Text(
-                        'MCP · $command',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.labelSmall
-                            ?.copyWith(color: colors.onInverseSurface),
-                      ),
-                    ),
-                  ),
-                );
-              },
+              builder: (context, state) => _McpActivityBadge(state),
             ),
           ),
         ),
       ),
     ],
   );
+}
+
+class _McpActivityBadge extends StatelessWidget {
+  const _McpActivityBadge(this.state);
+
+  final McpActivityState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final (:command, :result) = state;
+    if (command == null && result == null) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    final lines = [
+      if (command != null) 'MCP · $command',
+      if (result != null) ..._resultLines(context, result),
+    ];
+    return Align(
+      alignment: Alignment.bottomLeft,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: theme.colorScheme.inverseSurface,
+          borderRadius: BorderRadius.circular(6),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+          child: DefaultTextStyle(
+            style: theme.textTheme.labelSmall!.copyWith(
+              color: theme.colorScheme.onInverseSurface,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final line in lines)
+                  Text(line, maxLines: 2, overflow: TextOverflow.ellipsis),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  List<String> _resultLines(BuildContext context, McpActivityResult result) => [
+    if (result.build case final build?) build,
+    if (result.message case final message?) translateUi(context, message),
+    if (result.metrics.isNotEmpty)
+      result.metrics.map((metric) => _metric(context, metric)).join('  ·  '),
+    if (result.variants.isNotEmpty) result.variants.join('  ·  '),
+  ];
+
+  String _metric(BuildContext context, McpMetric metric) {
+    final label = translateUi(context, metric.label);
+    final value = formatMcpMetric(metric.value);
+    final before = metric.before;
+    return before == null
+        ? '$label $value'
+        : '$label ${formatMcpMetric(before)} → $value';
+  }
 }

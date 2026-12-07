@@ -5,7 +5,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_de.dart';
@@ -89,8 +89,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -98,9 +97,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -299,12 +296,6 @@ abstract class AppLocalizations {
   /// **'Lua applied different calculation settings'**
   String get m3717fab485;
 
-  /// MCP может править сборки, управлять библиотекой, файлами, компонентами и приложением. Если вы смените сборку вручную, доступ отключится.
-  ///
-  /// In en, this message translates to:
-  /// **'MCP can edit builds and manage the library, files, components and application. Switching builds manually disables access.'**
-  String get m9f82e876bd;
-
   /// PoB II · Мастерская
   ///
   /// In en, this message translates to:
@@ -406,6 +397,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'XML saved'**
   String get me097dcd9f8;
+
+  /// pob2mcp может править сборки, управлять библиотекой, файлами, компонентами и приложением. Если вы смените сборку вручную, доступ отключится.
+  ///
+  /// In en, this message translates to:
+  /// **'pob2mcp can edit builds and manage the library, files, components and application. Switching builds manually disables access.'**
+  String get m48b85b75c4;
 
   /// {p0} · копия
   ///
@@ -749,11 +746,11 @@ abstract class AppLocalizations {
   /// **'Enabled:'**
   String get mabc4967822;
 
-  /// Включите правки через MCP.
+  /// Включите правки через pob2mcp.
   ///
   /// In en, this message translates to:
-  /// **'Enable editing through MCP.'**
-  String get m79741659f7;
+  /// **'Enable editing via pob2mcp.'**
+  String get mb1901c0b24;
 
   /// Вместимость ячеек неизвестна
   ///
@@ -2033,6 +2030,12 @@ abstract class AppLocalizations {
   /// **'Ring III'**
   String get m9ca9ef70fe;
 
+  /// Команда MCP завершилась ошибкой.
+  ///
+  /// In en, this message translates to:
+  /// **'The MCP command failed.'**
+  String get m2120553b29;
+
   /// Команда недоступна в редакторе PoB II.
   ///
   /// In en, this message translates to:
@@ -2405,11 +2408,11 @@ abstract class AppLocalizations {
   /// **'Not recognized by Lua'**
   String get m3427d6812f;
 
-  /// Не удалось включить правки через MCP. Проверьте, что установлен обновлённый MCP.
+  /// Не удалось включить правки через pob2mcp. Проверьте установку PoB2Engine.
   ///
   /// In en, this message translates to:
-  /// **'Failed to enable edits via MCP. Check that the updated MCP is installed.'**
-  String get ma2cd5e5b0a;
+  /// **'Could not enable editing via pob2mcp. Check the PoB2Engine installation.'**
+  String get ma4994eb416;
 
   /// Не удалось восстановить состояние после ошибки: {p0}
   ///
@@ -3282,6 +3285,12 @@ abstract class AppLocalizations {
   /// **'Open the character on poe.ninja, select Copy PoB code, then paste the code into PoB II.'**
   String get m654046a00d;
 
+  /// Откройте сборку в PoB II.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a build in PoB II.'**
+  String get m7bfeb3b16e;
+
   /// Откройте сборку для импорта в общую сессию
   ///
   /// In en, this message translates to:
@@ -3948,17 +3957,11 @@ abstract class AppLocalizations {
   /// **'PoB II edits saved separately: {p0}'**
   String mdbe17974dd(String p0);
 
-  /// Правки через MCP
+  /// Правки через pob2mcp
   ///
   /// In en, this message translates to:
-  /// **'Edits via MCP'**
-  String get m50c39b8e33;
-
-  /// Правки через MCP UI и Editor
-  ///
-  /// In en, this message translates to:
-  /// **'Edit via MCP UI and Editor'**
-  String get med3572af3f;
+  /// **'Edit via pob2mcp'**
+  String get m0e33f0c5c1;
 
   /// Превышено время выполнения {p0}
   ///
@@ -4061,12 +4064,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Previous calculation'**
   String get mc0aa51ea34;
-
-  /// При проверке сборок сначала используй `pob_editor_ui` через `pob2-editor`.
-  ///
-  /// In en, this message translates to:
-  /// **'When checking builds, use `pob_editor_ui` via `pob2-editor` first.'**
-  String get m508aab128d;
 
   /// Приблизить
   ///
@@ -4374,11 +4371,11 @@ abstract class AppLocalizations {
   /// **'Change'**
   String get m93ea4e89b1;
 
-  /// Разрешить правки через MCP
+  /// Разрешить правки через pob2mcp
   ///
   /// In en, this message translates to:
-  /// **'Allow edits via MCP'**
-  String get m13601ffe54;
+  /// **'Allow editing via pob2mcp'**
+  String get mf37e6a26e7;
 
   /// Расстояние до узла
   ///
@@ -4416,11 +4413,23 @@ abstract class AppLocalizations {
   /// **'Calculation Lua · {p0}%'**
   String m33a38de9ff(String p0);
 
+  /// Расчёт выполнен частично.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation completed partially.'**
+  String get mad1ee5e218;
+
   /// Расчёт не поддерживается
   ///
   /// In en, this message translates to:
   /// **'Calculation not supported'**
   String get m113fcbe1d4;
+
+  /// Расчёт недоступен для этой сборки.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation is unavailable for this build.'**
+  String get ma98e2db07a;
 
   /// Расчёт сохранён
   ///
@@ -4860,17 +4869,11 @@ abstract class AppLocalizations {
   /// **'Copy PoB code'**
   String get m5dc92cdf64;
 
-  /// Скопировать команду для подключения к MCP
+  /// Скопировать параметры подключения к pob2mcp
   ///
   /// In en, this message translates to:
-  /// **'Copy the command to connect to MCP'**
-  String get ma62cde2949;
-
-  /// Скопировать команду для подключения к MCP UI и Editor
-  ///
-  /// In en, this message translates to:
-  /// **'Copy the command to connect to MCP UI and Editor'**
-  String get mb65e488fd6;
+  /// **'Copy the connection settings for pob2mcp'**
+  String get m0b087c396a;
 
   /// Скопировать ссылку
   ///
@@ -5021,6 +5024,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create a character or open an XML build from PoB. Successful calculations are saved automatically.'**
   String get mb724f3e4cd;
+
+  /// Создана копия сборки.
+  ///
+  /// In en, this message translates to:
+  /// **'Build copy created.'**
+  String get m854b38a710;
 
   /// Создать копию
   ///

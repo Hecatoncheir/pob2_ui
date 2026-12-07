@@ -211,6 +211,22 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
 
   Future<void> waitForSnapshot() => _applying;
 
+  Future<void> waitForRevision(String session, int revision) async {
+    bool waiting(EngineSessionState value) =>
+        value.connected &&
+        value.snapshot?.sessionId == session &&
+        value.snapshot!.revision < revision;
+    if (waiting(state)) {
+      await stream
+          .timeout(
+            const Duration(seconds: 10),
+            onTimeout: (sink) => sink.close(),
+          )
+          .firstWhere((value) => !waiting(value), orElse: () => state);
+    }
+    if (state.snapshot?.sessionId == session) await waitForSnapshot();
+  }
+
   Future<void> _applySnapshot(
     EngineSnapshot snapshot,
     int generation,

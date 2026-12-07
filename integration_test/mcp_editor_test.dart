@@ -7,11 +7,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:pob2_ui/data/bundled_engine.dart';
 import 'package:pob2_ui/data/engine_components.dart';
 import 'package:pob2_ui/data/installation_store.dart';
 import 'package:pob2_ui/data/workbench_client.dart';
 import 'package:pob2_ui/data/pob_build_library.dart';
 import 'package:pob2_ui/domain/build_report.dart';
+import 'package:pob2_ui/domain/engine_session.dart';
 import 'package:pob2_ui/ui/app.dart';
 import 'package:pob2_ui/ui/shell_bloc.dart';
 import 'package:pob2_ui/ui/tree_canvas.dart';
@@ -19,8 +21,16 @@ import 'package:pob2_ui/ui/workshop_cubit.dart';
 import 'package:pob2_ui/ui/workspace_view.dart';
 import 'package:xml/xml.dart';
 
+import '../test/support/temporary_directory.dart';
+
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets(
+    'pob2mcp продолжает работать с копией и показывает расчёты в окне',
+    _checkUnifiedMcp,
+    skip: Platform.environment['POB2_UNIFIED_MCP_TEST'] != '1',
+    timeout: const Timeout(Duration(minutes: 4)),
+  );
   testWidgets('MCP создаёт и правит сборки с Undo и Redo', (tester) async {
     if (!Platform.environment.containsKey('POB2_UI_HOME')) {
       throw StateError('Для проверки нужен отдельный профиль POB2_UI_HOME.');
@@ -87,6 +97,194 @@ void main() {
       contains('EDITOR_DISABLED'),
     );
   }, timeout: const Timeout(Duration(minutes: 10)));
+}
+
+Future<void> _checkUnifiedMcp(WidgetTester tester) async {
+  final root = await Directory.systemTemp.createTemp('pob2mcp-');
+  addTearDown(() => removeTemporaryDirectory(root));
+  final builds = await Directory.fromUri(root.uri.resolve('builds/')).create();
+  final original = File.fromUri(builds.uri.resolve('Original.xml'));
+  await File('integration_test/fixtures/witch_fireball.xml')
+      .copy(original.path);
+  final originalXml = await original.readAsString();
+  final library = PobBuildLibrary(root);
+  await library.configure(builds.path);
+  await library.activate('Original.xml');
+  final components = EngineComponents(store: InstallationStore(root));
+  const profile = 'unified-editor-test';
+  addTearDown(
+    () => Process.run(components.executable, [
+      'shutdown',
+      '--profile',
+      profile,
+      '--runtime-dir',
+      root.path,
+      '--data-dir',
+      root.path,
+    ]),
+  );
+  final model = WorkshopCubit(
+    components,
+    WorkbenchClient(),
+    library: library,
+    primaryEngine: EngineOptions(
+      executable: components.executable,
+      profile: profile,
+      runtimeDirectory: root.path,
+      dataDirectory: root.path,
+    ),
+    deferTree: true,
+  );
+  addTearDown(model.close);
+  await model.initialize();
+  expect(model.state.error, isNull);
+  expect(model.hasSharedTree, isTrue);
+  await tester.pumpWidget(PobApp(model: model));
+  await tester.pumpAndSettle();
+  await model.mcpEditor.enable();
+  final mcp = mcpExecutable(components.executable);
+  final connection = model.mcpEditor.state.command!.split('\n');
+  expect(connection.first, 'add mcp pob2mcp');
+  expect(jsonDecode(connection.skip(1).join('\n')), {
+    'command': mcp,
+    'args': [
+      '--endpoint',
+      File.fromUri(root.uri.resolve('mcp-editor/endpoint.json')).path,
+    ],
+  });
+  final client = await _ExternalEditor.connect(
+    tester,
+    root,
+    mcp,
+    command: null,
+  );
+  addTearDown(client.close);
+  await _checkUnifiedCopy(tester, client, model);
+  expect(await original.readAsString(), originalXml);
+  await model.mcpEditor.disable();
+  final disabled = await client.call('get_snapshot');
+  expect(disabled['isError'], isTrue);
+  expect(
+    jsonRows(disabled['content']).single['text'],
+    contains('EDITOR_DISABLED'),
+  );
+}
+
+Future<void> _checkUnifiedCopy(
+  WidgetTester tester,
+  _ExternalEditor client,
+  WorkshopCubit model,
+) async {
+  final tools = await client._rpc('tools/list', {});
+  expect(
+    jsonRows(tools['tools']).map((tool) => tool['name']),
+    containsAll([
+      'get_snapshot',
+      'get_build_report',
+      'calculate_build',
+      'compare_build',
+      'pob_editor_library',
+      'pob_editor_ui',
+      'pob_check_build',
+    ]),
+  );
+  final original = await client.engine('get_snapshot');
+  await client.success('pob_editor_ui', {
+    'action': 'navigate',
+    'page': 'library',
+  });
+  await tester.pumpAndSettle();
+  await _waitForWorkspace(tester, model);
+  final copy = await client.success('pob_editor_library', {'action': 'copy'});
+  expect(copy['activeId'], 'Original · копия.xml');
+  await tester.pump();
+  expect(
+    find.byKey(const ValueKey('build-card-Original · копия.xml')),
+    findsOneWidget,
+  );
+  expect(find.text('Создана копия сборки.'), findsOneWidget);
+  await _waitForWorkspace(tester, model);
+
+  final snapshot = await client.engine('get_snapshot');
+  expect(snapshot['session_id'], isNot(original['session_id']));
+  expect(snapshot['build_name'], 'Original · копия');
+  await client.engine('get_build_report', {
+    'expected_revision': snapshot['revision'],
+  });
+  expect(model.mcpEditor.activity.state.result?.metrics, isNotEmpty);
+  await _checkUnifiedCalculation(tester, client, model, snapshot);
+  final edited = await client.engine('get_snapshot');
+  final changed = await client.engine('edit_build', {
+    'expected_revision': edited['revision'],
+    'request_id': 'edit-copy',
+    'edit': {
+      'level': {'level': 89},
+    },
+  });
+  expect(model.state.report?.level, 89);
+  expect(model.state.library.activeId, copy['activeId']);
+  await _checkUnifiedRename(client, model, changed);
+}
+
+Future<void> _checkUnifiedRename(
+  _ExternalEditor client,
+  WorkshopCubit model,
+  JsonMap snapshot,
+) async {
+  const name = 'Копия после правок MCP';
+  await client.engine('rename_build', {
+    'expected_revision': snapshot['revision'],
+    'request_id': 'rename-copy',
+    'build_name': name,
+  });
+  expect(model.state.library.active?.title, name);
+  expect(model.mcpEditor.enabled, isTrue);
+  final renamed = await client.engine('get_snapshot');
+  expect(renamed['session_id'], snapshot['session_id']);
+}
+
+Future<void> _waitForWorkspace(WidgetTester tester, WorkshopCubit model) async {
+  for (var attempt = 0; attempt < 50 && model.state.busy; attempt++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+  expect(model.state.busy, isFalse);
+}
+
+Future<void> _checkUnifiedCalculation(
+  WidgetTester tester,
+  _ExternalEditor client,
+  WorkshopCubit model,
+  JsonMap snapshot,
+) async {
+  final started = model.mcpEditor.activity.stream.firstWhere(
+    (state) => state.command == 'calculate_build',
+  );
+  final calculated = await client.engine('calculate_build', {
+    'expected_revision': snapshot['revision'],
+    'request_id': 'calculate-copy',
+  });
+  await started.timeout(const Duration(seconds: 5));
+  expect(calculated['session_id'], snapshot['session_id']);
+  final calculation = jsonMap(jsonMap(calculated['build'])['calculation']);
+  expect(calculation['status'], 'complete');
+  expect(model.mcpEditor.activity.state.result?.build, 'Original · копия');
+  expect(model.mcpEditor.activity.state.result?.metrics, isNotEmpty);
+  await tester.pump();
+  expect(find.textContaining('DPS '), findsWidgets);
+
+  await client.engine('compare_build', {
+    'expected_revision': calculated['revision'],
+    'edit': {
+      'level': {'level': 89},
+    },
+  });
+  expect(
+    model.mcpEditor.activity.state.result?.metrics.any(
+      (metric) => metric.before != null,
+    ),
+    isTrue,
+  );
+  expect(model.state.report?.level, 90);
 }
 
 Future<void> _checkApplicationTools(
@@ -476,7 +674,7 @@ Future<void> _enableFromLibrary(
   shell.add(const PageSelected(AppPage.library));
   await tester.pumpAndSettle();
   expect(find.byKey(const Key('library-search')), findsOneWidget);
-  expect(find.text('Правки через MCP'), findsOneWidget);
+  expect(find.text('Правки через pob2mcp'), findsOneWidget);
   await _enable(tester);
   expect(model.mcpEditor.enabled, isTrue);
   shell.add(const PageSelected(AppPage.workspace));
@@ -742,11 +940,12 @@ class _ExternalEditor {
   static Future<_ExternalEditor> connect(
     WidgetTester tester,
     Directory root,
-    String executable,
-  ) async {
+    String executable, {
+    String? command = 'editor',
+  }) async {
     final endpoint = File.fromUri(root.uri.resolve('mcp-editor/endpoint.json'));
     final process = await Process.start(executable, [
-      'editor',
+      if (command != null) command,
       '--endpoint',
       endpoint.path,
     ]);
@@ -765,6 +964,12 @@ class _ExternalEditor {
 
   Future<JsonMap> call(String name, [JsonMap arguments = const {}]) =>
       _rpc('tools/call', {'name': name, 'arguments': arguments});
+
+  Future<JsonMap> engine(String name, [JsonMap arguments = const {}]) async {
+    final result = await call(name, arguments);
+    expect(result['isError'], isNot(true), reason: '${result['content']}');
+    return jsonMap(result['structuredContent']);
+  }
 
   Future<Set<String>> mainSkillControls() async {
     final tools = await _rpc('tools/list', {});

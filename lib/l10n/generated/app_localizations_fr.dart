@@ -112,10 +112,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Lua a appliqué des conditions de calcul différentes';
 
   @override
-  String get m9f82e876bd =>
-      'MCP peut modifier des assemblys, gérer la bibliothèque, les fichiers, les composants et l\'application. Si vous modifiez la version manuellement, l\'accès sera désactivé.';
-
-  @override
   String get mcdf95e40cd => 'PoB II · Atelier';
 
   @override
@@ -169,6 +165,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get me097dcd9f8 => 'XML enregistrés';
+
+  @override
+  String get m48b85b75c4 =>
+      'pob2mcp peut modifier les builds et gérer la bibliothèque, les fichiers, les composants et l’application. Un changement manuel de build désactive l’accès.';
 
   @override
   String m613198439d(String p0) {
@@ -367,7 +367,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mabc4967822 => 'Activé :';
 
   @override
-  String get m79741659f7 => 'Activez les modifications via MCP.';
+  String get mb1901c0b24 => 'Autorisez les modifications via pob2mcp.';
 
   @override
   String get m3dcf849f05 => 'La capacité du socket est inconnue';
@@ -1075,6 +1075,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m9ca9ef70fe => 'Anneau III';
 
   @override
+  String get m2120553b29 => 'La commande MCP a échoué.';
+
+  @override
   String get m4d1b5babac =>
       'La commande n\'est pas disponible dans l\'éditeur PoB II.';
 
@@ -1273,8 +1276,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m3427d6812f => 'Non reconnu Lua';
 
   @override
-  String get ma2cd5e5b0a =>
-      'Échec de l\'activation des modifications via MCP. Vérifiez que la version mise à jour est installée.';
+  String get ma4994eb416 =>
+      'Impossible d’autoriser les modifications via pob2mcp. Vérifiez l’installation de PoB2Engine.';
 
   @override
   String mcf4205d2e9(String p0) {
@@ -1774,6 +1777,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ouvrez le personnage sur poe.ninja, cliquez sur Copy PoB code, puis collez le code dans PoB II.';
 
   @override
+  String get m7bfeb3b16e => 'Ouvrez un build dans PoB II.';
+
+  @override
   String get m54df7b22c7 =>
       'Ouvrez un build à importer dans la session partagée';
 
@@ -2131,10 +2137,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get m50c39b8e33 => 'Modifications via MCP';
-
-  @override
-  String get med3572af3f => 'Modifier via MCP UI et Editor';
+  String get m0e33f0c5c1 => 'Modifier via pob2mcp';
 
   @override
   String m1a132e5834(String p0) {
@@ -2194,10 +2197,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mc0aa51ea34 => 'Calcul précédent';
-
-  @override
-  String get m508aab128d =>
-      'Pour vérifier les builds, utilise d’abord `pob_editor_ui` via `pob2-editor`.';
 
   @override
   String get mbfb85a0178 => 'Zoom avant';
@@ -2369,7 +2368,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m93ea4e89b1 => 'Écart';
 
   @override
-  String get m13601ffe54 => 'Autoriser les modifications via MCP';
+  String get mf37e6a26e7 => 'Autoriser les modifications via pob2mcp';
 
   @override
   String get mde6527a5fe => 'Distance au nœud';
@@ -2392,7 +2391,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get mad1ee5e218 => 'Le calcul est partiel.';
+
+  @override
   String get m113fcbe1d4 => 'Calcul non pris en charge';
+
+  @override
+  String get ma98e2db07a => 'Le calcul est indisponible pour ce build.';
 
   @override
   String get mf59bc90ee5 => 'Calcul enregistré';
@@ -2637,11 +2642,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m5dc92cdf64 => 'Copier le code PoB';
 
   @override
-  String get ma62cde2949 => 'Copier la commande de connexion à MCP';
-
-  @override
-  String get mb65e488fd6 =>
-      'Copier la commande de connexion à MCP UI et Editor';
+  String get m0b087c396a => 'Copier les paramètres de connexion à pob2mcp';
 
   @override
   String get m8d81013698 => 'Copier le lien';
@@ -2722,6 +2723,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get mb724f3e4cd =>
       'Créez un personnage ou débloquez XML depuis PoB. Les calculs réussis sont automatiquement enregistrés.';
+
+  @override
+  String get m854b38a710 => 'Une copie du build a été créée.';
 
   @override
   String get mc42ccf5a81 => 'Créer une copie';
