@@ -1,6 +1,6 @@
 # План развития PoB II
 
-Обновлён 2 декабря 2026 года. Эта ветка содержит линию PoB II 1.x с комплектным PoB2Engine.
+Обновлён 7 декабря 2026 года. Эта ветка содержит линию PoB II 1.x с комплектным PoB2Engine.
 
 Установщики и контрольные суммы доступны на [странице последнего стабильного выпуска PoB II](https://github.com/Hecatoncheir/pob2_ui/releases/latest).
 
@@ -8,9 +8,10 @@
 
 Даты выпущенных версий приведены по Москве. Этапы реализации закрыты по опубликованным результатам. По решению владельца расширенная приёмка 09-05 выполнена автоматизированно через тесты и CI.
 
-## В разработке
+## v1.0.25 — единое подключение pob2mcp
 
 - [x] Подключить команды движка и окна через `pob2mcp`, активировать новую запись библиотеки после копирования, показывать команды агента и результаты расчёта в PoB II. [Работа с MCP](docs/MCP-EDITOR.md)
+- [x] Выпустить PoB II с движком `v0.0.23`. Проверены установщики для Windows x64, Linux x64 и macOS arm64. [Выпуск](https://github.com/Hecatoncheir/pob2_ui/releases/tag/v1.0.25) · [Релизный прогон](https://github.com/Hecatoncheir/pob2_ui/actions/runs/47822387401)
 
 ## v1.0.14 — Flutter через PoB2Engine
 
@@ -103,6 +104,7 @@ PoB2Engine `v0.0.21-rc.3` прошёл полную приёмку на Windows 
 | [**v1.0.21**](https://github.com/Hecatoncheir/pob2_ui/releases/tag/v1.0.21) | Переименование сборок в окне «Оформление карточки» | [Выпущен](https://github.com/Hecatoncheir/pob2_ui/actions/runs/46932987897) | **2 декабря 2026** |
 | [**v1.0.22**](https://github.com/Hecatoncheir/pob2_ui/releases/tag/v1.0.22) | Две кнопки копирования команды MCP и перевод инструкции для ИИ | [Выпущен](https://github.com/Hecatoncheir/pob2_ui/actions/runs/46941309982) | **2 декабря 2026** |
 | [**v1.0.23**](https://github.com/Hecatoncheir/pob2_ui/releases/tag/v1.0.23) | Кнопка «Правки через MCP UI и Editor» в «Моих сборках» | [Проверены установщики трёх платформ](https://github.com/Hecatoncheir/pob2_ui/actions/runs/46946632045) | **2 декабря 2026** |
+| [**v1.0.25**](https://github.com/Hecatoncheir/pob2_ui/releases/tag/v1.0.25) | Единый `pob2mcp`, работа с копией и расчёты агента в окне | [Проверены установщики трёх платформ](https://github.com/Hecatoncheir/pob2_ui/actions/runs/47822387401) | **7 декабря 2026** |
 
 v0.10.0–v0.10.2 остались кандидатами; исправления опубликованы в v0.10.3. Подробности — в [истории изменений](CHANGELOG.md).
 
