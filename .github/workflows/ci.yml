@@ -156,7 +156,7 @@ jobs:
       - name: Подготовить профиль прежнего выпуска для проверки обновления
         if: >-
           (env.DIALOGS == 'true' && runner.os != 'macOS') ||
-          ((env.MIGRATION == 'true' || env.ENGINE == 'true' || env.LOCALIZATION == 'true') && !inputs.cold_install)
+          ((env.MIGRATION == 'true' || env.ENGINE == 'true') && !inputs.cold_install)
         shell: bash
         env:
           POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke
@@ -269,6 +269,12 @@ jobs:
       - name: Проверить выбор установленной версии загрузчиком
         if: env.INSTALLER == 'true' && runner.os != 'macOS'
         run: python tool/check_launcher.py --target ${{ env.TARGET }}
+      - name: Подготовить PoB для отдельной проверки локализации
+        if: env.LOCALIZATION == 'true' && env.ENGINE != 'true' && inputs.cold_install != true
+        env:
+          POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke
+          POB2_ENGINE_POB_GITHUB_TOKEN: ${{ github.token }}
+        run: dart run tool/smoke.dart --install
       - name: Проверить игровые словари десяти языков
         if: env.LOCALIZATION == 'true' && inputs.cold_install != true
         shell: bash

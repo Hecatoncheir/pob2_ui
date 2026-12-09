@@ -47,7 +47,12 @@ void main() {
       addTearDown(model.close);
       addTearDown(language.close);
       await model.initialize();
-      expect(model.state.error, isNull);
+      expect(
+        model.ready,
+        isTrue,
+        reason: 'Для проверки должна быть установлена PoB',
+      );
+      expect(await model.loadClasses(), isTrue, reason: model.state.error);
       final witch = model.state.classes.firstWhere((c) => c['name'] == 'Witch');
       await model.createBuild(
         witch['id'] as int,
