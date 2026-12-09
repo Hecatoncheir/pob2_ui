@@ -223,15 +223,18 @@ def check_profile_upgrade(target, number, installer, package, base, environment,
     (data / 'language.json').write_text(json.dumps({'language': 'ru'}), encoding='utf-8')
     (data / 'appearance.json').write_text(json.dumps({'materialRadius': 12}), encoding='utf-8')
     env = dict(environment, POB2_UI_HOME=str(data))
+    # Старый комплект должен открыть сборку со своей версией PoB до обновления.
+    old_env = dict(env, POB2_ENGINE_POB_CACHE_DIR=str(base / f'engine-cache-{number}'))
     setup = dict(env, PATH=os.environ['PATH'])
     prefix = base / f'installation-{number}'
-    old = previous_executable(target, installer, prefix, setup, number)
-    saved = run_build_check(old, data, env, 'save')
+    old_setup = dict(old_env, PATH=os.environ['PATH'])
+    old = previous_executable(target, installer, prefix, old_setup, number)
+    saved = run_build_check(old, data, old_env, 'save')
     original = (builds / saved['id']).read_bytes()
     settings = {name: (data / name).read_bytes() for name in ('appearance.json', 'language.json', 'pob-builds.json')}
     if number.startswith('1.'):
         assert saved.get('engineSession'), saved
-        stop_profile_engine(old, data, setup)
+        stop_profile_engine(old, data, old_setup)
     current = upgrade_in_place(target, package, prefix, old, setup)
     verify_reopened(current, data, builds, env, saved)
     assert (builds / saved['id']).read_bytes() == original, 'Обновление изменило исходный XML'
