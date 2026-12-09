@@ -243,20 +243,23 @@ class LinuxUi:
         self.focus(window)
         self.chord('control', 'l')
         time.sleep(.3)
-        self.chord('control', 'a')
         path = str(file).encode('utf-8')
         subprocess.run(['xclip', '-selection', 'clipboard', '-in'], input=path,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True, timeout=5)
         wait_for(lambda: self.selection_matches('clipboard', path),
                  f'Буфер обмена X11 не принял путь {file}', timeout=10)
-        self.chord('control', 'v')
 
-        def field_matches():
-            # В X11 выделение PRIMARY содержит текст самого поля GTK.
+        def paste_path():
             self.chord('control', 'a')
+            self.chord('control', 'v')
+            # GTK получает содержимое буфера асинхронно. Если поле ещё не
+            # приняло вставку, следующая попытка заменит его содержимое целиком.
+            time.sleep(.3)
+            self.chord('control', 'a')
+            # В X11 выделение PRIMARY содержит текст самого поля GTK.
             return self.selection_matches('primary', path)
 
-        wait_for(field_matches, f'Поле диалога GTK не приняло путь {file}', timeout=10)
+        wait_for(paste_path, f'Поле диалога GTK не приняло путь {file}', timeout=10)
         # Первый Enter может лишь закрыть список автодополнения.
         def accepted():
             if self.dialog() != window:
