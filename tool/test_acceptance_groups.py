@@ -9,7 +9,7 @@ class AcceptanceGroupsTest(unittest.TestCase):
             'lib/ui/tree_minimap.dart': [],
             'installer/README.md': [],
             'pubspec.yaml': [],
-            'pubspec.lock': ['engine', 'migration', 'installer'],
+            'pubspec.lock': ['engine', 'migration', 'installer', 'localization'],
             'packages/pob2_engine_api/lib/pob2/v1/session.pb.dart': ['engine'],
             'lib/data/pob_build_document.dart': ['engine'],
             'lib/data/pob_build_library.dart': ['migration'],
@@ -19,7 +19,9 @@ class AcceptanceGroupsTest(unittest.TestCase):
             'tool/engine-release.txt': ['engine', 'installer'],
             'tool/check_installer.py': ['migration', 'installer'],
             'tool/check_native_xml.py': ['dialogs'],
-            '.github/actions/setup-desktop/action.yml': ['engine', 'migration', 'installer'],
+            'lib/l10n/arb/app_ru.arb': ['localization'],
+            'integration_test/item_names_test.dart': ['localization'],
+            '.github/actions/setup-desktop/action.yml': ['engine', 'migration', 'installer', 'localization'],
         }.items():
             with self.subTest(path=path):
                 self.assertEqual(affected_groups([path]), groups)
