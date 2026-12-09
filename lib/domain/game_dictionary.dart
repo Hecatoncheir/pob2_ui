@@ -21,6 +21,11 @@ class GameDictionary {
   final _templates = <String, List<_Template>>{};
   final _passiveKeys = <String>{};
   static final _number = RegExp(r'[+-]?[0-9]+(?:[.,][0-9]+)?');
+  static final _damageRange = RegExp(
+    r'(?:^|\.)(global|local)_minimum_added_'
+    r'(physical|fire|cold|lightning|chaos)_damage '
+    r'\1_maximum_added_\2_damage\[0\]$',
+  );
 
   void _addExact(String source, String value, Set<String> ambiguous) {
     if (ambiguous.contains(source)) return;
@@ -50,15 +55,11 @@ class GameDictionary {
     if (count == 1) return true;
     // Только проверенные пары минимум/максимум: порядок {0}, {1}
     // задан StatDescriptions PoB и совпадает в закреплённых переводах.
-    final range = RegExp(
-      r'(?:^|\.)(global|local)_minimum_added_'
-      r'(physical|fire|cold|lightning|chaos)_damage '
-      r'\1_maximum_added_\2_damage\[0\]$',
-    );
-    return count == 2 &&
-        source.startsWith('Adds # to # ') &&
-        source.endsWith(' Damage') &&
-        range.hasMatch(id);
+    if (count != 2) return false;
+    final match = _damageRange.firstMatch(id);
+    if (match == null) return false;
+    final type = match.group(2)!;
+    return source.toLowerCase() == 'adds # to # $type damage';
   }
 
   String translate(String source) {

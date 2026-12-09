@@ -13,7 +13,7 @@ on:
       groups:
         description: Группа проверок
         type: choice
-        options: [full, engine, installer, migration, dialogs]
+        options: [full, engine, installer, migration, dialogs, localization]
         default: full
       locked_components:
         description: 'Проверить пару из tool/components-lock.json'
@@ -131,6 +131,7 @@ jobs:
       TARGET: *desktop-target
       DIALOGS: ${{ contains(inputs.groups, 'dialogs') }}
       FULL: ${{ inputs.groups == '' || inputs.groups == 'full' }}
+      LOCALIZATION: ${{ inputs.groups == '' || inputs.groups == 'full' || contains(inputs.groups, 'localization') }}
       ENGINE: ${{ inputs.groups == '' || inputs.groups == 'full' || contains(inputs.groups, 'engine') }}
       INSTALLER: ${{ inputs.groups == '' || inputs.groups == 'full' || contains(inputs.groups, 'installer') || contains(inputs.groups, 'migration') }}
       MIGRATION: ${{ inputs.groups == '' || inputs.groups == 'full' || contains(inputs.groups, 'migration') }}
@@ -155,7 +156,7 @@ jobs:
       - name: Подготовить профиль прежнего выпуска для проверки обновления
         if: >-
           (env.DIALOGS == 'true' && runner.os != 'macOS') ||
-          ((env.MIGRATION == 'true' || env.ENGINE == 'true') && !inputs.cold_install)
+          ((env.MIGRATION == 'true' || env.ENGINE == 'true' || env.LOCALIZATION == 'true') && !inputs.cold_install)
         shell: bash
         env:
           POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke
@@ -269,7 +270,7 @@ jobs:
         if: env.INSTALLER == 'true' && runner.os != 'macOS'
         run: python tool/check_launcher.py --target ${{ env.TARGET }}
       - name: Проверить игровые словари десяти языков
-        if: env.FULL == 'true' && inputs.cold_install != true
+        if: env.LOCALIZATION == 'true' && inputs.cold_install != true
         shell: bash
         run: dart run tool/check_languages.dart "$RUNNER_TEMP/pob2-lua-smoke"
       - name: Скачать установщик v0.11.0 для проверки обновления
@@ -456,7 +457,7 @@ jobs:
           POB2_UI_REQUIRE_SKILL_CONTROLS: ${{ inputs.locked_components || false }}
         run: xvfb-run -a flutter test integration_test/mcp_editor_test.dart -d linux --no-pub
       - name: Названия предметов и десять языков с настоящим Lua
-        if: env.FULL == 'true' && inputs.cold_install != true
+        if: env.LOCALIZATION == 'true' && inputs.cold_install != true
         shell: bash
         env:
           POB2_UI_HOME: ${{ runner.temp }}/pob2-lua-smoke

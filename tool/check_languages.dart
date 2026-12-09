@@ -34,11 +34,21 @@ void _checkDictionary(GameDictionary dictionary, AppLanguage language) {
 }
 
 void _checkRange(GameDictionary dictionary, AppLanguage language) {
-  const source = 'Adds -3.5 to +17,25 Fire Damage';
-  final translated = dictionary.translate(source);
-  final first = translated.indexOf('-3.5');
-  final second = translated.indexOf('+17,25');
-  if (first < 0 || second <= first) {
-    throw StateError('Изменён порядок или формат чисел: ${language.code}');
+  for (final suffix in [
+    'Physical Damage',
+    'Fire Damage',
+    'Cold Damage',
+    'Lightning Damage',
+    'Chaos Damage',
+    'Chaos damage',
+  ]) {
+    const min = '-3.5';
+    const max = '+17,25';
+    final source = 'Adds $min to $max $suffix';
+    final translated = dictionary.translate(source);
+    if (translated.indexOf(min) < 0 ||
+        translated.indexOf(max) <= translated.indexOf(min)) {
+      throw StateError('Изменён порядок чисел: ${language.code}, $source');
+    }
   }
 }

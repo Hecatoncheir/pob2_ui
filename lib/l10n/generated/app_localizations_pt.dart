@@ -646,9 +646,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get mb7363b6692 => 'Árvore passiva';
-
-  @override
   String get m57d9f5cb7c => 'Árvore ainda não disponível';
 
   @override
@@ -703,7 +700,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m34279a696f => 'As partes ausentes usam os dados da build atual.';
 
   @override
-  String get m659973f49f => 'Esta habilidade não aceita suportes';
+  String get m659973f49f => 'Esta habilidade não aceita gemas de suporte';
 
   @override
   String get ma2ab6a340a => 'Não há service pack para esta plataforma';
@@ -780,6 +777,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m0983ea89cf => 'Atualização disponível';
+
+  @override
+  String get m04c320c05d => 'Árvore passiva';
 
   @override
   String get m41a4fa8b6a => 'Espírito';
@@ -998,7 +998,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mc99eefdd60 => 'Não há caminho para o nó selecionado.';
 
   @override
-  String get mfc105fdc07 => 'Gema habilitada';
+  String get mfc105fdc07 => 'Gema ativada';
 
   @override
   String get m49bbce4771 => 'Gema de suporte';
@@ -1132,7 +1132,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m10808f1297 => 'Mínimo';
 
   @override
-  String get m22e1e2c7ad => 'Multiplicador de críticos';
+  String get m22e1e2c7ad => 'Multiplicador de acerto crítico';
 
   @override
   String get m508e2fb5f5 => 'Modificadores do inimigo';
@@ -1162,7 +1162,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mb862bf4e42 => 'Não há nós adequados nesta distância.';
 
   @override
-  String get me55cf2491b => 'Conjunto da árvore passiva';
+  String get me55cf2491b => 'Configuração da árvore passiva';
 
   @override
   String get mf71a076c69 => 'Conjunto de armas';
@@ -1867,7 +1867,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m75160b86a8 => 'Parâmetros';
 
   @override
-  String get m1971cfb84c => 'Passivo';
+  String get m1971cfb84c => 'Passivos';
 
   @override
   String get m3e11e6ffe0 => 'Primeira build';
@@ -1898,7 +1898,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m9af13a3399 =>
-      'Mover para a lista adiciona suporte, voltar remove-o';
+      'Arraste as gemas de suporte para dentro da lista para adicioná-las ou para fora para removê-las';
 
   @override
   String get m79ab5f1286 => 'Recalcular com Lua';
@@ -1965,7 +1965,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mc2fd54cfce =>
-      'As habilidades deste espaço de equipamento compartilham suportes';
+      'As habilidades deste espaço de equipamento compartilham gemas de suporte';
 
   @override
   String get m54ab473017 => 'Pasta padrão do PoB conectada';
@@ -2005,9 +2005,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m6287090984 => 'Confirme a limpeza';
-
-  @override
-  String get m5f5155bb1f => 'Suportes correspondentes';
 
   @override
   String get m7996f71149 => 'Mais tarde';
@@ -2671,6 +2668,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mf3f1d96087 => 'Propriedades próprias';
 
   @override
+  String get m6f11661a5b => 'Gemas de suporte compatíveis';
+
+  @override
   String get m2cdbcd559d => 'Conexão restaurada';
 
   @override
@@ -2894,7 +2894,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mdf00fd3d66 => 'Evasão';
 
   @override
-  String get mdca021ee93 => 'Habilidade para sugestões de suportes';
+  String get mdca021ee93 => 'Habilidade a receber suporte';
 
   @override
   String get m1a92bc6899 => 'Habilidade não selecionada';
@@ -3080,7 +3080,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m9c10fb432b => 'Chance de congelamento';
 
   @override
-  String get mdf8f3ab9d3 => 'Chance crítica';
+  String get mdf8f3ab9d3 => 'Chance de acerto crítico';
 
   @override
   String get mc82be563bc => 'Chance de sangramento';
@@ -3098,7 +3098,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m53d8cdfa9d => 'Capacete';
 
   @override
-  String get me43836c564 => 'Penalidade de resistência';
+  String get me43836c564 => 'Penalidade às resistências';
 
   @override
   String get mf2518d913d => 'Escudo';
@@ -3121,7 +3121,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m902b19aeea =>
-      'Este suporte não corresponde à habilidade selecionada';
+      'Esta gema de suporte não é compatível com a habilidade selecionada';
 
   @override
   String get mdfa94e9fd6 =>
@@ -3814,9 +3814,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
-  String get mb7363b6692 => 'Árvore passiva';
-
-  @override
   String get m57d9f5cb7c => 'Árvore ainda não disponível';
 
   @override
@@ -3871,7 +3868,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m34279a696f => 'As partes ausentes usam os dados da build atual.';
 
   @override
-  String get m659973f49f => 'Esta habilidade não aceita suportes';
+  String get m659973f49f => 'Esta habilidade não aceita gemas de suporte';
 
   @override
   String get ma2ab6a340a => 'Não há service pack para esta plataforma';
@@ -3948,6 +3945,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m0983ea89cf => 'Atualização disponível';
+
+  @override
+  String get m04c320c05d => 'Árvore passiva';
 
   @override
   String get m41a4fa8b6a => 'Espírito';
@@ -4166,7 +4166,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mc99eefdd60 => 'Não há caminho para o nó selecionado.';
 
   @override
-  String get mfc105fdc07 => 'Gema habilitada';
+  String get mfc105fdc07 => 'Gema ativada';
 
   @override
   String get m49bbce4771 => 'Gema de suporte';
@@ -4300,7 +4300,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m10808f1297 => 'Mínimo';
 
   @override
-  String get m22e1e2c7ad => 'Multiplicador de críticos';
+  String get m22e1e2c7ad => 'Multiplicador de acerto crítico';
 
   @override
   String get m508e2fb5f5 => 'Modificadores do inimigo';
@@ -4330,7 +4330,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mb862bf4e42 => 'Não há nós adequados nesta distância.';
 
   @override
-  String get me55cf2491b => 'Conjunto da árvore passiva';
+  String get me55cf2491b => 'Configuração da árvore passiva';
 
   @override
   String get mf71a076c69 => 'Conjunto de armas';
@@ -5035,7 +5035,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m75160b86a8 => 'Parâmetros';
 
   @override
-  String get m1971cfb84c => 'Passivo';
+  String get m1971cfb84c => 'Passivos';
 
   @override
   String get m3e11e6ffe0 => 'Primeira build';
@@ -5066,7 +5066,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m9af13a3399 =>
-      'Mover para a lista adiciona suporte, voltar remove-o';
+      'Arraste as gemas de suporte para dentro da lista para adicioná-las ou para fora para removê-las';
 
   @override
   String get m79ab5f1286 => 'Recalcular com Lua';
@@ -5133,7 +5133,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get mc2fd54cfce =>
-      'As habilidades deste espaço de equipamento compartilham suportes';
+      'As habilidades deste espaço de equipamento compartilham gemas de suporte';
 
   @override
   String get m54ab473017 => 'Pasta padrão do PoB conectada';
@@ -5173,9 +5173,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m6287090984 => 'Confirme a limpeza';
-
-  @override
-  String get m5f5155bb1f => 'Suportes correspondentes';
 
   @override
   String get m7996f71149 => 'Mais tarde';
@@ -5839,6 +5836,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mf3f1d96087 => 'Propriedades próprias';
 
   @override
+  String get m6f11661a5b => 'Gemas de suporte compatíveis';
+
+  @override
   String get m2cdbcd559d => 'Conexão restaurada';
 
   @override
@@ -6062,7 +6062,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mdf00fd3d66 => 'Evasão';
 
   @override
-  String get mdca021ee93 => 'Habilidade para sugestões de suportes';
+  String get mdca021ee93 => 'Habilidade a receber suporte';
 
   @override
   String get m1a92bc6899 => 'Habilidade não selecionada';
@@ -6248,7 +6248,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m9c10fb432b => 'Chance de congelamento';
 
   @override
-  String get mdf8f3ab9d3 => 'Chance crítica';
+  String get mdf8f3ab9d3 => 'Chance de acerto crítico';
 
   @override
   String get mc82be563bc => 'Chance de sangramento';
@@ -6266,7 +6266,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m53d8cdfa9d => 'Capacete';
 
   @override
-  String get me43836c564 => 'Penalidade de resistência';
+  String get me43836c564 => 'Penalidade às resistências';
 
   @override
   String get mf2518d913d => 'Escudo';
@@ -6289,7 +6289,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m902b19aeea =>
-      'Este suporte não corresponde à habilidade selecionada';
+      'Esta gema de suporte não é compatível com a habilidade selecionada';
 
   @override
   String get mdfa94e9fd6 =>

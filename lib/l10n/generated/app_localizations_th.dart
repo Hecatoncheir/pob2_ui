@@ -441,7 +441,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mcc8443a04f => 'เลือกค่าจากแค็ตตาล็อก';
 
   @override
-  String get m55a2cd1b28 => 'เลือกสกิลเจม';
+  String get m55a2cd1b28 => 'เลือกเจมสกิล';
 
   @override
   String get mef96629088 => 'เลือกอัญมณีเข้ากลุ่ม';
@@ -636,9 +636,6 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get mb7363b6692 => 'ผังพาสซีฟ';
-
-  @override
   String get m57d9f5cb7c => 'ต้นไม้ยังไม่พร้อมใช้งาน';
 
   @override
@@ -691,7 +688,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m34279a696f => 'ส่วนที่ไม่มีในขั้นจะใช้ข้อมูลจากบิลด์ปัจจุบัน';
 
   @override
-  String get m659973f49f => 'ไม่สามารถเพิ่มเจมเสริมให้สกิลนี้ได้';
+  String get m659973f49f => 'สกิลนี้ใส่เจมเสริมไม่ได้';
 
   @override
   String get ma2ab6a340a => 'ไม่มี Service Pack สำหรับแพลตฟอร์มนี้';
@@ -766,6 +763,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get m0983ea89cf => 'มีการอัปเดตแล้ว';
+
+  @override
+  String get m04c320c05d => 'ผังพาสซีฟ';
 
   @override
   String get m41a4fa8b6a => 'พลังวิญญาณ';
@@ -982,7 +982,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mc99eefdd60 => 'ไม่มีเส้นทางไปยังโหนดที่เลือก';
 
   @override
-  String get mfc105fdc07 => 'เปิดใช้งานอัญมณีแล้ว';
+  String get mfc105fdc07 => 'เปิดใช้เจม';
 
   @override
   String get m49bbce4771 => 'หินสกิลเสริม';
@@ -1837,7 +1837,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m75160b86a8 => 'ค่าสถานะ';
 
   @override
-  String get m1971cfb84c => 'เฉยๆ';
+  String get m1971cfb84c => 'พาสซีฟ';
 
   @override
   String get m3e11e6ffe0 => 'บิลด์แรก';
@@ -1866,8 +1866,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m79a3312d3b => 'รีสตาร์ทและอัปเดต';
 
   @override
-  String get m9af13a3399 =>
-      'การย้ายไปยังรายการจะเพิ่มการสนับสนุน การย้อนกลับจะเป็นการลบออก';
+  String get m9af13a3399 => 'ลากเจมเสริมเข้ารายการเพื่อเพิ่ม หรือลากออกเพื่อลบ';
 
   @override
   String get m79ab5f1286 => 'คำนวณใหม่ด้วย Lua';
@@ -1971,9 +1970,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get m6287090984 => 'ยืนยันการทำความสะอาด';
-
-  @override
-  String get m5f5155bb1f => 'รองรับการจับคู่';
 
   @override
   String get m7996f71149 => 'ไว้ทีหลัง';
@@ -2626,6 +2622,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mf3f1d96087 => 'คุณสมบัติของตัวเอง';
 
   @override
+  String get m6f11661a5b => 'เจมเสริมที่ใช้ร่วมกันได้';
+
+  @override
   String get m2cdbcd559d => 'คืนการเชื่อมต่อแล้ว';
 
   @override
@@ -2846,7 +2845,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mdf00fd3d66 => 'การหลบหลีก';
 
   @override
-  String get mdca021ee93 => 'สกิลสำหรับแนะนำหินเสริม';
+  String get mdca021ee93 => 'สกิลที่จะใส่เจมเสริม';
 
   @override
   String get m1a92bc6899 => 'ไม่ได้เลือกทักษะ';
@@ -3048,7 +3047,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m53d8cdfa9d => 'หมวกกันน็อค';
 
   @override
-  String get me43836c564 => 'การลงโทษความต้านทาน';
+  String get me43836c564 => 'ค่าปรับต้านทาน';
 
   @override
   String get mf2518d913d => 'โล่';
@@ -3070,7 +3069,7 @@ class AppLocalizationsTh extends AppLocalizations {
       'สำเนานี้เปิดใช้งานโดยไม่มีตัวติดตั้งหรือจากไดเร็กทอรีที่ไม่สามารถเขียนได้ ติดตั้งเวอร์ชันใหม่จากหน้าเผยแพร่';
 
   @override
-  String get m902b19aeea => 'การสนับสนุนนี้ไม่ตรงกับทักษะที่เลือก';
+  String get m902b19aeea => 'เจมเสริมนี้ใช้กับสกิลที่เลือกไม่ได้';
 
   @override
   String get mdfa94e9fd6 =>

@@ -22,7 +22,7 @@ class EngineTreeButton extends StatelessWidget {
         ? () => sparkDialog<void>(context, EngineTreeDialog(session))
         : null,
     icon: const Icon(Icons.account_tree_outlined),
-    label: const AppText('Дерево пассивов'),
+    label: const AppText('Древо пассивных умений'),
   );
 }
 
@@ -163,7 +163,7 @@ class _EngineTreeDialogState extends State<EngineTreeDialog> {
     final fresh = offer != null && widget.session.isCurrentTreeOffer(offer);
     final edit = _selectedEdit(tree);
     return AlertDialog(
-      title: const AppText('Дерево пассивов'),
+      title: const AppText('Древо пассивных умений'),
       content: SizedBox(
         width: 500,
         child: SingleChildScrollView(child: _content(current, tree, fresh)),

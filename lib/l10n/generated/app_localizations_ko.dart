@@ -439,7 +439,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mcc8443a04f => '카탈로그에서 값을 선택하세요';
 
   @override
-  String get m55a2cd1b28 => '스킬젬 선택';
+  String get m55a2cd1b28 => '스킬 젬 선택';
 
   @override
   String get mef96629088 => '그룹을 위한 보석을 선택하세요';
@@ -630,9 +630,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get mb7363b6692 => '패시브 트리';
-
-  @override
   String get m57d9f5cb7c => '아직 사용할 수 없는 나무';
 
   @override
@@ -757,6 +754,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m0983ea89cf => '업데이트 가능';
+
+  @override
+  String get m04c320c05d => '패시브 트리';
 
   @override
   String get m41a4fa8b6a => '정신력';
@@ -972,7 +972,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mc99eefdd60 => '선택한 노드에 대한 경로가 없습니다.';
 
   @override
-  String get mfc105fdc07 => 'Gem 활성화됨';
+  String get mfc105fdc07 => '젬 활성화';
 
   @override
   String get m49bbce4771 => '보조 젬';
@@ -1104,7 +1104,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m10808f1297 => '최소';
 
   @override
-  String get m22e1e2c7ad => '치명타 승수';
+  String get m22e1e2c7ad => '치명타 배율';
 
   @override
   String get m508e2fb5f5 => '적의 속성 부여';
@@ -1851,7 +1851,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m79a3312d3b => '다시 시작 및 업데이트';
 
   @override
-  String get m9af13a3399 => '목록으로 이동하면 지원이 추가되고 뒤로 이동하면 제거됩니다.';
+  String get m9af13a3399 => '보조 젬을 목록으로 끌어 추가하거나 밖으로 끌어 제거하세요';
 
   @override
   String get m79ab5f1286 => 'Lua로 다시 계산';
@@ -1954,9 +1954,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m6287090984 => '청소 확인';
-
-  @override
-  String get m5f5155bb1f => '매칭 지원';
 
   @override
   String get m7996f71149 => '나중에';
@@ -2600,6 +2597,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mf3f1d96087 => '자신의 속성';
 
   @override
+  String get m6f11661a5b => '호환되는 보조 젬';
+
+  @override
   String get m2cdbcd559d => '연결이 복원되었습니다.';
 
   @override
@@ -2818,7 +2818,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mdf00fd3d66 => '회피';
 
   @override
-  String get mdca021ee93 => '보조 스킬을 추천할 스킬';
+  String get mdca021ee93 => '보조할 스킬';
 
   @override
   String get m1a92bc6899 => '스킬이 선택되지 않았습니다';
@@ -3015,7 +3015,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m53d8cdfa9d => '헬멧';
 
   @override
-  String get me43836c564 => '저항 패널티';
+  String get me43836c564 => '저항 불이익';
 
   @override
   String get mf2518d913d => '방패';
@@ -3037,7 +3037,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '이 복사본은 설치 프로그램 없이 또는 쓰기 불가능한 디렉터리에서 실행되었습니다. 릴리스 페이지에서 새 버전을 설치하십시오.';
 
   @override
-  String get m902b19aeea => '이 지원은 선택한 스킬과 일치하지 않습니다.';
+  String get m902b19aeea => '이 보조 젬은 선택한 스킬과 호환되지 않습니다';
 
   @override
   String get mdfa94e9fd6 =>

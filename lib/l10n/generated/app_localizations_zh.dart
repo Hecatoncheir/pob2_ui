@@ -626,9 +626,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get mb7363b6692 => '天賦樹';
-
-  @override
   String get m57d9f5cb7c => '樹尚未可用';
 
   @override
@@ -752,6 +749,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m0983ea89cf => '有更新';
+
+  @override
+  String get m04c320c05d => '天賦樹';
 
   @override
   String get m41a4fa8b6a => '精魂';
@@ -966,7 +966,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mc99eefdd60 => '沒有指向所選節點的路徑。';
 
   @override
-  String get mfc105fdc07 => '啟用 Gem';
+  String get mfc105fdc07 => '寶石已啟用';
 
   @override
   String get m49bbce4771 => '輔助寶石';
@@ -1098,7 +1098,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m10808f1297 => '最小值';
 
   @override
-  String get m22e1e2c7ad => '爆擊倍數';
+  String get m22e1e2c7ad => '暴擊倍率';
 
   @override
   String get m508e2fb5f5 => '敵人詞綴';
@@ -1814,7 +1814,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m75160b86a8 => '參數';
 
   @override
-  String get m1971cfb84c => '被動';
+  String get m1971cfb84c => '天賦';
 
   @override
   String get m3e11e6ffe0 => '第一個流派';
@@ -1843,7 +1843,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m79a3312d3b => '重啟並更新';
 
   @override
-  String get m9af13a3399 => '移動到列表會添加支持，向後移動會刪除它';
+  String get m9af13a3399 => '將輔助寶石拖入清單即可加入，拖出即可移除';
 
   @override
   String get m79ab5f1286 => '使用 Lua 重新計算';
@@ -1946,9 +1946,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m6287090984 => '確認清潔';
-
-  @override
-  String get m5f5155bb1f => '匹配支持';
 
   @override
   String get m7996f71149 => '稍後';
@@ -2592,6 +2589,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mf3f1d96087 => '自己的房產';
 
   @override
+  String get m6f11661a5b => '相容的輔助寶石';
+
+  @override
   String get m2cdbcd559d => '连接已恢复';
 
   @override
@@ -2807,7 +2807,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mdf00fd3d66 => '躲避';
 
   @override
-  String get mdca021ee93 => '選擇要搭配輔助寶石的技能';
+  String get mdca021ee93 => '要輔助的技能';
 
   @override
   String get m1a92bc6899 => '未選擇技能';
@@ -2986,7 +2986,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m9c10fb432b => '凍結機會';
 
   @override
-  String get mdf8f3ab9d3 => '暴擊幾率';
+  String get mdf8f3ab9d3 => '暴擊率';
 
   @override
   String get mc82be563bc => '出血幾率';
@@ -3004,7 +3004,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m53d8cdfa9d => '頭盔';
 
   @override
-  String get me43836c564 => '抵抗懲罰';
+  String get me43836c564 => '抗性懲罰';
 
   @override
   String get mf2518d913d => '盾牌';
@@ -3025,7 +3025,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m2b2c6df514 => '此副本是在沒有安裝程式的情況下或從不可寫入目錄啟動的。從發布頁面安裝新版本。';
 
   @override
-  String get m902b19aeea => '此支援與所選技能不匹配';
+  String get m902b19aeea => '此輔助寶石與所選技能不相容';
 
   @override
   String get mdfa94e9fd6 => '該組件已在 PoB 庫中。為副本選擇不同的名稱。';
@@ -3695,9 +3695,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get mb7363b6692 => '天賦樹';
-
-  @override
   String get m57d9f5cb7c => '樹尚未可用';
 
   @override
@@ -3821,6 +3818,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m0983ea89cf => '有更新';
+
+  @override
+  String get m04c320c05d => '天賦樹';
 
   @override
   String get m41a4fa8b6a => '精魂';
@@ -4035,7 +4035,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mc99eefdd60 => '沒有指向所選節點的路徑。';
 
   @override
-  String get mfc105fdc07 => '啟用 Gem';
+  String get mfc105fdc07 => '寶石已啟用';
 
   @override
   String get m49bbce4771 => '輔助寶石';
@@ -4167,7 +4167,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m10808f1297 => '最小值';
 
   @override
-  String get m22e1e2c7ad => '爆擊倍數';
+  String get m22e1e2c7ad => '暴擊倍率';
 
   @override
   String get m508e2fb5f5 => '敵人詞綴';
@@ -4883,7 +4883,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m75160b86a8 => '參數';
 
   @override
-  String get m1971cfb84c => '被動';
+  String get m1971cfb84c => '天賦';
 
   @override
   String get m3e11e6ffe0 => '第一個流派';
@@ -4912,7 +4912,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m79a3312d3b => '重啟並更新';
 
   @override
-  String get m9af13a3399 => '移動到列表會添加支持，向後移動會刪除它';
+  String get m9af13a3399 => '將輔助寶石拖入清單即可加入，拖出即可移除';
 
   @override
   String get m79ab5f1286 => '使用 Lua 重新計算';
@@ -5015,9 +5015,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m6287090984 => '確認清潔';
-
-  @override
-  String get m5f5155bb1f => '匹配支持';
 
   @override
   String get m7996f71149 => '稍後';
@@ -5661,6 +5658,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mf3f1d96087 => '自己的房產';
 
   @override
+  String get m6f11661a5b => '相容的輔助寶石';
+
+  @override
   String get m2cdbcd559d => '连接已恢复';
 
   @override
@@ -5876,7 +5876,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mdf00fd3d66 => '躲避';
 
   @override
-  String get mdca021ee93 => '選擇要搭配輔助寶石的技能';
+  String get mdca021ee93 => '要輔助的技能';
 
   @override
   String get m1a92bc6899 => '未選擇技能';
@@ -6055,7 +6055,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m9c10fb432b => '凍結機會';
 
   @override
-  String get mdf8f3ab9d3 => '暴擊幾率';
+  String get mdf8f3ab9d3 => '暴擊率';
 
   @override
   String get mc82be563bc => '出血幾率';
@@ -6073,7 +6073,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m53d8cdfa9d => '頭盔';
 
   @override
-  String get me43836c564 => '抵抗懲罰';
+  String get me43836c564 => '抗性懲罰';
 
   @override
   String get mf2518d913d => '盾牌';
@@ -6094,7 +6094,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m2b2c6df514 => '此副本是在沒有安裝程式的情況下或從不可寫入目錄啟動的。從發布頁面安裝新版本。';
 
   @override
-  String get m902b19aeea => '此支援與所選技能不匹配';
+  String get m902b19aeea => '此輔助寶石與所選技能不相容';
 
   @override
   String get mdfa94e9fd6 => '該組件已在 PoB 庫中。為副本選擇不同的名稱。';

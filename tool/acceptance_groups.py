@@ -36,6 +36,12 @@ GROUPS = {
         'lib/data/app_installer.dart', 'lib/data/app_release_service.dart', 'lib/data/launcher_versions.dart',
         'lib/data/bundled_engine.dart',
     ),
+    'localization': (
+        'lib/l10n/*', 'lib/domain/game_dictionary.dart', 'lib/data/game_dictionary_repository.dart',
+        'lib/data/game_locale_catalog.dart', 'lib/data/language_preferences.dart', 'lib/ui/language_*.dart',
+        'tool/localize_ui.py', 'tool/check_languages.dart', 'l10n.yaml',
+        'test/language_test.dart', 'test/game_dictionary_test.dart', 'integration_test/item_names_test.dart',
+    ),
 }
 
 

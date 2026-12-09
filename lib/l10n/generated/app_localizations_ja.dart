@@ -439,7 +439,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mcc8443a04f => 'Select a value from the catalog';
 
   @override
-  String get m55a2cd1b28 => 'スキルジェムを選択してください';
+  String get m55a2cd1b28 => 'スキルジェムを選択';
 
   @override
   String get mef96629088 => 'Choose gems for the group';
@@ -630,9 +630,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get mb7363b6692 => 'パッシブツリー';
-
-  @override
   String get m57d9f5cb7c => 'ツリーはまだ利用できません';
 
   @override
@@ -682,7 +679,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m34279a696f => 'ステージにない項目は現在のビルドのデータを使用します。';
 
   @override
-  String get m659973f49f => 'このスキルにはサポートを追加できません';
+  String get m659973f49f => 'このスキルにはサポートジェムを追加できません';
 
   @override
   String get ma2ab6a340a => 'このプラットフォームにはサービス パックがありません';
@@ -757,6 +754,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m0983ea89cf => 'アップデートが利用可能です';
+
+  @override
+  String get m04c320c05d => 'パッシブツリー';
 
   @override
   String get m41a4fa8b6a => 'スピリット';
@@ -972,7 +972,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mc99eefdd60 => '選択したノードへのパスがありません。';
 
   @override
-  String get mfc105fdc07 => 'ジェムが有効になりました';
+  String get mfc105fdc07 => 'ジェム有効';
 
   @override
   String get m49bbce4771 => 'サポートジェム';
@@ -1852,7 +1852,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m79a3312d3b => '再起動とアップデート';
 
   @override
-  String get m9af13a3399 => 'リストに移動するとサポートが追加され、リストに戻るとサポートが削除されます';
+  String get m9af13a3399 => 'サポートジェムをリストにドラッグすると追加でき、外にドラッグすると削除できます';
 
   @override
   String get m79ab5f1286 => 'Luaで再計算';
@@ -1915,7 +1915,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m8ba2618d75 => 'サポートジェムが見つかりません';
 
   @override
-  String get mc2fd54cfce => 'この装備スロットのスキルはサポートを共有します';
+  String get mc2fd54cfce => 'この装備スロットのスキルはサポートジェムを共有します';
 
   @override
   String get m54ab473017 => 'PoB の既定フォルダーに接続しました';
@@ -1955,9 +1955,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m6287090984 => 'クリーニングの確認';
-
-  @override
-  String get m5f5155bb1f => 'マッチングサポート';
 
   @override
   String get m7996f71149 => '後で';
@@ -2601,6 +2598,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mf3f1d96087 => '独自のプロパティ';
 
   @override
+  String get m6f11661a5b => '対応するサポートジェム';
+
+  @override
   String get m2cdbcd559d => '接続が回復しました';
 
   @override
@@ -2819,7 +2819,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mdf00fd3d66 => '回避';
 
   @override
-  String get mdca021ee93 => 'サポート候補を表示するスキル';
+  String get mdca021ee93 => 'サポート対象のスキル';
 
   @override
   String get m1a92bc6899 => 'スキルが選択されていません';
@@ -2998,7 +2998,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m9c10fb432b => 'フリーズチャンス';
 
   @override
-  String get mdf8f3ab9d3 => 'クリティカルチャンス';
+  String get mdf8f3ab9d3 => 'クリティカル率';
 
   @override
   String get mc82be563bc => 'ブリードチャンス';
@@ -3038,7 +3038,7 @@ class AppLocalizationsJa extends AppLocalizations {
       'このコピーは、インストーラーなしで、または書き込み不可能なディレクトリから起動されました。リリース ページから新しいバージョンをインストールします。';
 
   @override
-  String get m902b19aeea => 'このサポートは選択されたスキルと一致しません';
+  String get m902b19aeea => 'このサポートジェムは選択したスキルに対応していません';
 
   @override
   String get mdfa94e9fd6 => 'このアセンブリはすでに PoB ライブラリにあります。コピーに別の名前を選択します。';

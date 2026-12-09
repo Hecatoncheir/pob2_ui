@@ -642,9 +642,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get mb7363b6692 => 'Passive tree';
-
-  @override
   String get m57d9f5cb7c => 'Tree not yet available';
 
   @override
@@ -698,7 +695,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Missing milestone parts use data from the current build.';
 
   @override
-  String get m659973f49f => 'This skill cannot be supported';
+  String get m659973f49f => 'This skill cannot use support gems';
 
   @override
   String get ma2ab6a340a => 'No update package is available for this platform';
@@ -774,6 +771,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m0983ea89cf => 'Update available';
+
+  @override
+  String get m04c320c05d => 'Passive tree';
 
   @override
   String get m41a4fa8b6a => 'Spirit';
@@ -1125,7 +1125,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m10808f1297 => 'Minimum';
 
   @override
-  String get m22e1e2c7ad => 'Crit Multiplier';
+  String get m22e1e2c7ad => 'Critical hit multiplier';
 
   @override
   String get m508e2fb5f5 => 'Enemy modifiers';
@@ -1884,7 +1884,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m9af13a3399 =>
-      'Moving to the list adds support, moving back removes it';
+      'Drag support gems into the list to add them or out to remove them';
 
   @override
   String get m79ab5f1286 => 'Recalculate in Lua';
@@ -1949,7 +1949,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m8ba2618d75 => 'No support gems found';
 
   @override
-  String get mc2fd54cfce => 'Skills in this equipment slot share supports';
+  String get mc2fd54cfce => 'Skills in this equipment slot share support gems';
 
   @override
   String get m54ab473017 => 'Default PoB folder connected';
@@ -1989,9 +1989,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m6287090984 => 'Confirm cleaning';
-
-  @override
-  String get m5f5155bb1f => 'Matching supports';
 
   @override
   String get m7996f71149 => 'Later';
@@ -2648,6 +2645,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mf3f1d96087 => 'Own properties';
 
   @override
+  String get m6f11661a5b => 'Compatible support gems';
+
+  @override
   String get m2cdbcd559d => 'Connection restored';
 
   @override
@@ -2871,7 +2871,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mdf00fd3d66 => 'Evasion';
 
   @override
-  String get mdca021ee93 => 'Skill for support suggestions';
+  String get mdca021ee93 => 'Skill to support';
 
   @override
   String get m1a92bc6899 => 'Skill not selected';
@@ -3056,7 +3056,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m9c10fb432b => 'Freeze Chance';
 
   @override
-  String get mdf8f3ab9d3 => 'Crit Chance';
+  String get mdf8f3ab9d3 => 'Critical hit chance';
 
   @override
   String get mc82be563bc => 'Bleed Chance';
@@ -3096,7 +3096,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'This copy was launched without an installer or from a non-writable directory. Install the new version from the releases page.';
 
   @override
-  String get m902b19aeea => 'This support does not match the selected skill';
+  String get m902b19aeea =>
+      'This support gem is incompatible with the selected skill';
 
   @override
   String get mdfa94e9fd6 =>

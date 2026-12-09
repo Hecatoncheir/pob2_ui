@@ -24,6 +24,21 @@ void main() {
     },
   );
 
+  test('Локальный урон хаосом сохраняет оба числа в порядке Lua', () {
+    const id =
+        'stat_translations.local_minimum_added_chaos_damage '
+        'local_maximum_added_chaos_damage[0]';
+    final dictionary = GameDictionary(
+      'ru',
+      {id: 'Adds # to # Chaos damage'},
+      {id: 'Добавляет от # до # урона хаосом'},
+    );
+    expect(
+      dictionary.translate('Adds -12.75 to +145,5 Chaos damage'),
+      'Добавляет от -12.75 до +145,5 урона хаосом',
+    );
+  });
+
   test('Перевод текста сохраняет числа и пробелы; неоднозначность не подменяет данные', () {
     final dictionary = GameDictionary(
       'ru',

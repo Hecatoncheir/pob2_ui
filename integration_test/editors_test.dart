@@ -240,7 +240,7 @@ Future<String> _previewWitchSupport(
   await tester.tap(fireball.hitTestable().last);
   await tester.pumpAndSettle();
   expect(tester.widget<DropdownButton<int>>(target).value, 1);
-  await tester.tap(find.text('Подходящие поддержки'));
+  await tester.tap(find.text('Совместимые камни поддержки'));
   await tester.pump();
   const name = 'Controlled Destruction';
   await tester.enterText(find.byKey(const Key('gem-search')), name);

@@ -1046,11 +1046,6 @@
       }
     }
   },
-  "mb7363b6692": "Passive tree",
-  "@mb7363b6692": {
-    "description": "Дерево пассивов",
-    "placeholders": {}
-  },
   "m57d9f5cb7c": "Tree not yet available",
   "@m57d9f5cb7c": {
     "description": "Дерево пока недоступно",
@@ -1131,7 +1126,7 @@
     "description": "Для частей, которых нет в этапе, используются данные текущей сборки.",
     "placeholders": {}
   },
-  "m659973f49f": "This skill cannot be supported",
+  "m659973f49f": "This skill cannot use support gems",
   "@m659973f49f": {
     "description": "Для этого умения нельзя добавить поддержки",
     "placeholders": {}
@@ -1260,6 +1255,11 @@
   "m0983ea89cf": "Update available",
   "@m0983ea89cf": {
     "description": "Доступно обновление",
+    "placeholders": {}
+  },
+  "m04c320c05d": "Passive tree",
+  "@m04c320c05d": {
+    "description": "Древо пассивных умений",
     "placeholders": {}
   },
   "m41a4fa8b6a": "Spirit",
@@ -1837,7 +1837,7 @@
     "description": "Минимум",
     "placeholders": {}
   },
-  "m22e1e2c7ad": "Crit Multiplier",
+  "m22e1e2c7ad": "Critical hit multiplier",
   "@m22e1e2c7ad": {
     "description": "Множитель критического удара",
     "placeholders": {}
@@ -3109,7 +3109,7 @@
     "description": "Перезапустить и обновить",
     "placeholders": {}
   },
-  "m9af13a3399": "Moving to the list adds support, moving back removes it",
+  "m9af13a3399": "Drag support gems into the list to add them or out to remove them",
   "@m9af13a3399": {
     "description": "Перенос в список добавляет поддержку, обратно — убирает",
     "placeholders": {}
@@ -3214,7 +3214,7 @@
     "description": "Поддержки не найдены",
     "placeholders": {}
   },
-  "mc2fd54cfce": "Skills in this equipment slot share supports",
+  "mc2fd54cfce": "Skills in this equipment slot share support gems",
   "@mc2fd54cfce": {
     "description": "Поддержки общие для умений этого слота",
     "placeholders": {}
@@ -3282,11 +3282,6 @@
   "m6287090984": "Confirm cleaning",
   "@m6287090984": {
     "description": "Подтвердить очистку",
-    "placeholders": {}
-  },
-  "m5f5155bb1f": "Matching supports",
-  "@m5f5155bb1f": {
-    "description": "Подходящие поддержки",
     "placeholders": {}
   },
   "m7996f71149": "Later",
@@ -4368,6 +4363,11 @@
     "description": "Собственные свойства",
     "placeholders": {}
   },
+  "m6f11661a5b": "Compatible support gems",
+  "@m6f11661a5b": {
+    "description": "Совместимые камни поддержки",
+    "placeholders": {}
+  },
   "m2cdbcd559d": "Connection restored",
   "@m2cdbcd559d": {
     "description": "Соединение восстановлено",
@@ -4729,7 +4729,7 @@
     "description": "Уклонение",
     "placeholders": {}
   },
-  "mdca021ee93": "Skill for support suggestions",
+  "mdca021ee93": "Skill to support",
   "@mdca021ee93": {
     "description": "Умение для подбора поддержек",
     "placeholders": {}
@@ -5038,7 +5038,7 @@
     "description": "Шанс заморозки",
     "placeholders": {}
   },
-  "mdf8f3ab9d3": "Crit Chance",
+  "mdf8f3ab9d3": "Critical hit chance",
   "@mdf8f3ab9d3": {
     "description": "Шанс критического удара",
     "placeholders": {}
@@ -5103,7 +5103,7 @@
     "description": "Эта копия запущена без установщика или из каталога без права записи. Установите новую версию со страницы выпусков.",
     "placeholders": {}
   },
-  "m902b19aeea": "This support does not match the selected skill",
+  "m902b19aeea": "This support gem is incompatible with the selected skill",
   "@m902b19aeea": {
     "description": "Эта поддержка не подходит выбранному умению",
     "placeholders": {}

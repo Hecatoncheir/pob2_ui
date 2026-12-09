@@ -655,9 +655,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get mb7363b6692 => 'Árbol de pasivas';
-
-  @override
   String get m57d9f5cb7c => 'Árbol aún no disponible';
 
   @override
@@ -713,7 +710,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m34279a696f => 'Las partes ausentes se toman de la build actual.';
 
   @override
-  String get m659973f49f => 'Esta habilidad no admite asistencias';
+  String get m659973f49f => 'Esta habilidad no admite gemas de asistencia';
 
   @override
   String get ma2ab6a340a =>
@@ -791,6 +788,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m0983ea89cf => 'Actualización disponible';
+
+  @override
+  String get m04c320c05d => 'Árbol de pasivas';
 
   @override
   String get m41a4fa8b6a => 'Espíritu';
@@ -1146,7 +1146,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m10808f1297 => 'Mínimo';
 
   @override
-  String get m22e1e2c7ad => 'Multiplicador de críticos';
+  String get m22e1e2c7ad => 'Multiplicador de golpe crítico';
 
   @override
   String get m508e2fb5f5 => 'Modificadores del enemigo';
@@ -1176,7 +1176,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mb862bf4e42 => 'No hay nodos adecuados a esta distancia.';
 
   @override
-  String get me55cf2491b => 'Conjunto del árbol pasivo';
+  String get me55cf2491b => 'Configuración del árbol de pasivas';
 
   @override
   String get mf71a076c69 => 'Conjunto de armas';
@@ -1881,7 +1881,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m75160b86a8 => 'Parámetros';
 
   @override
-  String get m1971cfb84c => 'Pasivo';
+  String get m1971cfb84c => 'Pasivos';
 
   @override
   String get m3e11e6ffe0 => 'Primera configuración';
@@ -1912,7 +1912,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m9af13a3399 =>
-      'Moverse a la lista agrega soporte, retroceder lo elimina';
+      'Arrastra las gemas de asistencia a la lista para añadirlas o fuera para quitarlas';
 
   @override
   String get m79ab5f1286 => 'Recalcular con Lua';
@@ -1980,7 +1980,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mc2fd54cfce =>
-      'Las habilidades de este espacio comparten asistencias';
+      'Las habilidades de esta ranura de equipo comparten las gemas de asistencia';
 
   @override
   String get m54ab473017 => 'Carpeta predeterminada de PoB conectada';
@@ -2020,9 +2020,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m6287090984 => 'Confirmar limpieza';
-
-  @override
-  String get m5f5155bb1f => 'Soportes a juego';
 
   @override
   String get m7996f71149 => 'Más tarde';
@@ -2690,6 +2687,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mf3f1d96087 => 'Propiedades propias';
 
   @override
+  String get m6f11661a5b => 'Gemas de asistencia compatibles';
+
+  @override
   String get m2cdbcd559d => 'Conexión restaurada';
 
   @override
@@ -2914,7 +2914,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mdf00fd3d66 => 'Evasión';
 
   @override
-  String get mdca021ee93 => 'Habilidad para sugerir apoyos';
+  String get mdca021ee93 => 'Habilidad que se quiere asistir';
 
   @override
   String get m1a92bc6899 => 'Habilidad no seleccionada';
@@ -3101,7 +3101,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m9c10fb432b => 'Posibilidad de congelación';
 
   @override
-  String get mdf8f3ab9d3 => 'Probabilidad de crítico';
+  String get mdf8f3ab9d3 => 'Probabilidad de golpe crítico';
 
   @override
   String get mc82be563bc => 'Posibilidad de sangrado';
@@ -3119,7 +3119,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m53d8cdfa9d => 'Casco';
 
   @override
-  String get me43836c564 => 'Penalización de resistencia';
+  String get me43836c564 => 'Penalización a las resistencias';
 
   @override
   String get mf2518d913d => 'Escudo';
@@ -3142,7 +3142,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m902b19aeea =>
-      'Este soporte no coincide con la habilidad seleccionada';
+      'Esta gema de asistencia no es compatible con la habilidad elegida';
 
   @override
   String get mdfa94e9fd6 =>

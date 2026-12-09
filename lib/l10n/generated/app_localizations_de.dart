@@ -458,7 +458,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mcc8443a04f => 'Wählen Sie einen Wert aus dem Katalog aus';
 
   @override
-  String get m55a2cd1b28 => 'Wählen Sie einen Fertigkeitsstein aus';
+  String get m55a2cd1b28 => 'Fertigkeitengemme auswählen';
 
   @override
   String get mef96629088 => 'Wählen Sie Edelsteine für die Gruppe';
@@ -666,9 +666,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get mb7363b6692 => 'Passivbaum';
-
-  @override
   String get m57d9f5cb7c => 'Baum noch nicht verfügbar';
 
   @override
@@ -728,7 +725,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Fehlende Teile einer Etappe werden aus dem aktuellen Build übernommen.';
 
   @override
-  String get m659973f49f => 'Diese Fertigkeit kann nicht unterstützt werden';
+  String get m659973f49f =>
+      'Diese Fertigkeit kann keine Unterstützungsgemmen nutzen';
 
   @override
   String get ma2ab6a340a => 'Für diese Plattform gibt es kein Service Pack';
@@ -808,6 +806,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m0983ea89cf => 'Update verfügbar';
+
+  @override
+  String get m04c320c05d => 'Passivbaum';
 
   @override
   String get m41a4fa8b6a => 'Wille';
@@ -1028,7 +1029,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mc99eefdd60 => 'Es gibt keinen Pfad zum ausgewählten Knoten.';
 
   @override
-  String get mfc105fdc07 => 'Gem aktiviert';
+  String get mfc105fdc07 => 'Gemme aktiviert';
 
   @override
   String get m49bbce4771 => 'Unterstützungsgemmen';
@@ -1161,7 +1162,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m10808f1297 => 'Mindestens';
 
   @override
-  String get m22e1e2c7ad => 'Kritischer Multiplikator';
+  String get m22e1e2c7ad => 'Multiplikator für kritische Treffer';
 
   @override
   String get m508e2fb5f5 => 'Gegnermodifikatoren';
@@ -1192,7 +1193,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'In dieser Entfernung gibt es keine geeigneten Knoten.';
 
   @override
-  String get me55cf2491b => 'Passivbaum-Set';
+  String get me55cf2491b => 'Passivbaum-Variante';
 
   @override
   String get mf71a076c69 => 'Waffenset';
@@ -1928,7 +1929,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m9af13a3399 =>
-      'Durch Verschieben in die Liste wird Unterstützung hinzugefügt, durch Zurückbewegen wird sie entfernt';
+      'Unterstützungsgemmen zum Hinzufügen in die Liste ziehen oder zum Entfernen herausziehen';
 
   @override
   String get m79ab5f1286 => 'Mit Lua neu berechnen';
@@ -1995,7 +1996,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mc2fd54cfce =>
-      'Fertigkeiten dieses Ausrüstungsplatzes teilen sich Unterstützungen';
+      'Fertigkeiten an diesem Ausrüstungsplatz teilen sich Unterstützungsgemmen';
 
   @override
   String get m54ab473017 => 'Standardordner von PoB verbunden';
@@ -2036,9 +2037,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m6287090984 => 'Bestätigen Sie die Reinigung';
-
-  @override
-  String get m5f5155bb1f => 'Passende Stützen';
 
   @override
   String get m7996f71149 => 'Später';
@@ -2709,6 +2707,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mf3f1d96087 => 'Eigene Immobilien';
 
   @override
+  String get m6f11661a5b => 'Kompatible Unterstützungsgemmen';
+
+  @override
   String get m2cdbcd559d => 'Verbindung wiederhergestellt';
 
   @override
@@ -2933,7 +2934,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mdf00fd3d66 => 'Ausweichen';
 
   @override
-  String get mdca021ee93 => 'Fertigkeit für Unterstützungsvorschläge';
+  String get mdca021ee93 => 'Fertigkeit für Unterstützungsgemmen';
 
   @override
   String get m1a92bc6899 => 'Fähigkeit nicht ausgewählt';
@@ -3120,7 +3121,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m9c10fb432b => 'Einfrierchance';
 
   @override
-  String get mdf8f3ab9d3 => 'Chance auf kritische Treffer';
+  String get mdf8f3ab9d3 => 'Kritische Trefferchance';
 
   @override
   String get mc82be563bc => 'Blutungswahrscheinlichkeit';
@@ -3138,7 +3139,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m53d8cdfa9d => 'Helm';
 
   @override
-  String get me43836c564 => 'Widerstandsstrafe';
+  String get me43836c564 => 'Widerstandsmalus';
 
   @override
   String get mf2518d913d => 'Schild';
@@ -3161,7 +3162,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m902b19aeea =>
-      'Diese Unterstützung passt nicht zum ausgewählten Skill';
+      'Diese Unterstützungsgemme ist mit der gewählten Fertigkeit nicht kompatibel';
 
   @override
   String get mdfa94e9fd6 =>

@@ -1286,12 +1286,6 @@ abstract class AppLocalizations {
   /// **'Tree unavailable: {p0}'**
   String m0e1306f92c(String p0);
 
-  /// Дерево пассивов
-  ///
-  /// In en, this message translates to:
-  /// **'Passive tree'**
-  String get mb7363b6692;
-
   /// Дерево пока недоступно
   ///
   /// In en, this message translates to:
@@ -1391,7 +1385,7 @@ abstract class AppLocalizations {
   /// Для этого умения нельзя добавить поддержки
   ///
   /// In en, this message translates to:
-  /// **'This skill cannot be supported'**
+  /// **'This skill cannot use support gems'**
   String get m659973f49f;
 
   /// Для этой платформы нет пакета обновления
@@ -1525,6 +1519,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Update available'**
   String get m0983ea89cf;
+
+  /// Древо пассивных умений
+  ///
+  /// In en, this message translates to:
+  /// **'Passive tree'**
+  String get m04c320c05d;
 
   /// Дух
   ///
@@ -2195,7 +2195,7 @@ abstract class AppLocalizations {
   /// Множитель критического удара
   ///
   /// In en, this message translates to:
-  /// **'Crit Multiplier'**
+  /// **'Critical hit multiplier'**
   String get m22e1e2c7ad;
 
   /// Модификаторы противника
@@ -3558,7 +3558,7 @@ abstract class AppLocalizations {
   /// Перенос в список добавляет поддержку, обратно — убирает
   ///
   /// In en, this message translates to:
-  /// **'Moving to the list adds support, moving back removes it'**
+  /// **'Drag support gems into the list to add them or out to remove them'**
   String get m9af13a3399;
 
   /// Пересчитать в Lua
@@ -3684,7 +3684,7 @@ abstract class AppLocalizations {
   /// Поддержки общие для умений этого слота
   ///
   /// In en, this message translates to:
-  /// **'Skills in this equipment slot share supports'**
+  /// **'Skills in this equipment slot share support gems'**
   String get mc2fd54cfce;
 
   /// Подключена стандартная папка PoB
@@ -3764,12 +3764,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirm cleaning'**
   String get m6287090984;
-
-  /// Подходящие поддержки
-  ///
-  /// In en, this message translates to:
-  /// **'Matching supports'**
-  String get m5f5155bb1f;
 
   /// Позже
   ///
@@ -4989,6 +4983,12 @@ abstract class AppLocalizations {
   /// **'Own properties'**
   String get mf3f1d96087;
 
+  /// Совместимые камни поддержки
+  ///
+  /// In en, this message translates to:
+  /// **'Compatible support gems'**
+  String get m6f11661a5b;
+
   /// Соединение восстановлено
   ///
   /// In en, this message translates to:
@@ -5406,7 +5406,7 @@ abstract class AppLocalizations {
   /// Умение для подбора поддержек
   ///
   /// In en, this message translates to:
-  /// **'Skill for support suggestions'**
+  /// **'Skill to support'**
   String get mdca021ee93;
 
   /// Умение не выбрано
@@ -5736,7 +5736,7 @@ abstract class AppLocalizations {
   /// Шанс критического удара
   ///
   /// In en, this message translates to:
-  /// **'Crit Chance'**
+  /// **'Critical hit chance'**
   String get mdf8f3ab9d3;
 
   /// Шанс кровотечения
@@ -5814,7 +5814,7 @@ abstract class AppLocalizations {
   /// Эта поддержка не подходит выбранному умению
   ///
   /// In en, this message translates to:
-  /// **'This support does not match the selected skill'**
+  /// **'This support gem is incompatible with the selected skill'**
   String get m902b19aeea;
 
   /// Эта сборка уже есть в библиотеке PoB. Выберите другое имя для копии.

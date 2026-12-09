@@ -637,9 +637,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get mb7363b6692 => 'Дерево пассивов';
-
-  @override
   String get m57d9f5cb7c => 'Дерево пока недоступно';
 
   @override
@@ -769,6 +766,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get m0983ea89cf => 'Доступно обновление';
+
+  @override
+  String get m04c320c05d => 'Древо пассивных умений';
 
   @override
   String get m41a4fa8b6a => 'Дух';
@@ -1985,9 +1985,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m6287090984 => 'Подтвердить очистку';
 
   @override
-  String get m5f5155bb1f => 'Подходящие поддержки';
-
-  @override
   String get m7996f71149 => 'Позже';
 
   @override
@@ -2640,6 +2637,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mf3f1d96087 => 'Собственные свойства';
+
+  @override
+  String get m6f11661a5b => 'Совместимые камни поддержки';
 
   @override
   String get m2cdbcd559d => 'Соединение восстановлено';
