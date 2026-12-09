@@ -1318,7 +1318,10 @@ Future<void> _waitForHeading(
   int revision,
 ) async {
   final heading = _heading(name);
-  final status = find.textContaining('$name · ревизия $revision');
+  final status = find.descendant(
+    of: find.byKey(const Key('engine-session-status')),
+    matching: find.textContaining('$name · Ревизия $revision · '),
+  );
   final deadline = DateTime.now().add(const Duration(seconds: 20));
   while (DateTime.now().isBefore(deadline)) {
     await tester.pump(const Duration(milliseconds: 50));
