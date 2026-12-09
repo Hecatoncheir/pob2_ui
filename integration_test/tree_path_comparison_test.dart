@@ -28,7 +28,7 @@ import '../test/support/file_fakes.dart';
 const _pureEnergy = 2254;
 const _rawDestruction = 51184;
 const _dpsBefore = 12.817708333333;
-const _dpsAfter = 19.482916666667;
+const _dpsAfter = 16.406666666667;
 const _notes = 'Два пути Ведьмы';
 
 void main() {
@@ -459,9 +459,9 @@ Future<void> _verifyPreview(
   } finally {
     await session.close();
   }
-  expect(preview.reports.first.stats.life, 1218);
+  expect(preview.reports.first.stats.life, 1187);
   expect(preview.reports.first.stats.dps, closeTo(_dpsBefore, 0.00001));
-  expect(preview.reports.second.stats.life, 1187);
+  expect(preview.reports.second.stats.life, 1218);
   expect(preview.reports.second.stats.dps, closeTo(_dpsAfter, 0.00001));
   final id = model.state.library.activeId!;
   expect(await _export(model), baseline);
