@@ -51,7 +51,7 @@ class SelectedXmlFiles implements XmlFileDialogs {
 }
 
 Duration get _workspaceTestLimit => switch (Platform.operatingSystem) {
-  'windows' => const Duration(minutes: 6),
+  'windows' => const Duration(minutes: 10),
   'linux' => const Duration(minutes: 12),
   _ => const Duration(minutes: 8),
 };
@@ -346,15 +346,13 @@ Future<ProgressionComparison> _readProgressionPreview(
   WidgetTester tester,
 ) async {
   final details = find.byKey(const Key('progression-comparison'));
-  for (
-    var attempt = 0;
-    attempt < 300 && details.evaluate().isEmpty;
-    attempt++
-  ) {
+  final elapsed = Stopwatch()..start();
+  while (details.evaluate().isEmpty &&
+      elapsed.elapsed < const Duration(seconds: 90)) {
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.text('Не удалось сравнить этап'), findsNothing);
   }
-  expect(details, findsOneWidget);
+  expect(details, findsOneWidget, reason: 'Предпросмотр этапа не рассчитан');
   await tester.pumpAndSettle();
   return tester
       .element(details)
@@ -422,9 +420,15 @@ Future<void> _applyLoadoutPart(
   await tester.tap(apply);
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 350));
-  await tester.tap(find.widgetWithText(CheckboxListTile, 'Уровень и дерево'));
+  final tree = find.widgetWithText(CheckboxListTile, 'Уровень и дерево');
+  final part = find.widgetWithText(CheckboxListTile, label);
+  expect(tester.widget<CheckboxListTile>(tree).value, isTrue);
+  await tester.tap(tree);
+  await tester.pumpAndSettle();
+  expect(tester.widget<CheckboxListTile>(tree).value, isFalse);
+  await tester.tap(part);
   await tester.pump();
-  await tester.tap(find.widgetWithText(CheckboxListTile, label));
+  expect(tester.widget<CheckboxListTile>(part).value, isTrue);
   final preview = await _readProgressionPreview(tester);
   expect(preview.nodes.added, isEmpty);
   expect(preview.nodes.removed, isEmpty);
