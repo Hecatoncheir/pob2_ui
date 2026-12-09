@@ -516,8 +516,28 @@ Future<void> _checkChaosBoltSupports(
   final group = report.skillGroups.singleWhere(
     (group) => group['label'] == 'Chaos Bolt' && group['source'] != null,
   );
-  expect(group['supportScope'], 'slot');
+  expect(group['supportScope'], 'skill');
   final id = group['id'] as int;
+  bool hasChaosBolt(WorkshopState state) =>
+      state.report?.skillGroups.any(
+        (row) => row['id'] == id && row['label'] == 'Chaos Bolt',
+      ) ==
+      true;
+  if (!hasChaosBolt(model.state)) {
+    await model.stream
+        .firstWhere(hasChaosBolt)
+        .timeout(const Duration(seconds: 30));
+  }
+  final skills = find.text('Умения').hitTestable().first;
+  await _waitFor(tester, skills);
+  await tester.tap(skills);
+  final groups = find.byKey(const Key('skill-groups-list'));
+  await _waitFor(tester, groups);
+  await tester.scrollUntilVisible(
+    find.byKey(ValueKey('main-skill-group-$id')),
+    180,
+    scrollable: find.descendant(of: groups, matching: find.byType(Scrollable)),
+  );
   final main = find
       .byWidgetPredicate(
         (widget) =>
@@ -959,7 +979,7 @@ Future<void> _checkTreeWeaponModes(
   final after = await mcp.call('get_snapshot');
   expect(
     _xml(after),
-    contains('<WeaponSet2 nodes="4739,1755,18845,41965,51184"'),
+    contains('<WeaponSet2 nodes="4739,18407,22419,47555,51184"'),
   );
   await _refundWeaponTreePath(tester, mcp, before, revision + 3);
 }
@@ -1009,12 +1029,16 @@ Future<void> _refundWeaponTreePath(
   Map<String, dynamic> before,
   int revision,
 ) async {
-  await _openTreeNode(tester, 18845);
+  await _openTreeNode(tester, 22419);
   final picker = tester.widget<DropdownButton<TreeAllocationMode>>(
     find.byKey(_treeModePicker),
   );
   expect(picker.value, TreeAllocationMode.weaponTwo);
   expect(picker.onChanged, isNull);
+  final refund = find.byKey(const Key('engine-tree-refund'));
+  await tester.ensureVisible(refund);
+  await tester.tap(refund);
+  await tester.pumpAndSettle();
   await _previewTreeNode(tester, 'Будут сняты');
   await _applyTreeNode(tester, revision);
   expect(_xml(await mcp.call('get_snapshot')), _xml(before));

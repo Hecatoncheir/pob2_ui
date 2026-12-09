@@ -11,6 +11,8 @@ import 'profile_use.dart';
 
 typedef _Installations = ({Installations current, Installations previous});
 
+const _defaultPobTag = 'v0.24.0';
+
 class EngineComponents implements ComponentSource {
   EngineComponents({
     required this.store,
@@ -39,9 +41,9 @@ class EngineComponents implements ComponentSource {
   @override
   Map<Component, Release> availableReleases() => {
     Component.pob: Release(
-      'v0.23.1',
-      '${Component.pob.url}/releases/tag/v0.23.1',
-      DateTime.utc(2026, 11, 20),
+      _defaultPobTag,
+      '${Component.pob.url}/releases/tag/$_defaultPobTag',
+      DateTime.utc(2026, 12, 8),
     ),
   };
 

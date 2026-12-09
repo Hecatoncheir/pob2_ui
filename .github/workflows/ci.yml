@@ -215,10 +215,10 @@ jobs:
         run: |
           $root = Join-Path $env:RUNNER_TEMP 'pob-window-check'
           $archive = 'PathOfBuildingCommunity-PoE2-Portable.zip'
-          gh release download v0.23.1 --repo PathOfBuildingCommunity/PathOfBuilding-PoE2 --pattern $archive --dir $root
+          gh release download v0.24.0 --repo PathOfBuildingCommunity/PathOfBuilding-PoE2 --pattern $archive --dir $root
           if ($LASTEXITCODE -ne 0) { throw 'Не загружен PoB' }
           $zip = Join-Path $root $archive
-          $expected = '7e190d3b66191b09416a9cd4d12394d37df374d6d6e59ab4f2366f3d9e81baf7'
+          $expected = '21cc9027d50ecdbca77bf6ff317aa9fc00f4f31ad49de81c39fb970ad207857a'
           if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $expected) { throw 'Не совпадает SHA-256 PoB' }
           $install = Join-Path $root 'installation'
           Expand-Archive -Path $zip -DestinationPath $install

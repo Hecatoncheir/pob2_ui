@@ -309,21 +309,23 @@ Future<void> _verifyWeaponPreview(
   };
   expect((preview.reports.first.points, preview.reports.second.points), points);
   final expected = switch ((preview.weaponSet, preview.mode)) {
-    (1, TreeAllocationMode.common) => (15.38125, 22.046458333333),
+    (1, TreeAllocationMode.common) => (15.38125, 18.970208333333),
     (1, TreeAllocationMode.weaponOne) => (15.38125, 17.432083333333),
     (1, TreeAllocationMode.weaponTwo) => (15.38125, 15.38125),
-    (2, TreeAllocationMode.common) => (19.482916666667, 24.61),
+    (2, TreeAllocationMode.common) => (19.482916666667, 21.53375),
     (2, TreeAllocationMode.weaponOne) => (19.482916666667, 19.482916666667),
-    (2, TreeAllocationMode.weaponTwo) => (23.78075, 24.61),
+    (2, TreeAllocationMode.weaponTwo) => (23.78075, 21.53375),
     _ => throw StateError('Неизвестный активный набор оружия'),
   };
   expect(preview.reports.first.stats.dps, closeTo(expected.$1, 0.00001));
   expect(preview.reports.second.stats.dps, closeTo(expected.$2, 0.00001));
-  final effective =
+  final secondGainsLife =
       preview.mode == TreeAllocationMode.common ||
-      preview.mode.luaValue == preview.weaponSet;
-  expect(preview.reports.first.stats.life, effective ? 1218 : 1187);
-  expect(preview.reports.second.stats.life, 1187);
+      (preview.mode == TreeAllocationMode.weaponTwo && preview.weaponSet == 2);
+  final firstGainsLife =
+      preview.mode == TreeAllocationMode.weaponTwo && preview.weaponSet == 2;
+  expect(preview.reports.first.stats.life, firstGainsLife ? 1218 : 1187);
+  expect(preview.reports.second.stats.life, secondGainsLife ? 1218 : 1187);
   expect(await _export(model), baseline);
 }
 
