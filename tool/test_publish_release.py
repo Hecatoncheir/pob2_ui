@@ -12,11 +12,17 @@ from release import TARGETS, filename, prepare
 
 TAG = 'v1.4.0'
 SHA = 'a' * 40
+SOURCE = ('Исходный Path of Building PoE2 — '
+          '[v0.24.7](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases/tag/v0.24.7).\n\n')
 
 
 class PublishTests(unittest.TestCase):
     def setUp(self):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        components = self.root / 'lib/data/engine_components.dart'
+        components.parent.mkdir(parents=True)
+        components.write_text("const _defaultPobTag = 'v0.24.7';\n", encoding='utf-8')
+        self.enterContext(patch('publish_release.ROOT', self.root))
         self.names = [filename(TAG[1:], target) for target in TARGETS]
         for name in self.names:
             (self.root / name).write_bytes(name.encode())
@@ -59,7 +65,7 @@ class PublishTests(unittest.TestCase):
         self.publish()
         create = self.api.call_args_list[1].kwargs['body']
         self.assertTrue(create['draft'])
-        self.assertEqual(create['body'], 'Точные заметки\n')
+        self.assertEqual(create['body'], SOURCE + 'Точные заметки\n')
         publish = self.api.call_args_list[-2].kwargs
         self.assertFalse(publish['body']['draft'])
         self.assertEqual(publish['method'], 'PATCH')
@@ -79,7 +85,7 @@ class PublishTests(unittest.TestCase):
         notes = self.api.call_args_list[1]
         self.assertTrue(notes.args[0].endswith('/generate-notes'))
         self.assertEqual(notes.kwargs['body']['previous_tag_name'], 'v1.3.6')
-        self.assertEqual(self.api.call_args_list[-2].kwargs['body']['body'], 'Автоматические заметки')
+        self.assertEqual(self.api.call_args_list[-2].kwargs['body']['body'], SOURCE + 'Автоматические заметки')
         uploaded = self.upload.call_args.args[0]
         self.assertEqual([p.name for p in uploaded if isinstance(p, Path)], [*self.names[1:], release.MANIFEST])
 

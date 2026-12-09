@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from release import TARGETS, filename, version
+from release import ROOT, TARGETS, filename, version
 
 RELEASES = 'repos/{owner}/{repo}/releases'
 MANIFEST = 'SHA256SUMS'
@@ -88,13 +88,19 @@ def previous_release(releases, tag, commit):
 
 def release_notes(directory, releases, tag, commit):
     notes = (directory / 'RELEASE_NOTES.md').read_bytes().decode('utf-8')
-    if notes.strip():
-        return notes
-    body = {'tag_name': tag, 'target_commitish': commit}
-    previous = previous_release(releases, tag, commit)
-    if previous:
-        body['previous_tag_name'] = previous
-    return api(RELEASES + '/generate-notes', method='POST', body=body)['body']
+    if not notes.strip():
+        body = {'tag_name': tag, 'target_commitish': commit}
+        previous = previous_release(releases, tag, commit)
+        if previous:
+            body['previous_tag_name'] = previous
+        notes = api(RELEASES + '/generate-notes', method='POST', body=body)['body']
+    components = (ROOT / 'lib/data/engine_components.dart').read_text(encoding='utf-8')
+    match = re.search(r"^const _defaultPobTag = '(v\d+\.\d+\.\d+)';$", components, re.M)
+    if match is None:
+        raise ValueError('Не найдена закреплённая версия исходного PoB')
+    pob = match[1]
+    source = f'https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases/tag/{pob}'
+    return f'Исходный Path of Building PoE2 — [{pob}]({source}).\n\n{notes}'
 
 
 def sync_draft(release, tag, directory, hashes):
