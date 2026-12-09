@@ -332,7 +332,7 @@ void main() {
       );
       connection.change('Из MCP');
       await tester.pump();
-      expect(find.textContaining('Из MCP · ревизия 2'), findsOneWidget);
+      expect(find.textContaining('Из MCP · Ревизия 2'), findsOneWidget);
       expect(find.textContaining('«Начальная» → «Из MCP»'), findsOneWidget);
       connection.events.add(connection.history.single);
       await tester.pump();

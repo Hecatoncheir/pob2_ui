@@ -416,12 +416,6 @@ abstract class AppLocalizations {
   /// **'{p0} · PoB II edits'**
   String m2fb8d3ac27(String p0);
 
-  /// {p0} · ревизия {p1} · {p2}
-  ///
-  /// In en, this message translates to:
-  /// **'{p0} · revision {p1} · {p2}'**
-  String m6e6c42ad66(String p0, String p1, String p2);
-
   /// {p0} · уровень {p1}
   ///
   /// In en, this message translates to:

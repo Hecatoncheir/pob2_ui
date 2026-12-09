@@ -105,6 +105,9 @@ Future<void> _checkItemNames(
   expect(find.text('Tide Song'), findsOneWidget);
   final helmet = language.state.dictionary!.translate('Imperial Greathelm');
   expect(find.text(helmet), findsOneWidget);
+  if (value != AppLanguage.russian) {
+    expect(find.text('Сборка рассчитана исходным Lua'), findsNothing);
+  }
   await _capture(tester, value.code);
 }
 

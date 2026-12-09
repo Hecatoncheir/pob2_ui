@@ -2190,10 +2190,6 @@ final uiPatternTranslations = <UiRule>[
   UiRule("Загрузка: HTTP {p0}", (l, args) => l.m7ac5d410c5(args[0])),
   UiRule("Достичь уровня {p0}", (l, args) => l.m9719fefc91(args[0])),
   UiRule("До узла: {p0} очков", (l, args) => l.m8997ad5a89(args[0])),
-  UiRule(
-    "{p0} · revision {p1} · {p2}",
-    (l, args) => l.m6e6c42ad66(args[0], args[1], args[2]),
-  ),
   UiRule("{p0} · PoB II edits", (l, args) => l.m2fb8d3ac27(args[0])),
   UiRule("{p0} points to node", (l, args) => l.m8997ad5a89(args[0])),
   UiRule("Removed: {p0} bytes", (l, args) => l.mab4e553a75(args[0])),
@@ -2202,10 +2198,6 @@ final uiPatternTranslations = <UiRule>[
   UiRule("Расчёт Lua · {p0}%", (l, args) => l.m33a38de9ff(args[0])),
   UiRule("Перевод: HTTP {p0}", (l, args) => l.m46c64e6832(args[0])),
   UiRule("Исходный DPS: {p0}", (l, args) => l.md979a7de14(args[0])),
-  UiRule(
-    "{p0} · ревизия {p1} · {p2}",
-    (l, args) => l.m6e6c42ad66(args[0], args[1], args[2]),
-  ),
   UiRule(
     "Title: \"{p0}\" → \"{p1}\"",
     (l, args) => l.mfe4c378fa6(args[0], args[1]),

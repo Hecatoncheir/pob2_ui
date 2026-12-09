@@ -262,21 +262,6 @@
       }
     }
   },
-  "m6e6c42ad66": "{p0} · revision {p1} · {p2}",
-  "@m6e6c42ad66": {
-    "description": "{p0} · ревизия {p1} · {p2}",
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      },
-      "p1": {
-        "type": "String"
-      },
-      "p2": {
-        "type": "String"
-      }
-    }
-  },
   "mbefa507d02": "{p0} · level {p1}",
   "@mbefa507d02": {
     "description": "{p0} · уровень {p1}",

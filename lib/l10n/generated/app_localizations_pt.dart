@@ -175,11 +175,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String m6e6c42ad66(String p0, String p1, String p2) {
-    return '$p0 · revisão $p1 · $p2';
-  }
-
-  @override
   String mbefa507d02(String p0, String p1) {
     return '$p0 · nível $p1';
   }
@@ -3340,11 +3335,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String m2fb8d3ac27(String p0) {
     return '$p0 · alterações do PoB II';
-  }
-
-  @override
-  String m6e6c42ad66(String p0, String p1, String p2) {
-    return '$p0 · revisão $p1 · $p2';
   }
 
   @override

@@ -169,11 +169,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String m6e6c42ad66(String p0, String p1, String p2) {
-    return '$p0 · 修訂版 $p1 · $p2';
-  }
-
-  @override
   String mbefa507d02(String p0, String p1) {
     return '$p0 · 級別 $p1';
   }
@@ -3235,11 +3230,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String m2fb8d3ac27(String p0) {
     return '$p0 · PoB II 的編輯';
-  }
-
-  @override
-  String m6e6c42ad66(String p0, String p1, String p2) {
-    return '$p0 · 修訂版 $p1 · $p2';
   }
 
   @override

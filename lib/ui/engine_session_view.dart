@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'core/app_text.dart';
+import 'core/ui_translation.dart';
 import 'engine_session_cubit.dart';
 
 class EngineSessionBar extends StatelessWidget {
@@ -27,7 +28,7 @@ class EngineSessionBar extends StatelessWidget {
                 key: const Key('engine-session-settings'),
                 onPressed: configure,
                 icon: Icon(state.connected ? Icons.sync : Icons.link),
-                tooltip: 'Общая сессия',
+                tooltip: translateUi(context, 'Общая сессия'),
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints.tightFor(
                   width: 28,
@@ -40,7 +41,7 @@ class EngineSessionBar extends StatelessWidget {
                 child: Semantics(
                   liveRegion: true,
                   child: AppText(
-                    _label(state),
+                    _label(context, state),
                     key: const Key('engine-session-status'),
                     localize: false,
                     maxLines: 1,
@@ -54,11 +55,17 @@ class EngineSessionBar extends StatelessWidget {
         ),
       );
 
-  String _label(EngineSessionState state) {
+  String _label(BuildContext context, EngineSessionState state) {
     final snapshot = state.snapshot;
-    if (snapshot == null)
-      return state.connecting ? state.message : fallback ?? state.message;
-    return '${snapshot.buildName} · ревизия ${snapshot.revision} · ${state.message}';
+    if (snapshot == null) {
+      final message = state.connecting
+          ? state.message
+          : fallback ?? state.message;
+      return translateUi(context, message);
+    }
+    final revision = translateUi(context, 'Ревизия ${snapshot.revision}');
+    final message = translateUi(context, state.message);
+    return '${snapshot.buildName} · $revision · $message';
   }
 }
 
@@ -72,7 +79,7 @@ class EngineSessionHistory extends StatelessWidget {
         builder: (context, state) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AppText(state.message, localize: false),
+            AppText(state.message),
             for (final change in state.changes.reversed)
               Padding(
                 padding: const EdgeInsets.only(top: 6),

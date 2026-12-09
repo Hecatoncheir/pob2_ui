@@ -185,11 +185,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String m6e6c42ad66(String p0, String p1, String p2) {
-    return '$p0 · Revision $p1 · $p2';
-  }
-
-  @override
   String mbefa507d02(String p0, String p1) {
     return '$p0 · Level $p1';
   }
