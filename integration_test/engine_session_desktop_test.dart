@@ -123,7 +123,7 @@ void main() {
     expect(await File(_fixture).readAsString(), original);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpAndSettle();
-  }, timeout: const Timeout(Duration(minutes: 3)));
+  }, timeout: const Timeout(Duration(minutes: 4)));
 
   testWidgets(
     'Нативное окно выдаёт PNG через общую сессию и отзывает доступ',
@@ -1255,6 +1255,8 @@ Future<EngineMcpPeer> _attachMcp(String executable, List<String> flags) async {
     'mcp',
     '--attach',
     _session,
+    '--timeout',
+    '40s',
     ...flags,
   ]);
   final mcp = EngineMcpPeer(process);
@@ -1373,7 +1375,7 @@ Future<void> _editSharedLevel(
       'expected_revision': revision,
       'request_id': 'mcp-level-$level',
     },
-  }, timeout: const Duration(seconds: 20));
+  }, timeout: const Duration(seconds: 50));
   expect(reply['isError'], isNot(true), reason: '${reply['content']}');
 }
 

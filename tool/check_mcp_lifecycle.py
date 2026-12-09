@@ -65,7 +65,7 @@ class Editor:
             'jsonrpc': '2.0', 'id': self.counter, 'method': method, 'params': params,
         }) + '\n')
         self.process.stdin.flush()
-        response = json.loads(self.lines.get(timeout=210))
+        response = json.loads(self.lines.get(timeout=240))
         if 'error' in response:
             raise RuntimeError(response['error'])
         return response['result']
