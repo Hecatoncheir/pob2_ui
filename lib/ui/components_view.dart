@@ -126,7 +126,14 @@ class _ComponentsViewState extends State<ComponentsView> {
         _DoctorReport(report),
       ],
       const SizedBox(height: 16),
-      _ProfilePanel(model, enabled: !_busy),
+      _ProfilePanel(
+        model,
+        enabled: !_busy,
+        packages: [
+          for (final kind in GameFile.values)
+            _pack(GamePack(model.components.store.root, kind)),
+        ],
+      ),
     ],
   );
 
@@ -197,16 +204,11 @@ class _ComponentsViewState extends State<ComponentsView> {
         : () => showAppUpdates(context, updates, model);
   }
 
-  Widget _catalogPanel() => _ManagementPanel(
-    key: const Key('client-catalog'),
+  Widget _catalogPanel() => const _ManagementPanel(
+    key: Key('client-catalog'),
     title: 'Данные игры',
-    help: 'Для локальных файлов проверяется контрольная сумма. Путь к игре не нужен.',
-    children: [
-      const AppText('Встроенное дерево GGG 1.0.0 · 10 классов'),
-      const AppText('После смены пакета перезапустите приложение и движок.'),
-      for (final kind in GameFile.values)
-        _pack(GamePack(model.components.store.root, kind)),
-    ],
+    help: 'Для локальных файлов проверяется контрольная сумма.',
+    children: [AppText('Встроенное дерево GGG 1.0.0 - 10 классов')],
   );
 
   Widget _pack(GamePack pack) {
@@ -220,7 +222,6 @@ class _ComponentsViewState extends State<ComponentsView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AppText(name, style: Theme.of(context).textTheme.titleSmall),
-        SelectableText(current?.path ?? pack.kind.name),
         _Actions([
           OutlinedButton(
             onPressed: _action(() => _installPack(pack)),
@@ -417,7 +418,12 @@ class _DoctorReport extends StatelessWidget {
 }
 
 class _ProfilePanel extends StatelessWidget {
-  const _ProfilePanel(this.model, {required this.enabled});
+  const _ProfilePanel(
+    this.model, {
+    required this.enabled,
+    required this.packages,
+  });
+  final List<Widget> packages;
   final WorkshopCubit model;
   final bool enabled;
 
@@ -431,6 +437,16 @@ class _ProfilePanel extends StatelessWidget {
           child: const AppText('Проверить место в профиле'),
         ),
       ]),
+      PanelExpansionTile(
+        key: const Key('game-pack-management'),
+        title: 'Управление пакетами',
+        children: [
+          ...packages,
+          const AppText(
+            'После смены пакета перезапустите приложение и движок.',
+          ),
+        ],
+      ),
       PanelExpansionTile(
         key: const Key('engine-profile-log'),
         title: 'Журнал и подробности',

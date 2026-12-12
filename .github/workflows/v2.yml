@@ -16,11 +16,11 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: ./.github/actions/setup-desktop
       - name: Проверить каталоги и изображения из репозитория
-        run: flutter test --no-pub test/game_bundle_test.dart test/game_art_test.dart
+        run: flutter test --no-pub test/game_bundle_test.dart test/game_art_test.dart test/tree_allocation_mode_test.dart test/components_layout_test.dart
       - uses: actions/checkout@v7.0.1
         with:
           repository: Hecatoncheir/pob2_engine
-          ref: 60bab6bf8094481c5d8d23b024b18aceb2d514bb
+          ref: f9ed89615e39f52a85ceebde4d2c9154d5bf43d9
           path: engine
       - uses: actions/setup-go@v7.1.0
         with:

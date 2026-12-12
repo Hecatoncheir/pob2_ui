@@ -13,14 +13,20 @@ class TreePointCounters extends StatelessWidget {
     super.key,
     this.mode = TreeAllocationMode.common,
     this.onModeChanged,
+    this.counts,
+    this.activeSet = 1,
   });
   final TreeAllocationMode mode;
   final ValueChanged<TreeAllocationMode>? onModeChanged;
   final String display;
+  final List<int>? counts;
+  final int activeSet;
 
   @override
   Widget build(BuildContext context) {
-    // Значения и лимиты уже посчитаны Go; разбираем только строку для показа.
+    final values = counts;
+    if (values != null && values.length == 4) return _modes(context, values);
+    // В старом формате отчёта лимиты уже записаны в строке.
     final pairs = RegExp(r'(\d+)\s*/\s*(\d+)').allMatches(display).toList();
     if (pairs.length != 4) return AppText('Очки: $display');
     return Wrap(
@@ -37,6 +43,45 @@ class TreePointCounters extends StatelessWidget {
       ],
     );
   }
+
+  Widget _modes(BuildContext context, List<int> values) => Wrap(
+    spacing: 3,
+    runSpacing: 3,
+    crossAxisAlignment: WrapCrossAlignment.center,
+    children: [
+      for (final (i, label) in const ['Общие', 'Набор I', 'Набор II'].indexed)
+        _modeButton(
+          context,
+          i,
+          AppTooltip(
+            message: i == 0
+                ? 'Пассивы для обоих наборов оружия'
+                : 'Пассивы только для набора оружия $i. Сейчас для расчёта выбран набор $activeSet.',
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
+              child: Text(
+                '$label  ${values[i]}',
+                key: ValueKey('tree-counter-$i'),
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: _color(context, i),
+                ),
+              ),
+            ),
+          ),
+        ),
+      if (values[3] > 0)
+        AppTooltip(
+          message: 'Потрачено очков восхождения',
+          child: Text(
+            '✦ ${values[3]}',
+            key: const Key('tree-counter-3'),
+            style: const TextStyle(fontSize: 12),
+          ),
+        ),
+    ],
+  );
 
   Widget _counter(
     BuildContext context,

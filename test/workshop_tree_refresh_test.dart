@@ -466,6 +466,7 @@ class _TreeConnection extends FakeEngineConnection
     EngineSnapshot snapshot,
     int id,
     bool compare, {
+    String allocationMode = 'common',
     bool includeScene = false,
   }) async => null;
 }

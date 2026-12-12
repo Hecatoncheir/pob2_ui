@@ -1282,6 +1282,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       snapshot,
       id,
       compare,
+      allocationMode: state.treeMode.wireName,
       includeScene: includeScene,
     );
   }
@@ -3494,6 +3495,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     final node = state.document?.tree?.nodes
         .where((node) => node.id == nodeId)
         .firstOrNull;
+    if (node?.portrait != null) return TreeAllocationMode.common;
     if (node?.kind == 'Socket') {
       if (!engineSession.supportsTreeSockets) {
         throw StateError('Для правки гнёзд самоцветов обновите движок.');

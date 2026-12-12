@@ -123,6 +123,7 @@ class TreePainter extends CustomPainter {
     this.artwork,
     this.hoverArtwork, {
     this.ggg,
+    this.mode = 0,
     this.branchNames = const {},
     this.hoverPath = const [],
     this.partialArtwork = false,
@@ -134,6 +135,7 @@ class TreePainter extends CustomPainter {
   }) : super(repaint: transform);
   final TreeScene scene;
   final GggTreeArt? ggg;
+  final int mode;
   final Map<String, String> branchNames;
   final List<int> hoverPath;
   final int? selected;
@@ -369,7 +371,25 @@ class TreePainter extends CustomPainter {
     );
   }
 
+  Color _setColor(int set) {
+    final color = set == 1 ? const Color(0xffff5d4c) : const Color(0xff47ef8b);
+    return mode == 0 || mode == set ? color : color.withValues(alpha: .42);
+  }
+
+  void _setRing(Canvas canvas, TreeNode node) {
+    if (node.allocationMode == 0 || !node.allocated) return;
+    canvas.drawCircle(
+      scene.points[node.id]!,
+      _radius(node),
+      Paint()
+        ..color = _setColor(node.allocationMode)
+        ..strokeWidth = math.min(2.5 / zoom, _radius(node) * .36)
+        ..style = PaintingStyle.stroke,
+    );
+  }
+
   void _highlight(Canvas canvas, TreeNode node) {
+    _setRing(canvas, node);
     if (node.id != selected && node.id != hovered && !_matches(node)) return;
     canvas.drawCircle(
       scene.points[node.id]!,
@@ -393,12 +413,30 @@ class TreePainter extends CustomPainter {
     }
   }
 
+  bool _setLine(Canvas canvas, TreeNode a, TreeNode b) {
+    final one = a.allocationMode, two = b.allocationMode;
+    if (one == 0 && two == 0) return false;
+    final connected = one == 0 || two == 0 || one == two;
+    final color = connected
+        ? _setColor(math.max(one, two))
+        : const Color(0xff403a31);
+    canvas.drawLine(
+      scene.points[a.id]!,
+      scene.points[b.id]!,
+      Paint()
+        ..color = color
+        ..strokeWidth = (connected ? 2.4 : 1.0) / zoom,
+    );
+    return true;
+  }
+
   void _connection(Canvas canvas, int a, int b, Paint line, Paint active) {
     final start = scene.points[a], end = scene.points[b];
     if (start == null || end == null) return;
     if (!scene.drawsEdge(a, b)) return;
     if (!visible.overlaps(Rect.fromPoints(start, end).inflate(2))) return;
     final allocated = scene.nodes[a]!.allocated && scene.nodes[b]!.allocated;
+    if (allocated && _setLine(canvas, scene.nodes[a]!, scene.nodes[b]!)) return;
     if (ggg != null && scene.scale * zoom >= .044) {
       ggg!.line(
         canvas,
@@ -450,12 +488,14 @@ class TreePainter extends CustomPainter {
           point,
           math.max(scene.scale, .015 / zoom),
           scene.reachable.contains(node.id),
+          detailed: scene.scale * zoom >= .055,
         ) ==
         true) {
       _highlight(canvas, node);
       return;
     }
     _simpleNode(canvas, node, point, radius, match);
+    _setRing(canvas, node);
   }
 
   void _simpleNode(

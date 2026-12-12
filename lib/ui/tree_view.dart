@@ -345,8 +345,11 @@ class _TreeViewState extends State<TreeView>
       BlocListener<WorkshopCubit, WorkshopState>(
         bloc: widget.model,
         listenWhen: (before, after) =>
-            before.document?.stale != after.document?.stale,
+            before.document?.stale != after.document?.stale ||
+            before.treeMode != after.treeMode,
         listener: (context, state) {
+          hoverModel.clear();
+          setState(() {});
           if (state.document?.stale == true)
             powerModel.cancel(preserveReport: true);
         },
@@ -686,6 +689,7 @@ class _TreeViewState extends State<TreeView>
               powerArtwork?.artwork.picture ?? artwork?.picture,
               hoverArtwork?.picture,
               ggg: _ggg,
+              mode: widget.model.state.treeMode.luaValue,
               branchNames: {
                 for (final e in scene.roots.entries)
                   e.key: translateGame(context, e.value.name),
@@ -724,6 +728,9 @@ class _TreeViewState extends State<TreeView>
   Widget _pointCounters() => TreePointCounters(
     widget.model.state.report!.points,
     mode: widget.model.state.treeMode,
+    counts: (widget.model.state.report!.raw['pointCounts'] as List?)
+        ?.cast<int>(),
+    activeSet: widget.model.state.report!.weaponSet,
     onModeChanged:
         widget.model.state.busy ||
             !widget.model.engine.tools.contains('pob_tree_options')

@@ -188,7 +188,7 @@ class GggTreeArt {
           ? _paint
           : (Paint()
               ..filterQuality = FilterQuality.medium
-              ..blendMode = BlendMode.screen
+              ..blendMode = BlendMode.plus
               ..color = const Color(0x43ffffff)),
     );
   }
@@ -282,8 +282,9 @@ class GggTreeArt {
     TreeNode node,
     Offset point,
     double scale,
-    bool reachable,
-  ) {
+    bool reachable, {
+    bool detailed = true,
+  }) {
     if (node.kind == 'ClassStart') return true;
     final frame = _atlas.frames.frames[frameKey(node, reachable)];
     if (frame == null) return false;
@@ -303,7 +304,7 @@ class GggTreeArt {
         icon,
         point,
         frame.width * scale * 1.35,
-        node.portrait != null,
+        detailed && node.portrait != null,
       );
     }
     canvas.drawImageRect(

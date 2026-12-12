@@ -171,6 +171,7 @@ abstract interface class EngineWorkshopReader {
     EngineSnapshot snapshot,
     int id,
     bool compare, {
+    String allocationMode = 'common',
     bool includeScene = false,
   });
 }
@@ -815,6 +816,7 @@ class EngineSessionClient
     EngineSnapshot snapshot,
     int id,
     bool compare, {
+    String allocationMode = 'common',
     bool includeScene = false,
   }) => _readWorkshop(
     includeScene ? 'build.tree_hover' : 'build.tree_tooltip',
@@ -824,6 +826,7 @@ class EngineSessionClient
           sessionId: snapshot.sessionId,
           expectedRevision: Int64(snapshot.revision),
           nodeId: id,
+          allocationMode: allocationMode,
           compare: compare,
           includeScene: includeScene,
         ),

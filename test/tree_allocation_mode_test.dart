@@ -46,6 +46,32 @@ class ModeEngine extends WorkbenchClient {
 }
 
 void main() {
+  testWidgets('Счётчики Go доступны без лимитов из заданий', (tester) async {
+    var mode = TreeAllocationMode.common;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: Spark.theme(),
+        home: Scaffold(
+          body: StatefulBuilder(
+            builder: (context, update) => TreePointCounters(
+              '5',
+              counts: const [1, 4, 2, 1],
+              mode: mode,
+              onModeChanged: (value) => update(() => mode = value),
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Общие  1'), findsOneWidget);
+    expect(find.text('Набор I  4'), findsOneWidget);
+    expect(find.text('Набор II  2'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('tree-mode-2')));
+    await tester.pumpAndSettle();
+    expect(mode, TreeAllocationMode.weaponTwo);
+    expect(find.byKey(const Key('tree-mode-3')), findsNothing);
+  });
+
   test('Режим подтверждается Lua; отказ не меняет выбор, импорт восстанавливает выбранный режим', () async {
     final root = await Directory.systemTemp.createTemp('pob2-tree-mode-');
     addTearDown(() => removeTemporaryDirectory(root));
