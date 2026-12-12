@@ -1,0 +1,205 @@
+{
+  "resources": {
+    "level1": {
+      "Armour": 0,
+      "AscendancyPoints": 0,
+      "ChaosResist": 0,
+      "ColdResist": 0,
+      "Dex": 7,
+      "EnergyShield": 0,
+      "Evasion": 0,
+      "FireResist": 0,
+      "Int": 7,
+      "LifeBonus": 0,
+      "LightningResist": 0,
+      "ManaBonus": 0,
+      "PassivePoints": 0,
+      "SpiritBonus": 0,
+      "Str": 15
+    },
+    "level100": {
+      "Armour": 0,
+      "AscendancyPoints": 0,
+      "ChaosResist": 0,
+      "ColdResist": 0,
+      "Dex": 7,
+      "EnergyShield": 0,
+      "Evasion": 0,
+      "FireResist": 0,
+      "Int": 7,
+      "LifeBonus": 0,
+      "LightningResist": 0,
+      "ManaBonus": 0,
+      "PassivePoints": 0,
+      "SpiritBonus": 0,
+      "Str": 15
+    },
+    "ring": {
+      "Dex": 7,
+      "FireResist": 95,
+      "Int": 7,
+      "LifeBonus": 50,
+      "ManaBonus": 10,
+      "SpiritBonus": 12,
+      "Str": 15
+    }
+  },
+  "equipment": {
+    "known": false,
+    "magic": true,
+    "stats": {
+      "ColdResist": 14,
+      "Dex": 7,
+      "Int": 7,
+      "Str": 36
+    },
+    "warnings": [
+      "Частичный расчёт. Учитываются характеристики, базовая защита и распознанные свойства. Особые механики восхождений, качество камней и полный DPS пока не рассчитаны."
+    ]
+  },
+  "tree": {
+    "route": {
+      "node_id": 46325,
+      "lines": [
+        {
+          "size": 20,
+          "text": "Melee Damage"
+        },
+        {
+          "size": 14,
+          "text": "10% increased Melee Damage"
+        }
+      ],
+      "path": [
+        46325,
+        3936
+      ],
+      "origin": 47175,
+      "points": 2,
+      "note": "До узла — 2 очк."
+    },
+    "disconnected": {
+      "Dex": 7,
+      "Int": 7,
+      "PassivePoints": 1,
+      "Str": 15,
+      "tree.melee": 10
+    },
+    "warnings": [
+      "Частичный расчёт. Учитываются характеристики, базовая защита и распознанные свойства. Особые механики восхождений, качество камней и полный DPS пока не рассчитаны."
+    ],
+    "level1": {
+      "points": [
+        23,
+        0,
+        0,
+        0
+      ],
+      "warnings": [
+        "Частичный расчёт. Учитываются характеристики, базовая защита и распознанные свойства. Особые механики восхождений, качество камней и полный DPS пока не рассчитаны.",
+        "Позиция 2491 ([Jewel] Socket) — не учтено свойств: 1",
+        "Позиция 8493 — выберите характеристику",
+        "Позиция 9762 (Sword Range) — не учтено свойств: 1",
+        "Позиция 10783 (Sword Range) — не учтено свойств: 1",
+        "Позиция 16168 — выберите характеристику",
+        "Позиция 21762 — выберите характеристику",
+        "Позиция 23570 — выберите характеристику",
+        "Позиция 25374 — выберите характеристику",
+        "Позиция 28175 — выберите характеристику",
+        "Позиция 28304 — выберите характеристику",
+        "Позиция 31903 — выберите характеристику",
+        "Позиция 35265 — выберите характеристику",
+        "Позиция 37258 — выберите характеристику",
+        "Позиция 38564 (Sword Damage) — не учтено свойств: 1",
+        "Позиция 41031 — выберите характеристику",
+        "Позиция 45824 (Sword Damage) — не учтено свойств: 1",
+        "Позиция 46565 (Spirit of Daresso) — не учтено свойств: 1",
+        "Позиция 48670 — выберите характеристику",
+        "Позиция 51299 — выберите характеристику",
+        "Позиция 53589 — выберите характеристику",
+        "Позиция 54232 — выберите характеристику",
+        "Позиция 64471 — выберите характеристику"
+      ]
+    }
+  },
+  "sets": {
+    "saved": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "reopened": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "set1": {
+      "Dex": 7,
+      "Int": 7,
+      "PassivePoints": 2,
+      "Str": 15,
+      "tree.melee": 20
+    },
+    "set2": {
+      "Armour": 20,
+      "Dex": 7,
+      "Int": 7,
+      "PassivePoints": 2,
+      "Str": 15,
+      "tree.armour": 20,
+      "tree.melee": 10
+    }
+  },
+  "skills": {
+    "scope": "unverified",
+    "supportCount": 737,
+    "default": {
+      "Dex": 7,
+      "Int": 7,
+      "Str": 15,
+      "base.cold.max": 56,
+      "base.cold.min": 38
+    },
+    "oneSecond": {
+      "AverageDamage": 47,
+      "Dex": 7,
+      "HitDPS": 47,
+      "Int": 7,
+      "Speed": 1,
+      "Str": 15,
+      "base.cold.max": 56,
+      "base.cold.min": 38
+    },
+    "quality20": {
+      "AverageDamage": 47,
+      "Dex": 7,
+      "HitDPS": 47,
+      "Int": 7,
+      "Speed": 1,
+      "Str": 15,
+      "base.cold.max": 56,
+      "base.cold.min": 38
+    },
+    "rapid": {
+      "AverageDamage": 47,
+      "Dex": 7,
+      "HitDPS": 54.05,
+      "Int": 7,
+      "Speed": 1.15,
+      "Str": 15,
+      "base.cold.max": 56,
+      "base.cold.min": 38
+    },
+    "status": "partial"
+  },
+  "character": {
+    "ascendancyId": 0,
+    "warnings": [
+      "Частичный расчёт. Учитываются характеристики, базовая защита и распознанные свойства. Особые механики восхождений, качество камней и полный DPS пока не рассчитаны."
+    ],
+    "error": "{\"code\":\"CALCULATION_FAILED\",\"message\":\"пока поддерживаются только базовый класс, уровень и текстовые предметы в equipment\"}"
+  },
+  "dnt": 94
+}
