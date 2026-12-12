@@ -33,6 +33,32 @@ Map<String, dynamic> _rectangle(double start, double end, List<double> color) =>
     };
 
 void main() {
+  test('Связь с первым узлом видна только для выбранного старта', () {
+    final scene = TreeScene(
+      TreeGeometry.fromJson({
+        'version': '1.0.0',
+        'nodes': [
+          for (final id in [47175, 3936, 42])
+            {
+              'id': id,
+              'x': id,
+              'y': 1,
+              'name': '$id',
+              'type': id == 3936 ? 'Normal' : 'ClassStart',
+              'allocated': id != 42,
+            },
+        ],
+        'edges': [
+          [47175, 3936],
+          [42, 3936],
+        ],
+      }),
+    );
+    expect(scene.drawsEdge(47175, 3936), isTrue);
+    expect(scene.drawsEdge(3936, 47175), isTrue);
+    expect(scene.drawsEdge(42, 3936), isFalse);
+  });
+
   test('Связи перехода к старту не рисуются даже при подсветке пути', () {
     final tree = TreeGeometry.fromJson({
       'version': '0_5',

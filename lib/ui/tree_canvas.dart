@@ -47,9 +47,12 @@ class TreeScene {
   final nodes = <int, TreeNode>{};
 
   bool drawsEdge(int a, int b) =>
-      nodes[a]?.kind != 'ClassStart' &&
-      nodes[b]?.kind != 'ClassStart' &&
-      tree.drawsEdge(a, b);
+      !_otherStart(a) && !_otherStart(b) && tree.drawsEdge(a, b);
+
+  bool _otherStart(int id) {
+    final node = nodes[id];
+    return node != null && node.kind == 'ClassStart' && !node.allocated;
+  }
 }
 
 class TreePainter extends CustomPainter {
@@ -255,10 +258,18 @@ class TreePainter extends CustomPainter {
       query.trim().isNotEmpty &&
       (matches?.contains(node.id) ?? node.matches(query));
 
-  double _radius(TreeNode node) => math.max(
-    scene.tree.original == null ? 2.8 : 1,
-    node.drawSize * scene.scale / 2,
-  );
+  double _radius(TreeNode node) {
+    final size = node.drawSize * scene.scale / 2;
+    if (scene.tree.original != null) return math.max(1, size);
+    final minimum = switch (node.kind) {
+      'ClassStart' => 6.0,
+      'Keystone' => 5.2,
+      'Notable' => 4.1,
+      'Socket' => 3.8,
+      _ => 2.8,
+    };
+    return math.max(minimum, size);
+  }
 
   void _node(Canvas canvas, TreeNode node) {
     final match = _matches(node);
@@ -282,6 +293,9 @@ class TreePainter extends CustomPainter {
           ..strokeWidth = 1 / zoom,
       );
     }
+    if (image == null && radius * zoom >= 5) {
+      _marker(canvas, node, point, radius);
+    }
     if (selected == node.id || hovered == node.id || match)
       canvas.drawCircle(
         point,
@@ -291,6 +305,38 @@ class TreePainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2 / zoom,
       );
+  }
+
+  void _marker(Canvas canvas, TreeNode node, Offset point, double radius) {
+    final paint = Paint()..color = const Color(0xFF171D21);
+    switch (node.kind) {
+      case 'ClassStart':
+        canvas.drawCircle(point, radius * .82, paint);
+        paint.color = node.allocated ? const Color(0xFFFFC45B) : Spark.muted;
+        canvas.drawCircle(point, radius * .46, paint);
+      case 'Socket':
+        canvas.drawCircle(point, radius * .68, paint);
+      case 'Keystone' || 'Notable':
+        final r = radius * .67;
+        final diamond = Path()
+          ..moveTo(point.dx, point.dy - r)
+          ..relativeLineTo(r, r)
+          ..relativeLineTo(-r, r)
+          ..relativeLineTo(-r, -r)
+          ..close();
+        canvas.drawPath(diamond, paint);
+        if (node.kind == 'Keystone') {
+          canvas.drawCircle(point, r * .38, Paint()..color = Spark.paper);
+        }
+      default:
+        if (node.isAttribute == true) {
+          paint.strokeWidth = radius * .26;
+          final offset = Offset(radius * .58, 0);
+          final vertical = Offset(0, offset.dx);
+          canvas.drawLine(point - offset, point + offset, paint);
+          canvas.drawLine(point - vertical, point + vertical, paint);
+        }
+    }
   }
 
   void _icon(Canvas canvas, ui.Image image, Offset point, double radius) {
