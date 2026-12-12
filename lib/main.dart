@@ -56,8 +56,19 @@ void _runOffline() {
   );
 }
 
+// Для запуска v2 не требуются профиль, установщик и службы прежней мастерской.
+bool useNativePlanner(List<String> arguments, {bool installerCheck = false}) {
+  if (arguments.contains('--offline')) return true;
+  return !installerCheck &&
+      !arguments.contains('--legacy') &&
+      !arguments.contains('--mcp-editor');
+}
+
 Future<void> main(List<String> arguments) async {
-  if (arguments.contains('--offline')) {
+  if (useNativePlanner(
+    arguments,
+    installerCheck: _installerCheckStage() != null,
+  )) {
     _runOffline();
     return;
   }

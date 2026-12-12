@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pob2_ui/data/native_calculator.dart';
+import 'package:pob2_ui/main.dart' show useNativePlanner;
 import 'package:pob2_ui/domain/native_plan.dart';
 import 'package:pob2_ui/ui/native_plan_cubit.dart';
 import 'package:pob2_ui/ui/native_planner.dart';
@@ -53,6 +54,15 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 void main() {
+  test('Планировщик v2 запускается по умолчанию без установки PoB', () {
+    expect(useNativePlanner(const []), isTrue);
+    expect(useNativePlanner(const ['--offline']), isTrue);
+    expect(useNativePlanner(const ['--legacy']), isFalse);
+    expect(useNativePlanner(const ['--mcp-editor']), isFalse);
+    expect(useNativePlanner(const [], installerCheck: true), isFalse);
+    expect(useNativePlanner(const ['--offline'], installerCheck: true), isTrue);
+  });
+
   testWidgets('Добавление цели, выбор характеристики и новый план', (
     tester,
   ) async {
