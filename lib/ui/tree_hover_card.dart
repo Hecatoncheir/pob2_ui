@@ -79,6 +79,17 @@ class TreeHoverCard extends StatelessWidget {
                     children: [
                       for (final line in preview.lines)
                         _line(context, line, colors),
+                      if (preview.route.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Text(
+                            'До узла — ${preview.points} очк.',
+                            style: const TextStyle(
+                              color: Color(0xff84eeb0),
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
                     ],
                   ),
                 ),

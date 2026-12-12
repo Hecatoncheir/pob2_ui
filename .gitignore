@@ -50,3 +50,6 @@ client-data.json
 source.zip
 client-art.zip
 ggg-tree.zip
+!assets/ggg/client-data.json
+!assets/ggg/ggg-tree.zip
+!assets/ggg/client-art.zip

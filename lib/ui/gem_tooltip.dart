@@ -126,6 +126,7 @@ class _GemTooltipCard extends StatelessWidget {
             constraints: const BoxConstraints(maxWidth: 72, maxHeight: 72),
             child: ClientImage(asset: 'inventory/$id'),
           ),
+          const SizedBox(width: 8),
           Expanded(child: GemDescriptionLines(state.lines)),
         ],
       ),

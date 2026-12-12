@@ -1226,6 +1226,9 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       components.requiredComponents.map((key) => pair[key]!.commit).join('-');
 
   Future<NodePreview> previewNode(int id) async {
+    if (state.document?.tree?.version == '1.0.0') {
+      return NodePreview(tooltip: await nodeTooltip(id));
+    }
     final hovered = await _sharedNodeTooltip(
       id,
       compare: true,
@@ -1256,6 +1259,9 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       'id': id,
       'compare': true,
     });
+    if (result['scene'] == null) {
+      return NodePreview(tooltip: tip ?? jsonMap(result['tooltip']));
+    }
     final scene = OriginalTreeScene.fromJson(jsonMap(result['scene']));
     final images = await loadPreviewTreeSceneImages(scene, client);
     return NodePreview(

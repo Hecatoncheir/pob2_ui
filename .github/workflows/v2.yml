@@ -1,0 +1,54 @@
+name: Собрать автономную мастерскую v2
+
+on:
+  push:
+    branches: [v2.x.x]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: ./.github/actions/setup-desktop
+      - name: Проверить каталоги и изображения из репозитория
+        run: flutter test --no-pub test/game_bundle_test.dart test/game_art_test.dart
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: Hecatoncheir/pob2_engine
+          ref: 60bab6bf8094481c5d8d23b024b18aceb2d514bb
+          path: engine
+      - uses: actions/setup-go@v7.1.0
+        with:
+          go-version-file: engine/go.mod
+          cache-dependency-path: engine/go.sum
+      - name: Собрать приложение и движок с одним контрактом
+        run: |
+          diff -r engine/gen/dart/lib packages/pob2_engine_api/lib
+          flutter build linux --release --no-pub
+          bundle="$GITHUB_WORKSPACE/build/linux/x64/release/bundle"
+          cd engine
+          go test ./internal/domain/native ./internal/engine
+          CGO_ENABLED=0 go build -trimpath \
+            -ldflags '-s -w -X github.com/Hecatoncheir/pob2_engine/internal/buildinfo.Version=2.0.0-dev.1' \
+            -o "$bundle/pob2-engine" ./cmd/pob2-engine
+      - name: Проверить ресурсы внутри сборки и упаковать Linux x64
+        run: |
+          bundle=build/linux/x64/release/bundle
+          for name in client-data.json client-art.zip ggg-tree.zip; do
+            cmp "assets/ggg/$name" "$bundle/data/flutter_assets/assets/ggg/$name"
+            ln -s "data/flutter_assets/assets/ggg/$name" "$bundle/$name"
+          done
+          ln -s pob2-engine "$bundle/pob2mcp"
+          "$bundle/pob2-engine" doctor
+          tar -C "$bundle" -czf pob2-v2-linux-x64.tar.gz .
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: pob2-v2-linux-x64
+          path: pob2-v2-linux-x64.tar.gz
+          if-no-files-found: error
+          compression-level: 0

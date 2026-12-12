@@ -81,7 +81,7 @@ Future<void> _runWorkshop(List<String> arguments) async {
   WidgetsFlutterBinding.ensureInitialized();
   if (!await checkUpdateEngine(arguments)) exit(1);
   final proxy = await _configureProxy(root, check);
-  final clientData = ClientCatalog(root).current;
+  final clientData = await ClientCatalog(root).resolveCatalog();
   final clientArt = GamePack(root, GameFile.pictures).current;
   Map<String, String> engineEnvironment() => {
     if (clientData != null) 'POB2_GAME_DATA': clientData.absolute.path,

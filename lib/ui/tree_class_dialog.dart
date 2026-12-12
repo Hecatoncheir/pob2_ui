@@ -23,7 +23,8 @@ typedef _DialogState = ({
 enum _TreeChange { select, connect, reset }
 
 class TreeClassButton extends StatelessWidget {
-  const TreeClassButton(this.model, {super.key});
+  const TreeClassButton(this.model, {super.key, this.showLabel = false});
+  final bool showLabel;
   final WorkshopCubit model;
 
   @override
@@ -31,17 +32,31 @@ class TreeClassButton extends StatelessWidget {
     if (!model.engine.tools.contains('pob_tree_options')) {
       return const SizedBox.shrink();
     }
+    if (showLabel) {
+      return TextButton.icon(
+        key: const Key('tree-class'),
+        icon: const Icon(Icons.person_outline, size: 18),
+        label: const AppText('Восхождение'),
+        onPressed: model.state.busy || model.state.document!.stale
+            ? null
+            : () => preview(context, model),
+      );
+    }
     return ArtIconButton.material(
       Icons.person_outline,
       key: const Key('tree-class'),
       label: _title,
       onPressed: model.state.busy || model.state.document!.stale
           ? null
-          : () => _open(context),
+          : () => preview(context, model),
     );
   }
 
-  Future<void> _open(BuildContext context) async {
+  static Future<void> preview(
+    BuildContext context,
+    WorkshopCubit model, [
+    String? branch,
+  ]) async {
     if (!await model.loadClasses() || !context.mounted) return;
     final report = model.state.report;
     final entry = model.state.classes
@@ -52,12 +67,11 @@ class TreeClassButton extends StatelessWidget {
       classId: entry['id'] as int,
       ascendancyId: _ascendancyId(entry, report.character['ascendancy']),
     );
+    final cubit = _TreeClassCubit(model, initial);
+    if (branch != null) cubit.preview(branch);
     await sparkDialog<void>(
       context,
-      BlocProvider(
-        create: (_) => _TreeClassCubit(model, initial),
-        child: const _TreeClassDialog(),
-      ),
+      BlocProvider(create: (_) => cubit, child: const _TreeClassDialog()),
       barrierDismissible: false,
     );
   }
@@ -84,6 +98,16 @@ class _TreeClassCubit extends Cubit<_DialogState> {
   final Future<BuildEditResult> Function(EngineTreeClassEdit) save;
   final _Character initial;
   final List<JsonMap> classes;
+
+  void preview(String branch) {
+    for (final entry in classes) {
+      final id = _ascendancyId(entry, branch);
+      if (id > 0) {
+        choose((classId: entry['id'] as int, ascendancyId: id));
+        return;
+      }
+    }
+  }
 
   void choose(_Character selection) => emit((
     selection: selection,
@@ -169,6 +193,15 @@ class _TreeClassDialog extends StatelessWidget {
                 ? null
                 : (id) => cubit.choose((classId: classId, ascendancyId: id)),
           ),
+          if (classId == cubit.initial.classId &&
+              cubit.initial.ascendancyId != 0 &&
+              ascendancyId != cubit.initial.ascendancyId)
+            const Padding(
+              padding: EdgeInsets.only(top: 12),
+              child: AppText(
+                'При смене восхождения очки прежней ветви будут сняты. Основное дерево сохранится.',
+              ),
+            ),
           if (state.needsTreeChoice)
             const Padding(
               padding: EdgeInsets.only(top: 16),

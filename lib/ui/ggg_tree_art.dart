@@ -40,32 +40,57 @@ class _Sheet {
   }
 }
 
-// Общие атласы декодируются один раз, портрет класса принадлежит конкретному дереву.
+// Все классы видны одновременно. Текстуры общие для всех сборок.
 class _Atlas {
   _Atlas(
-    this.zip,
     this.active,
     this.inactive,
     this.frames,
     this.lines,
     this.start,
+    this.effects,
+    this.dimEffects,
+    this.portraits,
   );
-  final Archive zip;
-  final _Sheet active, inactive, frames, lines, start;
+  final _Sheet active, inactive, frames, lines, start, effects, dimEffects;
+  final Map<String, _Sheet> portraits;
   static final shared = load(GamePack(ClientCatalog.profile(), GameFile.tree));
 
   static Future<_Atlas?> load(GamePack pack) async {
     final file = await pack.verified();
     if (file == null) return null;
     final zip = ZipDecoder().decodeBytes(await file.readAsBytes());
+    final names = zip.files
+        .map((file) => file.name.split('/').last)
+        .where(
+          (name) => name.startsWith('background-') && name.endsWith('.webp'),
+        )
+        .map((name) => name.split('.').first);
     final sheets = await Future.wait([
       _Sheet.load(zip, 'skills'),
       _Sheet.load(zip, 'skills-disabled'),
       _Sheet.load(zip, 'frame'),
       _Sheet.load(zip, 'line'),
       _Sheet.load(zip, 'group-background', width: 2048),
+      _Sheet.load(zip, 'mastery-effect-active'),
+      _Sheet.load(zip, 'mastery-effect-disabled'),
+      for (final name in names)
+        _Sheet.load(zip, name, width: name == 'background-witch' ? 1920 : 1280),
     ], cleanUp: (sheet) => sheet.image.dispose());
-    return _Atlas(zip, sheets[0], sheets[1], sheets[2], sheets[3], sheets[4]);
+    final portraits = {
+      for (final sheet in sheets.skip(7))
+        for (final key in sheet.frames.keys) key: sheet,
+    };
+    return _Atlas(
+      sheets[0],
+      sheets[1],
+      sheets[2],
+      sheets[3],
+      sheets[4],
+      sheets[5],
+      sheets[6],
+      portraits,
+    );
   }
 }
 
@@ -78,13 +103,10 @@ class GggTreeArt {
 
   static Future<GggTreeArt?> load(String className) async {
     final atlas = await _Atlas.shared;
-    if (atlas == null) return null;
-    final name = 'background-${className.toLowerCase()}';
-    final portrait = await _Sheet.load(atlas.zip, name, width: 2048);
-    return GggTreeArt._(atlas, portrait, className);
+    final sheet = atlas?.portraits['class$className:Class0'];
+    if (atlas == null || sheet == null) return null;
+    return GggTreeArt._(atlas, sheet, className);
   }
-
-  void dispose() => _portrait.image.dispose();
 
   void background(Canvas canvas, Offset center, double scale, Offset? start) {
     final picture = _portrait.frames['class$_className:Class0'];
@@ -119,7 +141,66 @@ class GggTreeArt {
     canvas.restore();
   }
 
-  void line(Canvas canvas, Offset a, Offset b, double scale, bool active) {
+  void branch(
+    Canvas canvas,
+    Rect bounds,
+    String key,
+    bool active,
+    bool overview,
+  ) {
+    final sheet = _atlas.portraits[key];
+    if (sheet == null) return;
+    final disk = Path()..addOval(bounds);
+    canvas.save();
+    canvas.clipPath(disk);
+    canvas.drawImageRect(
+      sheet.image,
+      sheet.frames[key]!,
+      bounds.inflate(bounds.width * .06),
+      Paint()
+        ..filterQuality = FilterQuality.medium
+        ..color = Color(overview ? 0xe0ffffff : 0x84ffffff),
+    );
+    canvas.restore();
+    canvas.drawPath(
+      disk,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..color = Color(active ? 0xfff4bd5b : 0x80584f42)
+        ..strokeWidth = bounds.width * (active ? .0035 : .0018),
+    );
+  }
+
+  void effect(Canvas canvas, TreeNode node, Offset point, double scale) {
+    final state = node.allocated ? 'Active' : 'Inactive';
+    final sheet = node.allocated ? _atlas.effects : _atlas.dimEffects;
+    final rect = sheet.frames['masteryEffect$state:${node.background}'];
+    if (rect == null) return;
+    canvas.drawImageRect(
+      sheet.image,
+      rect,
+      Rect.fromCenter(
+        center: point,
+        width: rect.width * scale * 4,
+        height: rect.height * scale * 4,
+      ),
+      node.allocated
+          ? _paint
+          : (Paint()
+              ..filterQuality = FilterQuality.medium
+              ..blendMode = BlendMode.screen
+              ..color = const Color(0x43ffffff)),
+    );
+  }
+
+  void line(
+    Canvas canvas,
+    Offset a,
+    Offset b,
+    double scale,
+    bool active, {
+    bool branch = false,
+  }) {
     final sheet = _atlas.lines;
     final rect =
         sheet.frames[active
@@ -137,27 +218,63 @@ class GggTreeArt {
       _paint,
     );
     canvas.restore();
+    if (branch && !active) {
+      canvas.drawLine(
+        a,
+        b,
+        Paint()
+          ..strokeWidth = scale * 10
+          ..color = const Color(0x9eb39870),
+      );
+    }
+  }
+
+  static String _state(bool allocated, bool reachable) {
+    if (allocated) return 'Allocated';
+    return reachable ? 'CanAllocate' : 'Unallocated';
   }
 
   static String frameKey(TreeNode node, bool reachable) {
+    if (node.kind == 'AscendClassStart') return 'frame:AscendancyStartNode';
     if (node.kind == 'Normal') {
       if (node.allocated) return 'frame:PSSkillFrameActive';
       return reachable ? 'frame:PSSkillFrameHighlighted' : 'frame:PSSkillFrame';
     }
     final type = node.kind == 'Socket' ? 'Jewel' : node.kind;
-    final state = node.allocated
-        ? 'Allocated'
-        : reachable
-        ? 'CanAllocate'
-        : 'Unallocated';
+    final state = _state(node.allocated, reachable);
+    if (type.startsWith('Ascend'))
+      return 'frame:AscendancyFrame${type.substring(6)}$state';
     return 'frame:${type}Frame$state';
   }
 
   Rect? _icon(TreeNode node, _Sheet sheet) {
     final state = node.allocated ? 'Active' : 'Inactive';
     final suffix = '$state:${node.icon}';
-    return sheet.frames['${node.kind.toLowerCase()}$suffix'] ??
-        sheet.frames['normal$suffix'];
+    final kind = node.kind.replaceFirst('Ascend', '').toLowerCase();
+    return sheet.frames['$kind$suffix'] ?? sheet.frames['normal$suffix'];
+  }
+
+  void _drawIcon(
+    Canvas canvas,
+    ui.Image image,
+    Rect icon,
+    Offset point,
+    double diameter,
+    bool cropped,
+  ) {
+    if (cropped) {
+      canvas.save();
+      canvas.clipPath(
+        Path()..addOval(Rect.fromCircle(center: point, radius: diameter / 2)),
+      );
+    }
+    canvas.drawImageRect(
+      image,
+      icon,
+      Rect.fromCenter(center: point, width: diameter, height: diameter),
+      _paint,
+    );
+    if (cropped) canvas.restore();
   }
 
   bool node(
@@ -171,20 +288,22 @@ class GggTreeArt {
     final frame = _atlas.frames.frames[frameKey(node, reachable)];
     if (frame == null) return false;
     final sheet = node.allocated ? _atlas.active : _atlas.inactive;
-    final icon = _icon(node, sheet);
-    if (icon == null && node.kind != 'Socket') return false;
+    final start = node.kind == 'AscendClassStart';
+    final icon = start ? null : _icon(node, sheet);
+    if (!start && icon == null && node.kind != 'Socket') return false;
     canvas.drawCircle(
       point,
       frame.width * scale * .8,
       Paint()..color = const Color(0xff141214),
     );
     if (icon != null) {
-      final diameter = frame.width * scale * 1.35;
-      canvas.drawImageRect(
+      _drawIcon(
+        canvas,
         sheet.image,
         icon,
-        Rect.fromCenter(center: point, width: diameter, height: diameter),
-        _paint,
+        point,
+        frame.width * scale * 1.35,
+        node.portrait != null,
       );
     }
     canvas.drawImageRect(

@@ -29,6 +29,15 @@ class TreeScene {
       }
       return;
     }
+    if (tree.nodes.any((n) => n.portrait != null)) {
+      scale = treeCanvasExtent / 39000;
+      center = const Offset(treeCanvasExtent / 2, treeCanvasExtent / 2);
+      for (final node in tree.nodes) {
+        points[node.id] = center + Offset(node.x, node.y) * scale;
+        nodes[node.id] = node;
+      }
+      return;
+    }
     scale =
         1660 /
         math.max(
@@ -51,6 +60,34 @@ class TreeScene {
           .where((n) => n.allocated && n.kind == 'ClassStart')
           .firstOrNull
           ?.id];
+  late final roots = {
+    for (final n in tree.nodes)
+      if (n.kind == 'AscendClassStart' && n.portrait != null) n.portrait!: n,
+  };
+  late final branchBounds = _branchBounds();
+
+  Map<String, Rect> _branchBounds() {
+    final bounds = <String, Rect>{};
+    for (final n in tree.nodes) {
+      final key = n.portrait;
+      if (key == null) continue;
+      final item = points[n.id]! & Size.zero;
+      bounds[key] = bounds[key]?.expandToInclude(item) ?? item;
+    }
+    return {
+      for (final e in bounds.entries)
+        e.key: Rect.fromCircle(center: e.value.center, radius: 1760 * scale),
+    };
+  }
+
+  String? portraitAt(Offset point) {
+    for (final e in branchBounds.entries) {
+      if ((point - e.value.center).distance <= e.value.width * .55)
+        return e.key;
+    }
+    return null;
+  }
+
   late final reachable = _reachable();
   Set<int> _reachable() {
     final result = <int>{};
@@ -86,6 +123,8 @@ class TreePainter extends CustomPainter {
     this.artwork,
     this.hoverArtwork, {
     this.ggg,
+    this.branchNames = const {},
+    this.hoverPath = const [],
     this.partialArtwork = false,
     this.matches,
     this.progression,
@@ -95,6 +134,8 @@ class TreePainter extends CustomPainter {
   }) : super(repaint: transform);
   final TreeScene scene;
   final GggTreeArt? ggg;
+  final Map<String, String> branchNames;
+  final List<int> hoverPath;
   final int? selected;
   final int? hovered;
   final String query;
@@ -195,13 +236,101 @@ class TreePainter extends CustomPainter {
     final picture = artwork;
     if (picture == null || partialArtwork) {
       ggg?.background(canvas, scene.center, scene.scale, scene.start);
+      _portraits(canvas);
+      _effects(canvas);
       _connections(canvas);
+      _route(canvas);
       _paintVisibleNodes(canvas, _node);
+      _branchNames(canvas);
     }
     if (picture != null) {
       canvas.drawPicture(picture);
       _paintVisibleNodes(canvas, _highlight);
     }
+  }
+
+  void _portraits(Canvas canvas) {
+    for (final entry in scene.branchBounds.entries) {
+      if (!visible.overlaps(entry.value)) continue;
+      final active = scene.roots[entry.key]?.allocated == true;
+      ggg?.branch(
+        canvas,
+        entry.value,
+        entry.key,
+        active,
+        entry.value.width * zoom < 125,
+      );
+    }
+  }
+
+  void _effects(Canvas canvas) {
+    if (ggg == null) return;
+    for (final node in scene.tree.nodes) {
+      if (node.background == null) continue;
+      final point = scene.points[node.id]!;
+      if (visible.contains(point))
+        ggg!.effect(canvas, node, point, scene.scale);
+    }
+  }
+
+  void _route(Canvas canvas) {
+    if (hoverPath.length < 2) return;
+    final pen = Paint()
+      ..color = const Color(0xff76ffad)
+      ..strokeWidth = 2.3 / zoom
+      ..strokeCap = StrokeCap.round;
+    for (var i = 1; i < hoverPath.length; i++) {
+      final a = hoverPath[i - 1], b = hoverPath[i];
+      final start = scene.points[a], end = scene.points[b];
+      if (start != null && end != null && scene.drawsEdge(a, b))
+        canvas.drawLine(start, end, pen);
+    }
+  }
+
+  void _branchNames(Canvas canvas) {
+    for (final e in scene.branchBounds.entries) {
+      final bounds = e.value;
+      if (!visible.overlaps(bounds)) continue;
+      final title = branchNames[e.key];
+      if (title == null) continue;
+      final active = scene.roots[e.key]?.allocated == true;
+      _label(canvas, title, bounds, active);
+    }
+  }
+
+  void _label(Canvas canvas, String title, Rect bounds, bool active) {
+    final width = bounds.width * zoom;
+    final fontSize = math.min(17.0, math.max(6.5, width * .132));
+    final label = TextPainter(
+      text: TextSpan(
+        text: title,
+        style: TextStyle(
+          fontFamily: 'Nunito',
+          fontWeight: FontWeight.w800,
+          fontSize: fontSize,
+          color: active ? const Color(0xffffd66b) : const Color(0xffe6d7bb),
+          shadows: const [Shadow(blurRadius: 3, color: Color(0xff000000))],
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+      textAlign: TextAlign.center,
+      maxLines: 2,
+    )..layout(maxWidth: math.max(1.0, math.max(width * 1.07, fontSize * 12)));
+    final ratio = math.min(1.0, width * 1.04 / math.max(label.width, 1.0));
+    canvas.save();
+    canvas.translate(bounds.center.dx, bounds.bottom - bounds.width * .062);
+    canvas.scale(ratio / zoom, math.max(ratio, .85) / zoom);
+    final offset = Offset(-label.width / 2, -label.height / 2);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        (offset & label.size).inflate(1.8),
+        const Radius.circular(3),
+      ),
+      Paint()..color = const Color(0xc0101217),
+    );
+    label.paint(canvas, offset);
+    canvas.restore();
+    label.dispose();
   }
 
   void _paintVisibleNodes(
@@ -270,8 +399,15 @@ class TreePainter extends CustomPainter {
     if (!scene.drawsEdge(a, b)) return;
     if (!visible.overlaps(Rect.fromPoints(start, end).inflate(2))) return;
     final allocated = scene.nodes[a]!.allocated && scene.nodes[b]!.allocated;
-    if (ggg != null) {
-      ggg!.line(canvas, start, end, scene.scale, allocated);
+    if (ggg != null && scene.scale * zoom >= .044) {
+      ggg!.line(
+        canvas,
+        start,
+        end,
+        scene.scale,
+        allocated,
+        branch: scene.nodes[a]!.portrait != null,
+      );
       return;
     }
     canvas.drawLine(start, end, allocated ? active : line);
@@ -286,6 +422,9 @@ class TreePainter extends CustomPainter {
       return switch (node.kind) {
         'Normal' => 51 * scene.scale,
         'Keystone' => 110 * scene.scale,
+        'AscendNormal' => 80 * scene.scale,
+        'AscendNotable' => 103 * scene.scale,
+        'AscendClassStart' => 45 * scene.scale,
         'ClassStart' => 6.0,
         _ => 76 * scene.scale,
       };
@@ -309,7 +448,7 @@ class TreePainter extends CustomPainter {
           canvas,
           node,
           point,
-          scene.scale,
+          math.max(scene.scale, .015 / zoom),
           scene.reachable.contains(node.id),
         ) ==
         true) {

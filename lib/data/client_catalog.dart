@@ -16,6 +16,8 @@ class ClientCatalog extends GamePack {
         : Directory.fromUri(base.uri.resolve('v2/'));
   }
 
+  Future<File?> resolveCatalog() async => await verified() ?? current;
+
   Future<GameDictionary> dictionary(String language) async {
     final file = await verified();
     if (file == null || language != 'ru') {
@@ -23,12 +25,20 @@ class ClientCatalog extends GamePack {
     }
     return Isolate.run(() {
       final data = jsonDecode(file.readAsStringSync()) as Map;
-      final english = <String, String>{};
-      final russian = <String, String>{};
+      final texts = (data['texts'] as Map).cast<String, String>();
+      final english = {for (final key in texts.keys) key: key};
+      final russian = Map.of(texts);
       for (final item in [...data['gems'] as List, ...data['items'] as List]) {
         final key = '${english.length}';
         english[key] = item['name'] as String;
         russian[key] = item['ru'] as String;
+        if (item case {
+          'description': final String description,
+          'descriptionRu': final String ru,
+        }) {
+          english['description/key/$key'] = description;
+          russian['description/key/$key'] = ru;
+        }
       }
       return GameDictionary(language, english, russian);
     });

@@ -99,13 +99,11 @@ class _TreeViewState extends State<TreeView>
         : null;
     if (_gggClass == name) return;
     _gggClass = name;
-    _ggg?.dispose();
     _ggg = null;
     if (name == null) return;
     try {
       final next = await GggTreeArt.load(name);
       if (!mounted || name != _gggClass) {
-        next?.dispose();
         return;
       }
       if (next != null) setState(() => _ggg = next);
@@ -166,6 +164,10 @@ class _TreeViewState extends State<TreeView>
       (_) => _refreshScene(previous, next),
     );
     _updateArtwork(old.tree);
+    if (_ascendancy(old.tree) != _ascendancy(widget.tree)) {
+      _scheduleBranch();
+      return;
+    }
     if (_root(old.tree) != _root(widget.tree) ||
         old.tree.version != widget.tree.version)
       _scheduleFocus();
@@ -211,8 +213,44 @@ class _TreeViewState extends State<TreeView>
     }
   }
 
+  TreeNode? _branchNode(TreeGeometry tree) => tree.nodes
+      .where((node) => node.kind == 'AscendClassStart' && node.allocated)
+      .firstOrNull;
+  String? _ascendancy(TreeGeometry tree) => _branchNode(tree)?.portrait;
+
+  void _scheduleBranch() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (!mounted) return;
+    if (_ascendancy(widget.tree) == null) {
+      _focusAllocated();
+    } else {
+      _focusBranch();
+    }
+  });
+
+  void _focusBranch() => _focusPortrait(_ascendancy(widget.tree));
+
+  void _focusPortrait(String? key) {
+    final bounds = scene.branchBounds[key];
+    final size = viewport;
+    if (bounds == null || size == null) return;
+    hoverModel.clear();
+    _center(
+      bounds.center,
+      (size.shortestSide * .95 / bounds.width).clamp(.08, 10.0),
+      animate: false,
+    );
+  }
+
+  void _initialView() {
+    if (scene.roots.isEmpty) {
+      _focusAllocated();
+      return;
+    }
+    _fit(animate: false);
+  }
+
   void _scheduleFocus() => WidgetsBinding.instance.addPostFrameCallback((_) {
-    if (mounted) _focusAllocated();
+    if (mounted) _initialView();
   });
 
   Future<void> _loadIcons() async {
@@ -274,7 +312,6 @@ class _TreeViewState extends State<TreeView>
 
   @override
   void dispose() {
-    _ggg?.dispose();
     editorFocus.dispose();
     powerGeneration++;
     powerModel.close();
@@ -388,7 +425,7 @@ class _TreeViewState extends State<TreeView>
     setState(() => _windowViewport = rect);
     viewport = rect.size;
     if (previous == null) {
-      _focusAllocated();
+      _initialView();
       return;
     }
     zoomAnimation.stop();
@@ -437,6 +474,8 @@ class _TreeViewState extends State<TreeView>
           child: Row(
             children: [
               Expanded(child: _pointCounters()),
+              if (scene.roots.isNotEmpty)
+                Flexible(child: _branchButtons(_branchNode(widget.tree))),
               AppText(
                 'GGG · ${widget.tree.version.replaceAll('_', '.')}',
                 style: TextStyle(color: Spark.of(context).muted, fontSize: 10),
@@ -647,6 +686,11 @@ class _TreeViewState extends State<TreeView>
               powerArtwork?.artwork.picture ?? artwork?.picture,
               hoverArtwork?.picture,
               ggg: _ggg,
+              branchNames: {
+                for (final e in scene.roots.entries)
+                  e.key: translateGame(context, e.value.name),
+              },
+              hoverPath: hoverModel.state.preview?.route ?? const [],
               partialArtwork:
                   powerArtwork == null && widget.tree.partialArtwork,
               matches: _matchedIds(),
@@ -687,6 +731,30 @@ class _TreeViewState extends State<TreeView>
         : widget.model.selectTreeMode,
   );
 
+  Widget _branchButtons(TreeNode? start) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      ArtIconButton.material(
+        Icons.home_outlined,
+        label: 'К старту класса',
+        onPressed: _focusAllocated,
+      ),
+      if (start != null)
+        Flexible(
+          child: TextButton.icon(
+            key: const Key('tree-focus-ascendancy'),
+            onPressed: _focusBranch,
+            icon: const Icon(Icons.auto_awesome_outlined, size: 16),
+            label: Text(
+              translateGame(context, start.name),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ),
+    ],
+  );
+
   Widget _toolbar() => Row(
     children: [
       Expanded(
@@ -705,7 +773,11 @@ class _TreeViewState extends State<TreeView>
       ),
       const SizedBox(width: 6),
       _specPicker(),
-      TreeClassButton(widget.model),
+      TreeClassButton(
+        widget.model,
+        showLabel:
+            widget.tree.version == "1.0.0" && (viewport?.width ?? 0) > 600,
+      ),
       ArtIconButton.material(
         Icons.alt_route_rounded,
         key: const Key('tree-path-toggle'),
@@ -810,7 +882,7 @@ class _TreeViewState extends State<TreeView>
     });
   }
 
-  void _focusStage(Set<int> ids) {
+  void _focusStage(Set<int> ids, {bool animate = true}) {
     final size = viewport;
     if (size == null || size.isEmpty) return;
     final points = ids.map((id) => scene.points[id]).nonNulls;
@@ -829,7 +901,7 @@ class _TreeViewState extends State<TreeView>
       selected = null;
       _planPath = const [];
     });
-    _center(bounds.center, math.min(8.0, scale * .8));
+    _center(bounds.center, math.min(8.0, scale * .8), animate: animate);
   }
 
   void _scheduleMcpFocus(int id) =>
@@ -871,11 +943,15 @@ class _TreeViewState extends State<TreeView>
     }
   }
 
-  void _fit() {
+  void _fit({bool animate = true}) {
     final size = viewport;
     if (size == null) return;
     final scale = size.shortestSide / treeCanvasExtent;
-    _center(const Offset(treeCanvasExtent / 2, treeCanvasExtent / 2), scale);
+    _center(
+      const Offset(treeCanvasExtent / 2, treeCanvasExtent / 2),
+      scale,
+      animate: animate,
+    );
   }
 
   void _zoom(double factor) {
@@ -1015,13 +1091,30 @@ class _TreeViewState extends State<TreeView>
   }
 
   void _select(TapUpDetails event) {
+    final portrait = scene.portraitAt(transform.toScene(event.localPosition));
+    if (portrait != null && _overview) {
+      _focusPortrait(portrait);
+      return;
+    }
     final id = _hit(event.localPosition);
+    if (id == null && portrait != null) {
+      _focusPortrait(portrait);
+      return;
+    }
     setState(() => selected = id);
     hoverModel.clear();
     final node = scene.nodes[id];
     if (node == null || widget.model.state.busy) return;
     if (pathModel.state.visible) {
       pathModel.pick(node);
+      return;
+    }
+    if (node.preview) {
+      TreeClassButton.preview(
+        context,
+        widget.model,
+        scene.roots[node.portrait]!.name,
+      );
       return;
     }
     if ({'ClassStart', 'AscendClassStart'}.contains(node.kind)) return;
@@ -1069,7 +1162,7 @@ class _TreeViewState extends State<TreeView>
 
   void _hover(Offset local, Offset global) {
     if (widget.model.state.busy) return;
-    final id = _hit(local);
+    final id = _hit(local, hover: true);
     if (hoverModel.state.id == id) return;
     mouse = global;
     hoverModel.hover(id);
@@ -1144,14 +1237,25 @@ class _TreeViewState extends State<TreeView>
     final width = switch (scene.nodes[id]?.kind) {
       'Normal' => 51,
       'Keystone' => 110,
+      'AscendNotable' => 103,
+      'AscendNormal' => 80,
+      'AscendClassStart' => 45,
       _ => 76,
     };
     return math.max(minimum, width * scene.scale);
   }
 
-  int? _hit(Offset localPosition) {
+  bool get _overview =>
+      scene.branchBounds.isNotEmpty &&
+      transform.value.getMaxScaleOnAxis() *
+              scene.branchBounds.values.first.width <
+          115;
+
+  int? _hit(Offset localPosition, {bool hover = false}) {
     final point = transform.toScene(localPosition);
-    final radius = 14 / transform.value.getMaxScaleOnAxis();
+    final root = _overview ? scene.roots[scene.portraitAt(point)]?.id : null;
+    if (root != null && !hover) return root;
+    final radius = (_overview ? 3 : 12) / transform.value.getMaxScaleOnAxis();
     final hits =
         scene.points.entries
             .where(
@@ -1165,13 +1269,20 @@ class _TreeViewState extends State<TreeView>
               (b.value - point).distance,
             ),
           );
-    return hits.firstOrNull?.key;
+    return hits.firstOrNull?.key ?? root;
   }
 }
 
 bool _usesSharedTree(WorkshopCubit model, TreeNode node) =>
     model.hasSharedTree &&
-    const {'Normal', 'Notable', 'Keystone', 'Socket'}.contains(node.kind);
+    const {
+      'Normal',
+      'Notable',
+      'Keystone',
+      'Socket',
+      'AscendNormal',
+      'AscendNotable',
+    }.contains(node.kind);
 
 class _NodeDialog extends StatefulWidget {
   const _NodeDialog(this.model, this.node);
@@ -1186,7 +1297,9 @@ class _NodeDialogState extends State<_NodeDialog> {
   int? attribute;
   Future<({List<String> lines, List<JsonMap> attributes})> _load() async {
     final tooltip = await widget.model.nodeTooltip(widget.node.id);
-    final node = await widget.model.readTreeNode(widget.node.id);
+    final node = widget.node.isAttribute == false
+        ? const <String, dynamic>{}
+        : await widget.model.readTreeNode(widget.node.id);
     final attributes = jsonRows(node['attributeOptions']);
     final index = attributes.indexWhere(
       (option) => option['name'] == widget.node.name,
@@ -1195,7 +1308,7 @@ class _NodeDialogState extends State<_NodeDialog> {
     return (
       lines: NodePreview(tooltip: tooltip).lines
           .map((line) => cleanPoB('${line['text'] ?? ''}'))
-          .where((line) => line.isNotEmpty)
+          .where((line) => line.isNotEmpty && line != widget.node.name)
           .toList(),
       attributes: attributes,
     );
@@ -1226,6 +1339,7 @@ class _NodeDialogState extends State<_NodeDialog> {
                 child: const AppText('Вернуть очко'),
               ),
             if (snapshot.hasData &&
+                !widget.node.preview &&
                 !{'ClassStart', 'AscendClassStart'}.contains(widget.node.kind))
               FilledButton(
                 onPressed: _canApply(snapshot.data!.attributes)

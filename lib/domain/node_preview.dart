@@ -9,6 +9,8 @@ class NodePreview {
     this.scene,
     Map<String, Uint8List> images = const {},
   }) : lines = List.unmodifiable(_normalize(jsonRows(tooltip['lines']))),
+       origin = tooltip['origin'] as int?,
+       points = tooltip['points'] as int? ?? 0,
        path = List.unmodifiable(
          tooltip['path'] is List
              ? (tooltip['path'] as List).cast<int>()
@@ -17,6 +19,9 @@ class NodePreview {
        images = Map.unmodifiable(images);
   final List<JsonMap> lines;
   final List<int> path;
+  final int? origin;
+  final int points;
+  List<int> get route => origin == null ? const [] : [...path, origin!];
   final OriginalTreeScene? scene;
   final Map<String, Uint8List> images;
   static bool _hasText(JsonMap line) {

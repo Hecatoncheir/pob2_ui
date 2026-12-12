@@ -17,6 +17,9 @@ class TreeNode {
     this.allocationMode = 0,
     this.icon,
     this.drawSize = 37,
+    this.portrait,
+    this.background,
+    this.preview = false,
   });
   factory TreeNode.fromJson(JsonMap json) => switch (json) {
     {
@@ -38,6 +41,9 @@ class TreeNode {
         isAttribute: json['isAttribute'] as bool?,
         allocationMode: json['allocMode'] as int? ?? 0,
         icon: json['icon'] as String?,
+        portrait: json['portrait'] as String?,
+        background: json['background'] as String?,
+        preview: json['preview'] == true,
         drawSize: (json['drawSize'] as num?)?.toDouble() ?? 37,
       ),
     _ => throw const FormatException('Некорректный узел дерева Go'),
@@ -50,6 +56,8 @@ class TreeNode {
   final int allocationMode;
   final String? icon;
   final double drawSize;
+  final String? portrait, background;
+  final bool preview;
   bool matches(String query) =>
       name.toLowerCase().contains(query.toLowerCase()) || '$id' == query.trim();
 }

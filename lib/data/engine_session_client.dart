@@ -805,6 +805,9 @@ class EngineSessionClient
     allocationMode: value.allocationMode,
     icon: value.icon,
     drawSize: value.drawSize,
+    portrait: value.portrait.isEmpty ? null : value.portrait,
+    background: value.background.isEmpty ? null : value.background,
+    preview: value.preview,
   );
 
   @override
@@ -836,6 +839,8 @@ class EngineSessionClient
             },
         ],
         'path': reply.path,
+        if (reply.origin > 0) 'origin': reply.origin,
+        'points': reply.points,
         if (reply.hasScene()) 'engineScene': _engineScene(reply.scene),
       };
     },

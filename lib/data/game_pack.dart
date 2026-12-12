@@ -10,7 +10,7 @@ enum GameFile {
   catalog(
     'client-data.json',
     'POB2_GAME_DATA',
-    'dc8092b9a9f3855aa5f41cb8f3d34c746d1420addaacac0bd8df6f72cae608d0',
+    'a48c4d61c518f2b6c8b7cc0f318632961c13cbe73d75c9008b4bdd809f8dcff6',
   ),
   pictures(
     'client-art.zip',
@@ -40,13 +40,34 @@ class GamePack {
     if (installed.existsSync()) return installed;
     final parent = File(defaultEngineExecutable()).parent;
     final bundled = File.fromUri(parent.uri.resolve(kind.name));
-    return bundled.existsSync() ? bundled : null;
+    if (bundled.existsSync()) return bundled;
+    return packaged;
+  }
+
+  File? get packaged {
+    final packaged = inApplication(
+      File(Platform.resolvedExecutable).parent,
+      macOS: Platform.isMacOS,
+    );
+    return packaged.existsSync() ? packaged : null;
+  }
+
+  File inApplication(Directory directory, {required bool macOS}) {
+    final path = macOS
+        ? '../Frameworks/App.framework/Resources/flutter_assets'
+        : 'data/flutter_assets';
+    return File.fromUri(directory.uri.resolve('$path/assets/ggg/${kind.name}'));
   }
 
   Future<File?> verified() async {
     final file = current;
     if (file == null || !await file.exists()) return null;
-    return await fileSha256(file) == kind.sha256 ? file : null;
+    if (await fileSha256(file) == kind.sha256) return file;
+    // Устаревший пакет профиля не должен заслонять встроенный после обновления.
+    if (Platform.environment[kind.environment]?.isNotEmpty == true) return null;
+    final fallback = packaged;
+    if (fallback == null || fallback.path == file.path) return null;
+    return await fileSha256(fallback) == kind.sha256 ? fallback : null;
   }
 
   static Future<void> downloadTree(Directory root) async {
