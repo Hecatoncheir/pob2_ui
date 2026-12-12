@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:archive/archive.dart';
 import 'package:flutter/services.dart';
@@ -70,6 +71,43 @@ void main() {
       63,
     );
   });
+
+  test(
+    'Вестник войны в обзоре и вблизи получает свой портрет из клиента',
+    () async {
+      const asset = 'assets/ggg/warbringer.webp';
+      expect(
+        await fileSha256(File(asset)),
+        '6ff2b700cbccd8d72fb6ce91d4df2d95ed80ef6418ecddfa63c68dd9a4d179b0',
+      );
+      final art = await GggTreeArt.load(
+        'Warrior',
+        pack: GamePack(root, GameFile.tree),
+      );
+      for (final overview in [true, false]) {
+        final recorder = ui.PictureRecorder();
+        final canvas = ui.Canvas(recorder);
+        for (final index in [0, 2]) {
+          final bounds = ui.Rect.fromLTWH(index * 50.0, 0, 100, 100);
+          art!.branch(
+            canvas,
+            bounds,
+            'classWarrior:Class$index',
+            false,
+            overview,
+          );
+        }
+        final picture = recorder.endRecording();
+        final image = await picture.toImage(200, 100);
+        final pixels = await image.toByteData();
+        image.dispose();
+        picture.dispose();
+        // Справа от головы у Вестника войны светлое небо, у Воина тёмная стена.
+        int red(int x) => pixels!.getUint8((200 * 35 + x) * 4);
+        expect(red(168), greaterThan(red(68) + 50));
+      }
+    },
+  );
 
   test('Портрет охватывает все узлы ветви, включая гнёзда', () {
     TreeNode node(int id, String type, double x) => TreeNode.fromJson({

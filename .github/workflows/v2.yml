@@ -39,6 +39,7 @@ jobs:
       - name: Проверить ресурсы внутри сборки и упаковать Linux x64
         run: |
           bundle=build/linux/x64/release/bundle
+          cmp assets/ggg/warbringer.webp "$bundle/data/flutter_assets/assets/ggg/warbringer.webp"
           for name in client-data.json client-art.zip ggg-tree.zip; do
             cmp "assets/ggg/$name" "$bundle/data/flutter_assets/assets/ggg/$name"
             ln -s "data/flutter_assets/assets/ggg/$name" "$bundle/$name"

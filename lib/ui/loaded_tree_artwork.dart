@@ -37,8 +37,8 @@ class LoadedTreeArtwork {
   }
 }
 
-Future<ui.Image> decodeTreeImage(Uint8List bytes) async {
-  final codec = await ui.instantiateImageCodec(bytes);
+Future<ui.Image> decodeTreeImage(Uint8List bytes, {int? targetWidth}) async {
+  final codec = await ui.instantiateImageCodec(bytes, targetWidth: targetWidth);
   try {
     return (await codec.getNextFrame()).image;
   } finally {

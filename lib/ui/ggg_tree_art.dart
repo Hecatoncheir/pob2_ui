@@ -1,13 +1,16 @@
 import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:archive/archive.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/client_catalog.dart';
 import '../data/game_pack.dart';
 import '../domain/tree_geometry.dart';
+import 'loaded_tree_artwork.dart';
 
 class _Sheet {
   _Sheet(this.image, this.frames);
@@ -56,6 +59,29 @@ class _Atlas {
   final Map<String, _Sheet> portraits;
   static final shared = load(GamePack(ClientCatalog.profile(), GameFile.tree));
 
+  // В атласе GGG 1.0.0 для Вестника войны повторяется портрет Воина.
+  static Future<void> _loadWarbringer(Map<String, _Sheet> portraits) async {
+    const key = 'classWarrior:Class2';
+    try {
+      final bytes = await rootBundle.load('assets/ggg/warbringer.webp');
+      final image = await decodeTreeImage(
+        Uint8List.sublistView(bytes),
+        targetWidth: 960,
+      );
+      final frame = Rect.fromLTWH(
+        0,
+        0,
+        image.width.toDouble(),
+        image.height.toDouble(),
+      );
+      portraits[key] = _Sheet(image, {key: frame});
+    } on FlutterError catch (error) {
+      debugPrint('Не найден портрет Вестника войны. $error');
+    } on Exception catch (error) {
+      debugPrint('Не удалось прочитать портрет Вестника войны. $error');
+    }
+  }
+
   static Future<_Atlas?> load(GamePack pack) async {
     final file = await pack.verified();
     if (file == null) return null;
@@ -81,6 +107,7 @@ class _Atlas {
       for (final sheet in sheets.skip(7))
         for (final key in sheet.frames.keys) key: sheet,
     };
+    await _loadWarbringer(portraits);
     return _Atlas(
       sheets[0],
       sheets[1],
@@ -101,8 +128,8 @@ class GggTreeArt {
   final String _className;
   final _paint = Paint()..filterQuality = FilterQuality.medium;
 
-  static Future<GggTreeArt?> load(String className) async {
-    final atlas = await _Atlas.shared;
+  static Future<GggTreeArt?> load(String className, {GamePack? pack}) async {
+    final atlas = await (pack == null ? _Atlas.shared : _Atlas.load(pack));
     final sheet = atlas?.portraits['class$className:Class0'];
     if (atlas == null || sheet == null) return null;
     return GggTreeArt._(atlas, sheet, className);
