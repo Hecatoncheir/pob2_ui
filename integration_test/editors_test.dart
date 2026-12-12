@@ -89,7 +89,7 @@ void main() {
       expect(model.state.report!.stats, stats);
       expect(model.state.report!.groups, groups);
       expect(model.state.report!.config['conditionEnemyMoving'], isTrue);
-      expect(model.state.report!.raw['source'], 'original-lua');
+      expect(model.state.report!.raw['source'], 'ggg-native');
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(
         RepaintBoundary(
@@ -398,8 +398,8 @@ Future<void> _compareFixtures(
   final table = find.byType(ComparisonStatsTable);
   await _wait(tester, () => table.evaluate().isNotEmpty);
   final ComparisonStatsTable(:before, :after) = tester.widget(table);
-  expect(before.raw['source'], 'original-lua');
-  expect(after.raw['source'], 'original-lua');
+  expect(before.raw['source'], 'ggg-native');
+  expect(after.raw['source'], 'ggg-native');
   expect(before.mainSkill, 'Rolling Slam');
   expect(after.mainSkill, 'Spark');
   expect(before.config['enemyLevel'], 67);
@@ -482,7 +482,7 @@ class _LostEditReply extends WorkbenchClient {
 
 void _expectWitch(WorkshopCubit model, {required bool applied}) {
   final report = model.state.report!;
-  expect(report.raw['source'], 'original-lua');
+  expect(report.raw['source'], 'ggg-native');
   expect(report.characterClass, 'Witch');
   expect(report.level, 90);
   expect(report.mainSkill, 'Fireball');

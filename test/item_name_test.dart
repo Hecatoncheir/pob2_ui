@@ -41,7 +41,7 @@ void main() {
     'Описание Lua заменяет только повреждённый заголовок и сохраняет цвет',
     () {
       final source = {
-        'source': 'original-lua',
+        'source': 'ggg-native',
         'item': {
           'name': '???? ????',
           'base': 'Lazuli Ring',

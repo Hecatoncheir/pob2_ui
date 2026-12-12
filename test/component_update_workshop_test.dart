@@ -182,7 +182,7 @@ class _Engine extends WorkbenchClient {
     final level = PobBuildDocument(xml).level;
     return {
       'report': {
-        'source': 'original-lua',
+        'source': 'ggg-native',
         'snapshot': {
           'treeVersion': '0_5',
           'buildInfo': {'class': 'Witch', 'level': level},

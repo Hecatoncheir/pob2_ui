@@ -336,12 +336,7 @@ class EngineSessionClient
           options.dataDirectory,
         ],
       ],
-      environment: {
-        ...environment,
-        if (options.pobDirectory case final path?) 'POB2_ENGINE_POB_DIR': path,
-        if (options.pobNativeDirectory case final path?)
-          'POB2_ENGINE_POB_NATIVE_DIR': path,
-      },
+      environment: {...environment},
     );
     final first = Completer<String>();
     final output = helper.stdout
@@ -684,7 +679,7 @@ class EngineSessionClient
       progress: null,
       report: NodePowerReport(
         entries: result.entries.map(_powerEntry).toList(),
-        scene: _engineScene(result.scene),
+        scene: result.hasScene() ? _engineScene(result.scene) : null,
         images: const {},
       ),
     );

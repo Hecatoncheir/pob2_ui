@@ -28,7 +28,7 @@ class TradeCatalog {
           (row) => (id: row['id'] as String, label: row['label'] as String),
         ),
       ) {
-    if (json['source'] != 'original-lua')
+    if (json['source'] != 'ggg-native')
       throw const FormatException('Ожидался торговый каталог PoB');
   }
   final List<TradeStat> stats;

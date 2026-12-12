@@ -15,6 +15,10 @@ class PobShareLinks {
   final _http = AppHttp();
 
   Future<String> download(String link) async {
+    if (_origin == null)
+      throw const FormatException(
+        'Для импорта используйте локальный файл сборки.',
+      );
     final source = BuildImportLink.parse(link);
     if (source.needsExport) throw const FormatException(poeNinjaExportHint);
     final client = _http.createClient();

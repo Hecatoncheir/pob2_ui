@@ -32,7 +32,7 @@ Future<BuildComparison> compareSavedXml(
     final after = await _readWithEnemyLevel(session, enemyLevel);
     if (before.config['enemyLevel'] != enemyLevel ||
         !_sameConfig(before.config, after.config)) {
-      throw const FormatException('Lua применил разные условия расчёта');
+      throw const FormatException('Движок применил разные условия расчёта');
     }
     return (before: before, after: after, components: components);
   } finally {

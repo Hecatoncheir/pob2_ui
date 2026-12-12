@@ -277,7 +277,7 @@ void main() {
       ],
     });
     engine.result.complete({
-      'source': 'original-lua',
+      'source': 'ggg-native',
       'before': 12.817708333333,
       'after': 15.333333333333,
       'delta': 2.515625,

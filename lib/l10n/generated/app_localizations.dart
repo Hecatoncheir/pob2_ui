@@ -860,10 +860,10 @@ abstract class AppLocalizations {
   /// **'Paste code'**
   String get mbaaa6e5a5f;
 
-  /// Вставить код PoB
+  /// Вставить код сборки
   ///
   /// In en, this message translates to:
-  /// **'Paste PoB code'**
+  /// **'Paste build code'**
   String get mdc4988d0b3;
 
   /// Вставить найденный предмет
@@ -1988,19 +1988,19 @@ abstract class AppLocalizations {
   /// **'Class'**
   String get m1711aecef4;
 
-  /// Код PoB
+  /// Код сборки
   ///
   /// In en, this message translates to:
-  /// **'PoB code'**
+  /// **'Build code'**
   String get m7d2ca2f8c3;
 
-  /// Код PoB скопирован
+  /// Код сборки скопирован
   ///
   /// In en, this message translates to:
   /// **'PoB code copied'**
   String get m11e0efa7e0;
 
-  /// Код PoB слишком велик.
+  /// Код сборки слишком велик.
   ///
   /// In en, this message translates to:
   /// **'The PoB code is too large.'**
@@ -3315,10 +3315,10 @@ abstract class AppLocalizations {
   /// **'Open XML'**
   String get mdccda63f51;
 
-  /// Открыть XML из PoB
+  /// Открыть XML сборки
   ///
   /// In en, this message translates to:
-  /// **'Open XML from PoB'**
+  /// **'Open build XML'**
   String get m38ec738ed2;
 
   /// Открыть poe.ninja
@@ -4851,10 +4851,10 @@ abstract class AppLocalizations {
   /// **'Copy diagnostics'**
   String get m1fbb2aeab9;
 
-  /// Скопировать код PoB
+  /// Скопировать код сборки
   ///
   /// In en, this message translates to:
-  /// **'Copy PoB code'**
+  /// **'Copy build code'**
   String get m5dc92cdf64;
 
   /// Скопировать параметры подключения к pob2mcp

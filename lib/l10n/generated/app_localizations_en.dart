@@ -409,7 +409,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mbaaa6e5a5f => 'Paste code';
 
   @override
-  String get mdc4988d0b3 => 'Paste PoB code';
+  String get mdc4988d0b3 => 'Paste build code';
 
   @override
   String get md6ad11ba2b => 'Insert found item';
@@ -1019,7 +1019,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m1711aecef4 => 'Class';
 
   @override
-  String get m7d2ca2f8c3 => 'PoB code';
+  String get m7d2ca2f8c3 => 'Build code';
 
   @override
   String get m11e0efa7e0 => 'PoB code copied';
@@ -1751,7 +1751,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mdccda63f51 => 'Open XML';
 
   @override
-  String get m38ec738ed2 => 'Open XML from PoB';
+  String get m38ec738ed2 => 'Open build XML';
 
   @override
   String get m12ae4659d0 => 'Open poe.ninja';
@@ -2575,7 +2575,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m1fbb2aeab9 => 'Copy diagnostics';
 
   @override
-  String get m5dc92cdf64 => 'Copy PoB code';
+  String get m5dc92cdf64 => 'Copy build code';
 
   @override
   String get m0b087c396a => 'Copy the connection settings for pob2mcp';

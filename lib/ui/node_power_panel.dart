@@ -94,14 +94,14 @@ class _NodePowerPanelState extends State<NodePowerPanel> {
           const SizedBox(height: 8),
           if (state.stale)
             const AppText(
-              'Предыдущие результаты · пересчёт Lua',
+              'Предыдущие результаты · пересчёт Go',
               style: TextStyle(fontSize: 11),
             ),
           if (state.progress case final progress?) ...[
             LinearProgressIndicator(value: progress.clamp(0, 1)),
             const SizedBox(height: 8),
             AppText(
-              'Расчёт Lua · ${(progress * 100).round()}%',
+              'Расчёт Go · ${(progress * 100).round()}%',
               style: const TextStyle(fontSize: 11),
             ),
           ],

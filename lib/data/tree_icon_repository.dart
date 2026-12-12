@@ -386,7 +386,7 @@ class TreeIconRepository {
       cache[key] = bytes;
     }
     if (batch.any((key) => !cache.containsKey(key))) {
-      throw const FormatException('Lua вернул не все иконки');
+      throw const FormatException('Движок вернул не все иконки');
     }
   }
 
@@ -399,7 +399,7 @@ class TreeIconRepository {
       return (key, bytes);
     }
     throw FormatException(
-      '${entry['key']}: ${entry['error'] ?? 'Некорректная иконка Lua'}',
+      '${entry['key']}: ${entry['error'] ?? 'Некорректная иконка Go'}',
     );
   }
 }

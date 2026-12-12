@@ -2,7 +2,7 @@ typedef JsonMap = Map<String, dynamic>;
 
 BuildReport parseBuildReport(JsonMap result) => switch (result) {
   {'report': final JsonMap report} => BuildReport.fromJson(report),
-  _ => throw const FormatException('Lua не вернул отчёт сборки'),
+  _ => throw const FormatException('Движок не вернул отчёт сборки'),
 };
 
 JsonMap jsonMap(dynamic value) => value is JsonMap ? value : const {};
@@ -19,8 +19,8 @@ String cleanPoB(String value) =>
 
 class BuildReport {
   BuildReport.fromJson(JsonMap json) : raw = Map.unmodifiable(json) {
-    if (json['source'] != 'original-lua')
-      throw const FormatException('Ожидался отчёт исходного Lua');
+    if (json['source'] != 'ggg-native')
+      throw const FormatException('Ожидался отчёт движка Go');
   }
   final JsonMap raw;
   JsonMap get stats => jsonMap(raw['stats']);
@@ -128,6 +128,7 @@ String formatStat(dynamic value, {String suffix = '', int? fractionDigits}) {
 
 const statGroups = <String, Map<String, String>>{
   'Урон': {
+    'HitDPS': 'DPS одного попадания',
     'TotalDPS': 'DPS',
     'FullDPS': 'Полный DPS',
     'AverageDamage': 'Средний урон',
@@ -136,6 +137,9 @@ const statGroups = <String, Map<String, String>>{
     'HitChance': 'Шанс попадания',
   },
   'Ресурсы': {
+    'LifeBonus': 'Бонус здоровья',
+    'ManaBonus': 'Бонус маны',
+    'SpiritBonus': 'Бонус духа',
     'Life': 'Здоровье',
     'EnergyShield': 'Энергощит',
     'Mana': 'Мана',

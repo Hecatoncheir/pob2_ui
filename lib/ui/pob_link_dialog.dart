@@ -101,7 +101,7 @@ class _PobLinkDialogState extends State<PobLinkDialog> {
         TextButton(
           key: const Key('pob-link-paste-code'),
           onPressed: state.busy ? null : _paste,
-          child: const AppText('Вставить код PoB'),
+          child: const AppText('Вставить код сборки'),
         ),
         FilledButton(
           key: Key(

@@ -46,7 +46,7 @@ BuildReport _reportWith({
   List<JsonMap> items = const [],
   List<JsonMap> slots = const [],
 }) => BuildReport.fromJson({
-  'source': 'original-lua',
+  'source': 'ggg-native',
   'stats': stats,
   'groups': groups,
   'items': items,
@@ -375,7 +375,7 @@ void main() {
               {'text': 'Описание камня $level'},
             ],
             describeItem: (raw) async => ItemInspection.fromJson({
-              'source': 'original-lua',
+              'source': 'ggg-native',
               'item': {'name': 'Кольцо', 'base': 'Lazuli Ring', 'raw': raw},
               'lines': [
                 {'text': 'Описание предмета $raw'},
@@ -759,7 +759,7 @@ BuildReport _loadoutReport({
   required int itemId,
   String itemRaw = 'исходный',
 }) => BuildReport.fromJson({
-  'source': 'original-lua',
+  'source': 'ggg-native',
   'groups': [
     {
       'label': 'Fireball',

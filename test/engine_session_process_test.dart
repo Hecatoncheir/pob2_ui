@@ -1309,7 +1309,7 @@ Future<void> _checkSharedPower(WorkshopCubit model) async {
   await power.configure((stat: 'Life', distance: 8, allocation: 'unallocated'));
   await power.calculate();
   expect(power.state.error, isNull);
-  expect(power.state.report?.scene.assetId, hovered.scene!.assetId);
+  expect(power.state.report?.scene?.assetId, hovered.scene!.assetId);
   expect(power.state.report?.images, isNotEmpty);
   expect(power.state.report?.entries, isNotEmpty);
   expect(updates, isNotEmpty);

@@ -164,8 +164,7 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
       path.basename(file) != '~~temp~~.xml';
 
   Directory get _root =>
-      _directory ??
-      (throw StateError('Выберите папку сборок Path of Building.'));
+      _directory ?? (throw StateError('Выберите папку сборок.'));
 
   Future<void> _checkRoot(Directory root) async {
     if (!path.equals(root.path, await root.resolveSymbolicLinks()))

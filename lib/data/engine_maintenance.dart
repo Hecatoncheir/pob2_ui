@@ -54,7 +54,10 @@ class EngineMaintenance {
 
   Future<EngineUpdates> checkUpdates() async {
     final result = await _read(['update', '--check']);
-    return (engine: _versions(result['engine']), pob: _versions(result['pob']));
+    return (
+      engine: _versions(result['engine'] ?? result),
+      pob: _versions(result['pob'] ?? const {'status': 'local'}),
+    );
   }
 
   Future<bool> updateStandalone() async {

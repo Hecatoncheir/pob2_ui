@@ -159,7 +159,7 @@ Future<void> _pasteFromLibrary(WidgetTester tester) async {
   expect(input, findsNothing);
   expect(model.state.library.entries, hasLength(1));
   expect(model.state.report?.characterClass, 'Witch');
-  expect(model.state.report?.raw['source'], 'original-lua');
+  expect(model.state.report?.raw['source'], 'ggg-native');
   final id = model.state.library.activeId!;
   expect(find.byKey(ValueKey('build-card-$id')), findsOneWidget);
   expect(await model.library.read(id), contains('<PathOfBuilding2>'));

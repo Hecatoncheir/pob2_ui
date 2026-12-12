@@ -8,7 +8,7 @@ import 'core/spark_theme.dart';
 import 'core/ui_translation.dart';
 import 'equipment_presentation.dart';
 
-// Координаты задают только расположение ячеек; доступность приходит из Lua.
+// Координаты задают только расположение ячеек; доступность приходит от движка.
 const _positions = <String, Rect>{
   'Weapon 1': Rect.fromLTWH(18, 35, 128, 230),
   'Weapon 2': Rect.fromLTWH(414, 35, 128, 230),

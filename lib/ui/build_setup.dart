@@ -16,8 +16,7 @@ enum BuildSetup {
 
   String get message => switch (this) {
     components => 'Установите компоненты, чтобы открыть сборку и получить настоящий расчёт.',
-    folder =>
-      'Выберите ту же папку сборок, которая указана в Path of Building.',
+    folder => 'Выберите папку для хранения сборок.',
   };
 }
 

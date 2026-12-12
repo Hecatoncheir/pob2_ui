@@ -20,7 +20,7 @@ class TradeSearchRepository {
 
   Future<Uri> prepare(JsonMap arguments) async {
     final result = await _preview('pob_trade_search', arguments);
-    if (result case {'source': 'original-lua', 'url': final String text}) {
+    if (result case {'source': 'ggg-native', 'url': final String text}) {
       final uri = Uri.tryParse(text);
       if (uri != null && validTradeLink(uri)) return uri;
     }

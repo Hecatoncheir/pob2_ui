@@ -1,7 +1,7 @@
 name: pob2_ui
-description: "Независимый интерфейс PoB PoE2 с исходными расчётами Lua"
+description: "Автономная мастерская Path of Exile 2 на данных GGG"
 publish_to: 'none'
-version: 1.0.27+328
+version: 2.0.0-dev.1+329
 
 environment:
   sdk: ^3.14.2
@@ -43,7 +43,6 @@ flutter:
   generate: true
   uses-material-design: true
   assets:
-    - assets/item_art.json
     - docs/assets/brand/app-icon.svg
     - docs/assets/fonts/OFL-nunito.txt
     - docs/assets/fonts/OFL-nunitosans.txt

@@ -19,7 +19,7 @@ class ConditionDefinition {
         type: type,
         choices: jsonRows(json['choices']),
       ),
-    _ => throw const FormatException('Lua не вернул описание условия'),
+    _ => throw const FormatException('Движок не вернул описание условия'),
   };
   final String id, name, type;
   final List<JsonMap> choices;

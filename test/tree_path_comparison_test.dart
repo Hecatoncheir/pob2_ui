@@ -57,7 +57,7 @@ class _PathEngine extends WorkbenchClient {
   }
 
   JsonMap _report() => {
-    'source': 'original-lua',
+    'source': 'ggg-native',
     'weaponSet': wrongWeapon && target != 0 ? 2 : 1,
     'pointDisplay':
         '1 / 123 ${target == 22

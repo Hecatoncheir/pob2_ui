@@ -7,7 +7,7 @@ import 'package:pob2_ui/domain/build_report.dart';
 import 'package:pob2_ui/domain/library_entry.dart';
 
 BuildReport report() => BuildReport.fromJson({
-  'source': 'original-lua',
+  'source': 'ggg-native',
   'snapshot': {
     'buildInfo': {'name': 'Lua', 'level': 90, 'class': 'Witch'},
   },

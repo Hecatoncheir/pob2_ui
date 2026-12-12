@@ -8,7 +8,7 @@ import 'package:pob2_ui/ui/item_editor_cubit.dart';
 const requirementWarning = 'You do not meet the Strength requirement';
 
 ItemInspection preview({int revision = 7}) => ItemInspection.fromJson({
-  'source': 'original-lua',
+  'source': 'ggg-native',
   'item': {'name': 'Ring', 'raw': 'raw'},
   'compatible': true,
   'comparison': {

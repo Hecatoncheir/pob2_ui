@@ -665,9 +665,9 @@
     "description": "Вставить код",
     "placeholders": {}
   },
-  "mdc4988d0b3": "Paste PoB code",
+  "mdc4988d0b3": "Paste build code",
   "@mdc4988d0b3": {
-    "description": "Вставить код PoB",
+    "description": "Вставить код сборки",
     "placeholders": {}
   },
   "md6ad11ba2b": "Insert found item",
@@ -1657,19 +1657,19 @@
     "description": "Класс",
     "placeholders": {}
   },
-  "m7d2ca2f8c3": "PoB code",
+  "m7d2ca2f8c3": "Build code",
   "@m7d2ca2f8c3": {
-    "description": "Код PoB",
+    "description": "Код сборки",
     "placeholders": {}
   },
   "m11e0efa7e0": "PoB code copied",
   "@m11e0efa7e0": {
-    "description": "Код PoB скопирован",
+    "description": "Код сборки скопирован",
     "placeholders": {}
   },
   "m1f33608c34": "The PoB code is too large.",
   "@m1f33608c34": {
-    "description": "Код PoB слишком велик.",
+    "description": "Код сборки слишком велик.",
     "placeholders": {}
   },
   "m209e516133": "Ring I",
@@ -2879,9 +2879,9 @@
     "description": "Открыть XML",
     "placeholders": {}
   },
-  "m38ec738ed2": "Open XML from PoB",
+  "m38ec738ed2": "Open build XML",
   "@m38ec738ed2": {
-    "description": "Открыть XML из PoB",
+    "description": "Открыть XML сборки",
     "placeholders": {}
   },
   "m12ae4659d0": "Open poe.ninja",
@@ -4243,9 +4243,9 @@
     "description": "Скопировать диагностику",
     "placeholders": {}
   },
-  "m5dc92cdf64": "Copy PoB code",
+  "m5dc92cdf64": "Copy build code",
   "@m5dc92cdf64": {
-    "description": "Скопировать код PoB",
+    "description": "Скопировать код сборки",
     "placeholders": {}
   },
   "m0b087c396a": "Copy the connection settings for pob2mcp",

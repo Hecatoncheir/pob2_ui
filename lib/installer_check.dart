@@ -234,7 +234,7 @@ Future<void> _openWitch(WorkshopCubit model) async {
 
 void _checkWitch(WorkshopCubit model) {
   final report = model.state.report;
-  _require(report?.raw['source'] == 'original-lua', model);
+  _require(report?.raw['source'] == 'ggg-native', model);
   final dps = report?.stats['TotalDPS'];
   _require(dps is num && (dps - 12.817708).abs() < 0.00001, model);
 }

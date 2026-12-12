@@ -22,10 +22,12 @@ class NodePowerReport {
   }) : entries = List.unmodifiable(entries);
   NodePowerReport.fromJson(JsonMap json, Map<String, Uint8List> images)
     : entries = List.unmodifiable(jsonRows(json['entries'])),
-      scene = OriginalTreeScene.fromJson(jsonMap(json['scene'])),
+      scene = json['scene'] == null
+          ? null
+          : OriginalTreeScene.fromJson(jsonMap(json['scene'])),
       images = Map.unmodifiable(images);
   final List<JsonMap> entries;
-  final OriginalTreeScene scene;
+  final OriginalTreeScene? scene;
   final Map<String, Uint8List> images;
 
   NodePowerReport filtered(Set<int> allocated, String allocation) =>

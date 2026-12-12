@@ -52,7 +52,7 @@ class EditorCatalogEngine extends WorkbenchClient {
   Future<JsonMap> call(String name, [JsonMap arguments = const {}]) async {
     if (name == 'pob_gem_supports')
       return {
-        'source': 'original-lua',
+        'source': 'ggg-native',
         'supportIds': gemEntries
             .where((gem) => gem['support'] == true)
             .map((gem) => gem['id'])

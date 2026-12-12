@@ -23,9 +23,7 @@ class PobBuildDocument {
     final root = _xml.childElements.singleOrNull;
     if (root?.name.qualified != 'PathOfBuilding2' ||
         root?.getElement('Build') == null) {
-      throw const FormatException(
-        'Ожидался XML сборки Path of Building для PoE 2.',
-      );
+      throw const FormatException('Ожидался XML сборки PoE 2.');
     }
   }
 
@@ -208,7 +206,7 @@ class PobBuildDocument {
   int get level => int.tryParse(_build?.getAttribute('level') ?? '') ?? 1;
   String get notes {
     final text = _notes?.innerText.replaceAll('\r\n', '\n') ?? '';
-    // Lua PoB обрамляет содержимое Notes отступами XML.
+    // движка Go обрамляет содержимое Notes отступами XML.
     if (text.startsWith('\n\t\t') && text.endsWith('\n\t')) {
       return text.substring(3, text.length - 2);
     }

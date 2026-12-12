@@ -27,7 +27,7 @@ class TooltipEngine extends EditorCatalogEngine {
   }
 
   static const response = {
-    'source': 'original-lua',
+    'source': 'ggg-native',
     'lines': [
       {'size': 20, 'text': '^x33FF77Fireball'},
       {'separator': true},
@@ -44,7 +44,7 @@ void main() {
       addTearDown(() => tester.binding.setSurfaceSize(null));
       final engine = TooltipEngine()
         ..description = {
-          'source': 'original-lua',
+          'source': 'ggg-native',
           'lines': [
             for (var i = 0; i < 80; i++) {'text': 'Строка описания $i'},
           ],

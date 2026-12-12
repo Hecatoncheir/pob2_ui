@@ -1,4 +1,9 @@
 import 'dart:convert';
+import 'dart:io';
+
+import 'package:file_selector/file_selector.dart';
+
+import '../data/client_catalog.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,13 +11,13 @@ import 'package:material_ui/material_ui.dart';
 import '../data/engine_components.dart';
 import '../data/engine_maintenance.dart';
 import '../data/process_service.dart';
-import '../domain/component.dart';
+
 import 'app_update_cubit.dart';
 import 'app_update_dialog.dart';
 import 'core/app_text.dart';
 import 'core/panels.dart';
 import 'engine_session_cubit.dart';
-import 'pob_bridge_dialog.dart';
+
 import 'profile_cleanup_dialog.dart';
 import 'workshop_cubit.dart';
 
@@ -104,17 +109,6 @@ class _ComponentsViewState extends State<ComponentsView> {
     });
   });
 
-  Future<void> _changePob(Future<void> Function() action) =>
-      _run('Проверяем данные PoB и открытую сборку…', () async {
-        await action();
-        if (model.state.error case final error?) throw StateError(error);
-        if (mounted)
-          setState(() {
-            _updates = null;
-            _message = 'Версия данных PoB изменена. Перезапустите PoB II для обновления всех сессий.';
-          });
-      });
-
   bool get _busy => _operation != null || model.state.busy;
 
   VoidCallback? _action(VoidCallback action) => _busy ? null : action;
@@ -146,7 +140,7 @@ class _ComponentsViewState extends State<ComponentsView> {
       runSpacing: 16,
       children: [
         SizedBox(width: width, child: _enginePanel(context)),
-        SizedBox(width: width, child: _pobPanel(context)),
+        SizedBox(width: width, child: _catalogPanel()),
       ],
     );
   }
@@ -204,54 +198,55 @@ class _ComponentsViewState extends State<ComponentsView> {
         : () => showAppUpdates(context, updates, model);
   }
 
-  Widget _pobPanel(BuildContext context) {
-    final pob = model.components.active[Component.pob];
-    final previous = model.components.store.previous[Component.pob];
-    final latest = _updates?.pob;
+  Widget _catalogPanel() {
+    final catalog = ClientCatalog(model.components.store.root);
+    final current = catalog.current;
     return _ManagementPanel(
-      key: const Key('component-card-pob'),
-      title: 'Данные Path of Building',
-      help: 'Локальный мост нужен для связи PoB II с окном оригинального Path of Building. Через него PoB2Engine может забрать открытую там сборку, импортировать персонажа или узнать папку сборок из настроек оригинального PoB.',
+      key: const Key('client-catalog'),
+      title: 'Данные игры',
+      help: 'Читаются только проверенные локальные данные. Файлы игры остаются без изменений.',
       children: [
-        AppText('Установлена: ${pob?.tag ?? 'нет'}'),
-        if (previous != null) AppText('Предыдущая версия: ${previous.tag}'),
-        _ReleaseStatus(latest),
+        const AppText('Встроенное дерево GGG 1.0.0 · 10 классов'),
+        if (current != null)
+          SelectableText(current.path)
+        else
+          const AppText(
+            'Для камней и баз предметов выберите локальный пакет client-data.json.',
+          ),
+        const AppText(
+          'Изменения вступят в силу после перезапуска приложения и движка.',
+        ),
         _Actions([
-          if (pob == null)
-            FilledButton(
-              onPressed: _action(model.prepareComponents),
-              child: const AppText('Установить данные PoB'),
+          OutlinedButton(
+            onPressed: _action(
+              () => _run('Проверяем пакет…', () async {
+                final file = await openFile(
+                  confirmButtonText: 'Подключить каталог',
+                  acceptedTypeGroups: const [
+                    XTypeGroup(label: 'JSON', extensions: ['json']),
+                  ],
+                );
+                if (file == null) return;
+                await catalog.install(File(file.path));
+                _message = 'Копия пакета сохранена в профиле.';
+              }),
             ),
-          if (latest case (latest: final tag?, status: 'available', message: _))
-            FilledButton(
-              onPressed: _action(
-                () => _changePob(() => model.updatePobData(tag)),
-              ),
-              child: const AppText('Обновить данные PoB'),
+            child: AppText(
+              current == null ? 'Добавить пакет' : 'Обновить пакет',
             ),
-          if (previous != null && model.canRollback)
+          ),
+          if (catalog.installed.existsSync())
             OutlinedButton(
-              onPressed: _action(() => _changePob(model.rollback)),
-              child: const AppText('Вернуть предыдущую версию PoB'),
-            ),
-          if (model.pobWindow.supported && pob != null)
-            OutlinedButton(
               onPressed: _action(
-                () => showPobBridgeSetup(context, model.pobWindow, pob),
+                () => _run('Удаляем копию пакета…', () async {
+                  await catalog.installed.delete();
+                  _message =
+                      'Копия из профиля удалена. Исходный файл сохранён.';
+                }),
               ),
-              child: const AppText('Настроить мост PoB'),
+              child: const AppText('Удалить копию'),
             ),
         ]),
-        if (pob != null)
-          PanelExpansionTile(
-            key: const Key('component-source-pob'),
-            title: 'Источник',
-            children: [
-              SelectableText(
-                '${Component.pob.url}\n${pob.commit}\n${pob.directory}',
-              ),
-            ],
-          ),
       ],
     );
   }

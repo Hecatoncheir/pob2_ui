@@ -596,7 +596,7 @@ class McpEditorCubit extends Cubit<McpEditorState> {
     if (!model.workspaceConnected)
       throw const McpEditorFault(
         'ENGINE_DISCONNECTED',
-        'Подключите Lua через pob_editor_app.',
+        'Подключите движок через pob_editor_app.',
       );
     if (tool != 'pob_catalog' && model.state.report == null) {
       throw const McpEditorFault(

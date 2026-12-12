@@ -26,8 +26,8 @@ class ItemInspection {
       comparison = json['comparison'] is JsonMap
           ? ItemComparison.fromJson(json['comparison'] as JsonMap)
           : null {
-    if (json['source'] != 'original-lua')
-      throw const FormatException('Ожидалось описание предмета из Lua');
+    if (json['source'] != 'ggg-native')
+      throw const FormatException('Ожидалось описание предмета от движка');
   }
   ItemInspection.withBuildRevision(ItemInspection source, this.buildRevision)
     : item = source.item,

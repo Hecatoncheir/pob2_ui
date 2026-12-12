@@ -29,7 +29,7 @@ class TradeEngine extends EquipmentEngine {
   Future<JsonMap> call(String name, [JsonMap arguments = const {}]) async {
     if (name == 'pob_trade_catalog')
       return {
-        'source': 'original-lua',
+        'source': 'ggg-native',
         'bases': ['Lazuli Ring'],
         'currencies': [
           {'id': 'divine', 'label': 'Divine Orb'},
@@ -46,7 +46,7 @@ class TradeEngine extends EquipmentEngine {
     if (name == 'pob_trade_search') {
       searches.add(arguments);
       return {
-        'source': 'original-lua',
+        'source': 'ggg-native',
         'url':
             invalidUrl ??
             Uri.https(

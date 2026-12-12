@@ -108,7 +108,7 @@ class PoBText extends StatelessWidget {
 
   Color? _effectColor(Color source, ColorScheme colors) {
     final dark = colors.brightness == Brightness.dark;
-    // Смысл изменения уже определён Lua. Знак числа здесь не оценивается.
+    // Смысл изменения уже определён Go. Знак числа здесь не оценивается.
     return switch (source.toARGB32()) {
       0xFF33FF77 || 0xFF00FF00 => dark ? Gruvbox.aqua : Spark.green,
       0xFFDD0022 || 0xFFFF0000 => dark ? Gruvbox.red : Spark.danger,

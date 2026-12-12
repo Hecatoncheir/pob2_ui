@@ -34,16 +34,11 @@ class WorkbenchClient {
 
   Future<void> connect(Installations pair) async {
     await close();
-    final pob = pair[Component.pob]!;
     diagnostics.clear();
     final worker = await Process.start(
       executable,
       ['workbench', '--grpc'],
-      environment: {
-        ...?environment?.call(),
-        'POB2_ENGINE_POB_DIR': pob.directory,
-        'POB2_ENGINE_POB_NATIVE_DIR': pob.nativeDirectory ?? '',
-      },
+      environment: {...?environment?.call()},
     );
     _worker = worker;
     final ready = Completer<String>();
@@ -142,7 +137,7 @@ class WorkbenchClient {
   Future<String> exportBuildXml() async =>
       switch (await call('pob_export_xml')) {
         {'xml': final String xml} when xml.trim().isNotEmpty => xml,
-        _ => throw const FormatException('Lua не вернул XML сборки'),
+        _ => throw const FormatException('Движок не вернул XML сборки'),
       };
 
   Future<({Map<String, dynamic> result, List<dynamic> content})>
@@ -154,7 +149,7 @@ class WorkbenchClient {
     Map<String, dynamic> arguments,
   ) async {
     final rpc = _rpc;
-    if (rpc == null) throw StateError('Подключите Lua');
+    if (rpc == null) throw StateError('Подключите Go');
     final reply = await _callTool(rpc, name, arguments);
     if (reply.hasError()) {
       throw StateError(

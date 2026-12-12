@@ -7,6 +7,7 @@ import 'ui/native_planner.dart';
 
 import 'data/appearance_repository.dart';
 import 'data/bundled_engine.dart';
+import 'data/client_catalog.dart';
 import 'data/engine_library_metadata.dart';
 import 'domain/engine_session.dart';
 import 'installer_check.dart';
@@ -56,13 +57,9 @@ void _runOffline() {
   );
 }
 
-// Для запуска v2 не требуются профиль, установщик и службы прежней мастерской.
-bool useNativePlanner(List<String> arguments, {bool installerCheck = false}) {
-  if (arguments.contains('--offline')) return true;
-  return !installerCheck &&
-      !arguments.contains('--legacy') &&
-      !arguments.contains('--mcp-editor');
-}
+// Полная мастерская и компактный планировщик используют один локальный движок.
+bool useNativePlanner(List<String> arguments, {bool installerCheck = false}) =>
+    !installerCheck && arguments.contains('--planner');
 
 Future<void> main(List<String> arguments) async {
   if (useNativePlanner(
@@ -77,13 +74,15 @@ Future<void> main(List<String> arguments) async {
 
 Future<void> _runWorkshop(List<String> arguments) async {
   final check = _installerCheckStage();
-  final root = InstallationStore.defaultRoot();
+  final root = ClientCatalog.profile();
   final progress = check == null ? null : InstallerCheckProgress(root, check);
   progress?.record('startup');
   WidgetsFlutterBinding.ensureInitialized();
   if (!await checkUpdateEngine(arguments)) exit(1);
   final proxy = await _configureProxy(root, check);
+  final clientData = ClientCatalog(root).current;
   Map<String, String> engineEnvironment() => {
+    if (clientData != null) 'POB2_GAME_DATA': clientData.absolute.path,
     if (check == null) ...proxy.state.engineEnvironment,
     'POB2_ENGINE_LIBRARY_DIR': root.absolute.path,
   };
@@ -141,7 +140,6 @@ Future<void> _runWorkshop(List<String> arguments) async {
       await model.waitForPrimarySession();
       await model.mcpEditor.enable();
     }
-    await updates.initialize();
   });
   if (check == null) language.add(const LanguageLoadRequested());
 }

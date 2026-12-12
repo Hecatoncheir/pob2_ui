@@ -54,9 +54,7 @@ class _BuildFolderDialog extends StatelessWidget {
         directory,
         key: const Key('build-folder-path'),
       ),
-      null => const AppText(
-        'Выберите ту же папку сборок, которая указана в Path of Building.',
-      ),
+      null => const AppText('Выберите папку для хранения сборок.'),
     },
     actions: [
       const DialogCloseButton(label: 'Закрыть'),

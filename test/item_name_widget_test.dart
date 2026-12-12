@@ -11,7 +11,7 @@ void main() {
     tester,
   ) async {
     final report = BuildReport.fromJson({
-      'source': 'original-lua',
+      'source': 'ggg-native',
       'items': [
         {'id': 1, 'name': '???? ????', 'base': 'Siphoning Wand'},
       ],

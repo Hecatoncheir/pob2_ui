@@ -41,7 +41,7 @@ class ShellBloc extends Bloc<ShellEvent, ShellState> {
         page: AppPage.workspace,
         tab: WorkshopTab.tree,
         motion: true,
-        pins: const ['Life', 'EnergyShield', 'Mana', 'Spirit'],
+        pins: const ['Str', 'Dex', 'Int', 'Armour'],
       )) {
     on<ShellEvent>(_apply);
   }

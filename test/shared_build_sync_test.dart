@@ -327,7 +327,7 @@ class _ComparisonEngine extends WorkbenchClient {
     final level = PobBuildDocument(xml).level;
     final defaultEnemyLevel = level == 40 ? 83 : 70;
     final report = <String, dynamic>{
-      'source': 'original-lua',
+      'source': 'ggg-native',
       'snapshot': {
         'buildInfo': {
           'level': level,
@@ -898,7 +898,7 @@ void main() {
 
     expect(engine.level, 42);
     expect(engine.connected, isFalse);
-    expect(model.state.status, 'Соединение с Lua прервано');
+    expect(model.state.status, 'Соединение с движком прервано');
     expect(model.state.error, contains('MCP завершился во время правки'));
     expect(model.state.document?.stale, isTrue);
     expect(await original.readAsString(), savedXml);

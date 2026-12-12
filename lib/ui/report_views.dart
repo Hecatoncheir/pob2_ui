@@ -68,7 +68,7 @@ class StatisticsPanel extends StatelessWidget {
                     (group) => _StatGroup(report, group.key, group.value),
                   ),
                   const SizedBox(height: 16),
-                  const DotLabel('Рассчитано в Lua PoB'),
+                  const DotLabel('Расчёт на Go · данные GGG'),
                 ],
               ),
             ),
@@ -130,7 +130,7 @@ class _InspectorHeading extends StatelessWidget {
         ),
         ArtIconButton(
           'refresh',
-          label: 'Пересчитать в Lua',
+          label: 'Пересчитать на Go',
           onPressed: model.state.busy ? null : model.refreshReport,
         ),
       ],
@@ -251,6 +251,37 @@ class _PrimaryStat extends StatelessWidget {
   final BuildReport report;
   @override
   Widget build(BuildContext context) {
+    if (!report.stats.containsKey('TotalDPS') &&
+        !report.stats.containsKey('FullDPS')) {
+      final stats = report.stats;
+      final damage = stats.keys
+          .where((key) => key.startsWith('base.') && key.endsWith('.min'))
+          .firstOrNull;
+      final stat = damage ?? 'PassivePoints';
+      final value = damage == null
+          ? formatStat(stats[stat])
+          : '${formatStat(stats[stat])}–${formatStat(stats[stat.replaceFirst('.min', '.max')])}';
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AppText(
+            damage == null ? 'Очки дерева' : 'Базовый урон камня',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          AppText(value, style: Spark.mono.copyWith(fontSize: 28)),
+          if (stats['HitDPS'] case final num dps)
+            AppText(
+              'DPS одного попадания · ${formatStat(dps, fractionDigits: 2)}',
+            )
+          else if (damage != null)
+            const AppText(
+              'Укажите время применения на вкладке «Условия».',
+              style: TextStyle(fontSize: 11),
+            ),
+          const AppText('Частичный расчёт', style: TextStyle(fontSize: 11)),
+        ],
+      );
+    }
     final key = report.stats.containsKey('FullDPS') ? 'FullDPS' : 'TotalDPS';
     return InkWell(
       onTap: () => statDetails(context, report, key),
@@ -313,7 +344,7 @@ void statDetails(BuildContext context, BuildReport report, String key) =>
               style: Spark.mono.copyWith(fontSize: 32),
             ),
             const SizedBox(height: 16),
-            const AppText('Значение из текущего отчёта Lua PoB.'),
+            const AppText('Значение из текущего отчёта движка Go.'),
             const SizedBox(height: 8),
             AppText(
               key,
@@ -412,7 +443,7 @@ void showWarnings(BuildContext context, BuildReport report) =>
     sparkDialog<void>(
       context,
       AlertDialog(
-        title: const AppText('Предупреждения Lua'),
+        title: const AppText('Предупреждения Go'),
         content: SizedBox(
           width: 500,
           child: SingleChildScrollView(
@@ -422,7 +453,7 @@ void showWarnings(BuildContext context, BuildReport report) =>
               children: report.warnings.isEmpty
                   ? [
                       const AppText(
-                        'Lua не вернул предупреждений для этого расчёта.',
+                        'Движок не вернул предупреждений для этого расчёта.',
                       ),
                     ]
                   : report.warnings
@@ -486,7 +517,7 @@ class CalculationsView extends StatelessWidget {
         const SizedBox(height: 20),
         WarningButton(report: report),
         ExpansionTile(
-          title: const AppText('Все показатели Lua'),
+          title: const AppText('Все показатели Go'),
           children: report.stats.entries
               .map(
                 (entry) => ListTile(

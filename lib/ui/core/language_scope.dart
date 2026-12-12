@@ -23,7 +23,7 @@ String translateGame(BuildContext context, String source) {
   if (value != source) return value;
   final translated = translateUi(context, source);
   if (translated != source) return translated;
-  // Числовые значения остаются строками Lua. Переводится только имя показателя.
+  // Числовые значения остаются строками Go. Переводится только имя показателя.
   final match = RegExp(r'^([+-]?[0-9.,]+%? )([^\n(\[]+)(.*)$')
       .firstMatch(source);
   if (match == null) return source;

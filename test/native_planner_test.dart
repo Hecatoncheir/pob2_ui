@@ -54,13 +54,16 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 void main() {
-  test('Планировщик v2 запускается по умолчанию без установки PoB', () {
-    expect(useNativePlanner(const []), isTrue);
-    expect(useNativePlanner(const ['--offline']), isTrue);
-    expect(useNativePlanner(const ['--legacy']), isFalse);
+  test('По умолчанию открывается мастерская, планировщик запускается явно', () {
+    expect(useNativePlanner(const []), isFalse);
+    expect(useNativePlanner(const ['--offline']), isFalse);
+    expect(useNativePlanner(const ['--planner']), isTrue);
     expect(useNativePlanner(const ['--mcp-editor']), isFalse);
     expect(useNativePlanner(const [], installerCheck: true), isFalse);
-    expect(useNativePlanner(const ['--offline'], installerCheck: true), isTrue);
+    expect(
+      useNativePlanner(const ['--planner'], installerCheck: true),
+      isFalse,
+    );
   });
 
   testWidgets('Добавление цели, выбор характеристики и новый план', (

@@ -107,7 +107,7 @@ void main() {
           child: TreeJewelArtwork(
             scene: scene,
             report: BuildReport.fromJson({
-              'source': 'original-lua',
+              'source': 'ggg-native',
               'items': [
                 {
                   'id': 42,
@@ -131,10 +131,7 @@ void main() {
 
     await show(1);
     final first = find.byKey(const ValueKey('tree-jewel-1'));
-    expect(
-      tester.widget<ItemArtworkImage>(first).url,
-      endsWith('/RubyJewel.webp'),
-    );
+    expect(tester.widget<ItemArtworkImage>(first).url, 'symbol:Ruby');
     expect(tester.getCenter(first), const Offset(70, 80));
     await show(2);
     expect(first, findsNothing);

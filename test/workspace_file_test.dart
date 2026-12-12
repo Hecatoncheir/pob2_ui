@@ -341,7 +341,7 @@ void main() {
     }
 
     await openSetup();
-    expect(find.text('Скачать Path of Building'), findsOneWidget);
+    expect(find.text('Подключить данные игры'), findsOneWidget);
     await tester.tap(find.text('Установить компоненты'));
     await tester.pumpAndSettle();
     expect(find.text('Найти папку PoB'), findsOneWidget);

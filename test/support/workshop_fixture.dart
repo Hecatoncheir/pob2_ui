@@ -2,7 +2,7 @@ import 'package:pob2_ui/domain/build_report.dart';
 import 'package:pob2_ui/domain/tree_geometry.dart';
 
 final fixture = BuildReport.fromJson({
-  'source': 'original-lua',
+  'source': 'ggg-native',
   'snapshot': {
     'buildInfo': {
       'name': 'Проверка отображения',

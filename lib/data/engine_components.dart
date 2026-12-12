@@ -1,17 +1,13 @@
-import 'dart:convert';
 import 'dart:io';
 
 import '../domain/component.dart';
 import 'bundled_engine.dart';
 import 'component_source.dart';
+import 'engine_maintenance.dart';
 import 'installation_store.dart';
 import 'process_service.dart';
 import 'profile_cleanup.dart';
 import 'profile_use.dart';
-
-typedef _Installations = ({Installations current, Installations previous});
-
-const _defaultPobTag = 'v0.24.0';
 
 class EngineComponents implements ComponentSource {
   EngineComponents({
@@ -33,36 +29,19 @@ class EngineComponents implements ComponentSource {
   late final profileCleanup = ProfileCleanup(store, active: () => active);
 
   @override
-  List<Component> get requiredComponents => const [Component.pob];
+  List<Component> get requiredComponents => const [];
 
   @override
   String get engineExecutable => executable;
 
   @override
-  Map<Component, Release> availableReleases() => {
-    Component.pob: Release(
-      _defaultPobTag,
-      '${Component.pob.url}/releases/tag/$_defaultPobTag',
-      DateTime.utc(2026, 12, 8),
-    ),
-  };
-
+  Map<Component, Release> availableReleases() => const {};
   @override
-  bool needsInstall(Component component, Release release) =>
-      active[component]?.tag != release.tag;
-
+  bool needsInstall(Component component, Release release) => false;
   @override
-  Future<void> load() async => _adopt(await _read('status'));
-
+  Future<void> load() async => store.root.create(recursive: true);
   @override
-  Future<List<Installations>> installedPairs() async {
-    final state = await _read('status');
-    return [
-      if (state.current.isNotEmpty) state.current,
-      if (state.previous.isNotEmpty) state.previous,
-    ];
-  }
-
+  Future<List<Installations>> installedPairs() async => const [];
   @override
   Future<void> installPair(
     Map<Component, Release> releases,
@@ -70,88 +49,25 @@ class EngineComponents implements ComponentSource {
     Future<void> Function(Installations)? validate,
     void Function(ComponentInstallStage)? onStage,
   }) async {
-    final state = await _read('status');
-    final current = state.current[Component.pob];
-    final requested = releases[Component.pob]?.tag;
-    if (current != null && (requested == null || current.tag == requested)) {
-      _adopt(state);
-      return;
-    }
-    onStage?.call(ComponentInstallStage.pob);
-    final updated = await _installPoB(current, requested, log);
-    onStage?.call(ComponentInstallStage.compatibility);
-    await _validateUpdate(updated, current, validate);
-  }
-
-  Future<_Installations> _installPoB(
-    Installation? current,
-    String? requested,
-    void Function(String) log,
-  ) async {
-    log('Подготовка исходного Lua PoB через комплектный движок');
-    if (current == null) {
-      final initial = await _read('ensure');
-      if (requested == null ||
-          initial.current[Component.pob]?.tag == requested) {
-        return initial;
-      }
-    }
-    return _read('update', tag: requested);
-  }
-
-  Future<void> _validateUpdate(
-    _Installations updated,
-    Installation? previous,
-    Future<void> Function(Installations)? validate,
-  ) async {
-    try {
-      await validate?.call(updated.current);
-    } catch (_) {
-      if (previous != null &&
-          updated.previous[Component.pob]?.commit == previous.commit) {
-        _adopt(await _read('rollback'));
-      }
-      rethrow;
-    }
-    _adopt(updated);
+    if (releases.isNotEmpty)
+      throw UnsupportedError('Внешний движок не требуется');
+    await validate?.call(active);
   }
 
   @override
   Future<void> rollback({
     Future<void> Function(Installations)? validate,
-  }) async {
-    final state = await _read('status');
-    if (state.previous.isEmpty) {
-      throw StateError('Нет предыдущей установки PoB');
-    }
-    await validate?.call(state.previous);
-    _adopt(await _read('rollback'));
-  }
-
+  }) async =>
+      throw UnsupportedError('Нет предыдущей версии локального каталога');
   @override
   Future<void> selectInstalled(
     Component component,
     String commit, {
     Future<void> Function(Installations)? validate,
-  }) async {
-    final state = await _read('status');
-    if (state.current[component]?.commit == commit) return;
-    if (state.previous[component]?.commit != commit) {
-      throw StateError('Установленная версия не найдена');
-    }
-    await rollback(validate: validate);
-  }
-
+  }) => rollback(validate: validate);
   @override
-  Future<Map<String, dynamic>> doctor([Installations? installations]) async {
-    final pair = installations ?? active;
-    final pob = pair[Component.pob];
-    return {
-      'status': pob == null ? 'not_installed' : 'ok',
-      'pob': pob?.toJson(),
-    };
-  }
-
+  Future<Map<String, dynamic>> doctor([Installations? installations]) =>
+      EngineMaintenance(executable, processes: processes).doctor();
   @override
   Future<CleanupResult> cleanProfile(Set<CleanupEntry> selected) {
     final use = profileUse;
@@ -167,29 +83,4 @@ class EngineComponents implements ComponentSource {
       }
     });
   }
-
-  void _adopt(_Installations state) {
-    active = state.current;
-    store.previous = state.previous;
-  }
-
-  Future<_Installations> _read(String action, {String? tag}) async {
-    final raw = await processes.run(executable, [
-      'pob-data',
-      if (tag != null) ...['--tag', tag],
-      action,
-    ]);
-    final data = jsonDecode(raw) as Map<String, dynamic>;
-    return (
-      current: _decode(data['current']),
-      previous: _decode(data['previous']),
-    );
-  }
-
-  Installations _decode(Object? value) => switch (value) {
-    final Map<String, dynamic> installation => {
-      Component.pob: Installation.fromJson(installation),
-    },
-    _ => {},
-  };
 }

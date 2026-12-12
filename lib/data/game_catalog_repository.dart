@@ -39,13 +39,10 @@ class GameCatalogRepository {
         ? <String, dynamic>{'groupId': groupId, 'sourceIndex': sourceIndex}
         : <String, dynamic>{'id': id, 'level': level, 'quality': quality};
     final result = await _preview('pob_gem_tooltip', arguments);
-    if (result case {
-      'source': 'original-lua',
-      'lines': final List<dynamic> _,
-    }) {
+    if (result case {'source': 'ggg-native', 'lines': final List<dynamic> _}) {
       return List.unmodifiable(jsonRows(result['lines']));
     }
-    throw const FormatException('Lua не вернул описание камня');
+    throw const FormatException('Движок не вернул описание камня');
   }
 
   void clear() {
@@ -68,7 +65,7 @@ class GameCatalogRepository {
       if (targetIndex != null) 'targetIndex': targetIndex,
     });
     return switch (result) {
-      {'source': 'original-lua', 'supportIds': final List<dynamic> ids} => (
+      {'source': 'ggg-native', 'supportIds': final List<dynamic> ids} => (
         ids: Set<String>.unmodifiable([
           ...ids.cast<String>(),
           ...?((result['existingSupportIds'] as List<dynamic>?)
@@ -76,7 +73,7 @@ class GameCatalogRepository {
         ]),
         warnings: jsonStrings(result['warnings']).toList(),
       ),
-      _ => throw const FormatException('Lua не вернул совместимость камней'),
+      _ => throw const FormatException('Движок не вернул совместимость камней'),
     };
   }
 
@@ -93,7 +90,7 @@ class GameCatalogRepository {
       if (groupId != null) 'groupId': groupId,
     });
     if (result case {
-      'source': 'original-lua',
+      'source': 'ggg-native',
       'before': final num? before,
       'after': final num? after,
       'delta': final num? delta,
@@ -106,7 +103,7 @@ class GameCatalogRepository {
         return (before: before, after: after, delta: delta);
       }
     }
-    throw const FormatException('Lua не вернул оценку поддержки');
+    throw const FormatException('Движок не вернул оценку поддержки');
   }
 
   Future<GemIcon> icon(String id) => _icons.putIfAbsent(id, () {
@@ -209,7 +206,7 @@ class GameCatalogRepository {
       total = page['total'] as int;
       final entries = jsonRows(page['entries']);
       if (entries.isEmpty && rows.length < total) {
-        throw const FormatException('Lua вернул неполный каталог');
+        throw const FormatException('Движок вернул неполный каталог');
       }
       rows.addAll(entries);
     }

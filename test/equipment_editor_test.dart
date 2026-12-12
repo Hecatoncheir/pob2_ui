@@ -22,7 +22,7 @@ ItemInspection inspection({
   bool compatible = true,
   String name = 'Tide Loop',
 }) => ItemInspection.fromJson({
-  'source': 'original-lua',
+  'source': 'ggg-native',
   'compatible': compatible,
   'slots': ['Ring 1', 'Ring 2'],
   'item': {
@@ -58,7 +58,7 @@ class EquipmentEngine extends EditorCatalogEngine {
     if (name != 'pob_inspect_item') return super.call(name, arguments);
     final value = inspection(compatible: !incompatible);
     return {
-      'source': 'original-lua',
+      'source': 'ggg-native',
       'compatible': value.compatible,
       'slots': value.slots,
       'item': {
@@ -118,7 +118,7 @@ class JewelEngine extends EquipmentEngine {
     if (name == 'pob_inspect_item' && arguments['itemId'] == 22) {
       inspected = arguments;
       return {
-        'source': 'original-lua',
+        'source': 'ggg-native',
         'item': diamond,
         'lines': [
           {'text': 'Test modifier from Lua'},
@@ -132,7 +132,7 @@ class JewelEngine extends EquipmentEngine {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('Изображение подбирается по уникальному предмету и базе', () async {
+  test('Без пакета изображений используем локальный значок базы', () async {
     final catalog = await ItemArtCatalog.shared;
     final coil = EquipmentItem.fromJson({
       'name': 'Liminal Coil, Twisted Wand',
@@ -140,15 +140,15 @@ void main() {
       'rarity': 'UNIQUE',
       'raw': '',
     });
-    expect(catalog.imageFor(coil), endsWith('/Uniques/CoilOfUndoing.webp'));
-    expect(catalog.imageFor(inspection().item), endsWith('/LazuliRing.webp'));
+    expect(catalog.imageFor(coil), 'symbol:Twisted%20Wand');
+    expect(catalog.imageFor(inspection().item), 'symbol:Lazuli%20Ring');
     expect(
       catalog.imageForReport({
         'name': 'The Adorned',
         'base': 'Diamond',
         'rarity': 'UNIQUE',
       }),
-      endsWith('/Jewels/TrialmasterJewel.webp'),
+      'symbol:Diamond',
     );
   });
 
@@ -252,10 +252,7 @@ void main() {
       );
       expect(ruby, findsOneWidget);
       expect(find.byKey(const ValueKey('equipment-jewel-23')), findsNothing);
-      expect(
-        tester.widget<ItemArtworkImage>(thumbnail).url,
-        endsWith('/Jewels/TrialmasterJewel.webp'),
-      );
+      expect(tester.widget<ItemArtworkImage>(thumbnail).url, 'symbol:Diamond');
 
       await tester.ensureVisible(diamond);
       await tester.tap(diamond);
@@ -330,7 +327,7 @@ void main() {
       expect(
         find.descendant(
           of: find.byType(AlertDialog),
-          matching: find.text('Не распознано Lua'),
+          matching: find.text('Неучтённые свойства'),
         ),
         findsOneWidget,
       );

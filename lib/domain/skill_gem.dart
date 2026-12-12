@@ -19,7 +19,7 @@ class SkillGem {
         _ => null,
       },
     ),
-    _ => throw const FormatException('Lua не вернул описание камня'),
+    _ => throw const FormatException('Движок не вернул описание камня'),
   };
   final String id, name;
   final bool support;

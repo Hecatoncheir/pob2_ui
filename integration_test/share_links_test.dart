@@ -244,7 +244,7 @@ Future<Map<String, Object?>> _snapshot(WorkshopCubit model) async {
 }
 
 void _expectWitch(Map<String, Object?> report) {
-  expect(report['source'], 'original-lua');
+  expect(report['source'], 'ggg-native');
   final stats = report['stats'] as Map<String, Object?>;
   expect(stats['TotalDPS'], closeTo(12.817708, 0.00001));
 }

@@ -20,7 +20,7 @@ class TreePointCounters extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Значения и лимиты уже посчитаны Lua; разбираем только строку для показа.
+    // Значения и лимиты уже посчитаны Go; разбираем только строку для показа.
     final pairs = RegExp(r'(\d+)\s*/\s*(\d+)').allMatches(display).toList();
     if (pairs.length != 4) return AppText('Очки: $display');
     return Wrap(

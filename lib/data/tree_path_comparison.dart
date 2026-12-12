@@ -65,7 +65,7 @@ Future<TreePathOption> _preview(
         ..sort();
   if (!next.allocatedNodes.containsAll(before.allocatedNodes) ||
       !changed.contains(target)) {
-    throw const FormatException('Lua назначил другой путь.');
+    throw const FormatException('Движок назначил другой путь.');
   }
   return (
     target: target,
@@ -87,7 +87,7 @@ void _checkTarget(JsonMap tip, int target, Set<int> allocated) {
 int _usedPoints(BuildReport report, TreeAllocationMode mode) {
   final pairs = RegExp(r'(\d+)\s*/\s*(\d+)').allMatches(report.points).toList();
   if (pairs.length != 4) {
-    throw const FormatException('Lua не вернул счётчики очков дерева.');
+    throw const FormatException('Движок не вернул счётчики очков дерева.');
   }
   return int.parse(pairs[mode.luaValue][1]!);
 }
@@ -100,7 +100,7 @@ void _checkConditions(BuildReport before, BuildReport after) {
       !before.config.entries.every(
         (entry) => after.config[entry.key] == entry.value,
       )) {
-    throw const FormatException('Lua применил разные условия расчёта');
+    throw const FormatException('Движок применил разные условия расчёта');
   }
 }
 
@@ -118,6 +118,6 @@ void checkAppliedTreePath(String xml, TreePathOption option) {
   if (nodes.length != previewNodes.length ||
       !nodes.containsAll(previewNodes) ||
       !applied.hasSameTreeAllocation(expected)) {
-    throw const FormatException('Lua назначил другой путь.');
+    throw const FormatException('Движок назначил другой путь.');
   }
 }

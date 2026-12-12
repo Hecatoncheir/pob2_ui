@@ -2,13 +2,13 @@ import 'app_release.dart';
 
 enum Component {
   pob(
-    'Path of Building',
-    'PathOfBuildingCommunity/PathOfBuilding-PoE2',
-    'Исходный Lua-движок и игровые данные',
+    'Данные игры',
+    'grindinggear/poe2-skilltree-export',
+    'Дерево GGG и локальные таблицы клиента',
   ),
   mcp(
     'PoB MCP',
-    'Hecatoncheir/pob-poe2-mcp',
+    'Hecatoncheir/pob2_engine',
     'Локальная связь интерфейса с расчётами',
   );
 

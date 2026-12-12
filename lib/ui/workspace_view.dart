@@ -36,7 +36,9 @@ class WorkspaceView extends StatelessWidget {
       final step = BuildSetup.pending(model);
       return EmptyPanel(
         title: 'Ваша следующая сборка',
-        message: step?.message ?? 'Создайте персонажа или откройте XML из PoB. Все показатели рассчитает Lua.',
+        message:
+            step?.message ??
+            'Создайте персонажа или откройте сохранённую сборку.',
         action: step == null
             ? _buildActions(context)
             : BuildSetupAction(step, model),
@@ -110,12 +112,9 @@ class WorkspaceView extends StatelessWidget {
         ),
         OutlinedButton(
           onPressed: busy ? null : () => pastePobCode(model),
-          child: const AppText('Вставить код PoB'),
+          child: const AppText('Вставить код сборки'),
         ),
-        OutlinedButton(
-          onPressed: busy ? null : () => showPobLinkImport(context, model),
-          child: const AppText('Импортировать по ссылке'),
-        ),
+
         McpEditorButton(model, outlined: true),
         if (model.pobWindow.supported) ...[
           OutlinedButton(
@@ -270,15 +269,12 @@ class _BuildMenu extends StatelessWidget {
         ),
       const PopupMenuItem(
         value: 'paste-code',
-        child: AppText('Вставить код PoB'),
+        child: AppText('Вставить код сборки'),
       ),
-      const PopupMenuItem(
-        value: 'import-link',
-        child: AppText('Импортировать по ссылке'),
-      ),
+
       const PopupMenuItem(
         value: 'copy-code',
-        child: AppText('Скопировать код PoB'),
+        child: AppText('Скопировать код сборки'),
       ),
       const PopupMenuItem(value: 'paste', child: AppText('Вставить XML')),
       const PopupMenuItem(value: 'xml', child: AppText('Скопировать XML')),
@@ -293,8 +289,6 @@ class _BuildMenu extends StatelessWidget {
         if (id != null) showBuildNotes(context, model, id);
       case 'paste-code':
         pastePobCode(model);
-      case 'import-link':
-        showPobLinkImport(context, model);
       case 'copy-code':
         copyPobCode(model);
       case 'paste':

@@ -407,14 +407,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   }
 
   EngineOptions _primaryOptions(String sessionId) {
-    final pair = components.active;
-    final pob = pair[Component.pob];
-    final native = pob?.nativeDirectory;
-    return _primaryEngine!.forBuild(
-      sessionId,
-      pob: pob?.directory,
-      native: native,
-    );
+    return _primaryEngine!.forBuild(sessionId);
   }
 
   Future<EngineSnapshot> _restoreBackgroundSnapshot(
@@ -1054,7 +1047,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     String candidateXml,
   ) async {
     if (!ready || _closing || isClosed) {
-      throw StateError('Для сравнения подготовьте PoB и MCP');
+      throw StateError('Подключите локальный движок для сравнения');
     }
     final pair = Map<Component, Installation>.unmodifiable(components.active);
     return compareSavedXml(_createEngine(), pair, baselineXml, candidateXml);
@@ -1339,9 +1332,11 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     _componentSource,
   );
 
-  bool get canRollback => components.requiredComponents.every(
-    components.store.previous.containsKey,
-  );
+  bool get canRollback =>
+      components.requiredComponents.isNotEmpty &&
+      components.requiredComponents.every(
+        components.store.previous.containsKey,
+      );
 
   void _update(WorkshopState next) {
     if (isClosed) return;
@@ -1422,9 +1417,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
         sessionSaved: saved,
         library: builds,
         draft: state.draftEdited ? state.draft : (xml: draft, edited: false),
-        status: ready
-            ? 'Компоненты установлены. Можно подключить Lua.'
-            : state.status,
+        status: ready ? 'Локальный движок готов.' : state.status,
       ),
     );
   }
@@ -1434,7 +1427,9 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       final builds = await library.load();
       final shared = sharedLibrary;
       if (shared == null || shared.directory != null) return builds;
-      final folder = await buildLocations.defaultWithoutWine();
+      final folder = components.requiredComponents.isEmpty
+          ? Directory.fromUri(components.store.root.uri.resolve('builds/'))
+          : await buildLocations.defaultWithoutWine();
       if (folder == null) return builds;
       await folder.create(recursive: true);
       return await shared.configure(folder.path);
@@ -1534,7 +1529,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       _showSetupStage(WorkshopSetupStage.lua);
       await _resume();
       if (!luaReady) {
-        throw const FormatException('Lua не вернул каталог классов');
+        throw const FormatException('Движок не вернул каталог классов');
       }
     }
   });
@@ -1615,7 +1610,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   Future<void> rollback() => _runComponentChange(
     () => _changeComponentPair(
       (validate) => components.rollback(validate: validate),
-      'Предыдущая пара восстановлена и проверена через Lua',
+      'Предыдущая пара восстановлена и проверена через Go',
     ),
   );
 
@@ -1634,7 +1629,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     await engine.close();
     _update(
       state.copyWith(
-        status: 'Lua отключён',
+        status: 'Движок отключён',
         operation: (busy: false, error: null),
       ),
     );
@@ -1768,12 +1763,13 @@ class WorkshopCubit extends Cubit<WorkshopState> {
         await candidate.connect(pair);
         classes = await _readClasses(candidate);
         if (classes.isEmpty) {
-          throw const FormatException('Lua не вернул каталог классов');
+          throw const FormatException('Движок не вернул каталог классов');
         }
         if (xml != null) {
           document = await _checkComponentBuild(candidate, xml);
         }
-        if (!candidate.connected) throw StateError('Соединение с Lua прервано');
+        if (!candidate.connected)
+          throw StateError('Соединение с движком прервано');
       });
     } catch (_) {
       await _closeComponentEngine(candidate);
@@ -1846,7 +1842,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
         status: status,
       ),
     );
-    if (!candidate.connected) _lostConnection(StateError('Lua завершился'));
+    if (!candidate.connected) _lostConnection(StateError('Движок завершился'));
     addLog(status);
     try {
       if (_mcpEditor?.remoteChanging != true) await _mcpEditor?.disable();
@@ -1884,7 +1880,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     try {
       await client.close();
     } catch (error) {
-      addLog('Не удалось закрыть сессию Lua: $error');
+      addLog('Не удалось закрыть сессию Go: $error');
     }
   }
 
@@ -2028,7 +2024,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   List<JsonMap> _classEntries(JsonMap result) => switch (result) {
     {'entries': final List<dynamic> entries} =>
       entries.map(_classEntry).toList(),
-    _ => throw const FormatException('Lua не вернул каталог классов'),
+    _ => throw const FormatException('Движок не вернул каталог классов'),
   };
 
   void _lostConnection(Object error) {
@@ -2037,7 +2033,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     _update(
       state.copyWith(
         classes: [],
-        status: 'Соединение с Lua прервано',
+        status: 'Соединение с движком прервано',
         operation: (busy: state.busy, error: '$error'),
       ),
     );
@@ -2045,15 +2041,22 @@ class WorkshopCubit extends Cubit<WorkshopState> {
 
   Map<String, dynamic> _classEntry(dynamic value) => switch (value) {
     final Map<String, dynamic> entry => Map.unmodifiable(entry),
-    _ => throw const FormatException('Неверная запись каталога Lua'),
+    _ => throw const FormatException('Неверная запись каталога Go'),
   };
 
   Future<void> doctor() => _run(() async {
     final result = await components.doctor();
+    if (result['status'] == 'degraded') {
+      throw StateError(
+        (result['issues'] as List?)?.join(', ') ?? 'Проверьте пакет данных',
+      );
+    }
+    final data = result['data_id'];
     _update(
       state.copyWith(
-        status:
-            'Lua отвечает · ${result['classes']} классов · совместимость проверена',
+        status: data != null
+            ? 'Движок отвечает · $data'
+            : 'Движок отвечает · ${result['classes']} классов · совместимость проверена',
       ),
     );
     addLog(state.status);
@@ -2074,7 +2077,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
         if (state.report == null) return;
         await _flushText();
         await write(await encodePobShareCode(await _savedXml()));
-        _update(state.copyWith(status: 'Код PoB скопирован'));
+        _update(state.copyWith(status: 'Код сборки скопирован'));
       });
 
   Future<void> importFromPob() => _run(() async {
@@ -2315,7 +2318,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
         sessionSaved: saved,
         status: _restoringEngineReport
             ? state.status
-            : 'Сборка рассчитана исходным Lua',
+            : 'Сборка рассчитана на Go · частичный результат',
       ),
     );
     addLog(state.status);
@@ -2804,7 +2807,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       await _openLocalXml(shared, disk, target, automatic, keepWorking);
     }
     if (automatic) {
-      _update(state.copyWith(status: 'Сборка обновлена из Path of Building'));
+      _update(state.copyWith(status: 'Сборка обновлена'));
     }
     if (copy != null) {
       final message = 'Правки PoB II сохранены отдельно: ${copy.title}';
@@ -3217,7 +3220,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       );
     } catch (error) {
       _markStale();
-      addLog('Рабочая сборка сохранена; не удалось восстановить Lua: $error');
+      addLog('Рабочая сборка сохранена; не удалось восстановить Go: $error');
     }
   }
 
@@ -3385,7 +3388,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
         .where((entry) => entry['id'] == id)
         .firstOrNull;
     if (node == null)
-      throw const FormatException('Lua не вернул сведения об узле');
+      throw const FormatException('Движок не вернул сведения об узле');
     return node;
   }
 
@@ -4067,10 +4070,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       );
     });
     return response ??
-        (throw McpEditorFault(
-          'EDITOR_FAILED',
-          state.error ?? 'Нет ответа Lua',
-        ));
+        (throw McpEditorFault('EDITOR_FAILED', state.error ?? 'Нет ответа Go'));
   }
 
   Future<BuildEditResult> _changeBuild(

@@ -21,14 +21,18 @@ import 'workshop_state.dart';
 
 Future<void> showSetupWizard(BuildContext context, WorkshopCubit model) async {
   final shell = context.read<ShellBloc>();
+  if (model.components.requiredComponents.isEmpty) {
+    shell.add(const PageSelected(AppPage.components));
+    return;
+  }
   final page = await sparkDialog<AppPage>(context, _SetupWizard(model));
   if (page != null && !shell.isClosed) shell.add(PageSelected(page));
 }
 
 enum _SetupStep {
-  pob('Скачать Path of Building'),
+  pob('Подключить данные игры'),
   mcp('Скачать PoB MCP'),
-  lua('Подключить Lua'),
+  lua('Подключить Go'),
   folder('Подключить папку сборок'),
   builds('Открыть или создать сборку');
 
@@ -188,7 +192,7 @@ class _SetupWizardState extends State<_SetupWizard> {
       actions: [
         FilledButton(
           onPressed: state.busy ? null : () => _run(model.prepareComponents),
-          child: const AppText('Подключить Lua'),
+          child: const AppText('Подключить Go'),
         ),
       ],
     ),
@@ -243,13 +247,7 @@ class _SetupWizardState extends State<_SetupWizard> {
       ),
       OutlinedButton(
         onPressed: busy ? null : () => _run(() => pastePobCode(model)),
-        child: const AppText('Вставить код PoB'),
-      ),
-      OutlinedButton(
-        onPressed: busy
-            ? null
-            : () => _run(() => showPobLinkImport(context, model)),
-        child: const AppText('Импортировать по ссылке'),
+        child: const AppText('Вставить код сборки'),
       ),
       if (model.pobWindow.supported) ...[
         OutlinedButton(

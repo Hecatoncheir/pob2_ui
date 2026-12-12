@@ -23,7 +23,7 @@ Future<String> encodePobShareCode(String xml) => Isolate.run(() {
   }
   final code = base64Url.encode(zlib.encode(bytes));
   if (code.length > pobShareCodeLimit) {
-    throw const FormatException('Код PoB слишком велик.');
+    throw const FormatException('Код сборки слишком велик.');
   }
   return code;
 });
@@ -33,7 +33,7 @@ String _decode(String input) {
   if (code.isEmpty)
     throw const FormatException('В буфере обмена нет кода PoB.');
   if (code.length > pobShareCodeLimit) {
-    throw const FormatException('Код PoB слишком велик.');
+    throw const FormatException('Код сборки слишком велик.');
   }
   if (!_alphabet.hasMatch(code)) throw _invalidCode;
 

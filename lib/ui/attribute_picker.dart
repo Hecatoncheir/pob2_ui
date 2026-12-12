@@ -28,7 +28,7 @@ class AttributePicker extends StatelessWidget {
   );
 
   Widget _choice(BuildContext context, int index, JsonMap option) {
-    // Lua принимает номер варианта, а option.id — идентификатор самого узла.
+    // Движок принимает номер варианта, а option.id — идентификатор самого узла.
     final selected = value == index;
     final (label, icon) = switch (option['name']) {
       'Strength' => ('Сила', 'sword'),

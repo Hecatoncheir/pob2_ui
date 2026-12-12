@@ -12,7 +12,6 @@ import 'core/spark_art.dart';
 import 'core/spark_theme.dart';
 import 'core/ui_translation.dart';
 import 'workshop_cubit.dart';
-import 'pob_link_dialog.dart';
 
 Future<void> showNewBuild(BuildContext context, WorkshopCubit model) async {
   final classes = await model.loadNewBuildClasses();
@@ -36,22 +35,6 @@ Future<void> showPobCodeImport(BuildContext context, WorkshopCubit model) =>
 
 Future<void> copyPobCode(WorkshopCubit model) =>
     model.copyShareCode((text) => Clipboard.setData(ClipboardData(text: text)));
-
-Future<void> showPobLinkImport(
-  BuildContext context,
-  WorkshopCubit model,
-) async {
-  final choice = await sparkDialog<PobImportChoice>(
-    context,
-    const PobLinkDialog(),
-  );
-  if (choice == null) return;
-  if (choice.code) {
-    await model.importShareCode(choice.text);
-  } else {
-    await model.importShareLink(choice.text);
-  }
-}
 
 class _PobCodeDialog extends StatefulWidget {
   const _PobCodeDialog(this.model);
@@ -111,7 +94,7 @@ class _PobCodeDialogState extends State<_PobCodeDialog> {
         enableSuggestions: false,
         onChanged: (_) => setState(() => _error = null),
         decoration: InputDecoration(
-          label: const AppText('Код PoB'),
+          label: const AppText('Код сборки'),
           errorText: translateUiError(context, _error),
           errorMaxLines: 3,
         ),
@@ -318,7 +301,7 @@ class _XmlDialogState extends State<_XmlDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: const AppText('Открыть XML из PoB'),
+    title: const AppText('Открыть XML сборки'),
     content: SizedBox(
       width: 580,
       child: Column(
@@ -326,7 +309,7 @@ class _XmlDialogState extends State<_XmlDialog> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const AppText(
-            'Вставьте XML сборки. Она будет проверена и рассчитана в Lua.',
+            'Вставьте XML сборки. Она будет проверена и рассчитана на Go.',
           ),
           const SizedBox(height: 16),
           TextField(

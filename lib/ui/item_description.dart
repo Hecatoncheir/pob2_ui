@@ -71,7 +71,7 @@ class ItemDescription extends StatelessWidget {
       if (inspection.item.unsupported.isNotEmpty) ...[
         const SizedBox(height: 16),
         const AppText(
-          'Не распознано Lua',
+          'Неучтённые свойства',
           style: TextStyle(fontWeight: FontWeight.w700),
         ),
         for (final line in inspection.item.unsupported)

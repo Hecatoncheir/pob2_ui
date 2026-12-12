@@ -91,7 +91,7 @@ extension WorkshopSkillSupports on WorkshopCubit {
       gems: jsonRows(arguments['gems']),
     ), List<String>.from(arguments['supportIds'] as List));
     return {
-      'source': 'original-lua',
+      'source': 'ggg-native',
       'xmlHash': result.xmlHash,
       'baseRevision': result.revision,
       'effectId': result.effectId,
@@ -105,7 +105,7 @@ extension WorkshopSkillSupports on WorkshopCubit {
           else
             {
               'supportId': row.id,
-              'source': 'original-lua',
+              'source': 'ggg-native',
               'before': result.before,
               'after': row.after,
               'delta': row.delta,

@@ -40,7 +40,7 @@ class TreeNode {
         icon: json['icon'] as String?,
         drawSize: (json['drawSize'] as num?)?.toDouble() ?? 37,
       ),
-    _ => throw const FormatException('Некорректный узел дерева Lua'),
+    _ => throw const FormatException('Некорректный узел дерева Go'),
   };
   final int id;
   final double x, y;
@@ -68,7 +68,8 @@ class TreeGeometry {
       icons = const {},
       iconError = null,
       partialArtwork = false {
-    if (nodes.isEmpty) throw const FormatException('Lua вернул пустое дерево');
+    if (nodes.isEmpty)
+      throw const FormatException('Движок вернул пустое дерево');
   }
   TreeGeometry.fromNodes(
     this.version,
@@ -130,6 +131,6 @@ class TreeGeometry {
   final OriginalTreeScene? original;
   static (int, int) _edge(dynamic value) => switch (value) {
     [final int a, final int b] => (a, b),
-    _ => throw const FormatException('Некорректная связь дерева Lua'),
+    _ => throw const FormatException('Некорректная связь дерева Go'),
   };
 }

@@ -409,7 +409,7 @@ class _TreeViewState extends State<TreeView>
             children: [
               Expanded(child: _pointCounters()),
               AppText(
-                'PoB · ${widget.tree.version.replaceAll('_', '.')}',
+                'GGG · ${widget.tree.version.replaceAll('_', '.')}',
                 style: TextStyle(color: Spark.of(context).muted, fontSize: 10),
               ),
             ],
@@ -824,11 +824,9 @@ class _TreeViewState extends State<TreeView>
 
   Future<void> _loadPowerArtwork(NodePowerReport report, int generation) async {
     try {
-      final loaded = await LoadedTreeArtwork.load(
-        report.scene,
-        report.images,
-        icons,
-      );
+      final scene = report.scene;
+      if (scene == null) return;
+      final loaded = await LoadedTreeArtwork.load(scene, report.images, icons);
       if (!mounted || generation != powerGeneration) {
         loaded.dispose();
         return;

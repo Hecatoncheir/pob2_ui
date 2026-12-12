@@ -898,7 +898,7 @@ class _StatusBar extends StatelessWidget {
         ),
         if (MediaQuery.sizeOf(context).width > 700)
           AppText(
-            'ЧИСЛА И ПРАВИЛА · LUA POB',
+            'ДАННЫЕ GGG · РАСЧЁТ GO',
             style: TextStyle(
               fontFamily: 'JetBrains Mono',
               fontSize: 8,

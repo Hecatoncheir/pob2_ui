@@ -64,7 +64,7 @@ class _PartyEffectsDialogState extends State<_PartyEffectsDialog> {
               controller: _code,
               enabled: !_busy,
               onChanged: (_) => setState(() => _error = null),
-              decoration: const InputDecoration(label: AppText('Код PoB')),
+              decoration: const InputDecoration(label: AppText('Код сборки')),
             ),
             const SizedBox(height: 12),
             Align(

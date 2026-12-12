@@ -410,7 +410,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mbaaa6e5a5f => 'Вставить код';
 
   @override
-  String get mdc4988d0b3 => 'Вставить код PoB';
+  String get mdc4988d0b3 => 'Вставить код сборки';
 
   @override
   String get md6ad11ba2b => 'Вставить найденный предмет';
@@ -1015,13 +1015,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m1711aecef4 => 'Класс';
 
   @override
-  String get m7d2ca2f8c3 => 'Код PoB';
+  String get m7d2ca2f8c3 => 'Код сборки';
 
   @override
-  String get m11e0efa7e0 => 'Код PoB скопирован';
+  String get m11e0efa7e0 => 'Код сборки скопирован';
 
   @override
-  String get m1f33608c34 => 'Код PoB слишком велик.';
+  String get m1f33608c34 => 'Код сборки слишком велик.';
 
   @override
   String get m209e516133 => 'Кольцо I';
@@ -1744,7 +1744,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mdccda63f51 => 'Открыть XML';
 
   @override
-  String get m38ec738ed2 => 'Открыть XML из PoB';
+  String get m38ec738ed2 => 'Открыть XML сборки';
 
   @override
   String get m12ae4659d0 => 'Открыть poe.ninja';
@@ -2570,7 +2570,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m1fbb2aeab9 => 'Скопировать диагностику';
 
   @override
-  String get m5dc92cdf64 => 'Скопировать код PoB';
+  String get m5dc92cdf64 => 'Скопировать код сборки';
 
   @override
   String get m0b087c396a => 'Скопировать параметры подключения к pob2mcp';

@@ -64,7 +64,7 @@ class NodePowerCubit extends Cubit<NodePowerState> {
     try {
       final metrics = await (sharedMetrics?.call() ?? _legacyMetrics());
       if (metrics.isEmpty)
-        throw const FormatException('Lua не вернул характеристики');
+        throw const FormatException('Движок не вернул характеристики');
       final stat = metrics.any((metric) => metric['id'] == state.options.stat)
           ? state.options.stat
           : '${metrics.first['id']}';
@@ -182,7 +182,10 @@ class NodePowerCubit extends Cubit<NodePowerState> {
       );
       return;
     }
-    final images = await loadImages(report.scene);
+    final scene = report.scene;
+    final images = scene == null
+        ? const <String, Uint8List>{}
+        : await loadImages(scene);
     if (_current(generation)) {
       _publish(
         report: NodePowerReport(
@@ -208,6 +211,8 @@ class NodePowerCubit extends Cubit<NodePowerState> {
       });
       if (!_current(generation)) return null;
       if (result['complete'] == true) {
+        if (result['scene'] == null)
+          return NodePowerReport.fromJson(result, const {});
         final scene = OriginalTreeScene.fromJson(jsonMap(result['scene']));
         final images =
             await (loadPreviewImages?.call(scene, job.client) ??

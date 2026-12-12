@@ -64,7 +64,7 @@ class _CompatibilityEngine extends EditorCatalogEngine {
     requests.add(arguments);
     final target = jsonRows(arguments['gems']).first;
     return {
-      'source': 'original-lua',
+      'source': 'ggg-native',
       'supportIds': [
         target['id'] == fireball['id']
             ? _fireMastery['id']

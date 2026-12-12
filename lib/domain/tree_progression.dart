@@ -130,7 +130,7 @@ void verifyProgressionTree(
   if (level != step.level ||
       nodes.length != step.nodes.length ||
       !nodes.containsAll(step.nodes)) {
-    throw const FormatException('Lua не смог применить этот этап');
+    throw const FormatException('Движок не смог применить этот этап');
   }
 }
 

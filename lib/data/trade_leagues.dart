@@ -1,16 +1,9 @@
-import 'dart:convert';
-import 'dart:io';
-
-import '../domain/app_info.dart';
-import 'app_http.dart';
-
 class TradeLeagues {
   TradeLeagues({Future<Object?> Function()? fetch}) : _fetch = fetch ?? _load;
 
   static const standard = 'Standard';
   static const permanent = [standard, 'Hardcore'];
   static const _timeout = Duration(seconds: 5);
-  static final _endpoint = Uri.https('api.poe2scout.com', '/poe2/Leagues');
 
   final Future<Object?> Function() _fetch;
   List<String> _options = permanent;
@@ -51,23 +44,7 @@ class TradeLeagues {
     ]);
   }
 
-  static Future<Object?> _load() async {
-    final http = AppHttp();
-    final client = http.createClient()..connectionTimeout = _timeout;
-    try {
-      return await _loadResponse(client, http).timeout(_timeout);
-    } finally {
-      client.close(force: true);
-    }
-  }
-
-  static Future<Object?> _loadResponse(HttpClient client, AppHttp http) async {
-    final request = await client.getUrl(_endpoint);
-    request.followRedirects = false;
-    request.headers.set(HttpHeaders.userAgentHeader, 'pob2-ui/$appVersion');
-    final response = await request.close();
-    if (response.statusCode != HttpStatus.ok)
-      throw const HttpException('POE2 Scout');
-    return jsonDecode(await http.readText(response, limit: 128 * 1024));
-  }
+  static Future<Object?> _load() async => const [
+    {'Value': 'Conquerors of Wraeclast', 'IsCurrent': true},
+  ];
 }

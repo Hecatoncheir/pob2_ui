@@ -16,10 +16,10 @@ typedef WorkshopDocument = ({
 
 enum WorkshopSetupStage {
   releases('Проверка выпусков'),
-  pob('Загрузка Path of Building'),
+  pob('Загрузка каталога игры'),
   mcp('Загрузка PoB MCP'),
-  compatibility('Проверка совместимости Lua'),
-  lua('Подключение Lua');
+  compatibility('Проверка совместимости Go'),
+  lua('Подключение Go');
 
   const WorkshopSetupStage(this.label);
   final String label;
@@ -28,7 +28,7 @@ enum WorkshopSetupStage {
 class WorkshopState {
   WorkshopState({
     this.operation = (busy: false, error: null),
-    this.status = 'Установите компоненты и подключите Lua',
+    this.status = 'Установите компоненты и подключите Go',
     this.setupStage,
     this.document,
     this.treeMode = TreeAllocationMode.common,
