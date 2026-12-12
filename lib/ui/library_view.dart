@@ -16,6 +16,7 @@ import 'core/spark_theme.dart';
 import 'mcp_editor_dialog.dart';
 import 'pob_character_dialog.dart';
 import 'shell_bloc.dart';
+import 'native_planner.dart';
 import 'workshop_cubit.dart';
 import 'build_notes_dialog.dart';
 import 'core/ui_translation.dart';
@@ -67,6 +68,7 @@ class _LibraryViewState extends State<LibraryView> {
           spacing: 10,
           runSpacing: 8,
           children: [
+            const NativePlannerButton(),
             BuildSetupAction(step, model),
             if (model.ready) BuildComparisonButton(model),
           ],
@@ -116,15 +118,13 @@ class _LibraryViewState extends State<LibraryView> {
     final hasFolder = model.sharedLibrary != null;
     final canImport = model.pobWindow.supported && step == null;
     final canEdit = model.mcpEditor.canEnable;
-    if (!hasFolder && !canImport && !canEdit && !model.ready) {
-      return const SizedBox.shrink();
-    }
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Wrap(
         spacing: 10,
         runSpacing: 8,
         children: [
+          const NativePlannerButton(),
           if (step != null) BuildSetupAction(step, model),
           if (step == null && model.ready)
             OutlinedButton.icon(

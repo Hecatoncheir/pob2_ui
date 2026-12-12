@@ -15,6 +15,7 @@ import 'pob_build_folder_actions.dart';
 import 'pob_bridge_dialog.dart';
 import 'pob_character_dialog.dart';
 import 'shell_bloc.dart';
+import 'native_planner.dart';
 import 'workshop_cubit.dart';
 import 'workshop_state.dart';
 
@@ -100,6 +101,7 @@ class _SetupWizardState extends State<_SetupWizard> {
               ),
             ),
             actions: [
+              if (!state.busy) const NativePlannerButton(),
               if (step == _SetupStep.builds && !state.busy)
                 FilledButton(
                   onPressed: () => Navigator.pop(

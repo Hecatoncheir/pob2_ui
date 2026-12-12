@@ -1,5 +1,10 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart';
+
+import 'ui/core/spark_theme.dart';
+import 'ui/native_planner.dart';
+
 import 'data/appearance_repository.dart';
 import 'data/bundled_engine.dart';
 import 'data/engine_library_metadata.dart';
@@ -34,7 +39,32 @@ import 'ui/workspace_preferences_bloc.dart';
 import 'ui/exit_protection.dart';
 import 'ui/proxy_cubit.dart';
 
+void _runOffline() {
+  WidgetsFlutterBinding.ensureInitialized();
+  const MethodChannel('pob2_ui/window').setMethodCallHandler((call) async {
+    if (call.method != 'requestClose') throw MissingPluginException();
+    return true;
+  });
+  runApp(
+    MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'PoB II · Автономный расчёт',
+      theme: Spark.theme(),
+      darkTheme: Spark.theme(brightness: Brightness.dark),
+      home: const NativePlanner(),
+    ),
+  );
+}
+
 Future<void> main(List<String> arguments) async {
+  if (arguments.contains('--offline')) {
+    _runOffline();
+    return;
+  }
+  await _runWorkshop(arguments);
+}
+
+Future<void> _runWorkshop(List<String> arguments) async {
   final check = _installerCheckStage();
   final root = InstallationStore.defaultRoot();
   final progress = check == null ? null : InstallerCheckProgress(root, check);

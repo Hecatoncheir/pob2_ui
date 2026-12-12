@@ -1,5 +1,7 @@
 # PoB II
 
+**Автономный расчёт на Go.** Откройте «Автономный расчёт» в «Моих сборках» или при первой настройке. Для запуска сразу в этом режиме без инициализации PoB, проверок обновлений и загрузки словарей используйте `--offline`. Требуется локальный PoB2Engine с командой `native`. Комплектный v0.0.25 в последнем выпущенном установщике этой команды пока не имеет. [Запуск из исходников и ограничения](docs/OFFLINE.md)
+
 Настольная мастерская сборок для Path of Exile 2. Интерфейс на Flutter открывает и редактирует сборки, а комплектный [PoB2Engine](https://github.com/Hecatoncheir/pob2_engine) рассчитывает их на оригинальном Lua. Текущая исходная версия — [Path of Building PoE2 v0.24.0](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases/tag/v0.24.0).
 
 [Скачать PoB II](https://github.com/Hecatoncheir/pob2_ui/releases/latest) · [Сайт](https://hecatoncheir.github.io/pob2_ui/) · [Галерея](https://hecatoncheir.github.io/pob2_ui/gallery.html) · [История изменений](CHANGELOG.md)
