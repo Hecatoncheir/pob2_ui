@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/build_report.dart';
+import '../data/item_art_catalog.dart';
+import 'item_artwork_image.dart';
 import '../domain/item_name.dart';
 import 'core/app_text.dart';
 import 'core/language_scope.dart';
@@ -167,12 +169,28 @@ class _EquipmentTile extends StatelessWidget {
               padding: const EdgeInsets.all(7),
               child: LayoutBuilder(
                 builder: (context, constraints) =>
-                    _body(context, constraints, tint),
+                    _contents(context, constraints, tint),
               ),
             ),
           ),
         ),
       ),
+    );
+  }
+
+  Widget _contents(BuildContext context, BoxConstraints bounds, Color tint) {
+    final equipped = item;
+    if (equipped == null) return _body(context, bounds, tint);
+    return FutureBuilder<ItemArtCatalog>(
+      future: ItemArtCatalog.shared,
+      builder: (context, snapshot) {
+        final url = snapshot.data?.imageForReport(equipped);
+        final fallback = _body(context, bounds, tint);
+        if (url == null || url.startsWith('symbol:')) return fallback;
+        return SizedBox.expand(
+          child: ItemArtworkImage(url: url, placeholder: fallback),
+        );
+      },
     );
   }
 

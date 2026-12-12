@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../domain/tree_geometry.dart';
 import '../domain/tree_progression.dart';
 import 'core/spark_theme.dart';
+import 'ggg_tree_art.dart';
 
 const treeCanvasExtent = 1800.0;
 const firstTreePathColor = Color(0xFFFFB454);
@@ -18,6 +19,7 @@ class TreeScene {
     final left = xs.reduce(math.min), top = ys.reduce(math.min);
     if (tree.original case final original?) {
       scale = original.scale;
+      center = Offset(original.offsetX, original.offsetY);
       for (final node in tree.nodes) {
         points[node.id] = Offset(
           original.offsetX + node.x * scale,
@@ -33,6 +35,7 @@ class TreeScene {
           1,
           math.max(xs.reduce(math.max) - left, ys.reduce(math.max) - top),
         );
+    center = Offset(70 - left * scale, 70 - top * scale);
     for (final node in tree.nodes) {
       points[node.id] = Offset(
         70 + (node.x - left) * scale,
@@ -42,6 +45,22 @@ class TreeScene {
     }
   }
   final TreeGeometry tree;
+  Offset center = Offset.zero;
+  late final start =
+      points[tree.nodes
+          .where((n) => n.allocated && n.kind == 'ClassStart')
+          .firstOrNull
+          ?.id];
+  late final reachable = _reachable();
+  Set<int> _reachable() {
+    final result = <int>{};
+    for (final (a, b) in tree.edges) {
+      if (nodes[a]?.allocated == true) result.add(b);
+      if (nodes[b]?.allocated == true) result.add(a);
+    }
+    return result;
+  }
+
   late final double scale;
   final points = <int, Offset>{};
   final nodes = <int, TreeNode>{};
@@ -66,6 +85,7 @@ class TreePainter extends CustomPainter {
     this.viewport,
     this.artwork,
     this.hoverArtwork, {
+    this.ggg,
     this.partialArtwork = false,
     this.matches,
     this.progression,
@@ -74,6 +94,7 @@ class TreePainter extends CustomPainter {
     this.comparisonPaths = (const [], const []),
   }) : super(repaint: transform);
   final TreeScene scene;
+  final GggTreeArt? ggg;
   final int? selected;
   final int? hovered;
   final String query;
@@ -173,6 +194,7 @@ class TreePainter extends CustomPainter {
   void _paintTree(Canvas canvas) {
     final picture = artwork;
     if (picture == null || partialArtwork) {
+      ggg?.background(canvas, scene.center, scene.scale, scene.start);
       _connections(canvas);
       _paintVisibleNodes(canvas, _node);
     }
@@ -247,11 +269,12 @@ class TreePainter extends CustomPainter {
     if (start == null || end == null) return;
     if (!scene.drawsEdge(a, b)) return;
     if (!visible.overlaps(Rect.fromPoints(start, end).inflate(2))) return;
-    canvas.drawLine(
-      start,
-      end,
-      scene.nodes[a]!.allocated && scene.nodes[b]!.allocated ? active : line,
-    );
+    final allocated = scene.nodes[a]!.allocated && scene.nodes[b]!.allocated;
+    if (ggg != null) {
+      ggg!.line(canvas, start, end, scene.scale, allocated);
+      return;
+    }
+    canvas.drawLine(start, end, allocated ? active : line);
   }
 
   bool _matches(TreeNode node) =>
@@ -259,6 +282,13 @@ class TreePainter extends CustomPainter {
       (matches?.contains(node.id) ?? node.matches(query));
 
   double _radius(TreeNode node) {
+    if (ggg != null)
+      return switch (node.kind) {
+        'Normal' => 51 * scene.scale,
+        'Keystone' => 110 * scene.scale,
+        'ClassStart' => 6.0,
+        _ => 76 * scene.scale,
+      };
     final size = node.drawSize * scene.scale / 2;
     if (scene.tree.original != null) return math.max(1, size);
     final minimum = switch (node.kind) {
@@ -275,6 +305,27 @@ class TreePainter extends CustomPainter {
     final match = _matches(node);
     final radius = _radius(node);
     final point = scene.points[node.id]!;
+    if (ggg?.node(
+          canvas,
+          node,
+          point,
+          scene.scale,
+          scene.reachable.contains(node.id),
+        ) ==
+        true) {
+      _highlight(canvas, node);
+      return;
+    }
+    _simpleNode(canvas, node, point, radius, match);
+  }
+
+  void _simpleNode(
+    Canvas canvas,
+    TreeNode node,
+    Offset point,
+    double radius,
+    bool match,
+  ) {
     final fill = node.allocated ? Spark.sage : const Color(0xFF69715E);
     canvas.drawCircle(
       point,

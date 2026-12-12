@@ -9,6 +9,7 @@ import '../domain/build_report.dart';
 import 'core/app_text.dart';
 import 'core/frosted_surface.dart';
 import 'core/pob_text.dart';
+import 'item_artwork_image.dart';
 
 typedef GemTooltipRequest = ({
   String id,
@@ -67,7 +68,7 @@ class GemTooltip extends StatelessWidget {
       child: BlocProvider(
         key: ValueKey(request),
         create: (_) => GemTooltipCubit()..load(repository, request),
-        child: _GemTooltipCard(anchor: context),
+        child: _GemTooltipCard(anchor: context, id: request.id),
       ),
     ),
     child: child,
@@ -75,7 +76,8 @@ class GemTooltip extends StatelessWidget {
 }
 
 class _GemTooltipCard extends StatelessWidget {
-  const _GemTooltipCard({required this.anchor});
+  const _GemTooltipCard({required this.anchor, required this.id});
+  final String id;
   final BuildContext anchor;
 
   @override
@@ -117,7 +119,16 @@ class _GemTooltipCard extends StatelessWidget {
     if (state.error case final error?) return AppText(error);
     return SingleChildScrollView(
       key: const Key('gem-tooltip-description'),
-      child: GemDescriptionLines(state.lines),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 72, maxHeight: 72),
+            child: ClientImage(asset: 'inventory/$id'),
+          ),
+          Expanded(child: GemDescriptionLines(state.lines)),
+        ],
+      ),
     );
   }
 }

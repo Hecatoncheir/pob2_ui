@@ -129,11 +129,21 @@ class JewelEngine extends EquipmentEngine {
   }
 }
 
+void checkArtworkLayout(WidgetTester tester, double width) {
+  final art = tester.getRect(find.byKey(const Key('item-artwork')));
+  final text = tester.getRect(find.byType(PoBText).first);
+  if (width > 340) {
+    expect(art.right, lessThan(text.left));
+  } else {
+    expect(art.bottom, lessThan(text.top));
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('Без пакета изображений используем локальный значок базы', () async {
-    final catalog = await ItemArtCatalog.shared;
+    final catalog = ItemArtCatalog.empty();
     final coil = EquipmentItem.fromJson({
       'name': 'Liminal Coil, Twisted Wand',
       'base': 'Twisted Wand',
@@ -171,13 +181,7 @@ void main() {
       );
       await tester.runAsync(() async => ItemArtCatalog.shared);
       await tester.pumpAndSettle();
-      final art = tester.getRect(find.byKey(const Key('item-artwork')));
-      final text = tester.getRect(find.byType(PoBText).first);
-      if (width > 340) {
-        expect(art.right, lessThan(text.left));
-      } else {
-        expect(art.bottom, lessThan(text.top));
-      }
+      checkArtworkLayout(tester, width);
     }
     expect(tester.takeException(), isNull);
   });
@@ -252,7 +256,10 @@ void main() {
       );
       expect(ruby, findsOneWidget);
       expect(find.byKey(const ValueKey('equipment-jewel-23')), findsNothing);
-      expect(tester.widget<ItemArtworkImage>(thumbnail).url, 'symbol:Diamond');
+      expect(
+        tester.widget<ItemArtworkImage>(thumbnail).url,
+        anyOf('symbol:Diamond', 'client:unique/The Adorned'),
+      );
 
       await tester.ensureVisible(diamond);
       await tester.tap(diamond);

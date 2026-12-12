@@ -2482,7 +2482,8 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     EngineSnapshot? snapshot,
     bool needsScene = false,
   }) {
-    _pendingTreeArtwork = tree == null
+    _pendingTreeArtwork =
+        tree == null || tree.version == "1.0.0" && tree.original == null
         ? null
         : (tree: tree, snapshot: snapshot, needsScene: needsScene);
   }

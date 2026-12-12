@@ -87,6 +87,10 @@ void main() {
         expect(pob.top, greaterThan(engine.bottom));
         expect(pob.left, engine.left);
       }
+      expect(find.text('Изображения камней и вещей'), findsOneWidget);
+      expect(find.text('Изображения дерева GGG'), findsOneWidget);
+      await tester.ensureVisible(find.byKey(const Key('client-catalog')));
+      await tester.pumpAndSettle();
       final journal = find.byKey(const Key('engine-profile-log'));
       expect(tester.widget(journal), isA<PanelExpansionTile>());
       expect(find.textContaining('Встроенное дерево GGG'), findsOneWidget);

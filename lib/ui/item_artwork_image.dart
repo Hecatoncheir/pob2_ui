@@ -2,6 +2,8 @@ import "dart:io";
 
 import 'package:material_ui/material_ui.dart';
 
+import '../data/item_art_catalog.dart';
+
 class ItemArtworkImage extends StatelessWidget {
   const ItemArtworkImage({
     super.key,
@@ -13,6 +15,9 @@ class ItemArtworkImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (url.startsWith('client:')) {
+      return ClientImage(asset: url.substring(7), placeholder: placeholder);
+    }
     if (url.startsWith('symbol:')) {
       final base = Uri.parse(url).path.toLowerCase();
       final icon = switch (base) {
@@ -37,4 +42,30 @@ class ItemArtworkImage extends StatelessWidget {
       errorBuilder: (context, error, stack) => placeholder,
     );
   }
+}
+
+class ClientImage extends StatelessWidget {
+  const ClientImage({
+    super.key,
+    required this.asset,
+    this.placeholder = const SizedBox.shrink(),
+  });
+  final String asset;
+  final Widget placeholder;
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<ItemArtCatalog>(
+    future: ItemArtCatalog.shared,
+    builder: (context, snapshot) {
+      final bytes = snapshot.data?.bytes(asset);
+      if (bytes == null) return placeholder;
+      return Image.memory(
+        bytes,
+        fit: BoxFit.contain,
+        filterQuality: FilterQuality.medium,
+        excludeFromSemantics: true,
+        errorBuilder: (context, error, stack) => placeholder,
+      );
+    },
+  );
 }

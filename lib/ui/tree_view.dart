@@ -24,6 +24,7 @@ import 'core/spark_theme.dart';
 import 'core/ui_translation.dart';
 import 'workshop_cubit.dart';
 import 'tree_canvas.dart';
+import 'ggg_tree_art.dart';
 import 'tree_minimap.dart';
 import 'tree_class_dialog.dart';
 import 'tree_mastery_dialog.dart';
@@ -89,6 +90,31 @@ class _TreeViewState extends State<TreeView>
   final icons = <String, ui.Image>{};
   Map<String, Uint8List> decodedBytes = const {};
   int iconGeneration = 0;
+  GggTreeArt? _ggg;
+  String? _gggClass;
+
+  Future<void> _refreshGgg() async {
+    final name = widget.tree.version == '1.0.0'
+        ? widget.model.state.report?.characterClass
+        : null;
+    if (_gggClass == name) return;
+    _gggClass = name;
+    _ggg?.dispose();
+    _ggg = null;
+    if (name == null) return;
+    try {
+      final next = await GggTreeArt.load(name);
+      if (!mounted || name != _gggClass) {
+        next?.dispose();
+        return;
+      }
+      if (next != null) setState(() => _ggg = next);
+    } on Exception catch (error) {
+      if (mounted)
+        setState(() => decodeError = 'Не удалось открыть атлас GGG. $error');
+    }
+  }
+
   int? hovered;
   String? decodeError;
   OriginalTreeArtwork? artwork;
@@ -118,12 +144,14 @@ class _TreeViewState extends State<TreeView>
     powerBuildId = widget.model.state.library.activeId;
     transform.addListener(_reportViewport);
     _loadIcons();
+    _refreshGgg();
   }
 
   @override
   void didUpdateWidget(TreeView old) {
     super.didUpdateWidget(old);
     _clearHoverWhenHidden(old);
+    _refreshGgg();
     if (old.tree == widget.tree) return;
     if (identical(old.tree.nodes, widget.tree.nodes) &&
         identical(old.tree.original, widget.tree.original)) {
@@ -246,6 +274,7 @@ class _TreeViewState extends State<TreeView>
 
   @override
   void dispose() {
+    _ggg?.dispose();
     editorFocus.dispose();
     powerGeneration++;
     powerModel.close();
@@ -617,6 +646,7 @@ class _TreeViewState extends State<TreeView>
               size,
               powerArtwork?.artwork.picture ?? artwork?.picture,
               hoverArtwork?.picture,
+              ggg: _ggg,
               partialArtwork:
                   powerArtwork == null && widget.tree.partialArtwork,
               matches: _matchedIds(),
@@ -918,13 +948,20 @@ class _TreeViewState extends State<TreeView>
       _fit();
       return;
     }
-    _center(
-      scene.points[node.id]!,
-      widget.tree.original == null
-          ? 3.2
-          : (size.shortestSide / 130).clamp(2.0, 5.0),
-      animate: false,
-    );
+    final point = scene.points[node.id]!;
+    if (widget.tree.version == '1.0.0' && widget.tree.original == null) {
+      // Старт и первые развилки класса остаются в поле зрения.
+      final shift = Offset.fromDirection(
+        (point - scene.center).direction,
+        size.shortestSide * .055,
+      );
+      _center(point + shift, 4.8, animate: false);
+      return;
+    }
+    final zoom = widget.tree.original == null
+        ? 3.2
+        : (size.shortestSide / 130).clamp(2.0, 5.0);
+    _center(point, zoom, animate: false);
   }
 
   int? _root(TreeGeometry tree) => tree.nodes
@@ -1102,12 +1139,26 @@ class _TreeViewState extends State<TreeView>
     );
   }
 
+  double _hitRadius(int id, double minimum) {
+    if (_ggg == null) return minimum;
+    final width = switch (scene.nodes[id]?.kind) {
+      'Normal' => 51,
+      'Keystone' => 110,
+      _ => 76,
+    };
+    return math.max(minimum, width * scene.scale);
+  }
+
   int? _hit(Offset localPosition) {
     final point = transform.toScene(localPosition);
     final radius = 14 / transform.value.getMaxScaleOnAxis();
     final hits =
         scene.points.entries
-            .where((entry) => (entry.value - point).distance < radius)
+            .where(
+              (entry) =>
+                  (entry.value - point).distance <
+                  _hitRadius(entry.key, radius),
+            )
             .toList()
           ..sort(
             (a, b) => (a.value - point).distance.compareTo(

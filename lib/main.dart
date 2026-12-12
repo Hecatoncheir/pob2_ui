@@ -8,6 +8,7 @@ import 'ui/native_planner.dart';
 import 'data/appearance_repository.dart';
 import 'data/bundled_engine.dart';
 import 'data/client_catalog.dart';
+import 'data/game_pack.dart';
 import 'data/engine_library_metadata.dart';
 import 'domain/engine_session.dart';
 import 'installer_check.dart';
@@ -81,8 +82,10 @@ Future<void> _runWorkshop(List<String> arguments) async {
   if (!await checkUpdateEngine(arguments)) exit(1);
   final proxy = await _configureProxy(root, check);
   final clientData = ClientCatalog(root).current;
+  final clientArt = GamePack(root, GameFile.pictures).current;
   Map<String, String> engineEnvironment() => {
     if (clientData != null) 'POB2_GAME_DATA': clientData.absolute.path,
+    if (clientArt != null) 'POB2_GAME_ART': clientArt.absolute.path,
     if (check == null) ...proxy.state.engineEnvironment,
     'POB2_ENGINE_LIBRARY_DIR': root.absolute.path,
   };

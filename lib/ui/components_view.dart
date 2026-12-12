@@ -3,13 +3,12 @@ import 'dart:io';
 
 import 'package:file_selector/file_selector.dart';
 
-import '../data/client_catalog.dart';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/engine_components.dart';
 import '../data/engine_maintenance.dart';
+import '../data/game_pack.dart';
 import '../data/process_service.dart';
 
 import 'app_update_cubit.dart';
@@ -198,48 +197,47 @@ class _ComponentsViewState extends State<ComponentsView> {
         : () => showAppUpdates(context, updates, model);
   }
 
-  Widget _catalogPanel() {
-    final catalog = ClientCatalog(model.components.store.root);
-    final current = catalog.current;
-    return _ManagementPanel(
-      key: const Key('client-catalog'),
-      title: 'Данные игры',
-      help: 'Читаются только проверенные локальные данные. Файлы игры остаются без изменений.',
+  Widget _catalogPanel() => _ManagementPanel(
+    key: const Key('client-catalog'),
+    title: 'Данные игры',
+    help: 'Для локальных файлов проверяется контрольная сумма. Путь к игре не нужен.',
+    children: [
+      const AppText('Встроенное дерево GGG 1.0.0 · 10 классов'),
+      const AppText('После смены пакета перезапустите приложение и движок.'),
+      for (final kind in GameFile.values)
+        _pack(GamePack(model.components.store.root, kind)),
+    ],
+  );
+
+  Widget _pack(GamePack pack) {
+    final current = pack.current;
+    final name = switch (pack.kind) {
+      GameFile.catalog => 'Камни и базы предметов',
+      GameFile.tree => 'Изображения дерева GGG',
+      GameFile.pictures => 'Изображения камней и вещей',
+    };
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const AppText('Встроенное дерево GGG 1.0.0 · 10 классов'),
-        if (current != null)
-          SelectableText(current.path)
-        else
-          const AppText(
-            'Для камней и баз предметов выберите локальный пакет client-data.json.',
-          ),
-        const AppText(
-          'Изменения вступят в силу после перезапуска приложения и движка.',
-        ),
+        AppText(name, style: Theme.of(context).textTheme.titleSmall),
+        SelectableText(current?.path ?? pack.kind.name),
         _Actions([
           OutlinedButton(
-            onPressed: _action(
-              () => _run('Проверяем пакет…', () async {
-                final file = await openFile(
-                  confirmButtonText: 'Подключить каталог',
-                  acceptedTypeGroups: const [
-                    XTypeGroup(label: 'JSON', extensions: ['json']),
-                  ],
-                );
-                if (file == null) return;
-                await catalog.install(File(file.path));
-                _message = 'Копия пакета сохранена в профиле.';
-              }),
-            ),
+            onPressed: _action(() => _installPack(pack)),
             child: AppText(
               current == null ? 'Добавить пакет' : 'Обновить пакет',
             ),
           ),
-          if (catalog.installed.existsSync())
+          if (pack.kind == GameFile.tree && current == null)
+            OutlinedButton(
+              onPressed: _action(() => _downloadTree(pack)),
+              child: const AppText('Скачать у GGG · 8,1 МиБ'),
+            ),
+          if (pack.installed.existsSync())
             OutlinedButton(
               onPressed: _action(
                 () => _run('Удаляем копию пакета…', () async {
-                  await catalog.installed.delete();
+                  await pack.installed.delete();
                   _message =
                       'Копия из профиля удалена. Исходный файл сохранён.';
                 }),
@@ -250,6 +248,26 @@ class _ComponentsViewState extends State<ComponentsView> {
       ],
     );
   }
+
+  Future<void> _downloadTree(GamePack pack) =>
+      _run('Загружаем изображения дерева с GitHub GGG…', () async {
+        await GamePack.downloadTree(pack.root);
+        _message = 'Изображения дерева сохранены. Перезапустите приложение.';
+      });
+
+  Future<void> _installPack(GamePack pack) =>
+      _run('Проверяем пакет…', () async {
+        final type = pack.kind == GameFile.catalog ? 'json' : 'zip';
+        final file = await openFile(
+          confirmButtonText: 'Подключить пакет',
+          acceptedTypeGroups: [
+            XTypeGroup(label: pack.kind.name, extensions: [type]),
+          ],
+        );
+        if (file == null) return;
+        await pack.install(File(file.path));
+        _message = 'Копия пакета сохранена в профиле.';
+      });
 }
 
 class _Actions extends StatelessWidget {

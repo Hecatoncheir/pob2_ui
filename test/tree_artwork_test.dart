@@ -157,7 +157,10 @@ void main() {
 
     await show(1);
     final first = find.byKey(const ValueKey('tree-jewel-1'));
-    expect(tester.widget<ItemArtworkImage>(first).url, 'symbol:Ruby');
+    expect(
+      tester.widget<ItemArtworkImage>(first).url,
+      anyOf('symbol:Ruby', 'client:item/Ruby'),
+    );
     expect(tester.getCenter(first), const Offset(70, 80));
     await show(2);
     expect(first, findsNothing);

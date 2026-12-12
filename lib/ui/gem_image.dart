@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../data/game_catalog_repository.dart';
 import '../domain/gem_icon.dart';
+import 'item_artwork_image.dart';
 
 typedef _ImageState = ({GemIcon? icon, bool loading, String? error});
 
@@ -49,11 +50,14 @@ class OriginalGemImage extends StatelessWidget {
             fit: BoxFit.cover,
             gaplessPlayback: true,
           );
-        return Tooltip(
-          message: state.error ?? 'Изображение камня недоступно',
-          child: IconButton(
-            onPressed: context.read<_GemImageCubit>().load,
-            icon: const Icon(Icons.broken_image_outlined, size: 18),
+        return ClientImage(
+          asset: 'gem/$id',
+          placeholder: Tooltip(
+            message: state.error ?? 'Изображение камня недоступно',
+            child: IconButton(
+              onPressed: context.read<_GemImageCubit>().load,
+              icon: const Icon(Icons.diamond_outlined, size: 18),
+            ),
           ),
         );
       },

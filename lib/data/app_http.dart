@@ -16,16 +16,22 @@ class AppHttp {
   HttpClient createClient() =>
       _factory()..connectionTimeout = const Duration(seconds: 20);
 
+  static final treeArchive = Uri.https(
+    'codeload.github.com',
+    '/grindinggear/poe2-skilltree-export/zip/refs/tags/1.0.0',
+  );
+
   static bool trusted(Uri uri) =>
+      uri == treeArchive ||
       uri.scheme == 'https' &&
-      uri.userInfo.isEmpty &&
-      uri.port == 443 &&
-      const {
-        'api.github.com',
-        'github.com',
-        'release-assets.githubusercontent.com',
-        'objects.githubusercontent.com',
-      }.contains(uri.host);
+          uri.userInfo.isEmpty &&
+          uri.port == 443 &&
+          const {
+            'api.github.com',
+            'github.com',
+            'release-assets.githubusercontent.com',
+            'objects.githubusercontent.com',
+          }.contains(uri.host);
 
   Future<HttpClientResponse> get(
     HttpClient client,
