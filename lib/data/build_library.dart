@@ -7,6 +7,14 @@ import '../domain/build_report.dart';
 import '../domain/library_entry.dart';
 import 'atomic_text_file.dart';
 
+String newBuildId() {
+  final random = Random.secure();
+  return List.generate(
+    16,
+    (_) => random.nextInt(256).toRadixString(16).padLeft(2, '0'),
+  ).join();
+}
+
 abstract interface class BuildStorage {
   String newId();
   Future<LibraryState> load();
@@ -38,35 +46,30 @@ class BuildLibrary implements BuildStorage {
   final Directory root;
   final AtomicTextFile files;
   File get _index => File.fromUri(root.uri.resolve('index.json'));
-  String newId() => List.generate(
-    16,
-    (_) => Random.secure().nextInt(256).toRadixString(16).padLeft(2, '0'),
-  ).join();
-  File _xml(String id) {
+  String newId() => newBuildId();
+
+  void _validateId(String id) {
     if (!RegExp(r'^[a-f0-9]{32}$').hasMatch(id))
       throw const FormatException('Некорректный идентификатор сборки');
-    return File.fromUri(root.uri.resolve('$id.xml'));
   }
 
   File _revision(String id) {
-    _xml(id);
+    _validateId(id);
     return File.fromUri(root.uri.resolve('revisions/$id.xml'));
   }
 
   Future<LibraryState> load() async {
     if (!await _index.exists() && !await File('${_index.path}.bak').exists())
       return LibraryState();
-    LibraryState state;
     try {
-      state = _decode(await _index.readAsString());
+      return _decode(await _index.readAsString());
     } on FileSystemException {
-      state = await _recoverIndex();
+      return _recoverIndex();
     } on FormatException {
-      state = await _recoverIndex();
+      return _recoverIndex();
     } on TypeError {
-      state = await _recoverIndex();
+      return _recoverIndex();
     }
-    return _migrateLegacy(state);
   }
 
   LibraryState _decode(String text) {
@@ -87,8 +90,14 @@ class BuildLibrary implements BuildStorage {
     if (value is! Map<String, dynamic>)
       throw const FormatException('Неизвестный формат библиотеки сборок');
     final entry = LibraryEntry.fromJson(value);
-    _xml(entry.id);
-    if (entry.revision case final revision?) _revision(revision);
+    _validateId(entry.id);
+    final revision = entry.revision;
+    if (revision == null) {
+      throw UnsupportedError(
+        'В записи отсутствует ревизия сборки. Формат библиотеки не поддерживается.',
+      );
+    }
+    _validateId(revision);
     return entry;
   }
 
@@ -119,41 +128,13 @@ class BuildLibrary implements BuildStorage {
           .nonNulls;
     } on FormatException {
       return null;
+    } on UnsupportedError {
+      return null;
     } on TypeError {
       return null;
     } on FileSystemException {
       return null;
     }
-  }
-
-  Future<LibraryState> _migrateLegacy(LibraryState state) async {
-    final entries = <LibraryEntry>[];
-    var migrated = false;
-    for (final entry in state.entries) {
-      final next = await _migrateEntry(entry);
-      entries.add(next);
-      if (next.revision != entry.revision) migrated = true;
-    }
-    final next = LibraryState(
-      entries: entries,
-      activeId: state.activeId,
-      skipSessionRecovery: state.skipSessionRecovery,
-    );
-    if (migrated) {
-      await writeIndex(next);
-    }
-    return next;
-  }
-
-  Future<LibraryEntry> _migrateEntry(LibraryEntry entry) async {
-    if (entry.revision != null) {
-      _revision(entry.revision!);
-      return entry;
-    }
-    if (!await _xml(entry.id).exists()) return entry;
-    final revision = newId();
-    await files.write(_revision(revision), await _xml(entry.id).readAsString());
-    return entry.copyWith(revision: revision);
   }
 
   Future<void> writeIndex(LibraryState state, {bool backup = true}) async {
@@ -189,7 +170,6 @@ class BuildLibrary implements BuildStorage {
       appearance: active?.appearance ?? const BuildCardAppearance(),
     );
     await files.write(_revision(entry.revision!), xml);
-    await files.write(_xml(id), xml);
     final next = LibraryState(
       activeId: id,
       entries: [entry, ...state.entries.where((item) => item.id != id)],
@@ -236,7 +216,7 @@ class BuildLibrary implements BuildStorage {
   }
 
   Future<String> read(String id) {
-    _xml(id);
+    _validateId(id);
     return _readEntry(id);
   }
 
@@ -244,7 +224,6 @@ class BuildLibrary implements BuildStorage {
     final state = await load();
     final entry = state.entries.where((entry) => entry.id == id).firstOrNull;
     if (entry == null) throw const FormatException('Сборка не найдена');
-    return (entry.revision == null ? _xml(id) : _revision(entry.revision!))
-        .readAsString();
+    return _revision(entry.revision!).readAsString();
   }
 }

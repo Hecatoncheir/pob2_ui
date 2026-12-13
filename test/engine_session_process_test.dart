@@ -310,7 +310,6 @@ Future<void> _checkLibraryMetadata(String executable) async {
   addTearDown(() => removeTemporaryDirectory(temporary));
   final root = Directory(await temporary.resolveSymbolicLinks());
   final metadata = EngineLibraryMetadata(executable, root);
-  if (!await metadata.available) return;
   const fileName = 'Ведьма огня.xml';
   final builds = await Directory.fromUri(root.uri.resolve('builds')).create();
   await File('integration_test/fixtures/v2/witch_fireball.xml')

@@ -424,28 +424,31 @@ void main() {
     await expectVersions(_oldTag, _previousTag);
   });
 
-  test('Мастер переходит на архивы при недоступном системном Python', () async {
-    working.unavailable = true;
-    final candidate = _Engine();
-    final model = WorkshopCubit(
-      components,
-      working,
-      library: library,
-      createEngine: () => candidate,
-    );
-    addTearDown(model.close);
+  test(
+    'При сбое старого компонента мастерская не устанавливает архивы сама',
+    () async {
+      working.unavailable = true;
+      final candidate = _Engine();
+      final model = WorkshopCubit(
+        components,
+        working,
+        library: library,
+        createEngine: () => candidate,
+      );
+      addTearDown(model.close);
 
-    await model.initialize();
-    expect(model.state.error, contains('Системный Python'));
-    await model.prepareComponents();
+      await model.initialize();
+      expect(model.state.error, contains('Системный Python'));
+      await model.prepareComponents();
 
-    expect(model.state.error, isNull);
-    expect(model.luaReady, isTrue);
-    expect(candidate.imported, contains(_xml(40)));
-    expect(model.state.library.activeId, _buildId);
-    expect(await buildFile.readAsString(), _xml(40));
-    await expectVersions(_newTag, _oldTag);
-  });
+      expect(model.state.error, contains('Системный Python'));
+      expect(model.luaReady, isFalse);
+      expect(candidate.imported, isEmpty);
+      expect(model.state.library.activeId, _buildId);
+      expect(await buildFile.readAsString(), _xml(40));
+      await expectVersions(_oldTag, _previousTag);
+    },
+  );
 
   test('Успешное обновление и откат оставляют ту же сборку открытой', () async {
     final updated = _Engine();

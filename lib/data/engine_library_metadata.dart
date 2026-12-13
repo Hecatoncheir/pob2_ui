@@ -9,19 +9,7 @@ class EngineLibraryMetadata {
 
   final String executable;
   final String _profile;
-  Future<bool>? _capability;
   String? _revision;
-
-  Future<bool> get available => _capability ??= _probe();
-
-  Future<bool> _probe() async {
-    try {
-      return (await Process.run(executable, ['library', '--help'])).exitCode ==
-          0;
-    } on ProcessException {
-      return false;
-    }
-  }
 
   Future<JsonMap> read() async {
     final result = await Process.run(

@@ -35,8 +35,6 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
   PobBuildLibrary(this._profile, {EngineLibraryMetadata? metadata})
     : _settings = File(path.join(_profile.path, 'pob-builds.json')),
       _recovery = Directory(path.join(_profile.path, 'pob-build-recovery')),
-      _legacy = BuildLibrary(_profile),
-      _legacySession = SessionRepository(_profile),
       engineBindings = PobEngineBindings(_profile),
       _metadata = metadata;
 
@@ -45,12 +43,9 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
   final File _settings;
   final EngineLibraryMetadata? _metadata;
   final Directory _recovery;
-  final BuildLibrary _legacy;
-  final SessionRepository _legacySession;
   final _files = AtomicTextFile();
   Directory? _directory;
   String? _active;
-  bool _migrated = false;
   var _appearances = <String, BuildCardAppearance>{};
   var _leagues = <String, String>{};
   String? get directory => _directory?.path;
@@ -66,7 +61,7 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
   }
 
   @override
-  String newId() => _legacy.newId();
+  String newId() => newBuildId();
 
   @override
   Future<LibraryState> load() => _write(_load);
@@ -85,10 +80,9 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
 
   Future<JsonMap> _restoreSettings() async {
     final metadata = _metadata;
-    final saved = metadata != null && await metadata.available
+    final saved = metadata != null
         ? await metadata.read()
         : jsonMap(jsonDecode(await _files.read(_settings, missing: '{}')));
-    _migrated = saved['migrated'] == true;
     _appearances = {
       for (final entry in jsonMap(saved['appearances']).entries)
         entry.key: BuildCardAppearance.fromJson(jsonMap(entry.value)),
@@ -113,14 +107,10 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
     }
     final selected = Directory(await Directory(folder).resolveSymbolicLinks());
     final sameFolder = path.equals(selected.path, directory ?? '');
-    final active = _migrated
-        ? (sameFolder ? _active : null)
-        : await _migrate(selected);
-    final builds = await _scan(selected, active);
+    final builds = await _scan(selected, sameFolder ? _active : null);
     await _writeSettings(selected, builds.activeId);
     if (!sameFolder) _notes.clear();
     _directory = selected;
-    _migrated = true;
     _active = builds.activeId;
     return builds;
   }
@@ -135,8 +125,10 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
   Future<LibraryState> _scan(Directory root, String? active) async {
     await _checkRoot(root);
     final entries = <LibraryEntry>[];
+    final indexed = await _hasProfileIndex(root);
     await for (final file in root.list(recursive: true, followLinks: false)) {
       if (file is! File || !_isBuild(file.path)) continue;
+      if (indexed && _internalXml(root, file)) continue;
       if (await _scanEntry(root, file) case final entry?) entries.add(entry);
     }
     entries.sort((first, second) => second.updated.compareTo(first.updated));
@@ -145,6 +137,23 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
       activeId: entries.any((entry) => entry.id == active) ? active : null,
       skipSessionRecovery: true,
     );
+  }
+
+  Future<bool> _hasProfileIndex(Directory root) async {
+    final folder = Directory(path.join(_profile.path, 'builds'));
+    if (!await folder.exists() ||
+        !await FileSystemEntity.identical(root.path, folder.path)) {
+      return false;
+    }
+    return await File(path.join(root.path, 'index.json')).exists() ||
+        await File(path.join(root.path, 'index.json.bak')).exists();
+  }
+
+  // Служебные ревизии в папке профиля не являются отдельными сборками.
+  bool _internalXml(Directory root, File file) {
+    final parts = path.split(path.relative(file.path, from: root.path));
+    if (parts.length > 1 && parts.first != 'revisions') return false;
+    return RegExp(r'^[a-f0-9]{32}\.xml$').hasMatch(parts.last);
   }
 
   Future<LibraryEntry?> _scanEntry(Directory root, File file) async {
@@ -362,12 +371,11 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
     final settings = jsonEncode({
       'directory': root.path,
       'active': active,
-      'migrated': true,
       'appearances': appearances ?? _appearances,
       if (_leagues.isNotEmpty) 'leagues': _leagues,
     });
     final metadata = _metadata;
-    if (metadata != null && await metadata.available) {
+    if (metadata != null) {
       await metadata.write(settings);
       return;
     }
@@ -843,67 +851,6 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
     }
     return value;
   }
-
-  Future<String?> _migrate(Directory root) async {
-    final old = await _legacy.load();
-    String? active;
-    for (final entry in old.entries) {
-      final id = await _migrateEntry(root, entry);
-      final key = _appearanceKey(root, id);
-      if (!entry.appearance.isDefault) {
-        _appearances[key] = entry.appearance;
-      }
-      if (entry.league case final league?) _leagues[key] = league;
-      if (entry.id == old.activeId) active = id;
-    }
-    if (old.entries.isEmpty &&
-        !old.skipSessionRecovery &&
-        await _legacySession.exists()) {
-      final xml = await _legacySession.read();
-      PobBuildDocument(xml);
-      active = await _migrateFile(
-        root,
-        'Восстановленная сборка',
-        'session',
-        xml,
-      );
-    }
-    return active;
-  }
-
-  Future<String> _migrateEntry(Directory root, LibraryEntry entry) async {
-    final xml = await _legacy.read(entry.id);
-    final document = PobBuildDocument(xml);
-    final notes = await _legacySession.readNotes(entry.id);
-    final merged = [
-      document.notes,
-      notes,
-    ].where((text) => text.isNotEmpty).join('\n\n');
-    final contents = notes.isEmpty || notes == document.notes
-        ? xml
-        : document.withNotes(merged);
-    return _migrateFile(root, _stem(entry.title), entry.id, contents);
-  }
-
-  Future<String> _migrateFile(
-    Directory root,
-    String stem,
-    String id,
-    String xml,
-  ) async {
-    var destination = File(path.join(root.path, '$stem.xml'));
-    if (await _occupied(destination) && !await _hasContents(destination, xml)) {
-      destination = File(path.join(root.path, '$stem (PoB II $id).xml'));
-    }
-    if (!await _hasContents(destination, xml))
-      await _writeNew(destination, xml);
-    return path.relative(destination.path, from: root.path);
-  }
-
-  Future<bool> _hasContents(File file, String xml) async =>
-      await FileSystemEntity.type(file.path, followLinks: false) ==
-          FileSystemEntityType.file &&
-      await file.readAsString() == xml;
 
   @override
   Future<String> readNotes(String id) async {

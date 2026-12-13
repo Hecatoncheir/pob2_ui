@@ -110,31 +110,45 @@ void main() {
   );
 
   test(
-    'Миграция переносит заметки и сохраняет сборку PoB при совпадении имени',
+    'Выбор папки не переносит индекс, сборки и заметки старого профиля',
     () async {
-      final legacy = BuildLibrary(profile);
-      final before = await legacy.save(
+      final old = BuildLibrary(profile);
+      final previous = await old.save(
         LibraryState(),
         fixture,
         buildXml(90),
         title: 'PoB',
       );
-      await SessionRepository(profile)
-          .saveNotes(before.activeId!, 'План < & >\nВторая строка');
-      await legacy.updateAppearance(before, before.activeId!, cardAppearance);
-      final migrated = await library.configure(builds.path);
-      expect(migrated.entries, hasLength(2));
-      expect(migrated.active?.level, 90);
-      expect(migrated.active?.appearance, cardAppearance);
-      expect(
-        await library.readNotes(migrated.activeId!),
-        'План < & >\nВторая строка',
-      );
+      final id = previous.activeId!;
+      await SessionRepository(profile).saveNotes(id, 'Заметка');
+      final mirror = File(path.join(old.root.path, '$id.xml'));
+      await mirror.writeAsString(buildXml(80));
+      final index = File(path.join(old.root.path, 'index.json'));
+      final contents = await index.readAsString();
+      final selected = await library.configure(builds.path);
+      expect(selected.entries.single.level, 40);
+      expect(selected.active, isNull);
       expect(await existing.readAsString(), buildXml(40));
-      expect(await legacy.read(before.activeId!), buildXml(90));
-      expect((await library.configure(builds.path)).entries, hasLength(2));
+      expect((await library.configure(old.root.path)).entries, isEmpty);
+      expect(await index.readAsString(), contents);
+      expect(await old.read(id), buildXml(90));
+      expect(await mirror.readAsString(), buildXml(80));
+      expect(await SessionRepository(profile).readNotes(id), 'Заметка');
     },
   );
+
+  test('Старый session.xml не создаёт сборку при первом запуске', () async {
+    final session = SessionRepository(profile);
+    await session.save(buildXml(89));
+    final selected = await library.configure(builds.path);
+    expect(selected.active, isNull);
+    expect(selected.entries.single.level, 40);
+    expect(await session.read(), buildXml(89));
+    expect(
+      await File(path.join(profile.path, 'pob-builds.json')).readAsString(),
+      isNot(contains('migrated')),
+    );
+  });
 
   test(
     'Сохраняет в том же XML и защищает внешние изменения и заметки',

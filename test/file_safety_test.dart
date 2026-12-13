@@ -100,37 +100,44 @@ void main() {
     expect(await library.read(restored.activeId!), '<first/>');
   });
 
-  test('Старый XML мигрирует без удаления и остаётся читаемым после сбоя новой записи', () async {
-    final id = 'a' * 32;
-    final directory = Directory.fromUri(root.uri.resolve('builds/'));
-    await directory.create();
-    await File.fromUri(directory.uri.resolve('$id.xml'))
-        .writeAsString('<legacy/>');
-    final entry = LibraryEntry(
-      id: id,
-      title: 'Старая',
-      characterClass: 'Witch',
-      level: 90,
-      updated: DateTime.utc(2026),
-    );
-    await File.fromUri(directory.uri.resolve('index.json')).writeAsString(
-      jsonEncode({
-        'schema': 1,
-        'activeId': id,
-        'entries': [entry.toJson()],
-      }),
-    );
-    final files = FailingTextFiles();
-    final library = BuildLibrary(root, files: files);
-    final migrated = await library.load();
-    expect(migrated.active!.revision, isNotNull);
-    files.failName = 'index.json';
-    await expectLater(
-      library.save(migrated, fixture, '<candidate/>'),
-      throwsA(isA<FileSystemException>()),
-    );
-    expect(await library.read(id), '<legacy/>');
-  });
+  test(
+    'Индекс без ревизий отклоняется без записи в старую библиотеку',
+    () async {
+      final id = 'a' * 32;
+      final directory = Directory.fromUri(root.uri.resolve('builds/'));
+      await directory.create();
+      await File.fromUri(directory.uri.resolve('$id.xml'))
+          .writeAsString('<legacy/>');
+      final entry = LibraryEntry(
+        id: id,
+        title: 'Старая',
+        characterClass: 'Witch',
+        level: 90,
+        updated: DateTime.utc(2026),
+      );
+      await File.fromUri(directory.uri.resolve('index.json')).writeAsString(
+        jsonEncode({
+          'schema': 1,
+          'activeId': id,
+          'entries': [entry.toJson()],
+        }),
+      );
+      final index = File.fromUri(directory.uri.resolve('index.json'));
+      final before = await index.readAsString();
+      final library = BuildLibrary(root);
+      await expectLater(library.load(), throwsUnsupportedError);
+      expect(await library.referencedRevisions(), isNull);
+      expect(await index.readAsString(), before);
+      expect(
+        await Directory.fromUri(directory.uri.resolve('revisions/')).exists(),
+        isFalse,
+      );
+      expect(
+        await File.fromUri(directory.uri.resolve('$id.xml')).readAsString(),
+        '<legacy/>',
+      );
+    },
+  );
 
   test(
     'Неверная структура индекса восстанавливается без потери записей',

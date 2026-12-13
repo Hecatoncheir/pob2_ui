@@ -1529,10 +1529,6 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   Future<void> prepareComponents() => _run(() async {
     if (!ready) {
       await _installFirstPair();
-    } else if (components.engineExecutable == null &&
-        !luaReady &&
-        components.active.values.any((item) => item.archiveSha256 == null)) {
-      await _migrateLegacyPair();
     }
     if (!luaReady) {
       _showSetupStage(WorkshopSetupStage.lua);
@@ -1547,16 +1543,6 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     _showSetupStage(WorkshopSetupStage.releases);
     await _checkComponentReleases();
     await _installSelectedPair();
-  }
-
-  Future<void> _migrateLegacyPair() async {
-    _showSetupStage(WorkshopSetupStage.releases);
-    await _checkComponentReleases();
-    if (!hasComponentUpdates) return;
-    await _changeComponentPair(
-      (validate) => _installSelectedPair(validate: validate),
-      'Пара компонентов обновлена',
-    );
   }
 
   Future<void> _installSelectedPair({_ComponentValidation? validate}) =>
