@@ -147,7 +147,7 @@ def verify_workshop(w):
     modes = check.sets(w)
     require(modes["saved"] == modes["reopened"] == [1, 1, 1, 0], "Очки наборов")
     skill = check.skills(w)
-    require(abs(skill["default"]["HitDPS"] - 65.8) < 1e-8 and skill["status"] == "partial", "Морозная сфера")
+    require(abs(skill["default"]["HitDPS"] - 65.8) < 1e-8 and skill["status"] == "partial", "Морозный шар")
     require(abs(skill["rapid"]["HitDPS"] - 60.536) < 1e-8, "Ускорение сотворения чар")
     verify_attack(w)
     verify_supports(w)

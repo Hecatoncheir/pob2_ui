@@ -228,7 +228,7 @@ Future<void> _openWitch(WorkshopCubit model) async {
   final classes = await model.loadNewBuildClasses();
   final witch = classes.firstWhere((row) => row['name'] == 'Witch');
   await model.createBuild(witch['id'] as int, 90, name: _name);
-  final added = await model.addSkillGroup('Морозная сфера', [
+  final added = await model.addSkillGroup('Морозный шар', [
     {'id': 'Metadata/Items/Gems/SkillGemFrostbolt', 'level': 10, 'quality': 0},
   ]);
   _require(
