@@ -1,55 +1,99 @@
-name: Собрать автономную мастерскую v2
+name: Проверить и собрать автономную мастерскую v2
 
 on:
   push:
     branches: [v2.x.x]
+    tags: ['v2.*']
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  linux:
-    runs-on: ubuntu-22.04
-    timeout-minutes: 30
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-22.04, platform: linux, target: linux-x64, engine: build/linux/x64/release/bundle/pob2-engine}
+          - {os: windows-2022, platform: windows, target: windows-x64, engine: build/windows/x64/runner/Release/pob2-engine.exe}
+          - {os: macos-15, platform: macos, target: macos-arm64, engine: 'build/macos/Build/Products/Release/PoB II.app/Contents/MacOS/pob2-engine'}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+        working-directory: app
+    env:
+      PLATFORM: ${{ matrix.platform }}
+      TARGET: ${{ matrix.target }}
+      PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: ./.github/actions/setup-desktop
-      - name: Проверить каталоги и изображения из репозитория
-        run: flutter test --no-pub test/game_bundle_test.dart test/game_art_test.dart test/tree_allocation_mode_test.dart test/components_layout_test.dart
+        with:
+          path: app
       - uses: actions/checkout@v7.0.1
         with:
           repository: Hecatoncheir/pob2_engine
-          ref: 97fb3ae412d52cb96a23f248147799424c12a381
+          ref: 402182fd32ef6a6c568090ed603b987351086dfe
           path: engine
       - uses: actions/setup-go@v7.1.0
         with:
           go-version-file: engine/go.mod
           cache-dependency-path: engine/go.sum
-      - name: Собрать приложение и движок с одним контрактом
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.14'
+      - uses: ./app/.github/actions/setup-desktop
+        with:
+          app-dir: app
+      - name: Сверить общий контракт и проверить исходники
         run: |
-          diff -r engine/gen/dart/lib packages/pob2_engine_api/lib
-          flutter build linux --release --no-pub
-          bundle="$GITHUB_WORKSPACE/build/linux/x64/release/bundle"
-          cd engine
-          go test ./internal/domain/native ./internal/engine
-          CGO_ENABLED=0 go build -trimpath \
-            -ldflags '-s -w -X github.com/Hecatoncheir/pob2_engine/internal/buildinfo.Version=2.0.0-dev.1' \
-            -o "$bundle/pob2-engine" ./cmd/pob2-engine
-      - name: Проверить ресурсы внутри сборки и упаковать Linux x64
+          diff -r ../engine/gen/dart/lib packages/pob2_engine_api/lib
+          flutter analyze --no-pub
+          (cd ../engine && go test ./internal/domain/... ./internal/engine)
+      - name: Собрать приложение со встроенными ресурсами, движком и MCP
         run: |
-          bundle=build/linux/x64/release/bundle
-          cmp assets/ggg/warbringer.webp "$bundle/data/flutter_assets/assets/ggg/warbringer.webp"
-          for name in client-data.json client-art.zip ggg-tree.zip; do
-            cmp "assets/ggg/$name" "$bundle/data/flutter_assets/assets/ggg/$name"
-            ln -s "data/flutter_assets/assets/ggg/$name" "$bundle/$name"
-          done
-          ln -s pob2-engine "$bundle/pob2mcp"
-          "$bundle/pob2-engine" doctor
-          tar -C "$bundle" -czf pob2-v2-linux-x64.tar.gz .
+          version=$(sed -n 's/^version: //p' pubspec.yaml)
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            [[ "$GITHUB_REF_NAME" == "v${version%+*}" ]]
+          fi
+          flutter build "$PLATFORM" --release --no-pub --build-name="${version%+*}" --build-number="${version##*+}"
+          python -B tool/v2_bundle.py "$TARGET" ../engine --output build/packages
+      - name: Проверить мастерскую, историю, документы v2 и обмен с MCP
+        env:
+          POB2_ENGINE_EXECUTABLE: ${{ github.workspace }}/app/${{ matrix.engine }}
+          POB2_UI_HOME: ${{ runner.temp }}/profile-v2
+          POB2_ENGINE_TEST_WORKSHOP_TEXTURES: '1'
+          POB2_ENGINE_TEST_WORKSHOP: '1'
+          POB2_ENGINE_TEST_TREE_SPECS: '1'
+          POB2_ENGINE_TEST_JEWELS: '1'
+          POB2_ENGINE_TEST_SOCKETS: '1'
+          POB2_ENGINE_TEST_SKILL_CHOICE: '1'
+          POB2_ENGINE_TEST_WORKSHOP_FORMS: '1'
+          POB2_ENGINE_TEST_WORKSHOP_READS: '1'
+          POB2_ENGINE_TEST_TREE_CLASS: '1'
+          POB2_ENGINE_TEST_ATTRIBUTES: '1'
+        run: |
+          mkdir -p "$POB2_UI_HOME"
+          export POB2_NATIVE_TEST_EXECUTABLE="$POB2_ENGINE_EXECUTABLE"
+          if [[ "$PLATFORM" == linux ]]; then
+            export POB2_ENGINE_TEST_EXECUTABLE="$POB2_ENGINE_EXECUTABLE"
+            flutter test --no-pub -r expanded
+          else
+            flutter test --no-pub -r expanded test/{game_bundle,game_art,game_profile,character_tables,native_planner,resistance_table,components_layout}_test.dart
+          fi
+      - name: Запустить комплект, сохранить сборку и восстановить профиль
+        run: |
+          if [[ "$PLATFORM" == linux ]]; then
+            xvfb-run -a python -B tool/v2_accept.py "$TARGET"
+          else
+            if [[ "$PLATFORM" == macos ]]; then export TMPDIR=/tmp; fi
+            python -B tool/v2_accept.py "$TARGET"
+          fi
       - uses: actions/upload-artifact@v7.0.2
         with:
-          name: pob2-v2-linux-x64
-          path: pob2-v2-linux-x64.tar.gz
+          name: pob2-v2-${{ matrix.target }}
+          path: app/build/packages/pob2-*
           if-no-files-found: error
           compression-level: 0
