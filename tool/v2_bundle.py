@@ -51,6 +51,8 @@ def assemble(engine, bundle, version):
     folder = bundle / "Contents/MacOS" if mac else bundle
     assets = (folder / "../Frameworks/App.framework/Resources" if mac else folder / "data")
     assets = assets / "flutter_assets/assets/ggg"
+    require(not (assets.parent / "item_art.json").exists(),
+            "В сборке остался каталог изображений 1.x. Очистите кэш Flutter и пересоберите приложение.")
     for name in FILES:
         require(digest(assets / name) == digest(check.ASSETS / name), f"Данные сборки отличаются — {name}")
     binary = folder / ("pob2-engine" + suffix)

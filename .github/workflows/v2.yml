@@ -55,6 +55,11 @@ jobs:
           diff -r ../engine/gen/dart/lib packages/pob2_engine_api/lib
           flutter analyze --no-pub
           (cd ../engine && go test ./internal/domain/... ./internal/engine)
+      - uses: rhysd/action-setup-vim@febef33995d6649302e9d88dda81e071b68f16a7
+        if: runner.os == 'Linux'
+        with:
+          neovim: true
+          version: v0.12.6
       - name: Проверить выпуск, форматирование и сложность
         if: runner.os == 'Linux'
         run: |
