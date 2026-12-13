@@ -306,7 +306,9 @@ class _PrimaryStat extends StatelessWidget {
           AppText(value, style: Spark.mono.copyWith(fontSize: 28)),
           if (stats['HitDPS'] case final num dps)
             AppText(
-              'DPS одного попадания · ${formatStat(dps, fractionDigits: 2)}',
+              'DPS одного попадания · '
+              "${stats['EstimatedHitChance'] is num ? '≈ ' : ''}"
+              '${formatStat(dps, fractionDigits: 2)}',
             )
           else if (damage != null)
             const AppText(
@@ -334,13 +336,13 @@ class _PrimaryStat extends StatelessWidget {
           const SizedBox(height: 6),
           SoftSwitch(
             child: AppText(
-              formatStat(report.stats[key]),
+              '≈ ${formatStat(report.stats[key], fractionDigits: 2)}',
               key: ValueKey(report.stats[key]),
               style: Spark.mono.copyWith(fontSize: 34, letterSpacing: -1.5),
             ),
           ),
           AppText(
-            'урон в секунду',
+            'Урон в секунду · одна цель · частичный расчёт',
             style: TextStyle(color: Spark.of(context).muted, fontSize: 10),
           ),
         ],
@@ -408,14 +410,31 @@ List<Widget> _statRows(BuildReport report, Map<String, String> entries) {
   if (entries.containsKey('Armour') && report.stats.containsKey('ArmourBase')) {
     return [
       DefenceTable(report.stats),
-      for (final key in ['EffectiveHitPool', 'BlockChance'])
-        StatRow(report: report, stat: key, label: statLabel(key)),
+      if (report.stats['EnemyLevel'] is num) EncounterTable(report.stats),
+      if (report.stats['EstimatedHitTaken'] is num)
+        IncomingHitTable(report.stats),
+      if (report.stats['EnemyLevel'] == null)
+        for (final key in ['EffectiveHitPool', 'BlockChance'])
+          StatRow(report: report, stat: key, label: statLabel(key)),
     ];
   }
   final showTable =
       entries.containsKey('Life') && report.stats.containsKey('LifeReserved');
   return [
     if (showTable) ResourceTable(report.stats),
+    if (entries.containsKey('FullDPS')) ...[
+      ChargeTable(report.stats),
+      if (report.stats['EnemyLeechResistance'] is num) LeechTable(report.stats),
+    ],
+    if (entries.containsKey('FullDPS') &&
+        (report.stats['DPSGroups'] as num? ?? 0) > 1)
+      for (final group in report.groups)
+        if (report.stats['Group${group['id']}DPS'] is num)
+          StatRow(
+            report: report,
+            stat: 'Group${group['id']}DPS',
+            label: "${group['label']} · вклад в DPS",
+          ),
     for (final entry in entries.entries)
       if ((!showTable || !resourceStats.containsKey(entry.key)) &&
           (!skillDetails.containsKey(entry.key) ||
@@ -467,6 +486,8 @@ class StatRow extends StatelessWidget {
             fractionDigits:
                 stat.endsWith('DPS') ||
                     stat.endsWith('Average') ||
+                    stat.endsWith('PerSecond') ||
+                    skillDetails.containsKey(stat) ||
                     stat == 'AverageDamage'
                 ? 2
                 : null,

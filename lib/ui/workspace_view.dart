@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'build_dialogs.dart';
+import 'character_import_dialog.dart';
 import 'build_setup.dart';
 import 'build_sections.dart';
 import 'core/motion.dart';
@@ -261,6 +262,11 @@ class _BuildMenu extends StatelessWidget {
           value: 'import-pob',
           child: const AppText('Импортировать из PoB'),
         ),
+      PopupMenuItem(
+        enabled: model.workspaceConnected,
+        value: 'ggg-character',
+        child: const AppText('Импорт персонажа GGG'),
+      ),
       if (model.pobWindow.supported)
         PopupMenuItem(
           enabled: model.workspaceConnected,
@@ -295,6 +301,8 @@ class _BuildMenu extends StatelessWidget {
         showXmlPaste(context, model);
       case 'import-pob':
         model.importFromPob();
+      case 'ggg-character':
+        showCharacterImport(context, model);
       case 'import-character':
         showPobCharacterImport(context, model);
       case 'xml':

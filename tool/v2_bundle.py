@@ -126,7 +126,13 @@ def verify_attack(w):
     require(r["snapshot"]["buildInfo"]["statSets"]["enabled"], "Заблокирован выбор удара")
     stats = r["stats"]
     require(stats["BaseManaCost"] == 21 and stats["CritChance"] == 5, "Разлом земли")
-    require(abs(stats["HitDPS"] - 8 * 0.86 * 1.05 / 0.79) < 1e-8, "Удар булавой")
+    chance = 4 * 186 / (4 * 186 + 193)
+    require(stats["Accuracy"] == 186 and stats["EnemyEvasion"] == 193, "Рейтинги 24-го уровня")
+    require(abs(stats["HitChance"] - 100 * chance) < 1e-8, "Вероятность попадания")
+    guaranteed = 8 * 0.86 * 1.05 / 0.79
+    require(abs(stats["HitDPS"] - guaranteed * chance) < 1e-8, "Удар с учётом меткости")
+    fixed = w.report("set_config", values={"hitChance": 100})["stats"]
+    require(abs(fixed["HitDPS"] - guaranteed) < 1e-8, "Гарантированное попадание")
     swapped = w.report("select_weapon_set", index=2)
     require("HitDPS" not in swapped["stats"], "Учтена булава из неактивного набора")
 
@@ -160,6 +166,23 @@ def verify_bow(w):
             "Преобразованный урон учтён дважды")
 
 
+def verify_character(w):
+    before = w.call("export_xml")["xml"]
+    hero = dict(level=90, **{"class": "Warbringer"},
+                passives=dict(hashes=[3936], specialisations=dict(set1=[46325], set2=[38646])),
+                equipment=[dict(inventoryId="Ring", baseType="Iron Ring", explicitMods=["+21 to Strength"])],
+                skills=[dict(typeLine="Frostbolt", properties=[dict(name="Level", values=[["10", 0]])],
+                             socketedItems=[dict(typeLine="Controlled Destruction")])])
+    copy = w.call("import_character", character={"character": hero}, preview=True)
+    require(not copy["skipped"] and copy["skills"] == 1 and copy["passives"] == 3, "Импорт GGG")
+    require(w.call("export_xml")["xml"] == before, "Просмотр изменил открытую сборку")
+    first = w.report("import_xml", xml=copy["xml"])["stats"]
+    require(first["Str"] == 36 and first["tree.melee"] == 20 and first["CritChance"] == 0,
+            "Пассивы, кольцо или поддержка потеряны")
+    other = w.report("select_weapon_set", index=2)["stats"]
+    require(other["tree.melee"] == 10, "Пассив первого набора применился ко второму")
+
+
 def verify_workshop(w):
     pools = check.resources(w)
     require(pools["level1"]["Life"] == 58 and pools["level100"]["Life"] == 1246, "Здоровье Воина")
@@ -176,6 +199,7 @@ def verify_workshop(w):
     verify_attack(w)
     verify_supports(w)
     verify_bow(w)
+    verify_character(w)
     character = check.character(w)
     require(character["ascendancyId"] > 0 and 3936 in character["nodes"], "Импорт персонажа")
     require(w.call("catalog", kind="gems", query="[DNT", limit=1)["total"] == 0, "Служебные записи")

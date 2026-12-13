@@ -19,6 +19,71 @@ const pointKeys = [
 ];
 const _pointNames = ['Общие', 'Набор I', 'Набор II', 'Восхождение'];
 
+class ChargeTable extends StatelessWidget {
+  const ChargeTable(this.stats, {super.key});
+  final Map<String, Object?> stats;
+  static const _pools = ['PowerCharges', 'FrenzyCharges', 'EnduranceCharges'];
+  static const _labels = {
+    'Initial': 'В начале',
+    'Gained': 'Получено',
+    'Spent': 'Потрачено',
+    'Saved': 'Сохранено',
+    'Overflow': 'Сверх лимита',
+    'Expired': 'Истекло',
+    'Missing': 'Не хватило',
+    'Remaining': 'Осталось',
+  };
+  bool _has(String key) =>
+      _pools.any((pool) => (stats['$pool$key'] as num? ?? 0) > 0);
+  @override
+  Widget build(BuildContext context) {
+    if (!_labels.keys.any(_has)) return const SizedBox.shrink();
+    return _Values(
+      headers: const ['Энергия', 'Ярость', 'Выносл.'],
+      rows: [
+        ('Предел зарядов', [for (final pool in _pools) stats['Max$pool']]),
+        for (final entry in _labels.entries)
+          if (entry.key == 'Remaining' || _has(entry.key))
+            (
+              entry.value,
+              [for (final pool in _pools) stats['$pool${entry.key}'] ?? 0],
+            ),
+      ],
+    );
+  }
+}
+
+class LeechTable extends StatelessWidget {
+  const LeechTable(this.stats, {super.key});
+  final Map<String, Object?> stats;
+  static const _labels = {
+    'LeechGenerated': 'До ограничений запаса',
+    'Leeched': 'Похищено за бой',
+    'Regenerated': 'Регенерация за бой',
+  };
+  @override
+  Widget build(BuildContext context) => _Values(
+    headers: const ['Здоровье', 'Мана'],
+    rows: [
+      for (final entry in _labels.entries)
+        (
+          entry.value,
+          [
+            for (final pool in ['Life', 'Mana'])
+              formatStat(stats['Rotation$pool${entry.key}'], fractionDigits: 2),
+          ],
+        ),
+      (
+        'Похищено в секунду',
+        [
+          for (final pool in ['Life', 'Mana'])
+            formatStat(stats['${pool}LeechPerSecond'], fractionDigits: 2),
+        ],
+      ),
+    ],
+  );
+}
+
 class DefenceTable extends StatelessWidget {
   const DefenceTable(this.stats, {super.key});
   final Map<String, Object?> stats;
@@ -36,6 +101,120 @@ class DefenceTable extends StatelessWidget {
     rows: [
       for (final entry in _defences.entries)
         (entry.value, [stats['${entry.key}Base'], stats[entry.key]]),
+    ],
+  );
+}
+
+class EncounterTable extends StatelessWidget {
+  const EncounterTable(this.stats, {super.key});
+  final Map<String, Object?> stats;
+
+  static const _names = {
+    'EnemyLevel': 'Уровень противника',
+    'EnemyAccuracy': 'Меткость противника',
+    'EnemyEvasion': 'Уклонение противника',
+    'Distance': 'Расстояние, м',
+    'Accuracy': 'Меткость',
+    'EffectiveAccuracy': 'Меткость на дистанции',
+    'HitChance': 'Шанс попадания',
+    'EvadeChance': 'Шанс уклонения',
+    'Deflection': 'Рейтинг отклонения',
+    'EstimatedDeflectChance': 'Шанс отклонения',
+    'BlockChance': 'Шанс блока',
+    'BlockChanceMax': 'Предел блока',
+    'BlockChanceOverCap': 'Сверх предела',
+    'BlockChanceForHit': 'Блок этого удара',
+    'EstimatedPhysicalReduction': 'Снижение бронёй',
+    'EffectiveHitPool': 'Эфф. здоровье (EHP)',
+    'EstimatedAverageHitTaken': 'Урон в среднем',
+  };
+
+  String _value(String key, num value) {
+    final estimate =
+        key.startsWith('Estimated') ||
+        key == 'EffectiveHitPool' ||
+        stats['Estimated$key'] is num;
+    final percent =
+        key.endsWith('Chance') ||
+        key.startsWith('BlockChance') ||
+        key == 'EstimatedPhysicalReduction';
+    final text = formatStat(
+      value,
+      fractionDigits: percent ? 2 : null,
+      suffix: percent ? '%' : '',
+    );
+    return estimate ? '≈ $text' : text;
+  }
+
+  bool _visible(String key) => switch (key) {
+    'BlockChanceOverCap' => stats[key] != 0,
+    'BlockChanceForHit' => stats[key] != stats['BlockChance'],
+    _ => true,
+  };
+
+  @override
+  Widget build(BuildContext context) => _Values(
+    headers: const ['В бою'],
+    rows: [
+      for (final entry in _names.entries)
+        if (stats[entry.key] case final num value when _visible(entry.key))
+          (entry.value, [_value(entry.key, value)]),
+    ],
+  );
+}
+
+class IncomingHitTable extends StatelessWidget {
+  const IncomingHitTable(this.stats, {super.key});
+  final Map<String, Object?> stats;
+
+  static const _types = {
+    'Physical': 'Физический',
+    'Fire': 'Огонь',
+    'Cold': 'Холод',
+    'Lightning': 'Молния',
+    'Chaos': 'Хаос',
+  };
+
+  bool _visible(String key) =>
+      stats['Incoming${key}Hit'] != 0 ||
+      stats['Estimated${key}HitTaken'] is num;
+
+  String _amount(String key) => formatStat(stats[key] ?? 0, fractionDigits: 2);
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const SizedBox(height: 8),
+      AppText(
+        stats['ReferencePhysicalHit'] is num
+            ? 'Контрольный удар'
+            : 'Заданный удар',
+      ),
+      _Values(
+        headers: const ['До', 'После ≈'],
+        rows: [
+          for (final entry in _types.entries)
+            if (_visible(entry.key))
+              (
+                entry.value,
+                [
+                  _amount('Incoming${entry.key}Hit'),
+                  _amount('Estimated${entry.key}HitTaken'),
+                ],
+              ),
+          ('Всего', [_amount('IncomingHit'), _amount('EstimatedHitTaken')]),
+        ],
+      ),
+      if (stats['NoExpectedHitDamage'] == 1)
+        const AppText(
+          'В этом сценарии средний урон равен нулю. EHP не определено.',
+        )
+      else
+        const AppText(
+          'EHP учитывает блок, уклонение и отклонение в серии одинаковых ударов без восстановления. В таблице показан прошедший удар.',
+          style: TextStyle(fontSize: 11),
+        ),
     ],
   );
 }
@@ -111,7 +290,10 @@ class _Values extends StatelessWidget {
           children: [
             _cell(name, const TextStyle(fontSize: 12), start: true),
             for (final (i, n) in values.indexed)
-              _cell(formatStat(n), _style(context, n, i == values.length - 1)),
+              _cell(
+                n is String ? n : formatStat(n),
+                _style(context, n, i == values.length - 1),
+              ),
           ],
         ),
     ],

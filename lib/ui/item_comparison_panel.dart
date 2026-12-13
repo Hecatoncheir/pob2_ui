@@ -68,7 +68,7 @@ class ItemComparisonPanel extends StatelessWidget {
               padding: const EdgeInsets.only(top: 8),
               child: PoBText('^1$warning', size: 12),
             ),
-          if (comparison.rows.every((row) => row.change == null))
+          if (!comparison.rows.any(_changed))
             const Padding(
               padding: EdgeInsets.only(top: 10),
               child: AppText('Показатели не изменятся'),
@@ -83,9 +83,11 @@ class ItemComparisonPanel extends StatelessWidget {
     ),
   );
 
+  bool _changed(ItemComparisonRow row) =>
+      row.change != null || (row.before == null) != (row.after == null);
+
   bool _visible(ItemComparisonRow row) =>
-      row.change != null ||
-      (row.actor == 'player' && _important.contains(row.id));
+      _changed(row) || (row.actor == 'player' && _important.contains(row.id));
 
   Widget _row(ItemComparisonRow row) => Padding(
     key: ValueKey('comparison-${row.actor}-${row.id}'),

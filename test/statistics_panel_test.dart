@@ -29,6 +29,8 @@ void main() {
           'ManaCost': 23,
           'HitDPS': 75.5055,
           'DotDPS': 19.7333,
+          'AilmentDPS': 17.75,
+          'FullDPS': 112.9888,
           'BaseDuration': 5,
         },
       });
@@ -46,9 +48,11 @@ void main() {
       );
       expect(find.text('Базовый расход маны'), findsOneWidget);
       expect(find.text('Расход маны с поддержками'), findsOneWidget);
-      expect(find.text('Постепенный урон в секунду'), findsOneWidget);
+      expect(find.text('Постепенный DPS до защиты цели'), findsOneWidget);
       expect(find.text('19,73'), findsOneWidget);
       expect(find.text('75,51'), findsOneWidget);
+      expect(find.text('DPS состояний умения'), findsOneWidget);
+      expect(find.text('17,75'), findsOneWidget);
       expect(find.text('Базовый предел зомби'), findsNothing);
       expect(tester.takeException(), isNull);
     },

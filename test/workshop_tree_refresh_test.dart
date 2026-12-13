@@ -205,7 +205,8 @@ void main() {
   );
 }
 
-Finder _visibleDps(double value) => find.text(formatStat(value)).hitTestable();
+Finder _visibleDps(double value) =>
+    find.text("≈ ${formatStat(value, fractionDigits: 2)}").hitTestable();
 
 Future<void> _showStatistics(WidgetTester tester, WorkshopCubit model) async {
   final shell = ShellBloc();

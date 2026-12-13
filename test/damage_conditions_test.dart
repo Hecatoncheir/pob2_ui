@@ -1,0 +1,47 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pob2_ui/domain/condition_definition.dart';
+import 'package:pob2_ui/domain/build_report.dart';
+
+void main() {
+  test('Для DPS различаем шанс 0%, уязвимость и неверные условия', () {
+    Object read(String id, String text, {String type = 'float'}) =>
+        ConditionDefinition(id: id, name: id, type: type).parse(text, null);
+    expect(read('initialMana', '0'), 0);
+    expect(read('lifeLeechPct', '0,5'), 0.5);
+    expect(read('frenzyChargeRate', '1,5'), 1.5);
+    expect(read('powerCharges', '0', type: 'integer'), 0);
+    expect(read('triggerEnergyRate', '0'), 0);
+    expect(read('rotationSeconds', '2,5'), 2.5);
+    expect(read('minionCount', '3', type: 'integer'), 3);
+    expect(statLabel('RotationManaSpent'), 'Потрачено маны');
+    expect(statLabel('MinionLevel'), 'Уровень приспешников');
+    expect(statLabel('TriggeredCasts'), 'Автоматически сотворено чар');
+    expect(read('poisonChance', '0'), 0);
+    expect(read('enemyLightningResist', '-10,5'), -10.5);
+    expect(read('hitsPerUse', '1,25'), 1.25);
+    expect(read('witheredStacks', '10', type: 'integer'), 10);
+    for (final (id, value) in [
+      ('enemyAilmentThreshold', '0'),
+      ('shockChance', '101'),
+      ('channelUptime', '101'),
+      ('empoweredZombies', '11'),
+      ('rotationSeconds', '121'),
+      ('powerCharges', '-1'),
+      ('enduranceSpendRate', '101'),
+      ('enemyLeechResistance', '-1'),
+      ('manaLeechPct', '101'),
+      ('freezeThreshold', '0'),
+      ('minionCount', '0'),
+      ('initialLife', '0'),
+      ('blockRate', '-1'),
+      ('witheredStacks', '11'),
+      ('enemyColdResist', '-101'),
+      ('hitsPerUse', '0'),
+    ]) {
+      expect(() => read(id, value), throwsFormatException);
+    }
+    expect(statLabel('FullDPS'), 'DPS ротации');
+    expect(statLabel('TotalDPS'), 'DPS основного умения');
+    expect(statLabel('BleedDPS'), 'Кровотечение, урон/с');
+  });
+}

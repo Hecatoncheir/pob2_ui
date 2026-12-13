@@ -70,10 +70,77 @@ class ConditionDefinition {
         type == 'float' ? 'Введите число' : 'Введите целое число',
       );
     }
-    if (id == 'areaLevel' && (value < 1 || value > 100)) {
-      throw const FormatException('Укажите уровень области от 1 до 100');
-    }
+    _validateEncounter(value);
+    _validateDamage(value);
     return value;
+  }
+
+  void _validateDamage(num value) {
+    final range = switch (id) {
+      'enemyFireResist' ||
+      'enemyColdResist' ||
+      'enemyLightningResist' ||
+      'enemyChaosResist' => (-100, 100),
+      'rotationSeconds' => (1, 120),
+      'initialMana' || 'minionBaseHit' => (0, 1000000000),
+      'initialLife' => (1, 1000000000),
+      'minionCount' || 'minionLevel' => (1, 100),
+      'empoweredZombies' => (0, 10),
+      'enemyPower' => (0, 1000),
+      'triggerEnergyRate' => (0, 1000000),
+      'powerCharges' ||
+      'frenzyCharges' ||
+      'enduranceCharges' ||
+      'powerChargeRate' ||
+      'frenzyChargeRate' ||
+      'enduranceChargeRate' ||
+      'enduranceSpendRate' ||
+      'lifeLeechPct' ||
+      'manaLeechPct' ||
+      'enemyLeechResistance' ||
+      'freezeRate' ||
+      'blockRate' ||
+      'channelUptime' ||
+      'minionCritChance' ||
+      'critChance' ||
+      'igniteChance' ||
+      'poisonChance' ||
+      'bleedChance' ||
+      'shockChance' ||
+      'enemyPhysicalReduction' => (0, 100),
+      'critBonus' => (0, 100000),
+      'hitsPerUse' => (1, 100),
+      'witheredStacks' => (0, 10),
+      'freezeThreshold' || 'enemyAilmentThreshold' => (1, 1000000000000),
+      _ => null,
+    };
+    if (range != null && (value < range.$1 || value > range.$2)) {
+      throw FormatException('Укажите число от ${range.$1} до ${range.$2}');
+    }
+  }
+
+  void _validateEncounter(num value) {
+    if (const {'areaLevel', 'enemyLevel'}.contains(id) &&
+        (value < 1 || value > 100)) {
+      throw const FormatException('Укажите уровень от 1 до 100');
+    }
+    if (const {'hitChance', 'evadeChance'}.contains(id) &&
+        (value < 0 || value > 100)) {
+      throw const FormatException('Укажите вероятность от 0 до 100%');
+    }
+    if (const {
+          'physicalHit',
+          'fireHit',
+          'coldHit',
+          'lightningHit',
+          'chaosHit',
+          'enemyDistance',
+          'enemyAccuracy',
+          'enemyEvasion',
+        }.contains(id) &&
+        (value < 0 || value > 1e9)) {
+      throw const FormatException('Укажите число от 0 до миллиарда');
+    }
   }
 
   Object _listValue(Object? value) {
