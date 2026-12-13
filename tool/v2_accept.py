@@ -39,7 +39,7 @@ def run_stage(program, home, stage, *, command=None):
         raise ValueError(result)
     require(result.get("engineSession") and result["source"] == "ggg-native", "Нет сессии GGG")
     require(result["life"] == 1160 and result["level"] == 90, f"Неверные показатели {result}")
-    require(result["dps"] == 58.75, f"Неверный урон {result}")
+    require(abs(result["dps"] - 65.8) < 1e-8, f"Неверный урон {result}")
     print(stage, result, flush=True)
     return result
 

@@ -257,6 +257,23 @@ class _Selector extends StatelessWidget {
 
 class _PrimaryStat extends StatelessWidget {
   const _PrimaryStat(this.report);
+
+  (String, String) _baseValues(JsonMap stats, String? damage) {
+    if (stats.containsKey('WeaponPhysicalMin')) {
+      return (
+        'Физический урон оружия',
+        '${formatStat(stats['WeaponPhysicalMin'])}–${formatStat(stats['WeaponPhysicalMax'])}',
+      );
+    }
+    if (damage == null)
+      return ('Очки дерева', formatStat(stats['PassivePoints']));
+    final upper = damage.replaceFirst('.min', '.max');
+    return (
+      'Базовый урон камня',
+      '${formatStat(stats[damage])}–${formatStat(stats[upper])}',
+    );
+  }
+
   final BuildReport report;
   @override
   Widget build(BuildContext context) {
@@ -266,17 +283,11 @@ class _PrimaryStat extends StatelessWidget {
       final damage = stats.keys
           .where((key) => key.startsWith('base.') && key.endsWith('.min'))
           .firstOrNull;
-      final stat = damage ?? 'PassivePoints';
-      final value = damage == null
-          ? formatStat(stats[stat])
-          : '${formatStat(stats[stat])}–${formatStat(stats[stat.replaceFirst('.min', '.max')])}';
+      final (label, value) = _baseValues(stats, damage);
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AppText(
-            damage == null ? 'Очки дерева' : 'Базовый урон камня',
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
+          AppText(label, style: Theme.of(context).textTheme.bodySmall),
           AppText(value, style: Spark.mono.copyWith(fontSize: 28)),
           if (stats['HitDPS'] case final num dps)
             AppText(
@@ -514,6 +525,17 @@ class CalculationsView extends StatelessWidget {
           'Расчёты',
           subtitle: 'Показатели текущего состояния сборки',
         ),
+        if (report.raw case {
+          'dataLeague': final String league,
+          'clientBuild': final String build,
+        })
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: AppText(
+              'Данные расчёта · $league · Steam $build',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ),
         if (report.skillPartSelector.isNotEmpty)
           _skillOption('parts', 'Часть умения', report.skillPartSelector),
         if (report.skillStatSetSelector.isNotEmpty)

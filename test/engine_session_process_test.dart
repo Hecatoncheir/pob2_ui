@@ -1414,7 +1414,11 @@ Future<void> _checkWorkshopSkillChoice(String executable) async {
   expect(model.state.error, isNull);
   final after = model.state.report!;
   expect(after.skillStatSetSelector['selected'], infused);
-  expect(after.stats['AverageDamage'], 24);
+  expect(options['enabled'], isTrue);
+  expect(after.raw['dataLeague'], 'Conquerors of Wraeclast');
+  expect(after.raw['clientBuild'], '27353744');
+  expect(after.stats['CritChance'], 9);
+  expect(after.stats['AverageDamage'], closeTo(24 * 1.09, 1e-8));
   expect(after.stats['HitDPS'], greaterThan(before.stats['HitDPS'] as num));
   final saved = await opened.file.readAsString();
   expect(saved, await _cliBuildXml(executable, opened.flags));

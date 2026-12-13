@@ -230,7 +230,9 @@ Future<void> _openWitch(WorkshopCubit model) async {
     {'id': 'Metadata/Items/Gems/SkillGemFrostbolt', 'level': 10, 'quality': 0},
   ]);
   _require(
-    added.committed && model.state.report?.stats['HitDPS'] == 58.75,
+    added.committed &&
+        ((model.state.report?.stats['HitDPS'] as num? ?? 0) - 65.8).abs() <
+            1e-8,
     model,
   );
 }

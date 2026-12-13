@@ -70,6 +70,21 @@ def assemble(engine, bundle, version):
     return binary, mcp
 
 
+def verify_attack(w):
+    hero = w.warrior(24)
+    require(hero["clientBuild"] == "27353744" and hero["dataLeague"] == "Conquerors of Wraeclast",
+            "Не совпала версия игровых данных")
+    w.report("equip_item", slot="Weapon 1", raw="Rarity: Normal\nWooden Club")
+    gem = dict(id="Metadata/Items/Gems/SkillGemEarthshatter", level=10)
+    r = w.report("add_skill_group", gems=[gem])
+    require(r["snapshot"]["buildInfo"]["statSets"]["enabled"], "Заблокирован выбор удара")
+    stats = r["stats"]
+    require(stats["BaseManaCost"] == 21 and stats["CritChance"] == 5, "Разлом земли")
+    require(abs(stats["HitDPS"] - 8 * 0.86 * 1.05 / 0.79) < 1e-8, "Удар булавой")
+    swapped = w.report("select_weapon_set", index=2)
+    require("HitDPS" not in swapped["stats"], "Учтена булава из неактивного набора")
+
+
 def verify_workshop(w):
     pools = check.resources(w)
     require(pools["level1"]["Life"] == 58 and pools["level100"]["Life"] == 1246, "Здоровье Воина")
@@ -81,8 +96,9 @@ def verify_workshop(w):
     modes = check.sets(w)
     require(modes["saved"] == modes["reopened"] == [1, 1, 1, 0], "Очки наборов")
     skill = check.skills(w)
-    require(skill["default"]["HitDPS"] == 58.75 and skill["status"] == "partial", "Морозная сфера")
-    require(abs(skill["rapid"]["HitDPS"] - 54.05) < 1e-8, "Ускорение сотворения чар")
+    require(abs(skill["default"]["HitDPS"] - 65.8) < 1e-8 and skill["status"] == "partial", "Морозная сфера")
+    require(abs(skill["rapid"]["HitDPS"] - 60.536) < 1e-8, "Ускорение сотворения чар")
+    verify_attack(w)
     character = check.character(w)
     require(character["ascendancyId"] > 0 and 3936 in character["nodes"], "Импорт персонажа")
     require(w.call("catalog", kind="gems", query="[DNT", limit=1)["total"] == 0, "Служебные записи")

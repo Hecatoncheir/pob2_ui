@@ -10,7 +10,7 @@ enum GameFile {
   catalog(
     'client-data.json',
     'POB2_GAME_DATA',
-    'a48c4d61c518f2b6c8b7cc0f318632961c13cbe73d75c9008b4bdd809f8dcff6',
+    'f42acc521625ab9ad9d026c011b83bde338aebc9212124ac0a0db26de60b4ef1',
   ),
   pictures(
     'client-art.zip',
