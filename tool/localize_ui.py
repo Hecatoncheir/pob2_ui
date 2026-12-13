@@ -203,6 +203,18 @@ def generate_lookup(messages, english):
     (ROOT / 'lib/ui/core/ui_messages.g.dart').write_text(''.join(output), encoding='utf-8')
 
 
+def fill_missing(current, messages, source, target, online):
+    # При обычной сборке сохраняем исходный текст. Его можно перевести при следующем обновлении.
+    missing = {key: source[key] for key, original in messages.items()
+               if key not in current or current[key] == original}
+    if online and missing:
+        current.update(translate(missing, 'ru' if target == 'en' else 'en', target))
+    for key, original in messages.items():
+        current.setdefault(key, original)
+    pending = sum(current[key] == original for key, original in messages.items())
+    print(f'{target} — строк с исходным текстом: {pending}')
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--translate', action='store_true')
@@ -217,14 +229,11 @@ def main():
     english = cache.setdefault('en', {})
     english.update({key: SEEDS[value] for key, value in messages.items() if value in SEEDS})
     apply_reviewed(cache, messages)
-    missing = {key: value for key, value in messages.items() if key not in english}
-    if missing and args.translate: english.update(translate(missing, 'ru', 'en'))
-    if any(key not in english for key in messages): raise ValueError('Не переведён базовый каталог')
     for locale, target in LANGUAGES.items():
         current = cache.setdefault(locale, {})
-        missing = {key: english[key] for key in messages if key not in current}
-        if missing and args.translate: current.update(translate(missing, 'en', target))
-        if any(key not in current for key in messages): raise ValueError('Нет строк языка ' + locale)
+        if locale != 'ru':
+            source = messages if locale == 'en' else english
+            fill_missing(current, messages, source, target, args.translate)
         catalog = {'@@locale': locale}
         for key, source in messages.items():
             catalog[key] = icu(current[key])

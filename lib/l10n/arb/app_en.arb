@@ -1,5 +1,44 @@
 {
   "@@locale": "en",
+  "m49de42d331": "+ Дух",
+  "@m49de42d331": {
+    "description": "+ Дух",
+    "placeholders": {}
+  },
+  "ma747ca0a9e": "+ Здоровье",
+  "@ma747ca0a9e": {
+    "description": "+ Здоровье",
+    "placeholders": {}
+  },
+  "m4dac97c3b3": "+ Интеллект",
+  "@m4dac97c3b3": {
+    "description": "+ Интеллект",
+    "placeholders": {}
+  },
+  "m98c9cf4e85": "+ Ловкость",
+  "@m98c9cf4e85": {
+    "description": "+ Ловкость",
+    "placeholders": {}
+  },
+  "m6c144bed38": "+ Мана",
+  "@m6c144bed38": {
+    "description": "+ Мана",
+    "placeholders": {}
+  },
+  "m4372086014": "+ Сила",
+  "@m4372086014": {
+    "description": "+ Сила",
+    "placeholders": {}
+  },
+  "m7a414a4787": "+{p0} очк.",
+  "@m7a414a4787": {
+    "description": "+{p0} очк.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "mf070207e99": "CLI, MCP and the app share a session. Connect to open the shared XML and change the character level.",
   "@mf070207e99": {
     "description": "CLI, MCP и приложение видят одну сессию. После подключения можно открыть общий XML и изменить уровень персонажа.",
@@ -10,9 +49,24 @@
     "description": "DPS до",
     "placeholders": {}
   },
+  "m70825cd403": "DPS до защиты цели, одно попадание",
+  "@m70825cd403": {
+    "description": "DPS до защиты цели, одно попадание",
+    "placeholders": {}
+  },
   "m4577961ef0": "Bleed DPS",
   "@m4577961ef0": {
     "description": "DPS кровотечения",
+    "placeholders": {}
+  },
+  "m1c0d43548c": "DPS одного попадания · ",
+  "@m1c0d43548c": {
+    "description": "DPS одного попадания · ",
+    "placeholders": {}
+  },
+  "md6b99443d2": "DPS основного умения",
+  "@md6b99443d2": {
+    "description": "DPS основного умения",
     "placeholders": {}
   },
   "m702f584eba": "Poison DPS",
@@ -25,6 +79,11 @@
     "description": "DPS поджога",
     "placeholders": {}
   },
+  "m13cd1fe98b": "DPS попаданий по цели",
+  "@m13cd1fe98b": {
+    "description": "DPS попаданий по цели",
+    "placeholders": {}
+  },
   "m51830b0d65": "DPS after",
   "@m51830b0d65": {
     "description": "DPS после",
@@ -33,6 +92,16 @@
   "m986eb99e35": "Impale + Hit DPS",
   "@m986eb99e35": {
     "description": "DPS пронзания и ударов",
+    "placeholders": {}
+  },
+  "m99dc44d33c": "DPS ротации",
+  "@m99dc44d33c": {
+    "description": "DPS ротации",
+    "placeholders": {}
+  },
+  "mb9a289c3e2": "DPS состояний умения",
+  "@mb9a289c3e2": {
+    "description": "DPS состояний умения",
     "placeholders": {}
   },
   "m9ec0f47b47": "Hit DPS",
@@ -45,44 +114,14 @@
     "description": "DPS умения",
     "placeholders": {}
   },
+  "mb2cb4230f0": "EHP учитывает блок, уклонение и отклонение в серии одинаковых ударов без восстановления. В таблице показан прошедший удар.",
+  "@mb2cb4230f0": {
+    "description": "EHP учитывает блок, уклонение и отклонение в серии одинаковых ударов без восстановления. В таблице показан прошедший удар.",
+    "placeholders": {}
+  },
   "m90c737452b": "HTTP proxy",
   "@m90c737452b": {
     "description": "HTTP-прокси",
-    "placeholders": {}
-  },
-  "m0c63e733f9": "Lua did not return all icons",
-  "@m0c63e733f9": {
-    "description": "Lua вернул не все иконки",
-    "placeholders": {}
-  },
-  "m88beda68f0": "Lua returned an incomplete catalog",
-  "@m88beda68f0": {
-    "description": "Lua вернул неполный каталог",
-    "placeholders": {}
-  },
-  "m774193669c": "Lua returned an empty tree",
-  "@m774193669c": {
-    "description": "Lua вернул пустое дерево",
-    "placeholders": {}
-  },
-  "m152f871d87": "Lua stopped",
-  "@m152f871d87": {
-    "description": "Lua завершился",
-    "placeholders": {}
-  },
-  "m186b7a4956": "Lua assigned a different path.",
-  "@m186b7a4956": {
-    "description": "Lua назначил другой путь.",
-    "placeholders": {}
-  },
-  "mbb582808f3": "Lua did not return the build XML",
-  "@mbb582808f3": {
-    "description": "Lua не вернул XML сборки",
-    "placeholders": {}
-  },
-  "ma83268a520": "Lua did not return the class catalog",
-  "@ma83268a520": {
-    "description": "Lua не вернул каталог классов",
     "placeholders": {}
   },
   "me9dd147860": "Lua did not return a gem description",
@@ -90,68 +129,9 @@
     "description": "Lua не вернул описание камня",
     "placeholders": {}
   },
-  "m59e00dc2d6": "Lua did not return condition description",
-  "@m59e00dc2d6": {
-    "description": "Lua не вернул описание условия",
-    "placeholders": {}
-  },
-  "m198b0a77f8": "Lua did not return the build report",
-  "@m198b0a77f8": {
-    "description": "Lua не вернул отчёт сборки",
-    "placeholders": {}
-  },
-  "me5a8731a92": "Lua returned no support preview",
-  "@me5a8731a92": {
-    "description": "Lua не вернул оценку поддержки",
-    "placeholders": {}
-  },
-  "m5bf96935c9": "Lua returned no warnings for this calculation.",
-  "@m5bf96935c9": {
-    "description": "Lua не вернул предупреждений для этого расчёта.",
-    "placeholders": {}
-  },
-  "m1f463483a4": "Lua did not return node information",
-  "@m1f463483a4": {
-    "description": "Lua не вернул сведения об узле",
-    "placeholders": {}
-  },
-  "m35f86d9c5e": "Lua did not return gem compatibility",
-  "@m35f86d9c5e": {
-    "description": "Lua не вернул совместимость камней",
-    "placeholders": {}
-  },
-  "m1810485f55": "Lua did not return tree point counters.",
-  "@m1810485f55": {
-    "description": "Lua не вернул счётчики очков дерева.",
-    "placeholders": {}
-  },
-  "mecc0fe5cd1": "Lua did not return stats",
-  "@mecc0fe5cd1": {
-    "description": "Lua не вернул характеристики",
-    "placeholders": {}
-  },
-  "m4358fa9bda": "Lua could not apply this milestone",
-  "@m4358fa9bda": {
-    "description": "Lua не смог применить этот этап",
-    "placeholders": {}
-  },
-  "mf01de15993": "Lua responding · {p0} classes · compatibility checked",
-  "@mf01de15993": {
-    "description": "Lua отвечает · {p0} классов · совместимость проверена",
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      }
-    }
-  },
-  "m79df86397e": "Lua disconnected",
-  "@m79df86397e": {
-    "description": "Lua отключён",
-    "placeholders": {}
-  },
-  "m3717fab485": "Lua applied different calculation settings",
-  "@m3717fab485": {
-    "description": "Lua применил разные условия расчёта",
+  "mfb44154ecc": "PoB II · Автономный расчёт",
+  "@mfb44154ecc": {
+    "description": "PoB II · Автономный расчёт",
     "placeholders": {}
   },
   "mcdf95e40cd": "PoB II · Workshop",
@@ -167,11 +147,6 @@
   "mebbddaaf16": "PoB returned incorrect character data.",
   "@mebbddaaf16": {
     "description": "PoB вернул неверные данные персонажа.",
-    "placeholders": {}
-  },
-  "m16a6aabd6a": "PoB returned incorrect character list.",
-  "@m16a6aabd6a": {
-    "description": "PoB вернул неверный список персонажей.",
     "placeholders": {}
   },
   "mb8ddc14d08": "PoB did not return the correct search link",
@@ -192,16 +167,6 @@
   "m35a791a827": "PoB did not confirm support compatibility",
   "@m35a791a827": {
     "description": "PoB не подтвердил совместимость поддержки",
-    "placeholders": {}
-  },
-  "mef355f9087": "PoB does not provide the number of available sockets for this skill",
-  "@mef355f9087": {
-    "description": "PoB не предоставляет число доступных ячеек этого умения",
-    "placeholders": {}
-  },
-  "m917bb579d9": "PoB did not return the builds folder path.",
-  "@m917bb579d9": {
-    "description": "PoB не сообщил путь к папке сборок.",
     "placeholders": {}
   },
   "m4489788af8": "PoB confirmed compatibility",
@@ -243,6 +208,36 @@
   "@m48b85b75c4": {
     "description": "pob2mcp может править сборки, управлять библиотекой, файлами, компонентами и приложением. Если вы смените сборку вручную, доступ отключится.",
     "placeholders": {}
+  },
+  "m8f4f2b8df1": "{p0} · {p1}\nБроня {p2} · Уклонение {p3} · Щит {p4}",
+  "@m8f4f2b8df1": {
+    "description": "{p0} · {p1}\nБроня {p2} · Уклонение {p3} · Щит {p4}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      },
+      "p4": {
+        "type": "String"
+      }
+    }
+  },
+  "m3118d82991": "{p0} · вклад в DPS",
+  "@m3118d82991": {
+    "description": "{p0} · вклад в DPS",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "m613198439d": "{p0} · copy",
   "@m613198439d": {
@@ -312,6 +307,21 @@
     "description": "Автоматически",
     "placeholders": {}
   },
+  "mdcef9f7398": "Автоматически сотворено чар",
+  "@mdcef9f7398": {
+    "description": "Автоматически сотворено чар",
+    "placeholders": {}
+  },
+  "mef957ddae7": "Автономный план",
+  "@mef957ddae7": {
+    "description": "Автономный план",
+    "placeholders": {}
+  },
+  "m1760ab0cac": "Автономный расчёт",
+  "@m1760ab0cac": {
+    "description": "Автономный расчёт",
+    "placeholders": {}
+  },
   "mfdee5c1897": "Address and port",
   "@mfdee5c1897": {
     "description": "Адрес и порт",
@@ -331,6 +341,42 @@
     "description": "Амулет",
     "placeholders": {}
   },
+  "mf240550099": "Архив GGG {p0} · только дерево",
+  "@mf240550099": {
+    "description": "Архив GGG {p0} · только дерево",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "md9fd104769": "Атак в секунду {p0} · Крит. шанс {p1}%",
+  "@md9fd104769": {
+    "description": "Атак в секунду {p0} · Крит. шанс {p1}%",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "mb5ba685b67": "Атак оружием в секунду",
+  "@mb5ba685b67": {
+    "description": "Атак оружием в секунду",
+    "placeholders": {}
+  },
+  "m94f85adc75": "Атак приспешника в секунду",
+  "@m94f85adc75": {
+    "description": "Атак приспешника в секунду",
+    "placeholders": {}
+  },
+  "m8d9b384518": "Атака снарядом",
+  "@m8d9b384518": {
+    "description": "Атака снарядом",
+    "placeholders": {}
+  },
   "m4b70491e0e": "Passive attribute",
   "@m4b70491e0e": {
     "description": "Атрибут пассива",
@@ -341,9 +387,76 @@
     "description": "Ауры",
     "placeholders": {}
   },
+  "m5f1da9518f": "База",
+  "@m5f1da9518f": {
+    "description": "База",
+    "placeholders": {}
+  },
   "mc11be494c0": "Item base",
   "@mc11be494c0": {
     "description": "База предмета",
+    "placeholders": {}
+  },
+  "m7b23de0a47": "Базовая длительность, с",
+  "@m7b23de0a47": {
+    "description": "Базовая длительность, с",
+    "placeholders": {}
+  },
+  "m7d0691fa13": "Базовое время атаки, с",
+  "@m7d0691fa13": {
+    "description": "Базовое время атаки, с",
+    "placeholders": {}
+  },
+  "mcb101f0514": "Базовые атаки всей группы, урон/с",
+  "@mcb101f0514": {
+    "description": "Базовые атаки всей группы, урон/с",
+    "placeholders": {}
+  },
+  "m25de3a728f": "Базовые правила",
+  "@m25de3a728f": {
+    "description": "Базовые правила",
+    "placeholders": {}
+  },
+  "m28b5b10002": "Базовый постепенный урон в секунду",
+  "@m28b5b10002": {
+    "description": "Базовый постепенный урон в секунду",
+    "placeholders": {}
+  },
+  "m3d7a80a820": "Базовый предел зомби",
+  "@m3d7a80a820": {
+    "description": "Базовый предел зомби",
+    "placeholders": {}
+  },
+  "m48dc5db3d7": "Базовый расход маны",
+  "@m48dc5db3d7": {
+    "description": "Базовый расход маны",
+    "placeholders": {}
+  },
+  "m8faf1aa157": "Базовый урон камня",
+  "@m8faf1aa157": {
+    "description": "Базовый урон камня",
+    "placeholders": {}
+  },
+  "mbe3072ca2b": "Базовый урон приспешника за удар",
+  "@mbe3072ca2b": {
+    "description": "Базовый урон приспешника за удар",
+    "placeholders": {}
+  },
+  "m889819e5dc": "Базовый физический урон {p0}–{p1}",
+  "@m889819e5dc": {
+    "description": "Базовый физический урон {p0}–{p1}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "md923fcaf66": "Базы предметов",
+  "@md923fcaf66": {
+    "description": "Базы предметов",
     "placeholders": {}
   },
   "m7d4b534b8d": "No ascendancy",
@@ -361,6 +474,11 @@
     "description": "Без подсветки",
     "placeholders": {}
   },
+  "m603cdecf0a": "Без предела",
+  "@m603cdecf0a": {
+    "description": "Без предела",
+    "placeholders": {}
+  },
   "m2f8bfdf88b": "No proxy",
   "@m2f8bfdf88b": {
     "description": "Без прокси",
@@ -371,9 +489,19 @@
     "description": "Бирюзовый",
     "placeholders": {}
   },
+  "me3c88d1357": "Ближний бой",
+  "@me3c88d1357": {
+    "description": "Ближний бой",
+    "placeholders": {}
+  },
   "mfc52cf98ef": "Block",
   "@mfc52cf98ef": {
     "description": "Блок",
+    "placeholders": {}
+  },
+  "mbcb6766789": "Блок этого удара",
+  "@mbcb6766789": {
+    "description": "Блок этого удара",
     "placeholders": {}
   },
   "mcfc5b8cfb6": "Warcries",
@@ -381,9 +509,49 @@
     "description": "Боевые кличи",
     "placeholders": {}
   },
+  "m1a94c8cbf9": "Бонус духа",
+  "@m1a94c8cbf9": {
+    "description": "Бонус духа",
+    "placeholders": {}
+  },
+  "mef7f429215": "Бонус здоровья",
+  "@mef7f429215": {
+    "description": "Бонус здоровья",
+    "placeholders": {}
+  },
+  "mecd7c8d8ac": "Бонус к урону крита приспешника, %",
+  "@mecd7c8d8ac": {
+    "description": "Бонус к урону крита приспешника, %",
+    "placeholders": {}
+  },
+  "mf72e3f5c2c": "Бонус к урону усиленного зомби, %",
+  "@mf72e3f5c2c": {
+    "description": "Бонус к урону усиленного зомби, %",
+    "placeholders": {}
+  },
+  "m18f5fc9c93": "Бонус крита, %",
+  "@m18f5fc9c93": {
+    "description": "Бонус крита, %",
+    "placeholders": {}
+  },
+  "mda6cc2dfde": "Бонус маны",
+  "@mda6cc2dfde": {
+    "description": "Бонус маны",
+    "placeholders": {}
+  },
+  "m7ff297c1d1": "Бонус после пронзания от качества, %",
+  "@m7ff297c1d1": {
+    "description": "Бонус после пронзания от качества, %",
+    "placeholders": {}
+  },
   "mb1ff29da2c": "Armour",
   "@mb1ff29da2c": {
     "description": "Броня",
+    "placeholders": {}
+  },
+  "mc5e24db5ab": "Броня щита",
+  "@mc5e24db5ab": {
+    "description": "Броня щита",
     "placeholders": {}
   },
   "m0b6f02a8f4": "To be allocated",
@@ -410,6 +578,15 @@
     "description": "Было",
     "placeholders": {}
   },
+  "m663186215b": "Было · {p0}",
+  "@m663186215b": {
+    "description": "Было · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "m84e960d40a": "Budget",
   "@m84e960d40a": {
     "description": "Бюджет",
@@ -418,6 +595,11 @@
   "m2b96f1cb20": "There are no characters available on the account.",
   "@m2b96f1cb20": {
     "description": "В аккаунте нет доступных персонажей.",
+    "placeholders": {}
+  },
+  "m64b6cdf3e1": "В бою",
+  "@m64b6cdf3e1": {
+    "description": "В бою",
     "placeholders": {}
   },
   "m60bb05b2f1": "There is no PoB code on the clipboard.",
@@ -430,9 +612,29 @@
     "description": "В группе нет активных умений",
     "placeholders": {}
   },
-  "m236f24d00f": "The PoB code contains no exported ally effects.",
-  "@m236f24d00f": {
-    "description": "В коде PoB нет экспортированных эффектов союзника.",
+  "ma2cc77b91d": "В данных умения нет числа открытых ячеек поддержки",
+  "@ma2cc77b91d": {
+    "description": "В данных умения нет числа открытых ячеек поддержки",
+    "placeholders": {}
+  },
+  "mbc22b96e50": "В записи отсутствует ревизия сборки. Формат библиотеки не поддерживается.",
+  "@mbc22b96e50": {
+    "description": "В записи отсутствует ревизия сборки. Формат библиотеки не поддерживается.",
+    "placeholders": {}
+  },
+  "m60bfbe2440": "В каталоге несколько баз с этим названием. Выберите подходящую.",
+  "@m60bfbe2440": {
+    "description": "В каталоге несколько баз с этим названием. Выберите подходящую.",
+    "placeholders": {}
+  },
+  "m79bed6f8ad": "В коде нет свойств ауры союзника.",
+  "@m79bed6f8ad": {
+    "description": "В коде нет свойств ауры союзника.",
+    "placeholders": {}
+  },
+  "m9e6e0fbc1a": "В начале",
+  "@m9e6e0fbc1a": {
+    "description": "В начале",
     "placeholders": {}
   },
   "m08a1e12711": "Highest DPS gain first",
@@ -445,14 +647,14 @@
     "description": "В общей сессии нет XML сборки",
     "placeholders": {}
   },
-  "me6c01cf43b": "In the original PoB, enable Export Support and copy the ally''s build code. Only effects included in the export are available.",
-  "@me6c01cf43b": {
-    "description": "В оригинальном PoB включите Export Support и скопируйте код сборки союзника. Доступны только эффекты из этого экспорта.",
-    "placeholders": {}
-  },
   "m5e7ae30512": "In gem selection order",
   "@m5e7ae30512": {
     "description": "В порядке выбора камней",
+    "placeholders": {}
+  },
+  "mf3194a3cde": "В этом сценарии средний урон равен нулю. EHP не определено.",
+  "@mf3194a3cde": {
+    "description": "В этом сценарии средний урон равен нулю. EHP не определено.",
     "placeholders": {}
   },
   "m3e8bb03d9a": "Important indicators",
@@ -475,6 +677,11 @@
     "description": "Вариант умения",
     "placeholders": {}
   },
+  "m4d77a61bad": "Варианты узлов",
+  "@m4d77a61bad": {
+    "description": "Варианты узлов",
+    "placeholders": {}
+  },
   "m65d05ab17f": "Your next build",
   "@m65d05ab17f": {
     "description": "Ваша следующая сборка",
@@ -483,6 +690,11 @@
   "mda2dced409": "Enter the HTTP proxy address in host:port format.",
   "@mda2dced409": {
     "description": "Введите адрес HTTP-прокси в формате хост:порт.",
+    "placeholders": {}
+  },
+  "md6a9dfdd4f": "Введите итоговые свойства ауры по одному на строку, например «+40 to maximum Life». Неучтённые строки появятся в отчёте.",
+  "@md6a9dfdd4f": {
+    "description": "Введите итоговые свойства ауры по одному на строку, например «+40 to maximum Life». Неучтённые строки появятся в отчёте.",
     "placeholders": {}
   },
   "mfc903d7f16": "Enter a valid number",
@@ -530,14 +742,14 @@
     "description": "Введите число",
     "placeholders": {}
   },
+  "m7361a59bc3": "Вернуть архив GGG",
+  "@m7361a59bc3": {
+    "description": "Вернуть архив GGG",
+    "placeholders": {}
+  },
   "m73cac6c239": "Return point",
   "@m73cac6c239": {
     "description": "Вернуть очко",
-    "placeholders": {}
-  },
-  "m25b7d02ad2": "Restore the previous PoB version",
-  "@m25b7d02ad2": {
-    "description": "Вернуть предыдущую версию PoB",
     "placeholders": {}
   },
   "m495763fa3e": "Return node",
@@ -545,14 +757,24 @@
     "description": "Вернуть узел",
     "placeholders": {}
   },
+  "m8f0fa83dee": "Версия 2 использует официальное дерево GGG. Перенесите из клиента исходные значения до прибавок дерева. Расчёт учитывает одно попадание за применение без защиты цели, перезарядки и периодического урона.",
+  "@m8f0fa83dee": {
+    "description": "Версия 2 использует официальное дерево GGG. Перенесите из клиента исходные значения до прибавок дерева. Расчёт учитывает одно попадание за применение без защиты цели, перезарядки и периодического урона.",
+    "placeholders": {}
+  },
   "m07200fa94e": "Up to date",
   "@m07200fa94e": {
     "description": "Версия актуальна",
     "placeholders": {}
   },
-  "m7a228e0249": "The PoB data version changed. Restart PoB II to update all sessions.",
-  "@m7a228e0249": {
-    "description": "Версия данных PoB изменена. Перезапустите PoB II для обновления всех сессий.",
+  "md3ea4d0b95": "Взято",
+  "@md3ea4d0b95": {
+    "description": "Взято",
+    "placeholders": {}
+  },
+  "mde6f5a82b5": "Вклад дерева",
+  "@mde6f5a82b5": {
+    "description": "Вклад дерева",
     "placeholders": {}
   },
   "m4d1d43042e": "Enabled",
@@ -570,6 +792,11 @@
     "description": "Включите правки через pob2mcp.",
     "placeholders": {}
   },
+  "m0579fd03fa": "Вместимость шкал энергии",
+  "@m0579fd03fa": {
+    "description": "Вместимость шкал энергии",
+    "placeholders": {}
+  },
   "m3dcf849f05": "Socket capacity is unknown",
   "@m3dcf849f05": {
     "description": "Вместимость ячеек неизвестна",
@@ -580,14 +807,34 @@
     "description": "Вместо файла загрузки обнаружена ссылка",
     "placeholders": {}
   },
+  "m34e87d8f01": "Внешнее окно не используется в версии 2",
+  "@m34e87d8f01": {
+    "description": "Внешнее окно не используется в версии 2",
+    "placeholders": {}
+  },
+  "m124a642051": "Внешний движок не требуется",
+  "@m124a642051": {
+    "description": "Внешний движок не требуется",
+    "placeholders": {}
+  },
   "mb087f895b2": "Unallocating this node will give you:",
   "@mb087f895b2": {
     "description": "Возврат узла изменит показатели:",
     "placeholders": {}
   },
+  "maffa0dfae8": "Восстанавливаем пакет…",
+  "@maffa0dfae8": {
+    "description": "Восстанавливаем пакет…",
+    "placeholders": {}
+  },
   "m25d9d4dc90": "Recoverable ES",
   "@m25d9d4dc90": {
     "description": "Восстанавливаемый энергощит",
+    "placeholders": {}
+  },
+  "m67d96c277a": "Восстановить копию",
+  "@m67d96c277a": {
+    "description": "Восстановить копию",
     "placeholders": {}
   },
   "m0265d6c32b": "Life regen",
@@ -610,9 +857,39 @@
     "description": "Восстановленная сборка",
     "placeholders": {}
   },
+  "m064c355563": "Восстановлено здоровья",
+  "@m064c355563": {
+    "description": "Восстановлено здоровья",
+    "placeholders": {}
+  },
+  "mbd6f3e0183": "Восстановлено маны",
+  "@mbd6f3e0183": {
+    "description": "Восстановлено маны",
+    "placeholders": {}
+  },
   "m5e4d796025": "Ascendancy",
   "@m5e4d796025": {
     "description": "Восхождение",
+    "placeholders": {}
+  },
+  "m37aa9f6d36": "Восхождения",
+  "@m37aa9f6d36": {
+    "description": "Восхождения",
+    "placeholders": {}
+  },
+  "m1920b8b544": "Время призыва, с",
+  "@m1920b8b544": {
+    "description": "Время призыва, с",
+    "placeholders": {}
+  },
+  "m66ddf9992e": "Время сотворения, с",
+  "@m66ddf9992e": {
+    "description": "Время сотворения, с",
+    "placeholders": {}
+  },
+  "m7be98d4145": "Время, с",
+  "@m7be98d4145": {
+    "description": "Время, с",
     "placeholders": {}
   },
   "m215816bf42": "All",
@@ -625,9 +902,9 @@
     "description": "Все действия для этапа выполнены",
     "placeholders": {}
   },
-  "m4cd169b3d5": "All Lua stats",
-  "@m4cd169b3d5": {
-    "description": "Все показатели Lua",
+  "m800707688e": "Все показатели Go",
+  "@m800707688e": {
+    "description": "Все показатели Go",
     "placeholders": {}
   },
   "m51651958c6": "Total Attributes",
@@ -638,6 +915,11 @@
   "mcc4d85dabf": "All milestones completed",
   "@mcc4d85dabf": {
     "description": "Все этапы завершены",
+    "placeholders": {}
+  },
+  "m6913fa6758": "Всего",
+  "@m6913fa6758": {
+    "description": "Всего",
     "placeholders": {}
   },
   "m6fd7c8e4f1": "Total Life",
@@ -665,8 +947,8 @@
     "description": "Вставить код",
     "placeholders": {}
   },
-  "mdc4988d0b3": "Paste build code",
-  "@mdc4988d0b3": {
+  "mb438f258fe": "Вставить код сборки",
+  "@mb438f258fe": {
     "description": "Вставить код сборки",
     "placeholders": {}
   },
@@ -675,10 +957,27 @@
     "description": "Вставить найденный предмет",
     "placeholders": {}
   },
-  "m6bf3b12df4": "Paste the build XML. Lua will validate and calculate it.",
-  "@m6bf3b12df4": {
-    "description": "Вставьте XML сборки. Она будет проверена и рассчитана в Lua.",
+  "m262324eb5f": "Вставьте JSON персонажа или ответ API GGG. Проверка выполняется на этом компьютере.",
+  "@m262324eb5f": {
+    "description": "Вставьте JSON персонажа или ответ API GGG. Проверка выполняется на этом компьютере.",
     "placeholders": {}
+  },
+  "m2092d1d01f": "Вставьте XML сборки. Она будет проверена и рассчитана на Go.",
+  "@m2092d1d01f": {
+    "description": "Вставьте XML сборки. Она будет проверена и рассчитана на Go.",
+    "placeholders": {}
+  },
+  "m03c714d64c": "Встроенное дерево GGG {p0} - {p1} классов",
+  "@m03c714d64c": {
+    "description": "Встроенное дерево GGG {p0} - {p1} классов",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
   },
   "m99068c6fe4": "Second build",
   "@m99068c6fe4": {
@@ -730,9 +1029,14 @@
     "description": "Выберите неназначенный узел с доступным путём.",
     "placeholders": {}
   },
-  "m4a02239801": "Select the Path of Building build folder.",
-  "@m4a02239801": {
-    "description": "Выберите папку сборок Path of Building.",
+  "m20819f68c2": "Выберите папку для хранения сборок.",
+  "@m20819f68c2": {
+    "description": "Выберите папку для хранения сборок.",
+    "placeholders": {}
+  },
+  "mf0435f31b5": "Выберите папку сборок.",
+  "@mf0435f31b5": {
+    "description": "Выберите папку сборок.",
     "placeholders": {}
   },
   "m907fc4683f": "Choose supports to compare",
@@ -743,11 +1047,6 @@
   "m956c346c46": "Choose a build",
   "@m956c346c46": {
     "description": "Выберите сборку",
-    "placeholders": {}
-  },
-  "mb5cf5f66bc": "Select the same build folder as specified in the Path of Building.",
-  "@mb5cf5f66bc": {
-    "description": "Выберите ту же папку сборок, которая указана в Path of Building.",
     "placeholders": {}
   },
   "md97721c61e": "Allocate nodes and save your first step.",
@@ -765,14 +1064,14 @@
     "description": "Выберите установку PoB",
     "placeholders": {}
   },
-  "m39b5ac8d00": "Select an installation under “Configure PoB bridge”.",
-  "@m39b5ac8d00": {
-    "description": "Выберите установку в разделе «Настроить мост PoB».",
-    "placeholders": {}
-  },
   "m2749913680": "Select a characteristic and click Find.",
   "@m2749913680": {
     "description": "Выберите характеристику и нажмите «Найти».",
+    "placeholders": {}
+  },
+  "ma34ed23a74": "Выберите цель в списке дерева.",
+  "@ma34ed23a74": {
+    "description": "Выберите цель в списке дерева.",
     "placeholders": {}
   },
   "mf99d75f022": "Select an equipment slot",
@@ -805,6 +1104,11 @@
     "description": "Выбрать",
     "placeholders": {}
   },
+  "m5456c94b45": "Выбрать XML",
+  "@m5456c94b45": {
+    "description": "Выбрать XML",
+    "placeholders": {}
+  },
   "m0b27387ff0": "Choose XML file",
   "@m0b27387ff0": {
     "description": "Выбрать XML-файл",
@@ -835,9 +1139,19 @@
     "description": "Выбрать путь",
     "placeholders": {}
   },
+  "m7879b76546": "Выбрать снимок",
+  "@m7879b76546": {
+    "description": "Выбрать снимок",
+    "placeholders": {}
+  },
   "m20494f41ab": "Off",
   "@m20494f41ab": {
     "description": "Выключено",
+    "placeholders": {}
+  },
+  "ma665d03040": "Выносл.",
+  "@ma665d03040": {
+    "description": "Выносл.",
     "placeholders": {}
   },
   "mba092edc71": "Preview the current revision",
@@ -858,6 +1172,16 @@
   "m357ccc3e75": "Move up",
   "@m357ccc3e75": {
     "description": "Выше",
+    "placeholders": {}
+  },
+  "m5d9138c53f": "Горючесть за попытку попадания, п. п.",
+  "@m5d9138c53f": {
+    "description": "Горючесть за попытку попадания, п. п.",
+    "placeholders": {}
+  },
+  "m79762db1f3": "Горючесть при непрерывных ударах, %",
+  "@m79762db1f3": {
+    "description": "Горючесть при непрерывных ударах, %",
     "placeholders": {}
   },
   "m13b0a5cc9a": "Hotkeys",
@@ -913,9 +1237,9 @@
     "description": "Группы",
     "placeholders": {}
   },
-  "md05c31a479": "Path of Building data",
-  "@md05c31a479": {
-    "description": "Данные Path of Building",
+  "m5afe77af7f": "ДАННЫЕ GGG · РАСЧЁТ GO",
+  "@m5afe77af7f": {
+    "description": "ДАННЫЕ GGG · РАСЧЁТ GO",
     "placeholders": {}
   },
   "m5ecb894ab9": "PoB data updated",
@@ -923,9 +1247,36 @@
     "description": "Данные PoB обновлены",
     "placeholders": {}
   },
+  "m101ae77ad5": "Данные дерева © Grinding Gear Games. GGG не связана с приложением и не выступает в его поддержку.",
+  "@m101ae77ad5": {
+    "description": "Данные дерева © Grinding Gear Games. GGG не связана с приложением и не выступает в его поддержку.",
+    "placeholders": {}
+  },
+  "m0419a50285": "Данные игры",
+  "@m0419a50285": {
+    "description": "Данные игры",
+    "placeholders": {}
+  },
+  "m753a422b91": "Данные расчёта · {p0} · Steam {p1}",
+  "@m753a422b91": {
+    "description": "Данные расчёта · {p0} · Steam {p1}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
   "m30423a9ce2": "Engine",
   "@m30423a9ce2": {
     "description": "Движок",
+    "placeholders": {}
+  },
+  "mbadf591c93": "Движок вернул не все иконки",
+  "@mbadf591c93": {
+    "description": "Движок вернул не все иконки",
     "placeholders": {}
   },
   "m03be18c368": "The engine did not return all atlas layers",
@@ -933,14 +1284,34 @@
     "description": "Движок вернул не все слои атласа",
     "placeholders": {}
   },
+  "m19a25570c1": "Движок вернул неизвестный формат результата.",
+  "@m19a25570c1": {
+    "description": "Движок вернул неизвестный формат результата.",
+    "placeholders": {}
+  },
   "m2206bb2615": "The engine returned incorrect connection parameters",
   "@m2206bb2615": {
     "description": "Движок вернул некорректные параметры подключения",
     "placeholders": {}
   },
+  "mbdf6962bc9": "Движок вернул неполный каталог",
+  "@mbdf6962bc9": {
+    "description": "Движок вернул неполный каталог",
+    "placeholders": {}
+  },
+  "mc2af36b6cb": "Движок вернул неполный отчёт.",
+  "@mc2af36b6cb": {
+    "description": "Движок вернул неполный отчёт.",
+    "placeholders": {}
+  },
   "mf68d71e67c": "The engine returned incompatible connection parameters",
   "@mf68d71e67c": {
     "description": "Движок вернул несовместимые параметры подключения",
+    "placeholders": {}
+  },
+  "m2cef70eb63": "Движок вернул пустое дерево",
+  "@m2cef70eb63": {
+    "description": "Движок вернул пустое дерево",
     "placeholders": {}
   },
   "mb2b47556c2": "The engine checked compatibility for a different skill",
@@ -953,6 +1324,11 @@
     "description": "Движок вернул сравнение другой ревизии",
     "placeholders": {}
   },
+  "mdb80c49514": "Движок завершился",
+  "@mdb80c49514": {
+    "description": "Движок завершился",
+    "placeholders": {}
+  },
   "m1e48341f0d": "The engine has stopped. {p0}",
   "@m1e48341f0d": {
     "description": "Движок завершился. {p0}",
@@ -962,14 +1338,79 @@
       }
     }
   },
+  "ma5e7ab1f96": "Движок назначил другой путь.",
+  "@ma5e7ab1f96": {
+    "description": "Движок назначил другой путь.",
+    "placeholders": {}
+  },
+  "m12e6a5b257": "Движок не вернул XML сборки",
+  "@m12e6a5b257": {
+    "description": "Движок не вернул XML сборки",
+    "placeholders": {}
+  },
   "mb6dc5488ee": "The engine did not return the changed nodes",
   "@mb6dc5488ee": {
     "description": "Движок не вернул изменённые узлы",
     "placeholders": {}
   },
+  "m8645a26380": "Движок не вернул каталог классов",
+  "@m8645a26380": {
+    "description": "Движок не вернул каталог классов",
+    "placeholders": {}
+  },
   "m1923e7c23c": "The engine did not return the library metadata",
   "@m1923e7c23c": {
     "description": "Движок не вернул метаданные библиотеки",
+    "placeholders": {}
+  },
+  "m802ab8ce9c": "Движок не вернул описание камня",
+  "@m802ab8ce9c": {
+    "description": "Движок не вернул описание камня",
+    "placeholders": {}
+  },
+  "m0dea111278": "Движок не вернул описание условия",
+  "@m0dea111278": {
+    "description": "Движок не вернул описание условия",
+    "placeholders": {}
+  },
+  "ma15788362f": "Движок не вернул отчёт сборки",
+  "@ma15788362f": {
+    "description": "Движок не вернул отчёт сборки",
+    "placeholders": {}
+  },
+  "m50102e9f05": "Движок не вернул оценку поддержки",
+  "@m50102e9f05": {
+    "description": "Движок не вернул оценку поддержки",
+    "placeholders": {}
+  },
+  "m9971ca9839": "Движок не вернул предупреждений для этого расчёта.",
+  "@m9971ca9839": {
+    "description": "Движок не вернул предупреждений для этого расчёта.",
+    "placeholders": {}
+  },
+  "m5207f33e73": "Движок не вернул сведения об узле",
+  "@m5207f33e73": {
+    "description": "Движок не вернул сведения об узле",
+    "placeholders": {}
+  },
+  "m1728fa97cd": "Движок не вернул совместимость камней",
+  "@m1728fa97cd": {
+    "description": "Движок не вернул совместимость камней",
+    "placeholders": {}
+  },
+  "m7cacaa6ea5": "Движок не вернул счётчики очков дерева.",
+  "@m7cacaa6ea5": {
+    "description": "Движок не вернул счётчики очков дерева.",
+    "placeholders": {}
+  },
+  "m84f3cc575c": "Движок не вернул характеристики",
+  "@m84f3cc575c": {
+    "description": "Движок не вернул характеристики",
+    "placeholders": {}
+  },
+  "m5d4bfb22e3": "Движок не ответил за 10 секунд.",
+  "@m5d4bfb22e3": {
+    "description": "Движок не ответил за 10 секунд.",
     "placeholders": {}
   },
   "md544c22a4f": "This engine does not provide a shared session report",
@@ -980,6 +1421,11 @@
   "ma19696672d": "This engine cannot create builds in the shared session",
   "@ma19696672d": {
     "description": "Движок не предоставляет создание сборок общей сессии",
+    "placeholders": {}
+  },
+  "mffdb911366": "Движок не смог применить этот этап",
+  "@mffdb911366": {
+    "description": "Движок не смог применить этот этап",
     "placeholders": {}
   },
   "m61f92fb847": "The engine did not report connection parameters",
@@ -997,6 +1443,34 @@
     "description": "Движок обновлён. Перезапустите PoB II.",
     "placeholders": {}
   },
+  "m7e5fe3f30c": "Движок отвечает · {p0}",
+  "@m7e5fe3f30c": {
+    "description": "Движок отвечает · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m160e54c615": "Движок отвечает · {p0} классов · совместимость проверена",
+  "@m160e54c615": {
+    "description": "Движок отвечает · {p0} классов · совместимость проверена",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m770dbc530f": "Движок отключён",
+  "@m770dbc530f": {
+    "description": "Движок отключён",
+    "placeholders": {}
+  },
+  "mc02cd2c6df": "Движок применил разные условия расчёта",
+  "@mc02cd2c6df": {
+    "description": "Движок применил разные условия расчёта",
+    "placeholders": {}
+  },
   "md27019b2d6": "The action or its parameters are not available.",
   "@md27019b2d6": {
     "description": "Действие или его параметры недоступны.",
@@ -1012,9 +1486,19 @@
     "description": "Действий в секунду",
     "placeholders": {}
   },
+  "m527028c7a1": "Действует",
+  "@m527028c7a1": {
+    "description": "Действует",
+    "placeholders": {}
+  },
   "me1daa9e250": "Tree",
   "@me1daa9e250": {
     "description": "Дерево",
+    "placeholders": {}
+  },
+  "mc6981e4cc7": "Дерево GGG и локальные таблицы клиента",
+  "@mc6981e4cc7": {
+    "description": "Дерево GGG и локальные таблицы клиента",
     "placeholders": {}
   },
   "m4c84b5ae39": "Tree unavailable",
@@ -1030,6 +1514,11 @@
         "type": "String"
       }
     }
+  },
+  "md78c58cfb3": "Дерево пассивных умений",
+  "@md78c58cfb3": {
+    "description": "Дерево пассивных умений",
+    "placeholders": {}
   },
   "m57d9f5cb7c": "Tree not yet available",
   "@m57d9f5cb7c": {
@@ -1049,6 +1538,26 @@
   "mff23476c58": "Dialogue MCP is not open; other dialogs require you to complete your input.",
   "@mff23476c58": {
     "description": "Диалог MCP не открыт; другие диалоги требуют завершения ввода.",
+    "placeholders": {}
+  },
+  "mc5ab49e318": "Длительность боя, с",
+  "@mc5ab49e318": {
+    "description": "Длительность боя, с",
+    "placeholders": {}
+  },
+  "m64ecf082bb": "Длительность цикла, с",
+  "@m64ecf082bb": {
+    "description": "Длительность цикла, с",
+    "placeholders": {}
+  },
+  "m6dfaa66223": "Длительные эффекты за цикл, урон/с",
+  "@m6dfaa66223": {
+    "description": "Длительные эффекты за цикл, урон/с",
+    "placeholders": {}
+  },
+  "m7465c5391c": "Для автономного расчёта нужен движок с командой native.",
+  "@m7465c5391c": {
+    "description": "Для автономного расчёта нужен движок с командой native.",
     "placeholders": {}
   },
   "m7152adf5d3": "Update the engine to select an attribute.",
@@ -1076,6 +1585,21 @@
     "description": "Для загрузки компонентов нужен интернет. После установки расчёты работают без сети.",
     "placeholders": {}
   },
+  "m8d2d17074a": "Для импорта используйте локальный файл сборки.",
+  "@m8d2d17074a": {
+    "description": "Для импорта используйте локальный файл сборки.",
+    "placeholders": {}
+  },
+  "mbc02d1b826": "Для локальных файлов проверяется контрольная сумма.",
+  "@mbc02d1b826": {
+    "description": "Для локальных файлов проверяется контрольная сумма.",
+    "placeholders": {}
+  },
+  "m2de39a6caa": "Для наборов",
+  "@m2de39a6caa": {
+    "description": "Для наборов",
+    "placeholders": {}
+  },
   "m130a0abbfa": "For original icons, update MCP to 0.6.0.",
   "@m130a0abbfa": {
     "description": "Для оригинальных иконок обновите MCP до 0.6.0.",
@@ -1099,11 +1623,6 @@
   "mf7dd91f91b": "Update the engine to change class.",
   "@mf7dd91f91b": {
     "description": "Для смены класса обновите движок.",
-    "placeholders": {}
-  },
-  "m10db96c5ff": "Set up PoB and MCP to compare builds",
-  "@m10db96c5ff": {
-    "description": "Для сравнения подготовьте PoB и MCP",
     "placeholders": {}
   },
   "m34279a696f": "Missing milestone parts use data from the current build.",
@@ -1131,15 +1650,39 @@
     "description": "Для этой ревизии расчёта ещё нет",
     "placeholders": {}
   },
+  "m4a38273155": "До",
+  "@m4a38273155": {
+    "description": "До",
+    "placeholders": {}
+  },
   "mcd80d82ab1": "Before adding",
   "@mcd80d82ab1": {
     "description": "До добавления",
+    "placeholders": {}
+  },
+  "m5b8f2173c0": "До и после переноса",
+  "@m5b8f2173c0": {
+    "description": "До и после переноса",
+    "placeholders": {}
+  },
+  "mcf1802a3e3": "До ограничений запаса",
+  "@mcf1802a3e3": {
+    "description": "До ограничений запаса",
     "placeholders": {}
   },
   "m08afe540b9": "To node",
   "@m08afe540b9": {
     "description": "До узла",
     "placeholders": {}
+  },
+  "m1fb12b5aab": "До узла — {p0} очк.",
+  "@m1fb12b5aab": {
+    "description": "До узла — {p0} очк.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "m8997ad5a89": "{p0} points to node",
   "@m8997ad5a89": {
@@ -1165,6 +1708,11 @@
     "description": "Добавить ключевой узел",
     "placeholders": {}
   },
+  "mb66810e408": "Добавить пакет",
+  "@mb66810e408": {
+    "description": "Добавить пакет",
+    "placeholders": {}
+  },
   "maf42afbd5f": "Add support",
   "@maf42afbd5f": {
     "description": "Добавить поддержку",
@@ -1173,6 +1721,11 @@
   "m9cef26392f": "Add item",
   "@m9cef26392f": {
     "description": "Добавить предмет",
+    "placeholders": {}
+  },
+  "ma7d00cbb70": "Добавлено  /  удалено  /  изменено",
+  "@ma7d00cbb70": {
+    "description": "Добавлено  /  удалено  /  изменено",
     "placeholders": {}
   },
   "mbc10505bdf": "Add a gem group to calculate a skill.",
@@ -1200,9 +1753,54 @@
     "description": "Дождитесь окончания жеста MCP.",
     "placeholders": {}
   },
+  "mfb0aad2e4d": "Доля времени в заморозке, %",
+  "@mfb0aad2e4d": {
+    "description": "Доля времени в заморозке, %",
+    "placeholders": {}
+  },
+  "mf189d45c5e": "Доля времени под действием яда, %",
+  "@mf189d45c5e": {
+    "description": "Доля времени под действием яда, %",
+    "placeholders": {}
+  },
+  "m207a469cbc": "Доля времени под поджогом, %",
+  "@m207a469cbc": {
+    "description": "Доля времени под поджогом, %",
+    "placeholders": {}
+  },
+  "med7b28444b": "Доля времени под шоком умения, %",
+  "@med7b28444b": {
+    "description": "Доля времени под шоком умения, %",
+    "placeholders": {}
+  },
+  "mbb560372d1": "Доля времени с кровотечением, %",
+  "@mbb560372d1": {
+    "description": "Доля времени с кровотечением, %",
+    "placeholders": {}
+  },
+  "m565bf545d9": "Доп. постепенный урон от истощения, %",
+  "@m565bf545d9": {
+    "description": "Доп. постепенный урон от истощения, %",
+    "placeholders": {}
+  },
+  "mfb36d9dd85": "Доп. урон от шока, %",
+  "@mfb36d9dd85": {
+    "description": "Доп. урон от шока, %",
+    "placeholders": {}
+  },
+  "m5707657096": "Дополнительные цепи от качества",
+  "@m5707657096": {
+    "description": "Дополнительные цепи от качества",
+    "placeholders": {}
+  },
   "mf0216281b8": "Additional slots",
   "@mf0216281b8": {
     "description": "Дополнительные ячейки",
+    "placeholders": {}
+  },
+  "m18becb1cb2": "Дополнительных ударов",
+  "@m18becb1cb2": {
+    "description": "Дополнительных ударов",
     "placeholders": {}
   },
   "m9719fefc91": "Reach level {p0}",
@@ -1228,6 +1826,11 @@
       }
     }
   },
+  "m460806a5f3": "Доступно",
+  "@m460806a5f3": {
+    "description": "Доступно",
+    "placeholders": {}
+  },
   "m5477f7cae5": "Available for cleaning: {p0} bytes",
   "@m5477f7cae5": {
     "description": "Доступно для очистки: {p0} байт",
@@ -1237,9 +1840,29 @@
       }
     }
   },
+  "m4c3725ac2f": "Доступно духа",
+  "@m4c3725ac2f": {
+    "description": "Доступно духа",
+    "placeholders": {}
+  },
+  "m22c3f08831": "Доступно здоровья",
+  "@m22c3f08831": {
+    "description": "Доступно здоровья",
+    "placeholders": {}
+  },
+  "m3771b4bdbf": "Доступно маны",
+  "@m3771b4bdbf": {
+    "description": "Доступно маны",
+    "placeholders": {}
+  },
   "m0983ea89cf": "Update available",
   "@m0983ea89cf": {
     "description": "Доступно обновление",
+    "placeholders": {}
+  },
+  "me7ee3529d4": "Доступных совпадений нет",
+  "@me7ee3529d4": {
+    "description": "Доступных совпадений нет",
     "placeholders": {}
   },
   "m04c320c05d": "Passive tree",
@@ -1247,9 +1870,24 @@
     "description": "Древо пассивных умений",
     "placeholders": {}
   },
+  "m81a7fa9152": "Другие источники",
+  "@m81a7fa9152": {
+    "description": "Другие источники",
+    "placeholders": {}
+  },
   "m41a4fa8b6a": "Spirit",
   "@m41a4fa8b6a": {
     "description": "Дух",
+    "placeholders": {}
+  },
+  "m1d998ba338": "Единиц здоровья за 1 дух",
+  "@m1d998ba338": {
+    "description": "Единиц здоровья за 1 дух",
+    "placeholders": {}
+  },
+  "mb5a08afb5e": "Единиц здоровья за 1 маны",
+  "@mb5a08afb5e": {
+    "description": "Единиц здоровья за 1 маны",
     "placeholders": {}
   },
   "m974eae850c": "If PoB asks you to save the build, respond in its window.",
@@ -1301,19 +1939,24 @@
     "description": "Завершите текущую операцию или закройте диалог PoB II.",
     "placeholders": {}
   },
+  "m1cccf3f458": "Загружаем изображения дерева с GitHub GGG…",
+  "@m1cccf3f458": {
+    "description": "Загружаем изображения дерева с GitHub GGG…",
+    "placeholders": {}
+  },
   "m230ebdecca": "Download updates automatically",
   "@m230ebdecca": {
     "description": "Загружать обновления автоматически",
     "placeholders": {}
   },
-  "m4f87fe4ac6": "Downloading Path of Building",
-  "@m4f87fe4ac6": {
-    "description": "Загрузка Path of Building",
-    "placeholders": {}
-  },
   "ma3d462aeec": "Downloading PoB MCP",
   "@ma3d462aeec": {
     "description": "Загрузка PoB MCP",
+    "placeholders": {}
+  },
+  "m674e4371ca": "Загрузка каталога игры",
+  "@m674e4371ca": {
+    "description": "Загрузка каталога игры",
     "placeholders": {}
   },
   "m912da5cc75": "Loading incomplete: {p0}",
@@ -1337,6 +1980,11 @@
   "m09fef6d0df": "Configured",
   "@m09fef6d0df": {
     "description": "Заданные",
+    "placeholders": {}
+  },
+  "m051fff3e5a": "Заданный удар",
+  "@m051fff3e5a": {
+    "description": "Заданный удар",
     "placeholders": {}
   },
   "m3ac5ed5a45": "Milestone tasks",
@@ -1389,6 +2037,11 @@
     "description": "Заметки сохраняются автоматически",
     "placeholders": {}
   },
+  "m71c256e2c9": "Заморозок за бой",
+  "@m71c256e2c9": {
+    "description": "Заморозок за бой",
+    "placeholders": {}
+  },
   "m5f5979b1b0": "Running diagnostics…",
   "@m5f5979b1b0": {
     "description": "Запускаем диагностику…",
@@ -1402,6 +2055,11 @@
   "ma2d2d73bb5": "Start setup",
   "@ma2d2d73bb5": {
     "description": "Запустить подготовку",
+    "placeholders": {}
+  },
+  "me492fac0db": "Зарезервировано",
+  "@me492fac0db": {
+    "description": "Зарезервировано",
     "placeholders": {}
   },
   "m1107806954": "Enchantments",
@@ -1424,6 +2082,16 @@
     "description": "Здоровье",
     "placeholders": {}
   },
+  "m49bdbde392": "Здоровье в конце боя",
+  "@m49bdbde392": {
+    "description": "Здоровье в конце боя",
+    "placeholders": {}
+  },
+  "m194b0e923a": "Здоровье за применение",
+  "@m194b0e923a": {
+    "description": "Здоровье за применение",
+    "placeholders": {}
+  },
   "ma4bb19e143": "Green",
   "@ma4bb19e143": {
     "description": "Зелёный",
@@ -1434,9 +2102,9 @@
     "description": "Значение",
     "placeholders": {}
   },
-  "mf6a527732e": "Value from the current Lua PoB report.",
-  "@mf6a527732e": {
-    "description": "Значение из текущего отчёта Lua PoB.",
+  "m9ba996bd43": "Значение из текущего отчёта движка Go.",
+  "@m9ba996bd43": {
+    "description": "Значение из текущего отчёта движка Go.",
     "placeholders": {}
   },
   "mb039d623c2": "Gold",
@@ -1459,6 +2127,26 @@
     "description": "Идентификатор сессии",
     "placeholders": {}
   },
+  "m9f785cfd29": "Из них особые атаки приспешников, урон/с",
+  "@m9f785cfd29": {
+    "description": "Из них особые атаки приспешников, урон/с",
+    "placeholders": {}
+  },
+  "m87c0a76311": "Из них приспешники, урон/с",
+  "@m87c0a76311": {
+    "description": "Из них приспешники, урон/с",
+    "placeholders": {}
+  },
+  "m22f10115a5": "Из них срабатывания, урон/с",
+  "@m22f10115a5": {
+    "description": "Из них срабатывания, урон/с",
+    "placeholders": {}
+  },
+  "mb2cf7c5078": "Из них усиленных зомби",
+  "@mb2cf7c5078": {
+    "description": "Из них усиленных зомби",
+    "placeholders": {}
+  },
   "ma48353b7b1": "Melee avoid chance",
   "@ma48353b7b1": {
     "description": "Избежание атак вблизи",
@@ -1472,6 +2160,16 @@
   "mdcd4c2c384": "Spell avoid chance",
   "@mdcd4c2c384": {
     "description": "Избежание чар",
+    "placeholders": {}
+  },
+  "m2d715cf8ba": "Изменения в сборке",
+  "@m2d715cf8ba": {
+    "description": "Изменения в сборке",
+    "placeholders": {}
+  },
+  "m4685743ef9": "Изменения максимумов, %",
+  "@m4685743ef9": {
+    "description": "Изменения максимумов, %",
     "placeholders": {}
   },
   "m7b447f3126": "Skill changes",
@@ -1504,9 +2202,29 @@
     "description": "Изображение камня недоступно",
     "placeholders": {}
   },
+  "md5326628b5": "Изображения дерева GGG",
+  "@md5326628b5": {
+    "description": "Изображения дерева GGG",
+    "placeholders": {}
+  },
+  "mfbfcc8341c": "Изображения дерева сохранены. Перезапустите приложение.",
+  "@mfbfcc8341c": {
+    "description": "Изображения дерева сохранены. Перезапустите приложение.",
+    "placeholders": {}
+  },
+  "m204becab8d": "Изображения камней и вещей",
+  "@m204becab8d": {
+    "description": "Изображения камней и вещей",
+    "placeholders": {}
+  },
   "ma3bb99f458": "Icon",
   "@ma3bb99f458": {
     "description": "Иконка",
+    "placeholders": {}
+  },
+  "m28682d11cc": "Импорт персонажа GGG",
+  "@m28682d11cc": {
+    "description": "Импорт персонажа GGG",
     "placeholders": {}
   },
   "medafd2f9d8": "Importing a character from PoB",
@@ -1574,9 +2292,24 @@
     "description": "Используется локальная копия данных PoB",
     "placeholders": {}
   },
-  "m56e46960c1": "Source",
-  "@m56e46960c1": {
-    "description": "Источник",
+  "m7077043062": "Испытания",
+  "@m7077043062": {
+    "description": "Испытания",
+    "placeholders": {}
+  },
+  "md5cd524fe2": "Истекло",
+  "@md5cd524fe2": {
+    "description": "Истекло",
+    "placeholders": {}
+  },
+  "mf166866e49": "Источники показателей",
+  "@mf166866e49": {
+    "description": "Источники показателей",
+    "placeholders": {}
+  },
+  "mf30b48507d": "Исходные значения",
+  "@mf30b48507d": {
+    "description": "Исходные значения",
     "placeholders": {}
   },
   "md979a7de14": "Baseline DPS: {p0}",
@@ -1588,19 +2321,34 @@
       }
     }
   },
-  "m26c6ade68e": "Source Lua engine and game data",
-  "@m26c6ade68e": {
-    "description": "Исходный Lua-движок и игровые данные",
-    "placeholders": {}
-  },
   "m95cbeda583": "Original report",
   "@m95cbeda583": {
     "description": "Исходный отчёт",
     "placeholders": {}
   },
+  "m4706e4a4a3": "Итог",
+  "@m4706e4a4a3": {
+    "description": "Итог",
+    "placeholders": {}
+  },
+  "mafadc00084": "Итоги",
+  "@mafadc00084": {
+    "description": "Итоги",
+    "placeholders": {}
+  },
+  "m713073ed86": "Итоговый множитель",
+  "@m713073ed86": {
+    "description": "Итоговый множитель",
+    "placeholders": {}
+  },
   "mc99eefdd60": "There is no path to the selected node.",
   "@mc99eefdd60": {
     "description": "К выбранному узлу нет пути.",
+    "placeholders": {}
+  },
+  "mb14a29a5d7": "К старту класса",
+  "@mb14a29a5d7": {
+    "description": "К старту класса",
     "placeholders": {}
   },
   "mfc105fdc07": "Gem enabled",
@@ -1611,6 +2359,16 @@
   "m49bbce4771": "Support gem",
   "@m49bbce4771": {
     "description": "Камень поддержки",
+    "placeholders": {}
+  },
+  "m658eb87b53": "Камни",
+  "@m658eb87b53": {
+    "description": "Камни",
+    "placeholders": {}
+  },
+  "m8b34bf650c": "Камни и базы предметов",
+  "@m8b34bf650c": {
+    "description": "Камни и базы предметов",
     "placeholders": {}
   },
   "m05b721e615": "No gems found",
@@ -1657,18 +2415,23 @@
     "description": "Класс",
     "placeholders": {}
   },
-  "m7d2ca2f8c3": "Build code",
-  "@m7d2ca2f8c3": {
+  "ma860280b00": "Классы",
+  "@ma860280b00": {
+    "description": "Классы",
+    "placeholders": {}
+  },
+  "m82235c20b4": "Build code",
+  "@m82235c20b4": {
     "description": "Код сборки",
     "placeholders": {}
   },
-  "m11e0efa7e0": "PoB code copied",
-  "@m11e0efa7e0": {
+  "m0537605357": "Код сборки скопирован",
+  "@m0537605357": {
     "description": "Код сборки скопирован",
     "placeholders": {}
   },
-  "m1f33608c34": "The PoB code is too large.",
-  "@m1f33608c34": {
+  "m0146c57af8": "Код сборки слишком велик.",
+  "@m0146c57af8": {
     "description": "Код сборки слишком велик.",
     "placeholders": {}
   },
@@ -1702,14 +2465,24 @@
     "description": "Комплектный движок обновляется вместе с PoB II",
     "placeholders": {}
   },
-  "m9c01f77f07": "Components are installed. You can connect Lua.",
-  "@m9c01f77f07": {
-    "description": "Компоненты установлены. Можно подключить Lua.",
+  "m45f8788740": "Контрольный удар",
+  "@m45f8788740": {
+    "description": "Контрольный удар",
     "placeholders": {}
   },
-  "mcf9fbc3f41": "Translation checksum mismatch",
-  "@mcf9fbc3f41": {
-    "description": "Контрольная сумма перевода не совпала",
+  "m1983e166c6": "Копия восстановлена. Перезапустите приложение.",
+  "@m1983e166c6": {
+    "description": "Копия восстановлена. Перезапустите приложение.",
+    "placeholders": {}
+  },
+  "mc46c837545": "Копия отключена. Перезапустите приложение.",
+  "@mc46c837545": {
+    "description": "Копия отключена. Перезапустите приложение.",
+    "placeholders": {}
+  },
+  "m256a2c4da3": "Копия пакета сохранена в профиле. Перезапустите приложение.",
+  "@m256a2c4da3": {
+    "description": "Копия пакета сохранена в профиле. Перезапустите приложение.",
     "placeholders": {}
   },
   "m21b4d916f3": "Red",
@@ -1717,9 +2490,14 @@
     "description": "Красный",
     "placeholders": {}
   },
-  "m6916d088f3": "Crit. chance",
-  "@m6916d088f3": {
-    "description": "Крит. шанс",
+  "m3dc7c4367a": "Критический урон сверх обычного, %",
+  "@m3dc7c4367a": {
+    "description": "Критический урон сверх обычного, %",
+    "placeholders": {}
+  },
+  "m3425918c48": "Кровотечение, урон/с",
+  "@m3425918c48": {
+    "description": "Кровотечение, урон/с",
     "placeholders": {}
   },
   "m7bf311d808": "Off hand",
@@ -1737,6 +2515,11 @@
     "description": "Лига",
     "placeholders": {}
   },
+  "ma84a137cff": "Лимит",
+  "@ma84a137cff": {
+    "description": "Лимит",
+    "placeholders": {}
+  },
   "m609fc60c74": "Dexterity",
   "@m609fc60c74": {
     "description": "Ловкость",
@@ -1752,19 +2535,34 @@
     "description": "Локальная связь интерфейса с расчётами",
     "placeholders": {}
   },
+  "m5d13454cce": "Локальный движок готов.",
+  "@m5d13454cce": {
+    "description": "Локальный движок готов.",
+    "placeholders": {}
+  },
   "mba18ba5922": "Local PoB bridge",
   "@mba18ba5922": {
     "description": "Локальный мост PoB",
     "placeholders": {}
   },
-  "m3a1df08aa5": "The local bridge connects PoB II to the original Path of Building window. PoB2Engine can use it to import the build open there, import a character, or read the builds folder from the original PoB settings.",
-  "@m3a1df08aa5": {
-    "description": "Локальный мост нужен для связи PoB II с окном оригинального Path of Building. Через него PoB2Engine может забрать открытую там сборку, импортировать персонажа или узнать папку сборок из настроек оригинального PoB.",
-    "placeholders": {}
-  },
   "mab7d96eb1a": "Any base",
   "@mab7d96eb1a": {
     "description": "Любая база",
+    "placeholders": {}
+  },
+  "m5f546a78ff": "Макс.",
+  "@m5f546a78ff": {
+    "description": "Макс.",
+    "placeholders": {}
+  },
+  "md13d5773cc": "Макс. урон",
+  "@md13d5773cc": {
+    "description": "Макс. урон",
+    "placeholders": {}
+  },
+  "m2e5087a37f": "Макс. физ. урон оружия",
+  "@m2e5087a37f": {
+    "description": "Макс. физ. урон оружия",
     "placeholders": {}
   },
   "m187dafbec4": "Eff. Maximum Hit Taken",
@@ -1777,9 +2575,39 @@
     "description": "Максимум",
     "placeholders": {}
   },
+  "m176002ff6d": "Максимум духа",
+  "@m176002ff6d": {
+    "description": "Максимум духа",
+    "placeholders": {}
+  },
+  "mfab8a8a01c": "Максимум здоровья",
+  "@mfab8a8a01c": {
+    "description": "Максимум здоровья",
+    "placeholders": {}
+  },
+  "m7d7ded5543": "Максимум маны",
+  "@m7d7ded5543": {
+    "description": "Максимум маны",
+    "placeholders": {}
+  },
   "m0a4d6986a6": "Support gem limit:",
   "@m0a4d6986a6": {
     "description": "Максимум поддержек:",
+    "placeholders": {}
+  },
+  "mccaecdd1bc": "Максимум сопротивления молнии",
+  "@mccaecdd1bc": {
+    "description": "Максимум сопротивления молнии",
+    "placeholders": {}
+  },
+  "m4da0b53cdf": "Максимум сопротивления хаосу",
+  "@m4da0b53cdf": {
+    "description": "Максимум сопротивления хаосу",
+    "placeholders": {}
+  },
+  "mce50e69121": "Максимум сопротивления холоду",
+  "@mce50e69121": {
+    "description": "Максимум сопротивления холоду",
     "placeholders": {}
   },
   "mc73618fdf4": "Mana",
@@ -1787,9 +2615,24 @@
     "description": "Мана",
     "placeholders": {}
   },
+  "m25a9838e0a": "Мана в конце боя",
+  "@m25a9838e0a": {
+    "description": "Мана в конце боя",
+    "placeholders": {}
+  },
+  "mdd03abb306": "Мана на команды",
+  "@mdd03abb306": {
+    "description": "Мана на команды",
+    "placeholders": {}
+  },
   "m6c50317db8": "Workshop",
   "@m6c50317db8": {
     "description": "Мастерская",
+    "placeholders": {}
+  },
+  "m1a9f705e4c": "Мастерская сохраняет данные каждого выпуска автоматически. Чтобы сохранить ещё и сборку, заметки и показатели до обновления, выберите XML и нажмите «Сохранить снимок».",
+  "@m1a9f705e4c": {
+    "description": "Мастерская сохраняет данные каждого выпуска автоматически. Чтобы сохранить ещё и сборку, заметки и показатели до обновления, выберите XML и нажмите «Сохранить снимок».",
     "placeholders": {}
   },
   "m7e5029786d": "Scale 100%",
@@ -1807,9 +2650,34 @@
     "description": "Масштаб интерфейса",
     "placeholders": {}
   },
+  "mb298c567dc": "Меткость",
+  "@mb298c567dc": {
+    "description": "Меткость",
+    "placeholders": {}
+  },
+  "m85eea5189e": "Меткость на дистанции",
+  "@m85eea5189e": {
+    "description": "Меткость на дистанции",
+    "placeholders": {}
+  },
+  "m2790009a58": "Меткость противника",
+  "@m2790009a58": {
+    "description": "Меткость противника",
+    "placeholders": {}
+  },
   "mbf2ab0ec3e": "Sword",
   "@mbf2ab0ec3e": {
     "description": "Меч",
+    "placeholders": {}
+  },
+  "m3d77230fb2": "Мин. урон",
+  "@m3d77230fb2": {
+    "description": "Мин. урон",
+    "placeholders": {}
+  },
+  "m3e9c638e83": "Мин. физ. урон оружия",
+  "@m3e9c638e83": {
+    "description": "Мин. физ. урон оружия",
     "placeholders": {}
   },
   "m5248490c63": "Passive skill tree minimap",
@@ -1822,9 +2690,49 @@
     "description": "Минимум",
     "placeholders": {}
   },
+  "mef85692c56": "Множители указывайте через пробел. Например, 20 и −10 применяются как ×1,2 и ×0,9.",
+  "@mef85692c56": {
+    "description": "Множители указывайте через пробел. Например, 20 и −10 применяются как ×1,2 и ×0,9.",
+    "placeholders": {}
+  },
+  "m8ca061407f": "Множители, %",
+  "@m8ca061407f": {
+    "description": "Множители, %",
+    "placeholders": {}
+  },
+  "m509ff9c9ee": "Множитель брони",
+  "@m509ff9c9ee": {
+    "description": "Множитель брони",
+    "placeholders": {}
+  },
+  "m77896e45fb": "Множитель здоровья",
+  "@m77896e45fb": {
+    "description": "Множитель здоровья",
+    "placeholders": {}
+  },
   "m22e1e2c7ad": "Critical hit multiplier",
   "@m22e1e2c7ad": {
     "description": "Множитель критического удара",
+    "placeholders": {}
+  },
+  "ma13790a7fd": "Множитель маны",
+  "@ma13790a7fd": {
+    "description": "Множитель маны",
+    "placeholders": {}
+  },
+  "mce92b5845a": "Множитель сопротивления хаосу",
+  "@mce92b5845a": {
+    "description": "Множитель сопротивления хаосу",
+    "placeholders": {}
+  },
+  "mb64c5548a1": "Множитель уклонения",
+  "@mb64c5548a1": {
+    "description": "Множитель уклонения",
+    "placeholders": {}
+  },
+  "m54ef79a26d": "Множитель урона атаки, %",
+  "@m54ef79a26d": {
+    "description": "Множитель урона атаки, %",
     "placeholders": {}
   },
   "m508e2fb5f5": "Enemy modifiers",
@@ -1840,6 +2748,11 @@
   "m16d1252699": "Lightning",
   "@m16d1252699": {
     "description": "Молния",
+    "placeholders": {}
+  },
+  "mbc871ac79a": "Морозный шар",
+  "@mbc871ac79a": {
+    "description": "Морозный шар",
     "placeholders": {}
   },
   "mf8c37fc77b": "Bridge installed. Restart PoB to check the connection.",
@@ -1871,6 +2784,16 @@
     "description": "На этом расстоянии подходящих узлов нет.",
     "placeholders": {}
   },
+  "mf3cf3d3874": "Набор I",
+  "@mf3cf3d3874": {
+    "description": "Набор I",
+    "placeholders": {}
+  },
+  "md539512023": "Набор II",
+  "@md539512023": {
+    "description": "Набор II",
+    "placeholders": {}
+  },
   "me55cf2491b": "Passive tree set",
   "@me55cf2491b": {
     "description": "Набор дерева",
@@ -1881,6 +2804,11 @@
     "description": "Набор оружия",
     "placeholders": {}
   },
+  "m950493f49c": "Награды за задания и испытания",
+  "@m950493f49c": {
+    "description": "Награды за задания и испытания",
+    "placeholders": {}
+  },
   "mff86959fa1": "Body Armour",
   "@mff86959fa1": {
     "description": "Нагрудник",
@@ -1889,6 +2817,11 @@
   "m38509ab991": "Press the combination with Ctrl, Alt or Cmd. Esc - cancel.",
   "@m38509ab991": {
     "description": "Нажмите сочетание с Ctrl, Alt или Cmd. Esc — отмена.",
+    "placeholders": {}
+  },
+  "m1a9fb1f3cf": "Назад",
+  "@m1a9fb1f3cf": {
+    "description": "Назад",
     "placeholders": {}
   },
   "m0918b4ba92": "Title",
@@ -1906,6 +2839,11 @@
     "description": "Название или ID",
     "placeholders": {}
   },
+  "m02fba11678": "Название на английском или номер",
+  "@m02fba11678": {
+    "description": "Название на английском или номер",
+    "placeholders": {}
+  },
   "m51233393a5": "Build name",
   "@m51233393a5": {
     "description": "Название сборки",
@@ -1914,6 +2852,11 @@
   "m378e9ed8fc": "Milestone name",
   "@m378e9ed8fc": {
     "description": "Название этапа",
+    "placeholders": {}
+  },
+  "md9ca8919b5": "Название, ID или свойство",
+  "@md9ca8919b5": {
+    "description": "Название, ID или свойство",
     "placeholders": {}
   },
   "mfe4c378fa6": "Title: \"{p0}\" → \"{p1}\"",
@@ -1982,6 +2925,16 @@
     "description": "Найти условие",
     "placeholders": {}
   },
+  "mfedfbb713e": "Накопление оглушения",
+  "@mfedfbb713e": {
+    "description": "Накопление оглушения",
+    "placeholders": {}
+  },
+  "m6dc5b85c45": "Накоплено заморозки к концу боя, %",
+  "@m6dc5b85c45": {
+    "description": "Накоплено заморозки к концу боя, %",
+    "placeholders": {}
+  },
   "m9a92ce1cef": "Set up PoB bridge",
   "@m9a92ce1cef": {
     "description": "Настроить мост PoB",
@@ -2012,10 +2965,14 @@
     "description": "Не найден домашний каталог",
     "placeholders": {}
   },
-  "m3427d6812f": "Not recognized by Lua",
-  "@m3427d6812f": {
-    "description": "Не распознано Lua",
-    "placeholders": {}
+  "mbde416befc": "Не найден портрет Вестника войны. {p0}",
+  "@mbde416befc": {
+    "description": "Не найден портрет Вестника войны. {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "ma4994eb416": "Could not enable editing via pob2mcp. Check the PoB2Engine installation.",
   "@ma4994eb416": {
@@ -2058,14 +3015,19 @@
       }
     }
   },
-  "m8f6df28a92": "Could not close the Lua session: {p0}",
-  "@m8f6df28a92": {
-    "description": "Не удалось закрыть сессию Lua: {p0}",
+  "m4afd1756f6": "Не удалось закрыть сессию Go: {p0}",
+  "@m4afd1756f6": {
+    "description": "Не удалось закрыть сессию Go: {p0}",
     "placeholders": {
       "p0": {
         "type": "String"
       }
     }
+  },
+  "m813d48ab5d": "Не удалось запустить pob2-engine. Проверьте путь к движку.",
+  "@m813d48ab5d": {
+    "description": "Не удалось запустить pob2-engine. Проверьте путь к движку.",
+    "placeholders": {}
   },
   "m6dc7d664a3": "Failed to protect connection directory MCP",
   "@m6dc7d664a3": {
@@ -2075,6 +3037,15 @@
   "m8644bfa547": "Could not disable the previous MCP editor: {p0}",
   "@m8644bfa547": {
     "description": "Не удалось отключить прежний редактор MCP: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m75d0686d49": "Не удалось открыть атлас GGG. {p0}",
+  "@m75d0686d49": {
+    "description": "Не удалось открыть атлас GGG. {p0}",
     "placeholders": {
       "p0": {
         "type": "String"
@@ -2234,6 +3205,29 @@
       }
     }
   },
+  "mcb9734b242": "Не удалось прочитать ответ движка. Проверьте комплект приложения.",
+  "@mcb9734b242": {
+    "description": "Не удалось прочитать ответ движка. Проверьте комплект приложения.",
+    "placeholders": {}
+  },
+  "m79d4d68207": "Не удалось прочитать план. {p0}",
+  "@m79d4d68207": {
+    "description": "Не удалось прочитать план. {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "mb0f98afc26": "Не удалось прочитать портрет Вестника войны. {p0}",
+  "@mb0f98afc26": {
+    "description": "Не удалось прочитать портрет Вестника войны. {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "mbefc941808": "Failed to read node: {p0}",
   "@mbefc941808": {
     "description": "Не удалось прочитать узел: {p0}",
@@ -2247,6 +3241,15 @@
   "@m5b0627d21c": {
     "description": "Не удалось скопировать диагностику",
     "placeholders": {}
+  },
+  "me5bea2ed6b": "Не удалось сохранить автоматический снимок. {p0}",
+  "@me5bea2ed6b": {
+    "description": "Не удалось сохранить автоматический снимок. {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "m409f34eb59": "Failed to save group",
   "@m409f34eb59": {
@@ -2267,6 +3270,15 @@
   "@mdc2f51b827": {
     "description": "Не удалось сохранить план прокачки",
     "placeholders": {}
+  },
+  "mbb518872f7": "Не удалось сохранить план. {p0}",
+  "@mbb518872f7": {
+    "description": "Не удалось сохранить план. {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "m92233abcc1": "Could not save the theme.",
   "@m92233abcc1": {
@@ -2292,14 +3304,24 @@
     "description": "Не удалось удалить умение",
     "placeholders": {}
   },
+  "m3f10b35ebc": "Не хватает для резерва",
+  "@m3f10b35ebc": {
+    "description": "Не хватает для резерва",
+    "placeholders": {}
+  },
+  "m0a4db61777": "Не хватило",
+  "@m0a4db61777": {
+    "description": "Не хватило",
+    "placeholders": {}
+  },
   "m45c78389e9": "Insecure update address",
   "@m45c78389e9": {
     "description": "Небезопасный адрес обновления",
     "placeholders": {}
   },
-  "m7a4c30c971": "Invalid directory entry Lua",
-  "@m7a4c30c971": {
-    "description": "Неверная запись каталога Lua",
+  "m27e4053b76": "Неверная запись каталога Go",
+  "@m27e4053b76": {
+    "description": "Неверная запись каталога Go",
     "placeholders": {}
   },
   "m4412eb3d42": "Invalid download resume range",
@@ -2320,6 +3342,11 @@
   "m596dfa75c4": "Unknown command.",
   "@m596dfa75c4": {
     "description": "Неизвестная команда.",
+    "placeholders": {}
+  },
+  "m7409807a37": "Неизвестная редакция данных.",
+  "@m7409807a37": {
+    "description": "Неизвестная редакция данных.",
     "placeholders": {}
   },
   "md86c6427dc": "Unknown interface action.",
@@ -2370,9 +3397,9 @@
     "description": "Неизвестный язык.",
     "placeholders": {}
   },
-  "mf3a3cbeee9": "Incorrect icon Lua",
-  "@mf3a3cbeee9": {
-    "description": "Некорректная иконка Lua",
+  "m95ae3f077b": "Некорректная иконка Go",
+  "@m95ae3f077b": {
+    "description": "Некорректная иконка Go",
     "placeholders": {}
   },
   "me967307c68": "Incorrect editor command PoB II.",
@@ -2380,9 +3407,9 @@
     "description": "Некорректная команда редактора PoB II.",
     "placeholders": {}
   },
-  "mf1703df170": "Incorrect tree link Lua",
-  "@mf1703df170": {
-    "description": "Некорректная связь дерева Lua",
+  "m343fb8051e": "Некорректная связь дерева Go",
+  "@m343fb8051e": {
+    "description": "Некорректная связь дерева Go",
     "placeholders": {}
   },
   "m57e2535a94": "Incorrect search link",
@@ -2450,9 +3477,9 @@
     "description": "Некорректный размер файла",
     "placeholders": {}
   },
-  "m2469d9f2a8": "Invalid tree node Lua",
-  "@m2469d9f2a8": {
-    "description": "Некорректный узел дерева Lua",
+  "m98f98e8366": "Некорректный узел дерева Go",
+  "@m98f98e8366": {
+    "description": "Некорректный узел дерева Go",
     "placeholders": {}
   },
   "mf6d959d4c7": "Optional",
@@ -2485,9 +3512,14 @@
     "description": "Нет единственной контрольной суммы пакета",
     "placeholders": {}
   },
-  "mad247478cb": "No answer Lua",
-  "@mad247478cb": {
-    "description": "Нет ответа Lua",
+  "mc0328f50fc": "Нет каталога изображений",
+  "@mc0328f50fc": {
+    "description": "Нет каталога изображений",
+    "placeholders": {}
+  },
+  "m940fa15677": "Нет ответа Go",
+  "@m940fa15677": {
+    "description": "Нет ответа Go",
     "placeholders": {}
   },
   "m323494c6da": "Original text is shown when a translation is unavailable",
@@ -2500,14 +3532,19 @@
     "description": "Нет подтверждения правки от движка",
     "placeholders": {}
   },
-  "md6c5445cf8": "No previous PoB installation",
-  "@md6c5445cf8": {
-    "description": "Нет предыдущей установки PoB",
+  "m9b752c09e1": "Нет предыдущей версии локального каталога",
+  "@m9b752c09e1": {
+    "description": "Нет предыдущей версии локального каталога",
     "placeholders": {}
   },
   "m8a210e3e2e": "No connection to shared session",
   "@m8a210e3e2e": {
     "description": "Нет соединения с общей сессией",
+    "placeholders": {}
+  },
+  "m543e0d02c3": "Неучтённые свойства",
+  "@m543e0d02c3": {
+    "description": "Неучтённые свойства",
     "placeholders": {}
   },
   "m443c49da2a": "Move down",
@@ -2543,6 +3580,16 @@
   "ma76e43569d": "New combination",
   "@ma76e43569d": {
     "description": "Новое сочетание",
+    "placeholders": {}
+  },
+  "me9d5fc6e8d": "Новый план",
+  "@me9d5fc6e8d": {
+    "description": "Новый план",
+    "placeholders": {}
+  },
+  "mbf313e7f37": "Нужен JSON персонажа GGG размером до 1 МиБ.",
+  "@mbf313e7f37": {
+    "description": "Нужен JSON персонажа GGG размером до 1 МиБ.",
     "placeholders": {}
   },
   "md90f3b7ecd": "An absolute path is needed.",
@@ -2635,14 +3682,24 @@
     "description": "Обновите PoB2Engine для создания сборки в общей сессии.",
     "placeholders": {}
   },
+  "mc3fa44f455": "Обновите комплект движка для смены лиги.",
+  "@mc3fa44f455": {
+    "description": "Обновите комплект движка для смены лиги.",
+    "placeholders": {}
+  },
+  "m7eb5a0ccef": "Обновите мастерскую и движок до одного выпуска.",
+  "@m7eb5a0ccef": {
+    "description": "Обновите мастерскую и движок до одного выпуска.",
+    "placeholders": {}
+  },
   "m3ec99cd760": "Update PoB2Engine",
   "@m3ec99cd760": {
     "description": "Обновить PoB2Engine",
     "placeholders": {}
   },
-  "maddc4848e6": "Update PoB data",
-  "@maddc4848e6": {
-    "description": "Обновить данные PoB",
+  "m84868a6960": "Обновить пакет",
+  "@m84868a6960": {
+    "description": "Обновить пакет",
     "placeholders": {}
   },
   "m3d7df93803": "Update build list",
@@ -2739,9 +3796,24 @@
     "description": "Общая сессия не подключена",
     "placeholders": {}
   },
+  "m72e67fb326": "Общие",
+  "@m72e67fb326": {
+    "description": "Общие",
+    "placeholders": {}
+  },
   "m484c9330fa": "Shared passives",
   "@m484c9330fa": {
     "description": "Общие пассивы",
+    "placeholders": {}
+  },
+  "ma16dd8ce77": "Обычное попадание",
+  "@ma16dd8ce77": {
+    "description": "Обычное попадание",
+    "placeholders": {}
+  },
+  "m80596acdee": "Обычные",
+  "@m80596acdee": {
+    "description": "Обычные",
     "placeholders": {}
   },
   "m8cb7d50be2": "Fire",
@@ -2749,9 +3821,24 @@
     "description": "Огонь",
     "placeholders": {}
   },
+  "m02b7a03ed5": "Ограничения",
+  "@m02b7a03ed5": {
+    "description": "Ограничения",
+    "placeholders": {}
+  },
+  "maec9734bfa": "Ограничения расчёта",
+  "@maec9734bfa": {
+    "description": "Ограничения расчёта",
+    "placeholders": {}
+  },
   "m5791044c7e": "One task per line",
   "@m5791044c7e": {
     "description": "Одна задача на строку",
+    "placeholders": {}
+  },
+  "m62dc7fdcb5": "Одно попадание до защиты цели. План сохраняется вручную в JSON.",
+  "@m62dc7fdcb5": {
+    "description": "Одно попадание до защиты цели. План сохраняется вручную в JSON.",
     "placeholders": {}
   },
   "m480c4531b2": "Awaiting calculation",
@@ -2759,19 +3846,24 @@
     "description": "Ожидает расчёта",
     "placeholders": {}
   },
-  "mdda947ef31": "Expected item description from Lua",
-  "@mdda947ef31": {
-    "description": "Ожидалось описание предмета из Lua",
+  "ma5eb9e2309": "Ожидалось описание предмета от движка",
+  "@ma5eb9e2309": {
+    "description": "Ожидалось описание предмета от движка",
     "placeholders": {}
   },
-  "mc3bde350c7": "Expected a Path of Building XML build for PoE 2.",
-  "@mc3bde350c7": {
-    "description": "Ожидался XML сборки Path of Building для PoE 2.",
+  "m9b7662cbd3": "Ожидался XML сборки PoE 2.",
+  "@m9b7662cbd3": {
+    "description": "Ожидался XML сборки PoE 2.",
     "placeholders": {}
   },
-  "mbb08ba5f85": "Expected report from original Lua",
-  "@mbb08ba5f85": {
-    "description": "Ожидался отчёт исходного Lua",
+  "mc28d012be5": "Ожидался отчёт движка Go",
+  "@mc28d012be5": {
+    "description": "Ожидался отчёт движка Go",
+    "placeholders": {}
+  },
+  "m85d261d66b": "Ожидался план в формате JSON",
+  "@m85d261d66b": {
+    "description": "Ожидался план в формате JSON",
     "placeholders": {}
   },
   "mab5f9b4d06": "PoB trade catalog was expected",
@@ -2782,6 +3874,11 @@
   "m57fd4800f7": "Waiting for the latest build revision",
   "@m57fd4800f7": {
     "description": "Ожидание актуальной ревизии сборки",
+    "placeholders": {}
+  },
+  "ma118a91f4f": "Ожидание расчёта",
+  "@ma118a91f4f": {
+    "description": "Ожидание расчёта",
     "placeholders": {}
   },
   "m47cd7c0de1": "No release description",
@@ -2809,6 +3906,26 @@
     "description": "Основное умение",
     "placeholders": {}
   },
+  "me4ba7f3da5": "Особых атак и команд",
+  "@me4ba7f3da5": {
+    "description": "Особых атак и команд",
+    "placeholders": {}
+  },
+  "m0246a2516c": "Осталось",
+  "@m0246a2516c": {
+    "description": "Осталось",
+    "placeholders": {}
+  },
+  "m93c53d4855": "Остаток",
+  "@m93c53d4855": {
+    "description": "Остаток",
+    "placeholders": {}
+  },
+  "m8647bb509c": "Остаток энергии",
+  "@m8647bb509c": {
+    "description": "Остаток энергии",
+    "placeholders": {}
+  },
   "m7fc991d63f": "From 1 to 100",
   "@m7fc991d63f": {
     "description": "От 1 до 100",
@@ -2829,6 +3946,11 @@
     "description": "Отдалить",
     "placeholders": {}
   },
+  "m09df038e8b": "Отдельный множитель, %",
+  "@m09df038e8b": {
+    "description": "Отдельный множитель, %",
+    "placeholders": {}
+  },
   "m3e95800065": "Disabled",
   "@m3e95800065": {
     "description": "Отключено",
@@ -2837,6 +3959,11 @@
   "mbb5bdd176c": "Disable",
   "@mbb5bdd176c": {
     "description": "Отключить",
+    "placeholders": {}
+  },
+  "m6f3214043c": "Отключить копию",
+  "@m6f3214043c": {
+    "description": "Отключить копию",
     "placeholders": {}
   },
   "ma3fbed9442": "Disabled",
@@ -2879,8 +4006,8 @@
     "description": "Открыть XML",
     "placeholders": {}
   },
-  "m38ec738ed2": "Open build XML",
-  "@m38ec738ed2": {
+  "m8b5471d1b7": "Открыть XML сборки",
+  "@m8b5471d1b7": {
     "description": "Открыть XML сборки",
     "placeholders": {}
   },
@@ -2899,9 +4026,19 @@
     "description": "Открыть или создать сборку",
     "placeholders": {}
   },
+  "m94e1857ff5": "Открыть копию",
+  "@m94e1857ff5": {
+    "description": "Открыть копию",
+    "placeholders": {}
+  },
   "me005edfdd2": "Open shared build",
   "@me005edfdd2": {
     "description": "Открыть общую сборку",
+    "placeholders": {}
+  },
+  "m6c4f8db746": "Открыть план JSON",
+  "@m6c4f8db746": {
+    "description": "Открыть план JSON",
     "placeholders": {}
   },
   "mcfc22a4611": "Open search",
@@ -2917,6 +4054,11 @@
   "mb9b86803ad": "Undo",
   "@mb9b86803ad": {
     "description": "Отменить действие",
+    "placeholders": {}
+  },
+  "md920190e50": "Отменить цель",
+  "@md920190e50": {
+    "description": "Отменить цель",
     "placeholders": {}
   },
   "m8fb07b1e93": "Report is out of date",
@@ -2974,6 +4116,16 @@
     "description": "Очки",
     "placeholders": {}
   },
+  "mddedc66982": "Очки дерева",
+  "@mddedc66982": {
+    "description": "Очки дерева",
+    "placeholders": {}
+  },
+  "m77649d7732": "Очки пассивов",
+  "@m77649d7732": {
+    "description": "Очки пассивов",
+    "placeholders": {}
+  },
   "mbe045b91a6": "Path points · {p0}",
   "@mbe045b91a6": {
     "description": "Очки пути · {p0}",
@@ -2983,6 +4135,11 @@
       }
     }
   },
+  "m8e4cbf4329": "Очки, доступные наборам",
+  "@m8e4cbf4329": {
+    "description": "Очки, доступные наборам",
+    "placeholders": {}
+  },
   "m07817efe16": "Points: {p0}",
   "@m07817efe16": {
     "description": "Очки: {p0}",
@@ -2991,6 +4148,11 @@
         "type": "String"
       }
     }
+  },
+  "m9e0c80a069": "Очков дерева",
+  "@m9e0c80a069": {
+    "description": "Очков дерева",
+    "placeholders": {}
   },
   "mefe256475e": "Error: {p0}",
   "@mefe256475e": {
@@ -3050,24 +4212,42 @@
     "description": "Пассивные",
     "placeholders": {}
   },
+  "m176ae98da8": "Пассивы для обоих наборов оружия",
+  "@m176ae98da8": {
+    "description": "Пассивы для обоих наборов оружия",
+    "placeholders": {}
+  },
+  "ma7c37b0314": "Пассивы только для набора оружия {p0}. Сейчас для расчёта выбран набор {p1}.",
+  "@ma7c37b0314": {
+    "description": "Пассивы только для набора оружия {p0}. Сейчас для расчёта выбран набор {p1}.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "m1c84caef92": "Пассивы — {p0}   ·   Предметы — {p1}   ·   Группы умений — {p2}",
+  "@m1c84caef92": {
+    "description": "Пассивы — {p0}   ·   Предметы — {p1}   ·   Группы умений — {p2}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
   "m3e11e6ffe0": "First build",
   "@m3e11e6ffe0": {
     "description": "Первая сборка",
     "placeholders": {}
-  },
-  "m8188a57c48": "Translation exceeds the expected size",
-  "@m8188a57c48": {
-    "description": "Перевод больше ожидаемого размера",
-    "placeholders": {}
-  },
-  "m46c64e6832": "Translation: HTTP {p0}",
-  "@m46c64e6832": {
-    "description": "Перевод: HTTP {p0}",
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      }
-    }
   },
   "md3c6b76bfd": "Movement",
   "@md3c6b76bfd": {
@@ -3094,14 +4274,29 @@
     "description": "Перезапустить и обновить",
     "placeholders": {}
   },
+  "m8ac138d14c": "Перезарядка, с",
+  "@m8ac138d14c": {
+    "description": "Перезарядка, с",
+    "placeholders": {}
+  },
   "m9af13a3399": "Drag support gems into the list to add them or out to remove them",
   "@m9af13a3399": {
     "description": "Перенос в список добавляет поддержку, обратно — убирает",
     "placeholders": {}
   },
-  "m79ab5f1286": "Recalculate in Lua",
-  "@m79ab5f1286": {
-    "description": "Пересчитать в Lua",
+  "m9efda5c150": "Перенос остановлен",
+  "@m9efda5c150": {
+    "description": "Перенос остановлен",
+    "placeholders": {}
+  },
+  "m09d52780aa": "Пересчитать на Go",
+  "@m09d52780aa": {
+    "description": "Пересчитать на Go",
+    "placeholders": {}
+  },
+  "md5d2cebb0d": "Пересчёт…",
+  "@md5d2cebb0d": {
+    "description": "Пересчёт…",
     "placeholders": {}
   },
   "m24ad4cc4a3": "Drag a gem here or select its icon to configure it",
@@ -3112,6 +4307,11 @@
   "m98aa5e2776": "Gloves",
   "@m98aa5e2776": {
     "description": "Перчатки",
+    "placeholders": {}
+  },
+  "m93e543decc": "Пик горючести за бой, %",
+  "@m93e543decc": {
+    "description": "Пик горючести за бой, %",
     "placeholders": {}
   },
   "m95121a4cc0": "Smooth animations",
@@ -3133,6 +4333,15 @@
   "@m9d28683954": {
     "description": "План прокачки изменился. Откройте его заново.",
     "placeholders": {}
+  },
+  "mb76e6ea103": "План сохранён в {p0}",
+  "@mb76e6ea103": {
+    "description": "План сохранён в {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "m1474fac529": "Plans, items, development options...",
   "@m1474fac529": {
@@ -3179,6 +4388,11 @@
     "description": "Подавление урона чар",
     "placeholders": {}
   },
+  "m518089ffac": "Подбор учитывает типы умения. Взаимодействия поддержек и условия боя проверены частично.",
+  "@m518089ffac": {
+    "description": "Подбор учитывает типы умения. Взаимодействия поддержек и условия боя проверены частично.",
+    "placeholders": {}
+  },
   "mb66419affe": "Set up PoB II",
   "@mb66419affe": {
     "description": "Подготовить PoB II",
@@ -3189,9 +4403,9 @@
     "description": "Подготовка PoB II",
     "placeholders": {}
   },
-  "m413fa4fd39": "Preparing the original PoB Lua with the bundled engine",
-  "@m413fa4fd39": {
-    "description": "Подготовка исходного Lua PoB через комплектный движок",
+  "m826651aea2": "Поддерживаются только свойства ауры союзника.",
+  "@m826651aea2": {
+    "description": "Поддерживаются только свойства ауры союзника.",
     "placeholders": {}
   },
   "m8ba2618d75": "No support gems found",
@@ -3204,14 +4418,24 @@
     "description": "Поддержки общие для умений этого слота",
     "placeholders": {}
   },
+  "mdf2b7d0a51": "Поддержки по типу умения",
+  "@mdf2b7d0a51": {
+    "description": "Поддержки по типу умения",
+    "placeholders": {}
+  },
+  "mf3e61320b6": "Поджог, урон/с",
+  "@mf3e61320b6": {
+    "description": "Поджог, урон/с",
+    "placeholders": {}
+  },
   "m54ab473017": "Default PoB folder connected",
   "@m54ab473017": {
     "description": "Подключена стандартная папка PoB",
     "placeholders": {}
   },
-  "mce1dabc47f": "Connecting to Lua",
-  "@mce1dabc47f": {
-    "description": "Подключение Lua",
+  "mfb6a56985c": "Подключение Go",
+  "@mfb6a56985c": {
+    "description": "Подключение Go",
     "placeholders": {}
   },
   "m9c7a3cf223": "The shared session connection changed",
@@ -3224,14 +4448,19 @@
     "description": "Подключение…",
     "placeholders": {}
   },
-  "m67f5d8880e": "Connect Lua",
-  "@m67f5d8880e": {
-    "description": "Подключите Lua",
+  "m767c5bcd22": "Подключите Go",
+  "@m767c5bcd22": {
+    "description": "Подключите Go",
     "placeholders": {}
   },
-  "ma33d11be60": "Connect Lua via pob_editor_app.",
-  "@ma33d11be60": {
-    "description": "Подключите Lua через pob_editor_app.",
+  "m5006f87a8a": "Подключите движок через pob_editor_app.",
+  "@m5006f87a8a": {
+    "description": "Подключите движок через pob_editor_app.",
+    "placeholders": {}
+  },
+  "m703f582b30": "Подключите локальный движок для сравнения",
+  "@m703f582b30": {
+    "description": "Подключите локальный движок для сравнения",
     "placeholders": {}
   },
   "m3af435b32e": "Connect",
@@ -3239,9 +4468,14 @@
     "description": "Подключить",
     "placeholders": {}
   },
-  "m538d913ee0": "Connect Lua",
-  "@m538d913ee0": {
-    "description": "Подключить Lua",
+  "mf90483b6e9": "Подключить Go",
+  "@mf90483b6e9": {
+    "description": "Подключить Go",
+    "placeholders": {}
+  },
+  "mc9b8617b7c": "Подключить данные игры",
+  "@mc9b8617b7c": {
+    "description": "Подключить данные игры",
     "placeholders": {}
   },
   "m2465d97173": "Connect to the engine",
@@ -3252,6 +4486,11 @@
   "m80cc1bdb9b": "Connect bridge",
   "@m80cc1bdb9b": {
     "description": "Подключить мост",
+    "placeholders": {}
+  },
+  "mba749556b8": "Подключить пакет",
+  "@mba749556b8": {
+    "description": "Подключить пакет",
     "placeholders": {}
   },
   "m929d292c0e": "Connect builds folder",
@@ -3364,9 +4603,29 @@
     "description": "Получен снимок сессии",
     "placeholders": {}
   },
+  "m06124cee5f": "Получено",
+  "@m06124cee5f": {
+    "description": "Получено",
+    "placeholders": {}
+  },
+  "m71af38fa9f": "Получено энергии до ограничения",
+  "@m71af38fa9f": {
+    "description": "Получено энергии до ограничения",
+    "placeholders": {}
+  },
   "m8c0ef0f511": "Custom modifiers",
   "@m8c0ef0f511": {
     "description": "Пользовательские модификаторы",
+    "placeholders": {}
+  },
+  "m9765179977": "Попаданий в секунду",
+  "@m9765179977": {
+    "description": "Попаданий в секунду",
+    "placeholders": {}
+  },
+  "m95ad7878b6": "Попадания за цикл, урон/с",
+  "@m95ad7878b6": {
+    "description": "Попадания за цикл, урон/с",
     "placeholders": {}
   },
   "mce98e63b90": "Key node order",
@@ -3377,6 +4636,26 @@
   "m8e807c5b72": "After adding",
   "@m8e807c5b72": {
     "description": "После добавления",
+    "placeholders": {}
+  },
+  "md930d41be6": "После обновления выберите прежний снимок. Если он уже содержит сборку, оставьте выбор XML пустым.",
+  "@md930d41be6": {
+    "description": "После обновления выберите прежний снимок. Если он уже содержит сборку, оставьте выбор XML пустым.",
+    "placeholders": {}
+  },
+  "mdfe8247f2a": "После переноса",
+  "@mdfe8247f2a": {
+    "description": "После переноса",
+    "placeholders": {}
+  },
+  "m424908b8b1": "После смены пакета перезапустите приложение и движок.",
+  "@m424908b8b1": {
+    "description": "После смены пакета перезапустите приложение и движок.",
+    "placeholders": {}
+  },
+  "m8441196b72": "После ≈",
+  "@m8441196b72": {
+    "description": "После ≈",
     "placeholders": {}
   },
   "m032a431609": "Last: {p0}",
@@ -3393,9 +4672,53 @@
     "description": "Постепенный DPS",
     "placeholders": {}
   },
+  "m6b9194b9c1": "Постепенный DPS до защиты цели",
+  "@m6b9194b9c1": {
+    "description": "Постепенный DPS до защиты цели",
+    "placeholders": {}
+  },
+  "m25c1c2b8e1": "Постепенный DPS умения по цели",
+  "@m25c1c2b8e1": {
+    "description": "Постепенный DPS умения по цели",
+    "placeholders": {}
+  },
+  "mad7bbf5279": "Постепенный урон в секунду",
+  "@mad7bbf5279": {
+    "description": "Постепенный урон в секунду",
+    "placeholders": {}
+  },
+  "m424d846e22": "Постепенный урон в секунду · {p0}",
+  "@m424d846e22": {
+    "description": "Постепенный урон в секунду · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "me5e5204ccf": "Change thread closed",
   "@me5e5204ccf": {
     "description": "Поток изменений закрыт",
+    "placeholders": {}
+  },
+  "m1a6df4a743": "Потрачено",
+  "@m1a6df4a743": {
+    "description": "Потрачено",
+    "placeholders": {}
+  },
+  "mcbc3082579": "Потрачено здоровья",
+  "@mcbc3082579": {
+    "description": "Потрачено здоровья",
+    "placeholders": {}
+  },
+  "m7b0cd82a6d": "Потрачено маны",
+  "@m7b0cd82a6d": {
+    "description": "Потрачено маны",
+    "placeholders": {}
+  },
+  "mbadd92f164": "Потрачено очков восхождения",
+  "@mbadd92f164": {
+    "description": "Потрачено очков восхождения",
     "placeholders": {}
   },
   "mb4fd967719": "Pull to change panel width",
@@ -3418,9 +4741,24 @@
     "description": "Похищение энергощита",
     "placeholders": {}
   },
+  "m15d0b80ec3": "Похищено в секунду",
+  "@m15d0b80ec3": {
+    "description": "Похищено в секунду",
+    "placeholders": {}
+  },
+  "mf2298fe255": "Похищено за бой",
+  "@mf2298fe255": {
+    "description": "Похищено за бой",
+    "placeholders": {}
+  },
   "m51d2753a44": "Belt",
   "@m51d2753a44": {
     "description": "Пояс",
+    "placeholders": {}
+  },
+  "maf0775da51": "Правила расчёта",
+  "@maf0775da51": {
+    "description": "Правила расчёта",
     "placeholders": {}
   },
   "mdbe17974dd": "PoB II edits saved separately: {p0}",
@@ -3437,6 +4775,11 @@
     "description": "Правки через pob2mcp",
     "placeholders": {}
   },
+  "mc97cc330c3": "Превышение",
+  "@mc97cc330c3": {
+    "description": "Превышение",
+    "placeholders": {}
+  },
   "m1a132e5834": "Runtime exceeded {p0}",
   "@m1a132e5834": {
     "description": "Превышено время выполнения {p0}",
@@ -3445,6 +4788,21 @@
         "type": "String"
       }
     }
+  },
+  "ma1af764818": "Предел",
+  "@ma1af764818": {
+    "description": "Предел",
+    "placeholders": {}
+  },
+  "m25e5b2df3e": "Предел блока",
+  "@m25e5b2df3e": {
+    "description": "Предел блока",
+    "placeholders": {}
+  },
+  "mba74719779": "Предел зарядов",
+  "@mba74719779": {
+    "description": "Предел зарядов",
+    "placeholders": {}
   },
   "m7ba6aa7f66": "Item from build",
   "@m7ba6aa7f66": {
@@ -3491,9 +4849,9 @@
     "description": "Предупреждения",
     "placeholders": {}
   },
-  "m3c2b5cfe97": "Warnings Lua",
-  "@m3c2b5cfe97": {
-    "description": "Предупреждения Lua",
+  "md8d9a39e2f": "Предупреждения Go",
+  "@md8d9a39e2f": {
+    "description": "Предупреждения Go",
     "placeholders": {}
   },
   "m39215290bb": "Warnings · {p0}",
@@ -3505,6 +4863,11 @@
       }
     }
   },
+  "m79a731672e": "Предупреждения и пропуски",
+  "@m79a731672e": {
+    "description": "Предупреждения и пропуски",
+    "placeholders": {}
+  },
   "m28ba7365b1": "Warnings: {p0}",
   "@m28ba7365b1": {
     "description": "Предупреждения: {p0}",
@@ -3514,28 +4877,44 @@
       }
     }
   },
-  "ma27300a22c": "Previous version: {p0}",
-  "@ma27300a22c": {
-    "description": "Предыдущая версия: {p0}",
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      }
-    }
-  },
-  "mb45f78d483": "Previous pair restored and verified through Lua",
-  "@mb45f78d483": {
-    "description": "Предыдущая пара восстановлена и проверена через Lua",
+  "m9bc1ba22cd": "Предыдущая копия повреждена или предназначена для другой версии.",
+  "@m9bc1ba22cd": {
+    "description": "Предыдущая копия повреждена или предназначена для другой версии.",
     "placeholders": {}
   },
-  "mec5dbc31fc": "Previous results · recalculation Lua",
-  "@mec5dbc31fc": {
-    "description": "Предыдущие результаты · пересчёт Lua",
+  "mbbaae352e6": "Предыдущая пара восстановлена и проверена через Go",
+  "@mbbaae352e6": {
+    "description": "Предыдущая пара восстановлена и проверена через Go",
+    "placeholders": {}
+  },
+  "me37c244ad7": "Предыдущие результаты · пересчёт Go",
+  "@me37c244ad7": {
+    "description": "Предыдущие результаты · пересчёт Go",
     "placeholders": {}
   },
   "mc0aa51ea34": "Previous calculation",
   "@mc0aa51ea34": {
     "description": "Предыдущий расчёт",
+    "placeholders": {}
+  },
+  "mf28e8ebf5d": "Преобразование физического урона, %",
+  "@mf28e8ebf5d": {
+    "description": "Преобразование физического урона, %",
+    "placeholders": {}
+  },
+  "m77fca974cc": "При смене восхождения очки прежней ветви будут сняты. Основное дерево сохранится.",
+  "@m77fca974cc": {
+    "description": "При смене восхождения очки прежней ветви будут сняты. Основное дерево сохранится.",
+    "placeholders": {}
+  },
+  "m94b4ee45e9": "Прибавка",
+  "@m94b4ee45e9": {
+    "description": "Прибавка",
+    "placeholders": {}
+  },
+  "m139cdd4376": "Прибавки к сопротивлениям, %",
+  "@m139cdd4376": {
+    "description": "Прибавки к сопротивлениям, %",
     "placeholders": {}
   },
   "mbfb85a0178": "Zoom in",
@@ -3551,6 +4930,16 @@
         "type": "String"
       }
     }
+  },
+  "md2a38dace8": "Применений в секунду",
+  "@md2a38dace8": {
+    "description": "Применений в секунду",
+    "placeholders": {}
+  },
+  "m40153a32f1": "Применений с зарядами",
+  "@m40153a32f1": {
+    "description": "Применений с зарядами",
+    "placeholders": {}
   },
   "me15f960d93": "Apply",
   "@me15f960d93": {
@@ -3575,6 +4964,16 @@
   "m711164636a": "Apply milestone",
   "@m711164636a": {
     "description": "Применить этап",
+    "placeholders": {}
+  },
+  "m4f5bd0ab8a": "Пример Воина",
+  "@m4f5bd0ab8a": {
+    "description": "Пример Воина",
+    "placeholders": {}
+  },
+  "m5b1620f8ca": "Пример Воина · без сети",
+  "@m5b1620f8ca": {
+    "description": "Пример Воина · без сети",
     "placeholders": {}
   },
   "mae2ea1c701": "Item preview",
@@ -3605,6 +5004,11 @@
         "type": "String"
       }
     }
+  },
+  "m80fc22e2a6": "Приспешников в группе",
+  "@m80fc22e2a6": {
+    "description": "Приспешников в группе",
+    "placeholders": {}
   },
   "me4424a6df6": "Check",
   "@me4424a6df6": {
@@ -3660,9 +5064,34 @@
     "description": "Проверка пакета перед установкой не пройдена",
     "placeholders": {}
   },
-  "m908d1b1e7c": "Checking Lua compatibility",
-  "@m908d1b1e7c": {
-    "description": "Проверка совместимости Lua",
+  "m730f344c3c": "Проверка совместимости Go",
+  "@m730f344c3c": {
+    "description": "Проверка совместимости Go",
+    "placeholders": {}
+  },
+  "mfe59fdf1e0": "Проверка сохранения заметок",
+  "@mfe59fdf1e0": {
+    "description": "Проверка сохранения заметок",
+    "placeholders": {}
+  },
+  "m22c722aa28": "Проверка установки",
+  "@m22c722aa28": {
+    "description": "Проверка установки",
+    "placeholders": {}
+  },
+  "mc3b35f43be": "Проверьте данные",
+  "@mc3b35f43be": {
+    "description": "Проверьте данные",
+    "placeholders": {}
+  },
+  "md0f5f4d4e7": "Проверьте пакет данных",
+  "@md0f5f4d4e7": {
+    "description": "Проверьте пакет данных",
+    "placeholders": {}
+  },
+  "me616d45039": "Проверьте синтаксис JSON персонажа.",
+  "@me616d45039": {
+    "description": "Проверьте синтаксис JSON персонажа.",
     "placeholders": {}
   },
   "m21d9ad659d": "Check text to see description and compatibility",
@@ -3675,9 +5104,9 @@
     "description": "Проверяем выпуски…",
     "placeholders": {}
   },
-  "m0a597163f4": "Checking PoB data and the open build…",
-  "@m0a597163f4": {
-    "description": "Проверяем данные PoB и открытую сборку…",
+  "m44fb23157e": "Проверяем пакет…",
+  "@m44fb23157e": {
+    "description": "Проверяем пакет…",
     "placeholders": {}
   },
   "m1d1347fc69": "Checking the profile...",
@@ -3703,6 +5132,11 @@
   "ma567776c79": "Proxy",
   "@ma567776c79": {
     "description": "Прокси",
+    "placeholders": {}
+  },
+  "mef3acdf7d5": "Пропущено применений из-за нехватки ресурсов",
+  "@mef3acdf7d5": {
+    "description": "Пропущено применений из-за нехватки ресурсов",
     "placeholders": {}
   },
   "m748bd43447": "Protocol: {p0}",
@@ -3754,6 +5188,15 @@
     "description": "Путь к следующему узлу",
     "placeholders": {}
   },
+  "m9d50152b55": "Путь от старта {p0}",
+  "@m9d50152b55": {
+    "description": "Путь от старта {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "m9dba617454": "The profile path has changed.",
   "@m9dba617454": {
     "description": "Путь профиля изменился.",
@@ -3769,9 +5212,9 @@
     "description": "Рабочая копия закрыта",
     "placeholders": {}
   },
-  "m0964e41783": "The working build was saved; could not restore Lua: {p0}",
-  "@m0964e41783": {
-    "description": "Рабочая сборка сохранена; не удалось восстановить Lua: {p0}",
+  "maf26971c17": "Рабочая сборка сохранена; не удалось восстановить Go: {p0}",
+  "@maf26971c17": {
+    "description": "Рабочая сборка сохранена; не удалось восстановить Go: {p0}",
     "placeholders": {
       "p0": {
         "type": "String"
@@ -3796,6 +5239,11 @@
   "m44faae47f6": "Expand results",
   "@m44faae47f6": {
     "description": "Развернуть результаты",
+    "placeholders": {}
+  },
+  "m4082be0602": "Размер XML превышает 1 МиБ.",
+  "@m4082be0602": {
+    "description": "Размер XML превышает 1 МиБ.",
     "placeholders": {}
   },
   "m8c8ec94283": "Size or SHA-256 update did not match",
@@ -3823,9 +5271,9 @@
     "description": "Расстояние до узла",
     "placeholders": {}
   },
-  "m7846ddb858": "Calculated in Lua PoB",
-  "@m7846ddb858": {
-    "description": "Рассчитано в Lua PoB",
+  "m9552a4e243": "Расстояние, м",
+  "@m9552a4e243": {
+    "description": "Расстояние, м",
     "placeholders": {}
   },
   "m81ad452265": "Calculate",
@@ -3838,14 +5286,38 @@
     "description": "Рассчитать пути",
     "placeholders": {}
   },
+  "m66bb5973e4": "Расход здоровья в секунду",
+  "@m66bb5973e4": {
+    "description": "Расход здоровья в секунду",
+    "placeholders": {}
+  },
   "m3307cc53d4": "Mana cost",
   "@m3307cc53d4": {
     "description": "Расход маны",
     "placeholders": {}
   },
-  "m33a38de9ff": "Calculation Lua · {p0}%",
-  "@m33a38de9ff": {
-    "description": "Расчёт Lua · {p0}%",
+  "me69b18a454": "Расход маны · {p0}",
+  "@me69b18a454": {
+    "description": "Расход маны · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "md274fedd68": "Расход маны в секунду",
+  "@md274fedd68": {
+    "description": "Расход маны в секунду",
+    "placeholders": {}
+  },
+  "m149ef3fbb3": "Расход маны с поддержками",
+  "@m149ef3fbb3": {
+    "description": "Расход маны с поддержками",
+    "placeholders": {}
+  },
+  "m56622892c6": "Расчёт Go · {p0}%",
+  "@m56622892c6": {
+    "description": "Расчёт Go · {p0}%",
     "placeholders": {
       "p0": {
         "type": "String"
@@ -3857,6 +5329,11 @@
     "description": "Расчёт выполнен частично.",
     "placeholders": {}
   },
+  "m341740a8ba": "Расчёт на Go · данные GGG",
+  "@m341740a8ba": {
+    "description": "Расчёт на Go · данные GGG",
+    "placeholders": {}
+  },
   "m113fcbe1d4": "Calculation not supported",
   "@m113fcbe1d4": {
     "description": "Расчёт не поддерживается",
@@ -3865,6 +5342,11 @@
   "ma98e2db07a": "Calculation is unavailable for this build.",
   "@ma98e2db07a": {
     "description": "Расчёт недоступен для этой сборки.",
+    "placeholders": {}
+  },
+  "m8e5a58e76f": "Расчёт одного попадания",
+  "@m8e5a58e76f": {
+    "description": "Расчёт одного попадания",
     "placeholders": {}
   },
   "mf59bc90ee5": "Calculation saved",
@@ -3896,9 +5378,19 @@
       }
     }
   },
+  "m31f960d6df": "Регенерация за бой",
+  "@m31f960d6df": {
+    "description": "Регенерация за бой",
+    "placeholders": {}
+  },
   "m8d7bd9deb6": "Life regeneration",
   "@m8d7bd9deb6": {
     "description": "Регенерация здоровья",
+    "placeholders": {}
+  },
+  "mcc92a84937": "Регенерация здоровья в секунду",
+  "@mcc92a84937": {
+    "description": "Регенерация здоровья в секунду",
     "placeholders": {}
   },
   "m40c71efeca": "Mana regeneration",
@@ -3939,6 +5431,36 @@
   "mcc5183e960": "Follow plan",
   "@mcc5183e960": {
     "description": "Режим прохождения",
+    "placeholders": {}
+  },
+  "m65afece11a": "Резерв",
+  "@m65afece11a": {
+    "description": "Резерв",
+    "placeholders": {}
+  },
+  "m87b467fc74": "Резерв духа",
+  "@m87b467fc74": {
+    "description": "Резерв духа",
+    "placeholders": {}
+  },
+  "m83821cf3c5": "Резерв здоровья",
+  "@m83821cf3c5": {
+    "description": "Резерв здоровья",
+    "placeholders": {}
+  },
+  "m5875fdc521": "Резерв маны",
+  "@m5875fdc521": {
+    "description": "Резерв маны",
+    "placeholders": {}
+  },
+  "m39e887cdf0": "Резервная копия удалена.",
+  "@m39e887cdf0": {
+    "description": "Резервная копия удалена.",
+    "placeholders": {}
+  },
+  "m5a5fbf33f0": "Рейтинг отклонения",
+  "@m5a5fbf33f0": {
+    "description": "Рейтинг отклонения",
     "placeholders": {}
   },
   "meba267d9f8": "Resources",
@@ -3988,6 +5510,11 @@
   "m15d7545f05": "PoB build is no longer available. Update the build list.",
   "@m15d7545f05": {
     "description": "Сборка PoB больше недоступна. Обновите список сборок.",
+    "placeholders": {}
+  },
+  "m65456715bc": "Сборка XML",
+  "@m65456715bc": {
+    "description": "Сборка XML",
     "placeholders": {}
   },
   "m5b78f6ab13": "Development build",
@@ -4049,19 +5576,14 @@
     "description": "Сборка обновлена",
     "placeholders": {}
   },
-  "ma8f340d211": "Build updated from Path of Building",
-  "@ma8f340d211": {
-    "description": "Сборка обновлена из Path of Building",
-    "placeholders": {}
-  },
   "md16bd478bc": "No build was found at this link.",
   "@md16bd478bc": {
     "description": "Сборка по ссылке не найдена.",
     "placeholders": {}
   },
-  "mc27d8aad03": "Build calculated by original Lua",
-  "@mc27d8aad03": {
-    "description": "Сборка рассчитана исходным Lua",
+  "mdb6b313a25": "Сборка рассчитана на Go · частичный результат",
+  "@mdb6b313a25": {
+    "description": "Сборка рассчитана на Go · частичный результат",
     "placeholders": {}
   },
   "med0b7c459c": "A build with this name already exists.",
@@ -4098,6 +5620,11 @@
     "description": "Сбросить дерево",
     "placeholders": {}
   },
+  "mf7e4e16a61": "Сбросить путь",
+  "@mf7e4e16a61": {
+    "description": "Сбросить путь",
+    "placeholders": {}
+  },
   "mde7b2b9b0d": "Reset combinations",
   "@mde7b2b9b0d": {
     "description": "Сбросить сочетания",
@@ -4113,9 +5640,29 @@
     "description": "Свернуть результаты",
     "placeholders": {}
   },
+  "ma0c6a55b27": "Сверх",
+  "@ma0c6a55b27": {
+    "description": "Сверх",
+    "placeholders": {}
+  },
+  "m75166a14a1": "Сверх лимита",
+  "@m75166a14a1": {
+    "description": "Сверх лимита",
+    "placeholders": {}
+  },
+  "mf6b692449c": "Сверх предела",
+  "@mf6b692449c": {
+    "description": "Сверх предела",
+    "placeholders": {}
+  },
   "mf0cd3a6033": "Light",
   "@mf0cd3a6033": {
     "description": "Светлая",
+    "placeholders": {}
+  },
+  "ma4a16368bb": "Свирепость разорителя",
+  "@ma4a16368bb": {
+    "description": "Свирепость разорителя",
     "placeholders": {}
   },
   "mf873a07deb": "Free sockets:",
@@ -4126,6 +5673,11 @@
   "ma50190234a": "Own...",
   "@ma50190234a": {
     "description": "Свои…",
+    "placeholders": {}
+  },
+  "m5b92542288": "Свойства ауры",
+  "@m5b92542288": {
+    "description": "Свойства ауры",
     "placeholders": {}
   },
   "m4adb0d6692": "Link to open assembly",
@@ -4213,11 +5765,6 @@
     "description": "Системное уменьшение движения имеет приоритет",
     "placeholders": {}
   },
-  "me7d43ecc6d": "Download Path of Building",
-  "@me7d43ecc6d": {
-    "description": "Скачать Path of Building",
-    "placeholders": {}
-  },
   "m0c90d97433": "Download PoB MCP",
   "@m0c90d97433": {
     "description": "Скачать PoB MCP",
@@ -4226,6 +5773,11 @@
   "m0a8113a0b9": "Download update",
   "@m0a8113a0b9": {
     "description": "Скачать обновление",
+    "placeholders": {}
+  },
+  "m626e599278": "Скачать у GGG · 8,1 МиБ",
+  "@m626e599278": {
+    "description": "Скачать у GGG · 8,1 МиБ",
     "placeholders": {}
   },
   "mf02956c165": "Copy",
@@ -4243,8 +5795,8 @@
     "description": "Скопировать диагностику",
     "placeholders": {}
   },
-  "m5dc92cdf64": "Copy build code",
-  "@m5dc92cdf64": {
+  "mbc19d71edd": "Скопировать код сборки",
+  "@mbc19d71edd": {
     "description": "Скопировать код сборки",
     "placeholders": {}
   },
@@ -4268,6 +5820,11 @@
     "description": "Скорость",
     "placeholders": {}
   },
+  "m7e919e7df6": "Скорость атак",
+  "@m7e919e7df6": {
+    "description": "Скорость атак",
+    "placeholders": {}
+  },
   "m43d758cbe5": "Attack/Cast Speed",
   "@m43d758cbe5": {
     "description": "Скорость атак и чар",
@@ -4276,6 +5833,26 @@
   "mf99463341e": "Move speed",
   "@mf99463341e": {
     "description": "Скорость передвижения",
+    "placeholders": {}
+  },
+  "mb637524b19": "Скорость снарядов от качества, %",
+  "@mb637524b19": {
+    "description": "Скорость снарядов от качества, %",
+    "placeholders": {}
+  },
+  "m78778fa28c": "Скорость сотворения чар",
+  "@m78778fa28c": {
+    "description": "Скорость сотворения чар",
+    "placeholders": {}
+  },
+  "m66045ac8b4": "Скорость умений",
+  "@m66045ac8b4": {
+    "description": "Скорость умений",
+    "placeholders": {}
+  },
+  "m4cb47f4c36": "Скорость, +%",
+  "@m4cb47f4c36": {
+    "description": "Скорость, +%",
     "placeholders": {}
   },
   "m601663f0e2": "Next milestone",
@@ -4296,6 +5873,11 @@
   "md3dbbaea9b": "Changing class requires connecting or resetting the tree",
   "@md3dbbaea9b": {
     "description": "Смена класса требует соединения или сброса дерева",
+    "placeholders": {}
+  },
+  "m1d119aa172": "Смена лиги",
+  "@m1d119aa172": {
+    "description": "Смена лиги",
     "placeholders": {}
   },
   "mba5ec4071c": "Change class or ascendancy",
@@ -4328,6 +5910,16 @@
     "description": "Сначала уберите камни поддержки",
     "placeholders": {}
   },
+  "m31333ab630": "Снижение бронёй",
+  "@m31333ab630": {
+    "description": "Снижение бронёй",
+    "placeholders": {}
+  },
+  "m6674f003b5": "Снимок лиги",
+  "@m6674f003b5": {
+    "description": "Снимок лиги",
+    "placeholders": {}
+  },
   "m5ebbc9d7a5": "Removed",
   "@m5ebbc9d7a5": {
     "description": "Снимутся",
@@ -4348,9 +5940,9 @@
     "description": "Собственные свойства",
     "placeholders": {}
   },
-  "m6f11661a5b": "Compatible support gems",
-  "@m6f11661a5b": {
-    "description": "Совместимые камни поддержки",
+  "m74ebc564da": "Совпадений нет",
+  "@m74ebc564da": {
+    "description": "Совпадений нет",
     "placeholders": {}
   },
   "m2cdbcd559d": "Connection restored",
@@ -4363,9 +5955,9 @@
     "description": "Соединение может потратить пассивные очки. Сброс снимет все назначенные узлы текущего дерева.",
     "placeholders": {}
   },
-  "m9071a1a6f4": "Connection to Lua lost",
-  "@m9071a1a6f4": {
-    "description": "Соединение с Lua прервано",
+  "mf9af43d127": "Соединение с движком прервано",
+  "@mf9af43d127": {
+    "description": "Соединение с движком прервано",
     "placeholders": {}
   },
   "mfad90441a7": "Connect tree",
@@ -4373,14 +5965,14 @@
     "description": "Соединить дерево",
     "placeholders": {}
   },
-  "m7ab8e7349a": "Create a character or open an XML build from PoB. Lua will calculate all stats.",
-  "@m7ab8e7349a": {
-    "description": "Создайте персонажа или откройте XML из PoB. Все показатели рассчитает Lua.",
-    "placeholders": {}
-  },
   "mb724f3e4cd": "Create a character or open an XML build from PoB. Successful calculations are saved automatically.",
   "@mb724f3e4cd": {
     "description": "Создайте персонажа или откройте XML из PoB. Успешные расчёты сохраняются автоматически.",
+    "placeholders": {}
+  },
+  "m2383fab0d1": "Создайте персонажа или откройте сохранённую сборку.",
+  "@m2383fab0d1": {
+    "description": "Создайте персонажа или откройте сохранённую сборку.",
     "placeholders": {}
   },
   "m854b38a710": "Build copy created.",
@@ -4403,6 +5995,31 @@
     "description": "Создать сборку",
     "placeholders": {}
   },
+  "m503c6108e7": "Сопротивление молнии",
+  "@m503c6108e7": {
+    "description": "Сопротивление молнии",
+    "placeholders": {}
+  },
+  "m506204b87d": "Сопротивление огню",
+  "@m506204b87d": {
+    "description": "Сопротивление огню",
+    "placeholders": {}
+  },
+  "m3d0f76fe55": "Сопротивление похищению, %",
+  "@m3d0f76fe55": {
+    "description": "Сопротивление похищению, %",
+    "placeholders": {}
+  },
+  "m5dba6fefc4": "Сопротивление хаосу",
+  "@m5dba6fefc4": {
+    "description": "Сопротивление хаосу",
+    "placeholders": {}
+  },
+  "m93ec231a50": "Сопротивление холоду",
+  "@m93ec231a50": {
+    "description": "Сопротивление холоду",
+    "placeholders": {}
+  },
   "m62bb423bd3": "Resistances",
   "@m62bb423bd3": {
     "description": "Сопротивления",
@@ -4416,6 +6033,11 @@
   "mc152c120ef": "The interface state is stale. Request a new snapshot.",
   "@mc152c120ef": {
     "description": "Состояние интерфейса устарело. Запросите snapshot заново.",
+    "placeholders": {}
+  },
+  "m3314ef3560": "Состояния за цикл, урон/с",
+  "@m3314ef3560": {
+    "description": "Состояния за цикл, урон/с",
     "placeholders": {}
   },
   "m3ea1ec33fe": "Enemy conditions",
@@ -4433,6 +6055,15 @@
     "description": "Сохранено",
     "placeholders": {}
   },
+  "md8e9fffaa0": "Сохранено в новом файле {p0}",
+  "@md8e9fffaa0": {
+    "description": "Сохранено в новом файле {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "mb4d30cae52": "Save",
   "@mb4d30cae52": {
     "description": "Сохранить",
@@ -4446,6 +6077,21 @@
   "m9af7509a85": "Save and calculate",
   "@m9af7509a85": {
     "description": "Сохранить и рассчитать",
+    "placeholders": {}
+  },
+  "mc68b1be35e": "Сохранить копию XML",
+  "@mc68b1be35e": {
+    "description": "Сохранить копию XML",
+    "placeholders": {}
+  },
+  "m7b4e3e5f42": "Сохранить план JSON",
+  "@m7b4e3e5f42": {
+    "description": "Сохранить план JSON",
+    "placeholders": {}
+  },
+  "m538155baf1": "Сохранить снимок",
+  "@m538155baf1": {
+    "description": "Сохранить снимок",
     "placeholders": {}
   },
   "mfca5aabf85": "Save milestone",
@@ -4462,6 +6108,11 @@
       }
     }
   },
+  "m4dbd78f6b5": "Союзники",
+  "@m4dbd78f6b5": {
+    "description": "Союзники",
+    "placeholders": {}
+  },
   "mf534a9d6b4": "Tree setup {p0}",
   "@mf534a9d6b4": {
     "description": "Спецификация дерева {p0}",
@@ -4474,6 +6125,11 @@
   "m651f75da98": "Shopping list",
   "@m651f75da98": {
     "description": "Список покупок",
+    "placeholders": {}
+  },
+  "mbc5f459d18": "Срабатываний метакамней",
+  "@mbc5f459d18": {
+    "description": "Срабатываний метакамней",
     "placeholders": {}
   },
   "macf3060cc3": "Support comparison",
@@ -4496,6 +6152,11 @@
     "description": "Сравнение этапов",
     "placeholders": {}
   },
+  "m83b70468cd": "Сравнить",
+  "@m83b70468cd": {
+    "description": "Сравнить",
+    "placeholders": {}
+  },
   "m18a29a98fa": "Compare supports",
   "@m18a29a98fa": {
     "description": "Сравнить поддержки",
@@ -4516,6 +6177,16 @@
     "description": "Сравнить сборки",
     "placeholders": {}
   },
+  "m306efaa8d3": "Среднее попадание",
+  "@m306efaa8d3": {
+    "description": "Среднее попадание",
+    "placeholders": {}
+  },
+  "md4855b761b": "Среднее число отравлений",
+  "@md4855b761b": {
+    "description": "Среднее число отравлений",
+    "placeholders": {}
+  },
   "mc4268e6843": "Average Hit",
   "@mc4268e6843": {
     "description": "Средний удар",
@@ -4524,6 +6195,41 @@
   "ma775dcaa51": "Average damage",
   "@ma775dcaa51": {
     "description": "Средний урон",
+    "placeholders": {}
+  },
+  "m5abd151f2d": "Средний урон молнией",
+  "@m5abd151f2d": {
+    "description": "Средний урон молнией",
+    "placeholders": {}
+  },
+  "mbae15867c9": "Средний урон огнём",
+  "@mbae15867c9": {
+    "description": "Средний урон огнём",
+    "placeholders": {}
+  },
+  "m6104ce6b0d": "Средний урон приспешника за удар",
+  "@m6104ce6b0d": {
+    "description": "Средний урон приспешника за удар",
+    "placeholders": {}
+  },
+  "maf6928484f": "Средний урон хаосом",
+  "@maf6928484f": {
+    "description": "Средний урон хаосом",
+    "placeholders": {}
+  },
+  "m13b26075ef": "Средний урон холодом",
+  "@m13b26075ef": {
+    "description": "Средний урон холодом",
+    "placeholders": {}
+  },
+  "mc1ac5f427b": "Средний урон щитом",
+  "@mc1ac5f427b": {
+    "description": "Средний урон щитом",
+    "placeholders": {}
+  },
+  "m498c7c602b": "Средний физический урон",
+  "@m498c7c602b": {
+    "description": "Средний физический урон",
     "placeholders": {}
   },
   "m57f9da1c61": "Link or PoB code",
@@ -4541,6 +6247,15 @@
     "description": "Стало",
     "placeholders": {}
   },
+  "mf5b0d94011": "Стало · {p0}",
+  "@mf5b0d94011": {
+    "description": "Стало · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "mabdae6b126": "The default PoB folder was not found. Choose a folder manually.",
   "@mabdae6b126": {
     "description": "Стандартная папка PoB не найдена. Выберите папку вручную.",
@@ -4556,6 +6271,16 @@
     "description": "Стрельба",
     "placeholders": {}
   },
+  "m46a0edbb58": "Сумма",
+  "@m46a0edbb58": {
+    "description": "Сумма",
+    "placeholders": {}
+  },
+  "m5e1e24beb9": "Суммарное изменение, %",
+  "@m5e1e24beb9": {
+    "description": "Суммарное изменение, %",
+    "placeholders": {}
+  },
   "m4ef88e033d": "Summary properties",
   "@m4ef88e033d": {
     "description": "Суммарные свойства",
@@ -4569,6 +6294,23 @@
   "mcda85a1ad9": "Item text",
   "@mcda85a1ad9": {
     "description": "Текст предмета",
+    "placeholders": {}
+  },
+  "m4c853af65e": "Текущая лига · {p0} · дерево {p1}",
+  "@m4c853af65e": {
+    "description": "Текущая лига · {p0} · дерево {p1}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "mf19a130a30": "Текущая сохранённая сборка",
+  "@mf19a130a30": {
+    "description": "Текущая сохранённая сборка",
     "placeholders": {}
   },
   "m682f961a07": "Theme",
@@ -4596,6 +6338,33 @@
     "description": "Торговля",
     "placeholders": {}
   },
+  "m2a3aade0b7": "Требования базы · Сила {p0} · Ловкость {p1} · Интеллект {p2}",
+  "@m2a3aade0b7": {
+    "description": "Требования базы · Сила {p0} · Ловкость {p1} · Интеллект {p2}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "m2e8bb2bd9b": "Требуется пакет {p0} для {p1}",
+  "@m2e8bb2bd9b": {
+    "description": "Требуется пакет {p0} для {p1}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
   "m1eecfcaa7b": "Dark",
   "@m1eecfcaa7b": {
     "description": "Тёмная",
@@ -4616,6 +6385,11 @@
     "description": "Убрать",
     "placeholders": {}
   },
+  "m6aa0d59f8f": "Убрать XML",
+  "@m6aa0d59f8f": {
+    "description": "Убрать XML",
+    "placeholders": {}
+  },
   "m94fde688e0": "Remove gem",
   "@m94fde688e0": {
     "description": "Убрать камень",
@@ -4624,6 +6398,16 @@
   "mcfa3d536f8": "Remove combination",
   "@mcfa3d536f8": {
     "description": "Убрать сочетание",
+    "placeholders": {}
+  },
+  "m9ff4330fee": "Увеличение скорости",
+  "@m9ff4330fee": {
+    "description": "Увеличение скорости",
+    "placeholders": {}
+  },
+  "m2991c0be51": "Увеличение урона",
+  "@m2991c0be51": {
+    "description": "Увеличение урона",
     "placeholders": {}
   },
   "mcacf1f7fd0": "Enlarge interface",
@@ -4645,6 +6429,11 @@
     "description": "Удалить",
     "placeholders": {}
   },
+  "m4ab4f0d187": "Удалить резервную копию",
+  "@m4ab4f0d187": {
+    "description": "Удалить резервную копию",
+    "placeholders": {}
+  },
   "m9ba95f357c": "Delete build",
   "@m9ba95f357c": {
     "description": "Удалить сборку",
@@ -4663,6 +6452,16 @@
   "md9dc2e9ec2": "Delete milestone",
   "@md9dc2e9ec2": {
     "description": "Удалить этап",
+    "placeholders": {}
+  },
+  "m10ce1700b1": "Удаляем копию пакета…",
+  "@m10ce1700b1": {
+    "description": "Удаляем копию пакета…",
+    "placeholders": {}
+  },
+  "m978e457d4a": "Удаляем резервную копию…",
+  "@m978e457d4a": {
+    "description": "Удаляем резервную копию…",
     "placeholders": {}
   },
   "me77a383ee5": "Node",
@@ -4699,9 +6498,34 @@
       }
     }
   },
+  "me260a51454": "Укажите вероятность от 0 до 100%",
+  "@me260a51454": {
+    "description": "Укажите вероятность от 0 до 100%",
+    "placeholders": {}
+  },
+  "m3b917e507d": "Укажите время применения на вкладке «Условия».",
+  "@m3b917e507d": {
+    "description": "Укажите время применения на вкладке «Условия».",
+    "placeholders": {}
+  },
+  "mb9277e42aa": "Укажите обычные очки отдельно от очков наборов. Каждое испытание даёт пару очков восхождения.",
+  "@mb9277e42aa": {
+    "description": "Укажите обычные очки отдельно от очков наборов. Каждое испытание даёт пару очков восхождения.",
+    "placeholders": {}
+  },
   "mb68ab7d79e": "Choose the PoB folder manually or look in the default location.",
   "@mb68ab7d79e": {
     "description": "Укажите папку PoB вручную или попробуйте найти её по стандартному пути.",
+    "placeholders": {}
+  },
+  "m159701d103": "Укажите уровень от 1 до 100",
+  "@m159701d103": {
+    "description": "Укажите уровень от 1 до 100",
+    "placeholders": {}
+  },
+  "m9fbfdf8a93": "Укажите число от 0 до миллиарда",
+  "@m9fbfdf8a93": {
+    "description": "Укажите число от 0 до миллиарда",
     "placeholders": {}
   },
   "mdba310a980": "Specify a number from 1 to 200",
@@ -4709,9 +6533,26 @@
     "description": "Укажите число от 1 до 200",
     "placeholders": {}
   },
+  "mef689a5434": "Укажите число от {p0} до {p1}",
+  "@mef689a5434": {
+    "description": "Укажите число от {p0} до {p1}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
   "mdf00fd3d66": "Evasion",
   "@mdf00fd3d66": {
     "description": "Уклонение",
+    "placeholders": {}
+  },
+  "mc5a19e17f3": "Уклонение противника",
+  "@mc5a19e17f3": {
+    "description": "Уклонение противника",
     "placeholders": {}
   },
   "mdca021ee93": "Skill to support",
@@ -4722,6 +6563,11 @@
   "m1a92bc6899": "Skill not selected",
   "@m1a92bc6899": {
     "description": "Умение не выбрано",
+    "placeholders": {}
+  },
+  "mea8f55a2f5": "Умений в цикле",
+  "@mea8f55a2f5": {
+    "description": "Умений в цикле",
     "placeholders": {}
   },
   "ma0c169b941": "Skills",
@@ -4742,6 +6588,11 @@
   "m7eac5d04d3": "Make the interface smaller",
   "@m7eac5d04d3": {
     "description": "Уменьшить интерфейс",
+    "placeholders": {}
+  },
+  "m7f1b4de382": "Управление пакетами",
+  "@m7f1b4de382": {
+    "description": "Управление пакетами",
     "placeholders": {}
   },
   "m39a93dd212": "Lv. {p0} · {p1}%",
@@ -4792,6 +6643,20 @@
     "description": "Уровень и качество должны быть целыми числами",
     "placeholders": {}
   },
+  "mda88c3dae1": "Уровень области",
+  "@mda88c3dae1": {
+    "description": "Уровень области",
+    "placeholders": {}
+  },
+  "m16ea489704": "Уровень области · {p0}",
+  "@m16ea489704": {
+    "description": "Уровень области · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "m6b99447edb": "Character level",
   "@m6b99447edb": {
     "description": "Уровень персонажа",
@@ -4806,6 +6671,11 @@
       }
     }
   },
+  "mf5f32c759b": "Уровень приспешников",
+  "@mf5f32c759b": {
+    "description": "Уровень приспешников",
+    "placeholders": {}
+  },
   "mecb350422f": "Enemy level",
   "@mecb350422f": {
     "description": "Уровень противника",
@@ -4819,6 +6689,71 @@
   "m9c6708a566": "Offence/Defence",
   "@m9c6708a566": {
     "description": "Урон / защита",
+    "placeholders": {}
+  },
+  "m7f9ce466b1": "Урон атак",
+  "@m7f9ce466b1": {
+    "description": "Урон атак",
+    "placeholders": {}
+  },
+  "m3b23b40276": "Урон в ближнем бою",
+  "@m3b23b40276": {
+    "description": "Урон в ближнем бою",
+    "placeholders": {}
+  },
+  "m5472356cb5": "Урон в секунду",
+  "@m5472356cb5": {
+    "description": "Урон в секунду",
+    "placeholders": {}
+  },
+  "mcbc7a540c7": "Урон в секунду · одна цель · частичный расчёт",
+  "@mcbc7a540c7": {
+    "description": "Урон в секунду · одна цель · частичный расчёт",
+    "placeholders": {}
+  },
+  "mbc7df5cbc7": "Урон в среднем",
+  "@mbc7df5cbc7": {
+    "description": "Урон в среднем",
+    "placeholders": {}
+  },
+  "m367d438a26": "Урон молнией",
+  "@m367d438a26": {
+    "description": "Урон молнией",
+    "placeholders": {}
+  },
+  "m1298355a2c": "Урон огнём",
+  "@m1298355a2c": {
+    "description": "Урон огнём",
+    "placeholders": {}
+  },
+  "m84bc1e2f35": "Урон снарядов",
+  "@m84bc1e2f35": {
+    "description": "Урон снарядов",
+    "placeholders": {}
+  },
+  "m3c5aa1b6a2": "Урон стихиями",
+  "@m3c5aa1b6a2": {
+    "description": "Урон стихиями",
+    "placeholders": {}
+  },
+  "mb079abab1b": "Урон хаосом",
+  "@mb079abab1b": {
+    "description": "Урон хаосом",
+    "placeholders": {}
+  },
+  "mea83e9c3f1": "Урон холодом",
+  "@mea83e9c3f1": {
+    "description": "Урон холодом",
+    "placeholders": {}
+  },
+  "m54f1e3367f": "Урон чар",
+  "@m54f1e3367f": {
+    "description": "Урон чар",
+    "placeholders": {}
+  },
+  "mef0ddd07af": "Урон, +%",
+  "@mef0ddd07af": {
+    "description": "Урон, +%",
     "placeholders": {}
   },
   "m908b6d3a83": "Configuration",
@@ -4841,19 +6776,14 @@
     "description": "Условия расчёта и настройки группы берутся из первой сборки.",
     "placeholders": {}
   },
-  "m720408ab97": "Install components and connect Lua",
-  "@m720408ab97": {
-    "description": "Установите компоненты и подключите Lua",
+  "ma7560dc68a": "Установите компоненты и подключите Go",
+  "@ma7560dc68a": {
+    "description": "Установите компоненты и подключите Go",
     "placeholders": {}
   },
   "m4d9acf3506": "Install the components to open a build and calculate it with Lua.",
   "@m4d9acf3506": {
     "description": "Установите компоненты, чтобы открыть сборку и получить настоящий расчёт.",
-    "placeholders": {}
-  },
-  "m750e822c58": "Install PoB data",
-  "@m750e822c58": {
-    "description": "Установить данные PoB",
     "placeholders": {}
   },
   "mfdeaa71380": "Install components",
@@ -4889,11 +6819,6 @@
       }
     }
   },
-  "m1bff3dd3a5": "Installed version not found",
-  "@m1bff3dd3a5": {
-    "description": "Установленная версия не найдена",
-    "placeholders": {}
-  },
   "m45b81fa451": "The installed pair of components is checked and connected",
   "@m45b81fa451": {
     "description": "Установленная пара компонентов проверена и подключена",
@@ -4902,6 +6827,11 @@
   "m2d56da6df4": "Supports installed:",
   "@m2d56da6df4": {
     "description": "Установлено поддержек:",
+    "placeholders": {}
+  },
+  "m0479cacba6": "Файл больше 1 МиБ",
+  "@m0479cacba6": {
+    "description": "Файл больше 1 МиБ",
     "placeholders": {}
   },
   "mb4dd85a98a": "The file or folder has changed since the preview.",
@@ -4922,6 +6852,21 @@
   "ma6b9ff9cd6": "The file exists. To replace, specify overwrite=true.",
   "@ma6b9ff9cd6": {
     "description": "Файл существует. Для замены укажите overwrite=true.",
+    "placeholders": {}
+  },
+  "m7fa62475e3": "Физический",
+  "@m7fa62475e3": {
+    "description": "Физический",
+    "placeholders": {}
+  },
+  "m8a912a57fa": "Физический урон",
+  "@m8a912a57fa": {
+    "description": "Физический урон",
+    "placeholders": {}
+  },
+  "mf9251b5de0": "Физический урон оружия",
+  "@mf9251b5de0": {
+    "description": "Физический урон оружия",
     "placeholders": {}
   },
   "m4aed2cd288": "Purple",
@@ -4949,6 +6894,11 @@
     "description": "Характеристика",
     "placeholders": {}
   },
+  "m5e2b9863fe": "Характеристика на выбор",
+  "@m5e2b9863fe": {
+    "description": "Характеристика на выбор",
+    "placeholders": {}
+  },
   "ma07ca1b396": "Characteristics",
   "@ma07ca1b396": {
     "description": "Характеристики",
@@ -4964,9 +6914,29 @@
     "description": "Цвет подсветки",
     "placeholders": {}
   },
-  "mb88cddfeb4": "NUMBERS AND RULES · LUA POB",
-  "@mb88cddfeb4": {
-    "description": "ЧИСЛА И ПРАВИЛА · LUA POB",
+  "mb446bde3b7": "Цели добавляются по порядку. Для каждой выбирается ближайший путь от уже взятых узлов.",
+  "@mb446bde3b7": {
+    "description": "Цели добавляются по порядку. Для каждой выбирается ближайший путь от уже взятых узлов.",
+    "placeholders": {}
+  },
+  "m296f7ea8fd": "Чары",
+  "@m296f7ea8fd": {
+    "description": "Чары",
+    "placeholders": {}
+  },
+  "m65eedd12a2": "Чары пропущены из-за нехватки ресурсов",
+  "@m65eedd12a2": {
+    "description": "Чары пропущены из-за нехватки ресурсов",
+    "placeholders": {}
+  },
+  "mf493ca2eb6": "Чары пропущены из-за перезарядки",
+  "@mf493ca2eb6": {
+    "description": "Чары пропущены из-за перезарядки",
+    "placeholders": {}
+  },
+  "m890dbd6956": "Чары со снарядом",
+  "@m890dbd6956": {
+    "description": "Чары со снарядом",
     "placeholders": {}
   },
   "mf381d2d571": "Partial calculation",
@@ -4988,6 +6958,16 @@
       }
     }
   },
+  "m81ae9bc215": "Часть механик не учтена. Проверьте ограничения расчёта.",
+  "@m81ae9bc215": {
+    "description": "Часть механик не учтена. Проверьте ограничения расчёта.",
+    "placeholders": {}
+  },
+  "mc622afdc9f": "Часть свойств пропущена",
+  "@mc622afdc9f": {
+    "description": "Часть свойств пропущена",
+    "placeholders": {}
+  },
   "mdab05cc16d": "Skill part",
   "@mdab05cc16d": {
     "description": "Часть умения",
@@ -4996,6 +6976,16 @@
   "m3eaf0b57cf": "Reading engine version…",
   "@m3eaf0b57cf": {
     "description": "Читаем версию движка…",
+    "placeholders": {}
+  },
+  "m499f48fe3a": "Что ещё нужно учесть",
+  "@m499f48fe3a": {
+    "description": "Что ещё нужно учесть",
+    "placeholders": {}
+  },
+  "m161d6dbcb1": "Что не удалось перенести",
+  "@m161d6dbcb1": {
+    "description": "Что не удалось перенести",
     "placeholders": {}
   },
   "me24055fecd": "What remains before the next stage?",
@@ -5023,14 +7013,34 @@
     "description": "Шанс заморозки",
     "placeholders": {}
   },
+  "me46cb6c7aa": "Шанс крита приспешника, %",
+  "@me46cb6c7aa": {
+    "description": "Шанс крита приспешника, %",
+    "placeholders": {}
+  },
+  "m3ad08615e0": "Шанс крита, %",
+  "@m3ad08615e0": {
+    "description": "Шанс крита, %",
+    "placeholders": {}
+  },
   "mdf8f3ab9d3": "Critical hit chance",
   "@mdf8f3ab9d3": {
     "description": "Шанс критического удара",
     "placeholders": {}
   },
+  "ma4cc07bfa1": "Шанс критического удара, %",
+  "@ma4cc07bfa1": {
+    "description": "Шанс критического удара, %",
+    "placeholders": {}
+  },
   "mc82be563bc": "Bleed Chance",
   "@mc82be563bc": {
     "description": "Шанс кровотечения",
+    "placeholders": {}
+  },
+  "m17d54d5c80": "Шанс отклонения",
+  "@m17d54d5c80": {
+    "description": "Шанс отклонения",
     "placeholders": {}
   },
   "mdd380bd057": "Ignite Chance",
@@ -5043,6 +7053,16 @@
     "description": "Шанс попадания",
     "placeholders": {}
   },
+  "m7752a03a40": "Шанс попадания, %",
+  "@m7752a03a40": {
+    "description": "Шанс попадания, %",
+    "placeholders": {}
+  },
+  "m766af0b70f": "Шанс уклонения",
+  "@m766af0b70f": {
+    "description": "Шанс уклонения",
+    "placeholders": {}
+  },
   "m59245fe8a4": "Shock Chance",
   "@m59245fe8a4": {
     "description": "Шанс шока",
@@ -5051,6 +7071,11 @@
   "m53d8cdfa9d": "Helmet",
   "@m53d8cdfa9d": {
     "description": "Шлем",
+    "placeholders": {}
+  },
+  "mf713b6d19e": "Штраф",
+  "@mf713b6d19e": {
+    "description": "Штраф",
     "placeholders": {}
   },
   "me43836c564": "Resistance penalty",
@@ -5076,6 +7101,21 @@
   "m476baab3aa": "The interface element is no longer available.",
   "@m476baab3aa": {
     "description": "Элемент интерфейса больше недоступен.",
+    "placeholders": {}
+  },
+  "m6cfa7a3d9d": "Энерг. щит",
+  "@m6cfa7a3d9d": {
+    "description": "Энерг. щит",
+    "placeholders": {}
+  },
+  "m891ebb8b96": "Энергетический щит",
+  "@m891ebb8b96": {
+    "description": "Энергетический щит",
+    "placeholders": {}
+  },
+  "mfd590ce3d5": "Энергия",
+  "@mfd590ce3d5": {
+    "description": "Энергия",
     "placeholders": {}
   },
   "mf49983ccf6": "Energy Shield",
@@ -5118,6 +7158,11 @@
     "description": "Этот узел и путь к нему дадут:",
     "placeholders": {}
   },
+  "m4d99099cc5": "Эфф. здоровье (EHP)",
+  "@m4d99099cc5": {
+    "description": "Эфф. здоровье (EHP)",
+    "placeholders": {}
+  },
   "me39133631f": "Effect",
   "@me39133631f": {
     "description": "Эффект",
@@ -5142,6 +7187,36 @@
     "description": "Эффективное здоровье",
     "placeholders": {}
   },
+  "m76312b29a2": "Эффективность резерва вестников",
+  "@m76312b29a2": {
+    "description": "Эффективность резерва вестников",
+    "placeholders": {}
+  },
+  "m5698e760d3": "Эффективность резерва духа",
+  "@m5698e760d3": {
+    "description": "Эффективность резерва духа",
+    "placeholders": {}
+  },
+  "m7f554f7fd0": "Эффективность резерва метаумений",
+  "@m7f554f7fd0": {
+    "description": "Эффективность резерва метаумений",
+    "placeholders": {}
+  },
+  "m3e46067f58": "Эффективность резерва приспешников",
+  "@m3e46067f58": {
+    "description": "Эффективность резерва приспешников",
+    "placeholders": {}
+  },
+  "m8b3f9c3659": "Эффективность резерва спутников",
+  "@m8b3f9c3659": {
+    "description": "Эффективность резерва спутников",
+    "placeholders": {}
+  },
+  "me5cdf2fbec": "Эффективность резерва умений без приспешников",
+  "@me5cdf2fbec": {
+    "description": "Эффективность резерва умений без приспешников",
+    "placeholders": {}
+  },
   "md5f8b68df1": "Ally effects",
   "@md5f8b68df1": {
     "description": "Эффекты союзников",
@@ -5152,14 +7227,38 @@
     "description": "Явные свойства",
     "placeholders": {}
   },
+  "m77f7d702b0": "Яд газового облака, урон/с",
+  "@m77f7d702b0": {
+    "description": "Яд газового облака, урон/с",
+    "placeholders": {}
+  },
+  "mc5c4bcf37e": "Яд, урон/с",
+  "@mc5c4bcf37e": {
+    "description": "Яд, урон/с",
+    "placeholders": {}
+  },
   "m5bd57038db": "Language",
   "@m5bd57038db": {
     "description": "Язык",
     "placeholders": {}
   },
-  "mdc9337ff5b": "no",
-  "@mdc9337ff5b": {
-    "description": "нет",
+  "m0b4b334806": "Ярость",
+  "@m0b4b334806": {
+    "description": "Ярость",
+    "placeholders": {}
+  },
+  "mf32e07f923": "клиента {p0}",
+  "@mf32e07f923": {
+    "description": "клиента {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m8a2796de72": "неизвестная команда",
+  "@m8a2796de72": {
+    "description": "неизвестная команда",
     "placeholders": {}
   },
   "mfc1f7cd547": "lvl. {p0}",
@@ -5170,10 +7269,5 @@
         "type": "String"
       }
     }
-  },
-  "m85436c1ab1": "damage per second",
-  "@m85436c1ab1": {
-    "description": "урон в секунду",
-    "placeholders": {}
   }
 }

@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import re
 import unittest
+from unittest.mock import patch
 
 import localize_ui
 
@@ -38,6 +39,17 @@ class LocalizationTests(unittest.TestCase):
                     self.assertTrue(value.strip(), key)
                     self.assertEqual(sorted(re.findall(r'\{p\d+\}', value)),
                                      sorted(re.findall(r'\{p\d+\}', messages[key])), key)
+
+    def test_offline_fallback_can_be_translated_later(self):
+        source = {'a': 'Узел {p0}', 'b': 'Стоимость'}
+        current = {'b': 'Cost'}
+        with patch.object(localize_ui, 'translate', return_value={'a': 'Node {p0}'}) as translate:
+            localize_ui.fill_missing(current, source, source, 'en', False)
+            translate.assert_not_called()
+            self.assertEqual(current, {'a': 'Узел {p0}', 'b': 'Cost'})
+            localize_ui.fill_missing(current, source, source, 'en', True)
+            translate.assert_called_once_with({'a': 'Узел {p0}'}, 'ru', 'en')
+            self.assertEqual(current, {'a': 'Node {p0}', 'b': 'Cost'})
 
     def test_icu_preserves_literal_braces_and_apostrophes(self):
         self.assertEqual(localize_ui.icu("Don't replace {p0} or {Lua}"),

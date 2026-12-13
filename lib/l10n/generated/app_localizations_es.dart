@@ -13,6 +13,29 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get m49de42d331 => '+ Дух';
+
+  @override
+  String get ma747ca0a9e => '+ Здоровье';
+
+  @override
+  String get m4dac97c3b3 => '+ Интеллект';
+
+  @override
+  String get m98c9cf4e85 => '+ Ловкость';
+
+  @override
+  String get m6c144bed38 => '+ Мана';
+
+  @override
+  String get m4372086014 => '+ Сила';
+
+  @override
+  String m7a414a4787(String p0) {
+    return '+$p0 очк.';
+  }
+
+  @override
   String get mf070207e99 =>
       'La CLI, MCP y la aplicación comparten una sesión. Conéctate para abrir el XML compartido y cambiar el nivel del personaje.';
 
@@ -20,7 +43,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m8c9a654b8c => 'DPS antes';
 
   @override
+  String get m70825cd403 => 'DPS до защиты цели, одно попадание';
+
+  @override
   String get m4577961ef0 => 'Sangrado DPS';
+
+  @override
+  String get m1c0d43548c => 'DPS одного попадания · ';
+
+  @override
+  String get md6b99443d2 => 'DPS основного умения';
 
   @override
   String get m702f584eba => 'Veneno DPS';
@@ -29,10 +61,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m1f133cb415 => 'Encender DPS';
 
   @override
+  String get m13cd1fe98b => 'DPS попаданий по цели';
+
+  @override
   String get m51830b0d65 => 'DPS después';
 
   @override
   String get m986eb99e35 => 'Empalar + Golpear DPS';
+
+  @override
+  String get m99dc44d33c => 'DPS ротации';
+
+  @override
+  String get mb9a289c3e2 => 'DPS состояний умения';
 
   @override
   String get m9ec0f47b47 => 'Pulsa DPS';
@@ -41,71 +82,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mf5593e021c => 'DPS de la habilidad';
 
   @override
+  String get mb2cb4230f0 =>
+      'EHP учитывает блок, уклонение и отклонение в серии одинаковых ударов без восстановления. В таблице показан прошедший удар.';
+
+  @override
   String get m90c737452b => 'Proxy HTTP';
-
-  @override
-  String get m0c63e733f9 => 'Lua no devolvió todos los íconos';
-
-  @override
-  String get m88beda68f0 => 'Lua devolvió un directorio incompleto';
-
-  @override
-  String get m774193669c => 'Lua devolvió un árbol vacío';
-
-  @override
-  String get m152f871d87 => 'Lua se ha detenido';
-
-  @override
-  String get m186b7a4956 => 'Lua asignó una ruta diferente.';
-
-  @override
-  String get mbb582808f3 => 'Lua no devolvió la compilación XML';
-
-  @override
-  String get ma83268a520 => 'Lua no devolvió el directorio de clases';
 
   @override
   String get me9dd147860 => 'Lua no devolvió la descripción de la piedra';
 
   @override
-  String get m59e00dc2d6 => 'Lua no devolvió la descripción de la condición';
-
-  @override
-  String get m198b0a77f8 => 'Lua no devolvió el informe de compilación';
-
-  @override
-  String get me5a8731a92 =>
-      'Lua no devolvió la vista previa de la gema de asistencia';
-
-  @override
-  String get m5bf96935c9 => 'Lua no devolvió advertencias para este cálculo.';
-
-  @override
-  String get m1f463483a4 => 'Lua no devolvió información del nodo';
-
-  @override
-  String get m35f86d9c5e => 'Lua no devolvió compatibilidad con piedras';
-
-  @override
-  String get m1810485f55 =>
-      'Lua no devolvió los contadores de puntos del árbol.';
-
-  @override
-  String get mecc0fe5cd1 => 'Lua no devolvió características';
-
-  @override
-  String get m4358fa9bda => 'Lua no pudo aplicar esta etapa';
-
-  @override
-  String mf01de15993(String p0) {
-    return 'Lua respuestas · $p0 clases · compatibilidad comprobada';
-  }
-
-  @override
-  String get m79df86397e => 'Lua deshabilitado';
-
-  @override
-  String get m3717fab485 => 'Lua aplicó condiciones de cálculo distintas';
+  String get mfb44154ecc => 'PoB II · Автономный расчёт';
 
   @override
   String get mcdf95e40cd => 'PoB II · Taller';
@@ -116,9 +103,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mebbddaaf16 => 'PoB devolvió datos de caracteres incorrectos.';
-
-  @override
-  String get m16a6aabd6a => 'PoB devolvió una lista de caracteres incorrecta.';
 
   @override
   String get mb8ddc14d08 => 'PoB no devolvió el enlace de búsqueda correcto';
@@ -132,14 +116,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m35a791a827 => 'PoB no confirmó la compatibilidad del soporte';
-
-  @override
-  String get mef355f9087 =>
-      'PoB no proporciona la cantidad de sockets disponibles para esta habilidad';
-
-  @override
-  String get m917bb579d9 =>
-      'PoB no informó la ruta a la carpeta del ensamblado.';
 
   @override
   String get m4489788af8 => 'PoB confirmó la compatibilidad';
@@ -165,6 +141,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get m48b85b75c4 =>
       'pob2mcp puede editar configuraciones y gestionar la biblioteca, los archivos, los componentes y la aplicación. Cambiar de configuración manualmente desactiva el acceso.';
+
+  @override
+  String m8f4f2b8df1(String p0, String p1, String p2, String p3, String p4) {
+    return '$p0 · $p1\nБроня $p2 · Уклонение $p3 · Щит $p4';
+  }
+
+  @override
+  String m3118d82991(String p0) {
+    return '$p0 · вклад в DPS';
+  }
 
   @override
   String m613198439d(String p0) {
@@ -200,6 +186,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m353cf589e9 => 'Automático';
 
   @override
+  String get mdcef9f7398 => 'Автоматически сотворено чар';
+
+  @override
+  String get mef957ddae7 => 'Автономный план';
+
+  @override
+  String get m1760ab0cac => 'Автономный расчёт';
+
+  @override
   String get mfdee5c1897 => 'Dirección y puerto';
 
   @override
@@ -211,13 +206,70 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m63141a77bf => 'Amuleto';
 
   @override
+  String mf240550099(String p0) {
+    return 'Архив GGG $p0 · только дерево';
+  }
+
+  @override
+  String md9fd104769(String p0, String p1) {
+    return 'Атак в секунду $p0 · Крит. шанс $p1%';
+  }
+
+  @override
+  String get mb5ba685b67 => 'Атак оружием в секунду';
+
+  @override
+  String get m94f85adc75 => 'Атак приспешника в секунду';
+
+  @override
+  String get m8d9b384518 => 'Атака снарядом';
+
+  @override
   String get m4b70491e0e => 'Atributo de la pasiva';
 
   @override
   String get m645588debd => 'Auras';
 
   @override
+  String get m5f1da9518f => 'База';
+
+  @override
   String get mc11be494c0 => 'Base de artículos';
+
+  @override
+  String get m7b23de0a47 => 'Базовая длительность, с';
+
+  @override
+  String get m7d0691fa13 => 'Базовое время атаки, с';
+
+  @override
+  String get mcb101f0514 => 'Базовые атаки всей группы, урон/с';
+
+  @override
+  String get m25de3a728f => 'Базовые правила';
+
+  @override
+  String get m28b5b10002 => 'Базовый постепенный урон в секунду';
+
+  @override
+  String get m3d7a80a820 => 'Базовый предел зомби';
+
+  @override
+  String get m48dc5db3d7 => 'Базовый расход маны';
+
+  @override
+  String get m8faf1aa157 => 'Базовый урон камня';
+
+  @override
+  String get mbe3072ca2b => 'Базовый урон приспешника за удар';
+
+  @override
+  String m889819e5dc(String p0, String p1) {
+    return 'Базовый физический урон $p0–$p1';
+  }
+
+  @override
+  String get md923fcaf66 => 'Базы предметов';
 
   @override
   String get m7d4b534b8d => 'Sin ascendencia';
@@ -229,19 +281,52 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m312fc0deca => 'Sin color de realce';
 
   @override
+  String get m603cdecf0a => 'Без предела';
+
+  @override
   String get m2f8bfdf88b => 'Sin proxy';
 
   @override
   String get m1174a37a5a => 'Turquesa';
 
   @override
+  String get me3c88d1357 => 'Ближний бой';
+
+  @override
   String get mfc52cf98ef => 'Bloquear';
+
+  @override
+  String get mbcb6766789 => 'Блок этого удара';
 
   @override
   String get mcfc5b8cfb6 => 'Gritos de guerra';
 
   @override
+  String get m1a94c8cbf9 => 'Бонус духа';
+
+  @override
+  String get mef7f429215 => 'Бонус здоровья';
+
+  @override
+  String get mecd7c8d8ac => 'Бонус к урону крита приспешника, %';
+
+  @override
+  String get mf72e3f5c2c => 'Бонус к урону усиленного зомби, %';
+
+  @override
+  String get m18f5fc9c93 => 'Бонус крита, %';
+
+  @override
+  String get mda6cc2dfde => 'Бонус маны';
+
+  @override
+  String get m7ff297c1d1 => 'Бонус после пронзания от качества, %';
+
+  @override
   String get mb1ff29da2c => 'Armadura';
+
+  @override
+  String get mc5e24db5ab => 'Броня щита';
 
   @override
   String get m0b6f02a8f4 => 'Por asignar';
@@ -258,10 +343,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m4fae346e6c => 'Antes';
 
   @override
+  String m663186215b(String p0) {
+    return 'Было · $p0';
+  }
+
+  @override
   String get m84e960d40a => 'Presupuesto';
 
   @override
   String get m2b96f1cb20 => 'No hay caracteres disponibles en la cuenta.';
+
+  @override
+  String get m64b6cdf3e1 => 'В бою';
 
   @override
   String get m60bb05b2f1 => 'No hay ningún código de PoB en el portapapeles.';
@@ -270,8 +363,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mfd96d5c7e6 => 'El grupo no tiene habilidades activas';
 
   @override
-  String get m236f24d00f =>
-      'El código de PoB no contiene efectos de aliados exportados.';
+  String get ma2cc77b91d =>
+      'В данных умения нет числа открытых ячеек поддержки';
+
+  @override
+  String get mbc22b96e50 =>
+      'В записи отсутствует ревизия сборки. Формат библиотеки не поддерживается.';
+
+  @override
+  String get m60bfbe2440 =>
+      'В каталоге несколько баз с этим названием. Выберите подходящую.';
+
+  @override
+  String get m79bed6f8ad => 'В коде нет свойств ауры союзника.';
+
+  @override
+  String get m9e6e0fbc1a => 'В начале';
 
   @override
   String get m08a1e12711 => 'Mayor aumento de DPS primero';
@@ -281,11 +388,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'La sesión compartida no contiene XML de la configuración';
 
   @override
-  String get me6c01cf43b =>
-      'Activa Export Support en el PoB original y copia el código de la build del aliado. Solo están disponibles los efectos exportados.';
+  String get m5e7ae30512 => 'En orden de selección de gemas';
 
   @override
-  String get m5e7ae30512 => 'En orden de selección de gemas';
+  String get mf3194a3cde =>
+      'В этом сценарии средний урон равен нулю. EHP не определено.';
 
   @override
   String get m3e8bb03d9a => 'Indicadores importantes';
@@ -300,11 +407,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m7547833b7f => 'Variante de la habilidad';
 
   @override
+  String get m4d77a61bad => 'Варианты узлов';
+
+  @override
   String get m65d05ab17f => 'Tu próxima compilación';
 
   @override
   String get mda2dced409 =>
       'Introduce la dirección del proxy HTTP en formato host:puerto.';
+
+  @override
+  String get md6a9dfdd4f =>
+      'Введите итоговые свойства ауры по одному на строку, например «+40 to maximum Life». Неучтённые строки появятся в отчёте.';
 
   @override
   String get mfc903d7f16 => 'Ingrese un número válido';
@@ -336,20 +450,26 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m005a65ad56 => 'Introduzca el número';
 
   @override
-  String get m73cac6c239 => 'Punto de retorno';
+  String get m7361a59bc3 => 'Вернуть архив GGG';
 
   @override
-  String get m25b7d02ad2 => 'Restaurar la versión anterior de PoB';
+  String get m73cac6c239 => 'Punto de retorno';
 
   @override
   String get m495763fa3e => 'Nodo de retorno';
 
   @override
+  String get m8f0fa83dee =>
+      'Версия 2 использует официальное дерево GGG. Перенесите из клиента исходные значения до прибавок дерева. Расчёт учитывает одно попадание за применение без защиты цели, перезарядки и периодического урона.';
+
+  @override
   String get m07200fa94e => 'Actualizado';
 
   @override
-  String get m7a228e0249 =>
-      'La versión de datos de PoB cambió. Reinicie PoB II para actualizar todas las sesiones.';
+  String get md3ea4d0b95 => 'Взято';
+
+  @override
+  String get mde6f5a82b5 => 'Вклад дерева';
 
   @override
   String get m4d1d43042e => 'Habilitado';
@@ -361,16 +481,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mb1901c0b24 => 'Habilita los cambios con pob2mcp.';
 
   @override
+  String get m0579fd03fa => 'Вместимость шкал энергии';
+
+  @override
   String get m3dcf849f05 => 'Se desconoce la capacidad del socket';
 
   @override
   String get m66b96db6c1 => 'Enlace detectado en lugar de archivo de descarga';
 
   @override
+  String get m34e87d8f01 => 'Внешнее окно не используется в версии 2';
+
+  @override
+  String get m124a642051 => 'Внешний движок не требуется';
+
+  @override
   String get mb087f895b2 => 'Al cancelar la asignación de este nodo obtendrá:';
 
   @override
+  String get maffa0dfae8 => 'Восстанавливаем пакет…';
+
+  @override
   String get m25d9d4dc90 => 'ES recuperable';
+
+  @override
+  String get m67d96c277a => 'Восстановить копию';
 
   @override
   String get m0265d6c32b => 'Regeneración de vida';
@@ -385,7 +520,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m497b4d2901 => 'Construcción restaurada';
 
   @override
+  String get m064c355563 => 'Восстановлено здоровья';
+
+  @override
+  String get mbd6f3e0183 => 'Восстановлено маны';
+
+  @override
   String get m5e4d796025 => 'Ascenso';
+
+  @override
+  String get m37aa9f6d36 => 'Восхождения';
+
+  @override
+  String get m1920b8b544 => 'Время призыва, с';
+
+  @override
+  String get m66ddf9992e => 'Время сотворения, с';
+
+  @override
+  String get m7be98d4145 => 'Время, с';
 
   @override
   String get m215816bf42 => 'Todos';
@@ -394,13 +547,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mf532889a61 => 'Se han completado todas las acciones de la etapa';
 
   @override
-  String get m4cd169b3d5 => 'Todos los indicadores Lua';
+  String get m800707688e => 'Все показатели Go';
 
   @override
   String get m51651958c6 => 'Todas las características';
 
   @override
   String get mcc4d85dabf => 'Todas las etapas completadas';
+
+  @override
+  String get m6913fa6758 => 'Всего';
 
   @override
   String get m6fd7c8e4f1 => 'Vida total';
@@ -418,14 +574,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mbaaa6e5a5f => 'Pegar código';
 
   @override
-  String get mdc4988d0b3 => 'Pegar código de PoB';
+  String get mb438f258fe => 'Вставить код сборки';
 
   @override
   String get md6ad11ba2b => 'Insertar elemento encontrado';
 
   @override
-  String get m6bf3b12df4 =>
-      'Inserte XML ensamblajes. Se comprobará y calculará en Lua.';
+  String get m262324eb5f =>
+      'Вставьте JSON персонажа или ответ API GGG. Проверка выполняется на этом компьютере.';
+
+  @override
+  String get m2092d1d01f =>
+      'Вставьте XML сборки. Она будет проверена и рассчитана на Go.';
+
+  @override
+  String m03c714d64c(String p0, String p1) {
+    return 'Встроенное дерево GGG $p0 - $p1 классов';
+  }
 
   @override
   String get m99068c6fe4 => 'Segunda configuración';
@@ -459,18 +624,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'Seleccione un nodo no asignado con una ruta accesible.';
 
   @override
-  String get m4a02239801 =>
-      'Seleccione la carpeta de compilación Ruta de construcción.';
+  String get m20819f68c2 => 'Выберите папку для хранения сборок.';
+
+  @override
+  String get mf0435f31b5 => 'Выберите папку сборок.';
 
   @override
   String get m907fc4683f => 'Elige los soportes que quieres comparar';
 
   @override
   String get m956c346c46 => 'Elige una configuración';
-
-  @override
-  String get mb5cf5f66bc =>
-      'Seleccione la misma carpeta de compilación especificada en la Ruta de compilación.';
 
   @override
   String get md97721c61e => 'Asigna nodos y guarda el primer paso.';
@@ -483,12 +646,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m5d67586b4c => 'Elige una instalación de PoB';
 
   @override
-  String get m39b5ac8d00 =>
-      'Elige una instalación en «Configurar puente de PoB».';
-
-  @override
   String get m2749913680 =>
       'Seleccione una característica y haga clic en Buscar.';
+
+  @override
+  String get ma34ed23a74 => 'Выберите цель в списке дерева.';
 
   @override
   String get mf99d75f022 => 'Seleccione una ranura de equipo';
@@ -509,6 +671,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m38aa0ac1ff => 'Seleccionar';
 
   @override
+  String get m5456c94b45 => 'Выбрать XML';
+
+  @override
   String get m0b27387ff0 => 'Elegir archivo XML';
 
   @override
@@ -527,7 +692,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m4cb6a01a0e => 'Elige una ruta';
 
   @override
+  String get m7879b76546 => 'Выбрать снимок';
+
+  @override
   String get m20494f41ab => 'Desactivado';
+
+  @override
+  String get ma665d03040 => 'Выносл.';
 
   @override
   String get mba092edc71 => 'Previsualiza la revisión actual';
@@ -540,6 +711,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m357ccc3e75 => 'Subir';
+
+  @override
+  String get m5d9138c53f => 'Горючесть за попытку попадания, п. п.';
+
+  @override
+  String get m79762db1f3 => 'Горючесть при непрерывных ударах, %';
 
   @override
   String get m13b0a5cc9a => 'Teclas de acceso rápido';
@@ -573,24 +750,51 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mcd8c587351 => 'Grupos';
 
   @override
-  String get md05c31a479 => 'Ruta de los datos del edificio';
+  String get m5afe77af7f => 'ДАННЫЕ GGG · РАСЧЁТ GO';
 
   @override
   String get m5ecb894ab9 => 'Datos PoB actualizados';
 
   @override
+  String get m101ae77ad5 =>
+      'Данные дерева © Grinding Gear Games. GGG не связана с приложением и не выступает в его поддержку.';
+
+  @override
+  String get m0419a50285 => 'Данные игры';
+
+  @override
+  String m753a422b91(String p0, String p1) {
+    return 'Данные расчёта · $p0 · Steam $p1';
+  }
+
+  @override
   String get m30423a9ce2 => 'Motor';
 
   @override
+  String get mbadf591c93 => 'Движок вернул не все иконки';
+
+  @override
   String get m03be18c368 => 'El motor no devolvió todas las capas del atlas';
+
+  @override
+  String get m19a25570c1 => 'Движок вернул неизвестный формат результата.';
 
   @override
   String get m2206bb2615 =>
       'El motor devolvió parámetros de conexión incorrectos';
 
   @override
+  String get mbdf6962bc9 => 'Движок вернул неполный каталог';
+
+  @override
+  String get mc2af36b6cb => 'Движок вернул неполный отчёт.';
+
+  @override
   String get mf68d71e67c =>
       'El motor devolvió parámetros de conexión incompatibles';
+
+  @override
+  String get m2cef70eb63 => 'Движок вернул пустое дерево';
 
   @override
   String get mb2b47556c2 =>
@@ -601,16 +805,59 @@ class AppLocalizationsEs extends AppLocalizations {
       'El motor devolvió una comparación de otra revisión';
 
   @override
+  String get mdb80c49514 => 'Движок завершился';
+
+  @override
   String m1e48341f0d(String p0) {
     return 'El motor se ha detenido. $p0';
   }
 
   @override
+  String get ma5e7ab1f96 => 'Движок назначил другой путь.';
+
+  @override
+  String get m12e6a5b257 => 'Движок не вернул XML сборки';
+
+  @override
   String get mb6dc5488ee => 'El motor no devolvió los nodos modificados';
+
+  @override
+  String get m8645a26380 => 'Движок не вернул каталог классов';
 
   @override
   String get m1923e7c23c =>
       'El motor no devolvió los metadatos de la biblioteca';
+
+  @override
+  String get m802ab8ce9c => 'Движок не вернул описание камня';
+
+  @override
+  String get m0dea111278 => 'Движок не вернул описание условия';
+
+  @override
+  String get ma15788362f => 'Движок не вернул отчёт сборки';
+
+  @override
+  String get m50102e9f05 => 'Движок не вернул оценку поддержки';
+
+  @override
+  String get m9971ca9839 =>
+      'Движок не вернул предупреждений для этого расчёта.';
+
+  @override
+  String get m5207f33e73 => 'Движок не вернул сведения об узле';
+
+  @override
+  String get m1728fa97cd => 'Движок не вернул совместимость камней';
+
+  @override
+  String get m7cacaa6ea5 => 'Движок не вернул счётчики очков дерева.';
+
+  @override
+  String get m84f3cc575c => 'Движок не вернул характеристики';
+
+  @override
+  String get m5d4bfb22e3 => 'Движок не ответил за 10 секунд.';
 
   @override
   String get md544c22a4f =>
@@ -619,6 +866,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get ma19696672d =>
       'Este motor no permite crear configuraciones en la sesión compartida';
+
+  @override
+  String get mffdb911366 => 'Движок не смог применить этот этап';
 
   @override
   String get m61f92fb847 => 'El motor no reportó parámetros de conexión';
@@ -630,6 +880,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ma7cb5ed831 => 'Motor actualizado. Reinicia PoB II.';
 
   @override
+  String m7e5fe3f30c(String p0) {
+    return 'Движок отвечает · $p0';
+  }
+
+  @override
+  String m160e54c615(String p0) {
+    return 'Движок отвечает · $p0 классов · совместимость проверена';
+  }
+
+  @override
+  String get m770dbc530f => 'Движок отключён';
+
+  @override
+  String get mc02cd2c6df => 'Движок применил разные условия расчёта';
+
+  @override
   String get md27019b2d6 => 'La acción o sus parámetros no están disponibles.';
 
   @override
@@ -639,7 +905,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m062c95654b => 'Acciones por segundo';
 
   @override
+  String get m527028c7a1 => 'Действует';
+
+  @override
   String get me1daa9e250 => 'Árbol';
+
+  @override
+  String get mc6981e4cc7 => 'Дерево GGG и локальные таблицы клиента';
 
   @override
   String get m4c84b5ae39 => 'Árbol no disponible';
@@ -648,6 +920,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String m0e1306f92c(String p0) {
     return 'Árbol no disponible: $p0';
   }
+
+  @override
+  String get md78c58cfb3 => 'Дерево пассивных умений';
 
   @override
   String get m57d9f5cb7c => 'Árbol aún no disponible';
@@ -661,6 +936,19 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get mff23476c58 =>
       'El diálogo MCP no está abierto; otros cuadros de diálogo requieren que complete su entrada.';
+
+  @override
+  String get mc5ab49e318 => 'Длительность боя, с';
+
+  @override
+  String get m64ecf082bb => 'Длительность цикла, с';
+
+  @override
+  String get m6dfaa66223 => 'Длительные эффекты за цикл, урон/с';
+
+  @override
+  String get m7465c5391c =>
+      'Для автономного расчёта нужен движок с командой native.';
 
   @override
   String get m7152adf5d3 => 'Actualiza el motor para elegir un atributo.';
@@ -682,6 +970,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'Se necesita conexión a Internet para descargar los componentes. Los cálculos funcionan sin conexión después de la instalación.';
 
   @override
+  String get m8d2d17074a => 'Для импорта используйте локальный файл сборки.';
+
+  @override
+  String get mbc02d1b826 =>
+      'Для локальных файлов проверяется контрольная сумма.';
+
+  @override
+  String get m2de39a6caa => 'Для наборов';
+
+  @override
   String get m130a0abbfa => 'Para iconos originales, actualice MCP a 0.6.0.';
 
   @override
@@ -697,9 +995,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mf7dd91f91b => 'Actualiza el motor para cambiar de clase.';
-
-  @override
-  String get m10db96c5ff => 'Configura PoB y MCP para comparar';
 
   @override
   String get m34279a696f => 'Las partes ausentes se toman de la build actual.';
@@ -718,10 +1013,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m4b77800e7b => 'Aún no hay un cálculo para esta revisión';
 
   @override
+  String get m4a38273155 => 'До';
+
+  @override
   String get mcd80d82ab1 => 'Antes de añadir';
 
   @override
+  String get m5b8f2173c0 => 'До и после переноса';
+
+  @override
+  String get mcf1802a3e3 => 'До ограничений запаса';
+
+  @override
   String get m08afe540b9 => 'Al nodo';
+
+  @override
+  String m1fb12b5aab(String p0) {
+    return 'До узла — $p0 очк.';
+  }
 
   @override
   String m8997ad5a89(String p0) {
@@ -738,10 +1047,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get me598ae02b1 => 'Añadir un nodo clave';
 
   @override
+  String get mb66810e408 => 'Добавить пакет';
+
+  @override
   String get maf42afbd5f => 'Añadir soporte';
 
   @override
   String get m9cef26392f => 'Añadir objeto';
+
+  @override
+  String get ma7d00cbb70 => 'Добавлено  /  удалено  /  изменено';
 
   @override
   String get mbc10505bdf =>
@@ -761,7 +1076,34 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m84ed76be84 => 'Espera a que termine el gesto de MCP.';
 
   @override
+  String get mfb0aad2e4d => 'Доля времени в заморозке, %';
+
+  @override
+  String get mf189d45c5e => 'Доля времени под действием яда, %';
+
+  @override
+  String get m207a469cbc => 'Доля времени под поджогом, %';
+
+  @override
+  String get med7b28444b => 'Доля времени под шоком умения, %';
+
+  @override
+  String get mbb560372d1 => 'Доля времени с кровотечением, %';
+
+  @override
+  String get m565bf545d9 => 'Доп. постепенный урон от истощения, %';
+
+  @override
+  String get mfb36d9dd85 => 'Доп. урон от шока, %';
+
+  @override
+  String get m5707657096 => 'Дополнительные цепи от качества';
+
+  @override
   String get mf0216281b8 => 'Celdas adicionales';
+
+  @override
+  String get m18becb1cb2 => 'Дополнительных ударов';
 
   @override
   String m9719fefc91(String p0) {
@@ -777,18 +1119,42 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get m460806a5f3 => 'Доступно';
+
+  @override
   String m5477f7cae5(String p0) {
     return 'Disponible para limpieza: $p0 bytes';
   }
 
   @override
+  String get m4c3725ac2f => 'Доступно духа';
+
+  @override
+  String get m22c3f08831 => 'Доступно здоровья';
+
+  @override
+  String get m3771b4bdbf => 'Доступно маны';
+
+  @override
   String get m0983ea89cf => 'Actualización disponible';
+
+  @override
+  String get me7ee3529d4 => 'Доступных совпадений нет';
 
   @override
   String get m04c320c05d => 'Árbol de pasivas';
 
   @override
+  String get m81a7fa9152 => 'Другие источники';
+
+  @override
   String get m41a4fa8b6a => 'Espíritu';
+
+  @override
+  String get m1d998ba338 => 'Единиц здоровья за 1 дух';
+
+  @override
+  String get mb5a08afb5e => 'Единиц здоровья за 1 маны';
 
   @override
   String get m974eae850c =>
@@ -823,13 +1189,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'Complete la operación actual o cierre el cuadro de diálogo PoB II.';
 
   @override
+  String get m1cccf3f458 => 'Загружаем изображения дерева с GitHub GGG…';
+
+  @override
   String get m230ebdecca => 'Descargar actualizaciones automáticamente';
 
   @override
-  String get m4f87fe4ac6 => 'Descargando Path of Building';
+  String get ma3d462aeec => 'Descargando PoB MCP';
 
   @override
-  String get ma3d462aeec => 'Descargando PoB MCP';
+  String get m674e4371ca => 'Загрузка каталога игры';
 
   @override
   String m912da5cc75(String p0) {
@@ -843,6 +1212,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m09fef6d0df => 'Configurado';
+
+  @override
+  String get m051fff3e5a => 'Заданный удар';
 
   @override
   String get m3ac5ed5a45 => 'Tareas de la etapa';
@@ -877,6 +1249,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mbdb05f34ee => 'Las notas se guardan automáticamente';
 
   @override
+  String get m71c256e2c9 => 'Заморозок за бой';
+
+  @override
   String get m5f5979b1b0 => 'Ejecutando diagnóstico…';
 
   @override
@@ -884,6 +1259,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get ma2d2d73bb5 => 'Iniciar la configuración';
+
+  @override
+  String get me492fac0db => 'Зарезервировано';
 
   @override
   String get m1107806954 => 'Encantamientos';
@@ -898,13 +1276,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m0cc21de8b8 => 'Vida';
 
   @override
+  String get m49bdbde392 => 'Здоровье в конце боя';
+
+  @override
+  String get m194b0e923a => 'Здоровье за применение';
+
+  @override
   String get ma4bb19e143 => 'Verde';
 
   @override
   String get mf869293c62 => 'Valor';
 
   @override
-  String get mf6a527732e => 'Valor del informe PoB Lua actual.';
+  String get m9ba996bd43 => 'Значение из текущего отчёта движка Go.';
 
   @override
   String get mb039d623c2 => 'Dorado';
@@ -919,6 +1303,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mc88f7b9ebc => 'ID de sesión';
 
   @override
+  String get m9f785cfd29 => 'Из них особые атаки приспешников, урон/с';
+
+  @override
+  String get m87c0a76311 => 'Из них приспешники, урон/с';
+
+  @override
+  String get m22f10115a5 => 'Из них срабатывания, урон/с';
+
+  @override
+  String get mb2cf7c5078 => 'Из них усиленных зомби';
+
+  @override
   String get ma48353b7b1 => 'Cuerpo a cuerpo evita la posibilidad';
 
   @override
@@ -926,6 +1322,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mdcd4c2c384 => 'Hechizo para evitar el azar';
+
+  @override
+  String get m2d715cf8ba => 'Изменения в сборке';
+
+  @override
+  String get m4685743ef9 => 'Изменения максимумов, %';
 
   @override
   String get m7b447f3126 => 'Cambios de habilidades';
@@ -946,7 +1348,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m1ccb8777b8 => 'Imagen de piedra no disponible';
 
   @override
+  String get md5326628b5 => 'Изображения дерева GGG';
+
+  @override
+  String get mfbfcc8341c =>
+      'Изображения дерева сохранены. Перезапустите приложение.';
+
+  @override
+  String get m204becab8d => 'Изображения камней и вещей';
+
+  @override
   String get ma3bb99f458 => 'Icono';
+
+  @override
+  String get m28682d11cc => 'Импорт персонажа GGG';
 
   @override
   String get medafd2f9d8 => 'Importando un personaje desde PoB';
@@ -989,7 +1404,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m86da26d649 => 'Usando una copia local de los datos PoB';
 
   @override
-  String get m56e46960c1 => 'Fuente';
+  String get m7077043062 => 'Испытания';
+
+  @override
+  String get md5cd524fe2 => 'Истекло';
+
+  @override
+  String get mf166866e49 => 'Источники показателей';
+
+  @override
+  String get mf30b48507d => 'Исходные значения';
 
   @override
   String md979a7de14(String p0) {
@@ -997,19 +1421,34 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get m26c6ade68e => 'Fuente Lua datos del motor y del juego';
-
-  @override
   String get m95cbeda583 => 'Informe original';
 
   @override
+  String get m4706e4a4a3 => 'Итог';
+
+  @override
+  String get mafadc00084 => 'Итоги';
+
+  @override
+  String get m713073ed86 => 'Итоговый множитель';
+
+  @override
   String get mc99eefdd60 => 'No hay ruta al nodo seleccionado.';
+
+  @override
+  String get mb14a29a5d7 => 'К старту класса';
 
   @override
   String get mfc105fdc07 => 'Gema habilitada';
 
   @override
   String get m49bbce4771 => 'Gema de soporte';
+
+  @override
+  String get m658eb87b53 => 'Камни';
+
+  @override
+  String get m8b34bf650c => 'Камни и базы предметов';
 
   @override
   String get m05b721e615 => 'No se encontraron piedras';
@@ -1038,13 +1477,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m1711aecef4 => 'Clase';
 
   @override
-  String get m7d2ca2f8c3 => 'Código de PoB';
+  String get ma860280b00 => 'Классы';
 
   @override
-  String get m11e0efa7e0 => 'Código de PoB copiado';
+  String get m82235c20b4 => 'Código de PoB';
 
   @override
-  String get m1f33608c34 => 'El código de PoB es demasiado grande.';
+  String get m0537605357 => 'Код сборки скопирован';
+
+  @override
+  String get m0146c57af8 => 'Код сборки слишком велик.';
 
   @override
   String get m209e516133 => 'Anillo I';
@@ -1066,18 +1508,26 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m0e73d7c8d1 => 'El motor incluido se actualiza con PoB II';
 
   @override
-  String get m9c01f77f07 =>
-      'Los componentes están instalados. Puedes conectarte Lua.';
+  String get m45f8788740 => 'Контрольный удар';
 
   @override
-  String get mcf9fbc3f41 =>
-      'La suma de comprobación de la transferencia no coincide';
+  String get m1983e166c6 => 'Копия восстановлена. Перезапустите приложение.';
+
+  @override
+  String get mc46c837545 => 'Копия отключена. Перезапустите приложение.';
+
+  @override
+  String get m256a2c4da3 =>
+      'Копия пакета сохранена в профиле. Перезапустите приложение.';
 
   @override
   String get m21b4d916f3 => 'Rojo';
 
   @override
-  String get m6916d088f3 => 'Crítico. oportunidad';
+  String get m3dc7c4367a => 'Критический урон сверх обычного, %';
+
+  @override
+  String get m3425918c48 => 'Кровотечение, урон/с';
 
   @override
   String get m7bf311d808 => 'Mano secundaria';
@@ -1089,6 +1539,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m1190db95a3 => 'Liga';
 
   @override
+  String get ma84a137cff => 'Лимит';
+
+  @override
   String get m609fc60c74 => 'Destreza';
 
   @override
@@ -1098,14 +1551,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m5da5bd2f47 => 'Conexión de interfaz local con cálculos';
 
   @override
+  String get m5d13454cce => 'Локальный движок готов.';
+
+  @override
   String get mba18ba5922 => 'Puente local de PoB';
 
   @override
-  String get m3a1df08aa5 =>
-      'El puente local conecta PoB II con la ventana del Path of Building original. PoB2Engine puede usarlo para importar la build que esté abierta allí, importar un personaje o consultar la carpeta de builds en la configuración del PoB original.';
+  String get mab7d96eb1a => 'Cualquier base';
 
   @override
-  String get mab7d96eb1a => 'Cualquier base';
+  String get m5f546a78ff => 'Макс.';
+
+  @override
+  String get md13d5773cc => 'Макс. урон';
+
+  @override
+  String get m2e5087a37f => 'Макс. физ. урон оружия';
 
   @override
   String get m187dafbec4 => 'Ef. Golpe máximo recibido';
@@ -1114,13 +1575,41 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mf33c9a814c => 'Máximo';
 
   @override
+  String get m176002ff6d => 'Максимум духа';
+
+  @override
+  String get mfab8a8a01c => 'Максимум здоровья';
+
+  @override
+  String get m7d7ded5543 => 'Максимум маны';
+
+  @override
   String get m0a4d6986a6 => 'Límite de gemas de asistencia:';
+
+  @override
+  String get mccaecdd1bc => 'Максимум сопротивления молнии';
+
+  @override
+  String get m4da0b53cdf => 'Максимум сопротивления хаосу';
+
+  @override
+  String get mce50e69121 => 'Максимум сопротивления холоду';
 
   @override
   String get mc73618fdf4 => 'Maná';
 
   @override
+  String get m25a9838e0a => 'Мана в конце боя';
+
+  @override
+  String get mdd03abb306 => 'Мана на команды';
+
+  @override
   String get m6c50317db8 => 'Taller';
+
+  @override
+  String get m1a9f705e4c =>
+      'Мастерская сохраняет данные каждого выпуска автоматически. Чтобы сохранить ещё и сборку, заметки и показатели до обновления, выберите XML и нажмите «Сохранить снимок».';
 
   @override
   String get m7e5029786d => 'Escala 100%';
@@ -1132,7 +1621,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mbe517dba6c => 'Escala de interfaz';
 
   @override
+  String get mb298c567dc => 'Меткость';
+
+  @override
+  String get m85eea5189e => 'Меткость на дистанции';
+
+  @override
+  String get m2790009a58 => 'Меткость противника';
+
+  @override
   String get mbf2ab0ec3e => 'Espada';
+
+  @override
+  String get m3d77230fb2 => 'Мин. урон';
+
+  @override
+  String get m3e9c638e83 => 'Мин. физ. урон оружия';
 
   @override
   String get m5248490c63 => 'Minimapa del árbol de pasivas';
@@ -1141,7 +1645,32 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m10808f1297 => 'Mínimo';
 
   @override
+  String get mef85692c56 =>
+      'Множители указывайте через пробел. Например, 20 и −10 применяются как ×1,2 и ×0,9.';
+
+  @override
+  String get m8ca061407f => 'Множители, %';
+
+  @override
+  String get m509ff9c9ee => 'Множитель брони';
+
+  @override
+  String get m77896e45fb => 'Множитель здоровья';
+
+  @override
   String get m22e1e2c7ad => 'Multiplicador de golpe crítico';
+
+  @override
+  String get ma13790a7fd => 'Множитель маны';
+
+  @override
+  String get mce92b5845a => 'Множитель сопротивления хаосу';
+
+  @override
+  String get mb64c5548a1 => 'Множитель уклонения';
+
+  @override
+  String get m54ef79a26d => 'Множитель урона атаки, %';
 
   @override
   String get m508e2fb5f5 => 'Modificadores del enemigo';
@@ -1151,6 +1680,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m16d1252699 => 'Rayo';
+
+  @override
+  String get mbc871ac79a => 'Морозный шар';
 
   @override
   String get mf8c37fc77b =>
@@ -1171,10 +1703,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mb862bf4e42 => 'No hay nodos adecuados a esta distancia.';
 
   @override
+  String get mf3cf3d3874 => 'Набор I';
+
+  @override
+  String get md539512023 => 'Набор II';
+
+  @override
   String get me55cf2491b => 'Configuración del árbol de pasivas';
 
   @override
   String get mf71a076c69 => 'Conjunto de armas';
+
+  @override
+  String get m950493f49c => 'Награды за задания и испытания';
 
   @override
   String get mff86959fa1 => 'Armadura corporal';
@@ -1182,6 +1723,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get m38509ab991 =>
       'Presione la combinación con Ctrl, Alt o Cmd. Esc - cancelar.';
+
+  @override
+  String get m1a9fb1f3cf => 'Назад';
 
   @override
   String get m0918b4ba92 => 'Título';
@@ -1193,10 +1737,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m8edeba72b2 => 'Nombre o ID';
 
   @override
+  String get m02fba11678 => 'Название на английском или номер';
+
+  @override
   String get m51233393a5 => 'Nombre de la configuración';
 
   @override
   String get m378e9ed8fc => 'Nombre de la etapa';
+
+  @override
+  String get md9ca8919b5 => 'Название, ID или свойство';
 
   @override
   String mfe4c378fa6(String p0, String p1) {
@@ -1237,6 +1787,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mb37bd07a8a => 'Encontrar condición';
 
   @override
+  String get mfedfbb713e => 'Накопление оглушения';
+
+  @override
+  String get m6dc5b85c45 => 'Накоплено заморозки к концу боя, %';
+
+  @override
   String get m9a92ce1cef => 'Configurar el puente de PoB';
 
   @override
@@ -1255,7 +1811,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m0dbf2115c1 => 'Directorio de inicio no encontrado';
 
   @override
-  String get m3427d6812f => 'No reconocido Lua';
+  String mbde416befc(String p0) {
+    return 'Не найден портрет Вестника войны. $p0';
+  }
 
   @override
   String get ma4994eb416 =>
@@ -1282,9 +1840,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String m8f6df28a92(String p0) {
-    return 'No se pudo cerrar la sesión de Lua: $p0';
+  String m4afd1756f6(String p0) {
+    return 'Не удалось закрыть сессию Go: $p0';
   }
+
+  @override
+  String get m813d48ab5d =>
+      'Не удалось запустить pob2-engine. Проверьте путь к движку.';
 
   @override
   String get m6dc7d664a3 => 'No se pudo proteger el directorio de conexión MCP';
@@ -1292,6 +1854,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String m8644bfa547(String p0) {
     return 'No se pudo desactivar el editor de MCP anterior: $p0';
+  }
+
+  @override
+  String m75d0686d49(String p0) {
+    return 'Не удалось открыть атлас GGG. $p0';
   }
 
   @override
@@ -1383,12 +1950,31 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get mcb9734b242 =>
+      'Не удалось прочитать ответ движка. Проверьте комплект приложения.';
+
+  @override
+  String m79d4d68207(String p0) {
+    return 'Не удалось прочитать план. $p0';
+  }
+
+  @override
+  String mb0f98afc26(String p0) {
+    return 'Не удалось прочитать портрет Вестника войны. $p0';
+  }
+
+  @override
   String mbefc941808(String p0) {
     return 'No se pudo leer el nodo: $p0';
   }
 
   @override
   String get m5b0627d21c => 'No se pudo copiar el diagnóstico';
+
+  @override
+  String me5bea2ed6b(String p0) {
+    return 'Не удалось сохранить автоматический снимок. $p0';
+  }
 
   @override
   String get m409f34eb59 => 'No se pudo guardar el grupo';
@@ -1401,6 +1987,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mdc2f51b827 => 'No se pudo guardar el plan de progresión';
+
+  @override
+  String mbb518872f7(String p0) {
+    return 'Не удалось сохранить план. $p0';
+  }
 
   @override
   String get m92233abcc1 => 'No se pudo guardar el tema.';
@@ -1417,10 +2008,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m0dc255f974 => 'No se pudo eliminar la habilidad';
 
   @override
+  String get m3f10b35ebc => 'Не хватает для резерва';
+
+  @override
+  String get m0a4db61777 => 'Не хватило';
+
+  @override
   String get m45c78389e9 => 'Dirección de actualización insegura';
 
   @override
-  String get m7a4c30c971 => 'Entrada de directorio no válida Lua';
+  String get m27e4053b76 => 'Неверная запись каталога Go';
 
   @override
   String get m4412eb3d42 => 'Rango de continuación de arranque no válido';
@@ -1433,6 +2030,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m596dfa75c4 => 'Comando desconocido.';
+
+  @override
+  String get m7409807a37 => 'Неизвестная редакция данных.';
 
   @override
   String get md86c6427dc => 'Acción de interfaz desconocida.';
@@ -1463,13 +2063,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m5f6fa3296b => 'Idioma desconocido.';
 
   @override
-  String get mf3a3cbeee9 => 'Icono incorrecto Lua';
+  String get m95ae3f077b => 'Некорректная иконка Go';
 
   @override
   String get me967307c68 => 'Comando de editor incorrecto PoB II.';
 
   @override
-  String get mf1703df170 => 'Enlace de árbol incorrecto Lua';
+  String get m343fb8051e => 'Некорректная связь дерева Go';
 
   @override
   String get m57e2535a94 => 'Enlace de búsqueda incorrecto';
@@ -1512,7 +2112,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m6ddcbfade2 => 'Tamaño de archivo incorrecto';
 
   @override
-  String get m2469d9f2a8 => 'Nodo de árbol no válido Lua';
+  String get m98f98e8366 => 'Некорректный узел дерева Go';
 
   @override
   String get mf6d959d4c7 => 'Opcional';
@@ -1533,7 +2133,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ma76f928c09 => 'No hay suma de comprobación de paquete único';
 
   @override
-  String get mad247478cb => 'Sin respuesta Lua';
+  String get mc0328f50fc => 'Нет каталога изображений';
+
+  @override
+  String get m940fa15677 => 'Нет ответа Go';
 
   @override
   String get m323494c6da =>
@@ -1543,10 +2146,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m039b9675a9 => 'El motor no ha confirmado el cambio';
 
   @override
-  String get md6c5445cf8 => 'No hay una instalación anterior de PoB';
+  String get m9b752c09e1 => 'Нет предыдущей версии локального каталога';
 
   @override
   String get m8a210e3e2e => 'No hay conexión a la sesión compartida';
+
+  @override
+  String get m543e0d02c3 => 'Неучтённые свойства';
 
   @override
   String get m443c49da2a => 'Bajar';
@@ -1569,6 +2175,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get ma76e43569d => 'Nueva combinación';
+
+  @override
+  String get me9d5fc6e8d => 'Новый план';
+
+  @override
+  String get mbf313e7f37 => 'Нужен JSON персонажа GGG размером до 1 МиБ.';
 
   @override
   String get md90f3b7ecd => 'Se necesita una ruta absoluta.';
@@ -1629,10 +2241,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'Actualiza PoB2Engine para crear una configuración en la sesión compartida.';
 
   @override
+  String get mc3fa44f455 => 'Обновите комплект движка для смены лиги.';
+
+  @override
+  String get m7eb5a0ccef => 'Обновите мастерскую и движок до одного выпуска.';
+
+  @override
   String get m3ec99cd760 => 'Actualizar PoB2Engine';
 
   @override
-  String get maddc4848e6 => 'Actualizar datos de PoB';
+  String get m84868a6960 => 'Обновить пакет';
 
   @override
   String get m3d7df93803 => 'Actualizar lista de compilaciones';
@@ -1690,32 +2308,56 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m4964128d55 => 'Sesión general no conectada';
 
   @override
+  String get m72e67fb326 => 'Общие';
+
+  @override
   String get m484c9330fa => 'Pasivas comunes';
+
+  @override
+  String get ma16dd8ce77 => 'Обычное попадание';
+
+  @override
+  String get m80596acdee => 'Обычные';
 
   @override
   String get m8cb7d50be2 => 'Fuego';
 
   @override
+  String get m02b7a03ed5 => 'Ограничения';
+
+  @override
+  String get maec9734bfa => 'Ограничения расчёта';
+
+  @override
   String get m5791044c7e => 'Una tarea por línea';
+
+  @override
+  String get m62dc7fdcb5 =>
+      'Одно попадание до защиты цели. План сохраняется вручную в JSON.';
 
   @override
   String get m480c4531b2 => 'En espera de cálculo';
 
   @override
-  String get mdda947ef31 => 'Descripción del elemento esperado de Lua';
+  String get ma5eb9e2309 => 'Ожидалось описание предмета от движка';
 
   @override
-  String get mc3bde350c7 =>
-      'Se esperaban XML compilaciones de ruta de construcción para PoE 2.';
+  String get m9b7662cbd3 => 'Ожидался XML сборки PoE 2.';
 
   @override
-  String get mbb08ba5f85 => 'Informe esperado del Lua original';
+  String get mc28d012be5 => 'Ожидался отчёт движка Go';
+
+  @override
+  String get m85d261d66b => 'Ожидался план в формате JSON';
 
   @override
   String get mab5f9b4d06 => 'Se esperaba el catálogo comercial de PoB';
 
   @override
   String get m57fd4800f7 => 'Esperando la última revisión de la configuración';
+
+  @override
+  String get ma118a91f4f => 'Ожидание расчёта';
 
   @override
   String get m47cd7c0de1 => 'Sin descripción de la versión';
@@ -1733,6 +2375,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get md579b36c2e => 'Habilidad principal';
 
   @override
+  String get me4ba7f3da5 => 'Особых атак и команд';
+
+  @override
+  String get m0246a2516c => 'Осталось';
+
+  @override
+  String get m93c53d4855 => 'Остаток';
+
+  @override
+  String get m8647bb509c => 'Остаток энергии';
+
+  @override
   String get m7fc991d63f => 'De 1 a 100';
 
   @override
@@ -1745,10 +2399,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m8e6a41ecd0 => 'Alejar';
 
   @override
+  String get m09df038e8b => 'Отдельный множитель, %';
+
+  @override
   String get m3e95800065 => 'Desactivado';
 
   @override
   String get mbb5bdd176c => 'Desactivar';
+
+  @override
+  String get m6f3214043c => 'Отключить копию';
 
   @override
   String get ma3fbed9442 => 'Desactivada';
@@ -1777,7 +2437,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mdccda63f51 => 'Abrir XML';
 
   @override
-  String get m38ec738ed2 => 'Abrir XML desde PoB';
+  String get m8b5471d1b7 => 'Открыть XML сборки';
 
   @override
   String get m12ae4659d0 => 'Abrir poe.ninja';
@@ -1789,7 +2449,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m5ba3edc059 => 'Abrir o crear una configuración';
 
   @override
+  String get m94e1857ff5 => 'Открыть копию';
+
+  @override
   String get me005edfdd2 => 'Abrir configuración compartida';
+
+  @override
+  String get m6c4f8db746 => 'Открыть план JSON';
 
   @override
   String get mcfc22a4611 => 'Abrir búsqueda';
@@ -1799,6 +2465,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mb9b86803ad => 'Deshacer';
+
+  @override
+  String get md920190e50 => 'Отменить цель';
 
   @override
   String get m8fb07b1e93 => 'El informe está desactualizado';
@@ -1835,14 +2504,26 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m6cc0ad9655 => 'Puntos';
 
   @override
+  String get mddedc66982 => 'Очки дерева';
+
+  @override
+  String get m77649d7732 => 'Очки пассивов';
+
+  @override
   String mbe045b91a6(String p0) {
     return 'Puntos de ruta · $p0';
   }
 
   @override
+  String get m8e4cbf4329 => 'Очки, доступные наборам';
+
+  @override
   String m07817efe16(String p0) {
     return 'Puntos: $p0';
   }
+
+  @override
+  String get m9e0c80a069 => 'Очков дерева';
 
   @override
   String mefe256475e(String p0) {
@@ -1879,15 +2560,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m1971cfb84c => 'Pasivos';
 
   @override
-  String get m3e11e6ffe0 => 'Primera configuración';
+  String get m176ae98da8 => 'Пассивы для обоих наборов оружия';
 
   @override
-  String get m8188a57c48 => 'La transferencia es mayor que el tamaño esperado';
-
-  @override
-  String m46c64e6832(String p0) {
-    return 'Traducción: HTTP $p0';
+  String ma7c37b0314(String p0, String p1) {
+    return 'Пассивы только для набора оружия $p0. Сейчас для расчёта выбран набор $p1.';
   }
+
+  @override
+  String m1c84caef92(String p0, String p1, String p2) {
+    return 'Пассивы — $p0   ·   Предметы — $p1   ·   Группы умений — $p2';
+  }
+
+  @override
+  String get m3e11e6ffe0 => 'Primera configuración';
 
   @override
   String get md3c6b76bfd => 'Movimiento';
@@ -1906,11 +2592,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m79a3312d3b => 'Reiniciar y actualizar';
 
   @override
+  String get m8ac138d14c => 'Перезарядка, с';
+
+  @override
   String get m9af13a3399 =>
       'Arrastra las gemas de asistencia a la lista para añadirlas o fuera para quitarlas';
 
   @override
-  String get m79ab5f1286 => 'Recalcular con Lua';
+  String get m9efda5c150 => 'Перенос остановлен';
+
+  @override
+  String get m09d52780aa => 'Пересчитать на Go';
+
+  @override
+  String get md5d2cebb0d => 'Пересчёт…';
 
   @override
   String get m24ad4cc4a3 =>
@@ -1918,6 +2613,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m98aa5e2776 => 'Guantes';
+
+  @override
+  String get m93e543decc => 'Пик горючести за бой, %';
 
   @override
   String get m95121a4cc0 => 'Animaciones fluidas';
@@ -1931,6 +2629,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get m9d28683954 =>
       'El plan de progresión ha cambiado. Vuelve a abrirlo.';
+
+  @override
+  String mb76e6ea103(String p0) {
+    return 'План сохранён в $p0';
+  }
 
   @override
   String get m1474fac529 => 'Planos, partidas, opciones de desarrollo...';
@@ -1961,14 +2664,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mbcc0fdbe14 => 'Probabilidad de supresión de hechizos';
 
   @override
+  String get m518089ffac =>
+      'Подбор учитывает типы умения. Взаимодействия поддержек и условия боя проверены частично.';
+
+  @override
   String get mb66419affe => 'Configurar PoB II';
 
   @override
   String get mc1b2f9e3a6 => 'Configurar PoB II';
 
   @override
-  String get m413fa4fd39 =>
-      'Preparando el Lua original de PoB con el motor incluido';
+  String get m826651aea2 => 'Поддерживаются только свойства ауры союзника.';
 
   @override
   String get m8ba2618d75 => 'No se encontraron gemas de soporte';
@@ -1978,10 +2684,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las habilidades de esta ranura de equipo comparten las gemas de asistencia';
 
   @override
+  String get mdf2b7d0a51 => 'Поддержки по типу умения';
+
+  @override
+  String get mf3e61320b6 => 'Поджог, урон/с';
+
+  @override
   String get m54ab473017 => 'Carpeta predeterminada de PoB conectada';
 
   @override
-  String get mce1dabc47f => 'Conectando con Lua';
+  String get mfb6a56985c => 'Подключение Go';
 
   @override
   String get m9c7a3cf223 => 'La conexión con la sesión compartida ha cambiado';
@@ -1990,22 +2702,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String get me2449ea8e4 => 'Conectando…';
 
   @override
-  String get m67f5d8880e => 'Conectar Lua';
+  String get m767c5bcd22 => 'Подключите Go';
 
   @override
-  String get ma33d11be60 => 'Conéctate Lua a través de pob_editor_app.';
+  String get m5006f87a8a => 'Подключите движок через pob_editor_app.';
+
+  @override
+  String get m703f582b30 => 'Подключите локальный движок для сравнения';
 
   @override
   String get m3af435b32e => 'Conectar';
 
   @override
-  String get m538d913ee0 => 'Conectar Lua';
+  String get mf90483b6e9 => 'Подключить Go';
+
+  @override
+  String get mc9b8617b7c => 'Подключить данные игры';
 
   @override
   String get m2465d97173 => 'Conectar al motor';
 
   @override
   String get m80cc1bdb9b => 'Conectar el puente';
+
+  @override
+  String get mba749556b8 => 'Подключить пакет';
 
   @override
   String get m929d292c0e => 'Conectar carpeta de configuraciones';
@@ -2074,13 +2795,39 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ma25a5c7093 => 'Instantánea de la sesión recibida';
 
   @override
+  String get m06124cee5f => 'Получено';
+
+  @override
+  String get m71af38fa9f => 'Получено энергии до ограничения';
+
+  @override
   String get m8c0ef0f511 => 'Modificadores personalizados';
+
+  @override
+  String get m9765179977 => 'Попаданий в секунду';
+
+  @override
+  String get m95ad7878b6 => 'Попадания за цикл, урон/с';
 
   @override
   String get mce98e63b90 => 'Orden de los nodos clave';
 
   @override
   String get m8e807c5b72 => 'Después de añadir';
+
+  @override
+  String get md930d41be6 =>
+      'После обновления выберите прежний снимок. Если он уже содержит сборку, оставьте выбор XML пустым.';
+
+  @override
+  String get mdfe8247f2a => 'После переноса';
+
+  @override
+  String get m424908b8b1 =>
+      'После смены пакета перезапустите приложение и движок.';
+
+  @override
+  String get m8441196b72 => 'После ≈';
 
   @override
   String m032a431609(String p0) {
@@ -2091,7 +2838,33 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m0f80007ec0 => 'Punto de transferencia DPS';
 
   @override
+  String get m6b9194b9c1 => 'Постепенный DPS до защиты цели';
+
+  @override
+  String get m25c1c2b8e1 => 'Постепенный DPS умения по цели';
+
+  @override
+  String get mad7bbf5279 => 'Постепенный урон в секунду';
+
+  @override
+  String m424d846e22(String p0) {
+    return 'Постепенный урон в секунду · $p0';
+  }
+
+  @override
   String get me5e5204ccf => 'Cambio de hilo cerrado';
+
+  @override
+  String get m1a6df4a743 => 'Потрачено';
+
+  @override
+  String get mcbc3082579 => 'Потрачено здоровья';
+
+  @override
+  String get m7b0cd82a6d => 'Потрачено маны';
+
+  @override
+  String get mbadd92f164 => 'Потрачено очков восхождения';
 
   @override
   String get mb4fd967719 => 'Tire para cambiar el ancho del panel';
@@ -2106,7 +2879,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m6ec2f2eff4 => 'Sanguijuela del escudo de energía';
 
   @override
+  String get m15d0b80ec3 => 'Похищено в секунду';
+
+  @override
+  String get mf2298fe255 => 'Похищено за бой';
+
+  @override
   String get m51d2753a44 => 'Cinturón';
+
+  @override
+  String get maf0775da51 => 'Правила расчёта';
 
   @override
   String mdbe17974dd(String p0) {
@@ -2117,9 +2899,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m0e33f0c5c1 => 'Editar con pob2mcp';
 
   @override
+  String get mc97cc330c3 => 'Превышение';
+
+  @override
   String m1a132e5834(String p0) {
     return 'El tiempo de ejecución excedió $p0';
   }
+
+  @override
+  String get ma1af764818 => 'Предел';
+
+  @override
+  String get m25e5b2df3e => 'Предел блока';
+
+  @override
+  String get mba74719779 => 'Предел зарядов';
 
   @override
   String get m7ba6aa7f66 => 'Objeto de la configuración';
@@ -2149,7 +2943,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get md6155fcb9b => 'Advertencias';
 
   @override
-  String get m3c2b5cfe97 => 'Advertencias Lua';
+  String get md8d9a39e2f => 'Предупреждения Go';
 
   @override
   String m39215290bb(String p0) {
@@ -2157,24 +2951,39 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get m79a731672e => 'Предупреждения и пропуски';
+
+  @override
   String m28ba7365b1(String p0) {
     return 'Advertencias: $p0';
   }
 
   @override
-  String ma27300a22c(String p0) {
-    return 'Versión anterior: $p0';
-  }
+  String get m9bc1ba22cd =>
+      'Предыдущая копия повреждена или предназначена для другой версии.';
 
   @override
-  String get mb45f78d483 =>
-      'Par anterior restaurado y verificado a través de Lua';
+  String get mbbaae352e6 =>
+      'Предыдущая пара восстановлена и проверена через Go';
 
   @override
-  String get mec5dbc31fc => 'Resultados anteriores · recálculo Lua';
+  String get me37c244ad7 => 'Предыдущие результаты · пересчёт Go';
 
   @override
   String get mc0aa51ea34 => 'Cálculo anterior';
+
+  @override
+  String get mf28e8ebf5d => 'Преобразование физического урона, %';
+
+  @override
+  String get m77fca974cc =>
+      'При смене восхождения очки прежней ветви будут сняты. Основное дерево сохранится.';
+
+  @override
+  String get m94b4ee45e9 => 'Прибавка';
+
+  @override
+  String get m139cdd4376 => 'Прибавки к сопротивлениям, %';
 
   @override
   String get mbfb85a0178 => 'Acercar';
@@ -2183,6 +2992,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String md25ca8974f(String p0) {
     return 'La aplicación permanece abierta para guardar datos: $p0';
   }
+
+  @override
+  String get md2a38dace8 => 'Применений в секунду';
+
+  @override
+  String get m40153a32f1 => 'Применений с зарядами';
 
   @override
   String get me15f960d93 => 'Aplicar';
@@ -2200,6 +3015,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m711164636a => 'Aplicar etapa';
 
   @override
+  String get m4f5bd0ab8a => 'Пример Воина';
+
+  @override
+  String get m5b1620f8ca => 'Пример Воина · без сети';
+
+  @override
   String get mae2ea1c701 => 'Vista previa del objeto';
 
   @override
@@ -2215,6 +3036,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String m0680c9d188(String p0) {
     return 'Esbirro $p0';
   }
+
+  @override
+  String get m80fc22e2a6 => 'Приспешников в группе';
 
   @override
   String get me4424a6df6 => 'Comprobar';
@@ -2250,7 +3074,22 @@ class AppLocalizationsEs extends AppLocalizations {
       'Falló la verificación del paquete antes de la instalación';
 
   @override
-  String get m908d1b1e7c => 'Comprobando la compatibilidad con Lua';
+  String get m730f344c3c => 'Проверка совместимости Go';
+
+  @override
+  String get mfe59fdf1e0 => 'Проверка сохранения заметок';
+
+  @override
+  String get m22c722aa28 => 'Проверка установки';
+
+  @override
+  String get mc3b35f43be => 'Проверьте данные';
+
+  @override
+  String get md0f5f4d4e7 => 'Проверьте пакет данных';
+
+  @override
+  String get me616d45039 => 'Проверьте синтаксис JSON персонажа.';
 
   @override
   String get m21d9ad659d =>
@@ -2260,8 +3099,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m1ea3791d9d => 'Comprobando las versiones...';
 
   @override
-  String get m0a597163f4 =>
-      'Comprobando los datos de PoB y la compilación abierta...';
+  String get m44fb23157e => 'Проверяем пакет…';
 
   @override
   String get m1d1347fc69 => 'Comprobando el perfil...';
@@ -2277,6 +3115,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get ma567776c79 => 'Proxy';
+
+  @override
+  String get mef3acdf7d5 => 'Пропущено применений из-за нехватки ресурсов';
 
   @override
   String m748bd43447(String p0) {
@@ -2308,6 +3149,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m886e1844ee => 'Ruta al siguiente nodo';
 
   @override
+  String m9d50152b55(String p0) {
+    return 'Путь от старта $p0';
+  }
+
+  @override
   String get m9dba617454 => 'La ruta del perfil ha cambiado.';
 
   @override
@@ -2318,8 +3164,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m6ce42ad925 => 'La copia de trabajo está cerrada';
 
   @override
-  String m0964e41783(String p0) {
-    return 'Conjunto funcional guardado; no se pudo restaurar Lua: $p0';
+  String maf26971c17(String p0) {
+    return 'Рабочая сборка сохранена; не удалось восстановить Go: $p0';
   }
 
   @override
@@ -2333,6 +3179,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m44faae47f6 => 'Expandir resultados';
+
+  @override
+  String get m4082be0602 => 'Размер XML превышает 1 МиБ.';
 
   @override
   String get m8c8ec94283 =>
@@ -2351,7 +3200,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mde6527a5fe => 'Distancia al nodo';
 
   @override
-  String get m7846ddb858 => 'Calculado en Lua PoB';
+  String get m9552a4e243 => 'Расстояние, м';
 
   @override
   String get m81ad452265 => 'Calcular';
@@ -2360,15 +3209,32 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m6fa4aff83a => 'Calcular rutas';
 
   @override
+  String get m66bb5973e4 => 'Расход здоровья в секунду';
+
+  @override
   String get m3307cc53d4 => 'Coste de maná';
 
   @override
-  String m33a38de9ff(String p0) {
-    return 'Cálculo Lua · $p0%';
+  String me69b18a454(String p0) {
+    return 'Расход маны · $p0';
+  }
+
+  @override
+  String get md274fedd68 => 'Расход маны в секунду';
+
+  @override
+  String get m149ef3fbb3 => 'Расход маны с поддержками';
+
+  @override
+  String m56622892c6(String p0) {
+    return 'Расчёт Go · $p0%';
   }
 
   @override
   String get mad1ee5e218 => 'El cálculo se completó parcialmente.';
+
+  @override
+  String get m341740a8ba => 'Расчёт на Go · данные GGG';
 
   @override
   String get m113fcbe1d4 => 'Cálculo no compatible';
@@ -2376,6 +3242,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get ma98e2db07a =>
       'El cálculo no está disponible para esta configuración.';
+
+  @override
+  String get m8e5a58e76f => 'Расчёт одного попадания';
 
   @override
   String get mf59bc90ee5 => 'Cálculo guardado';
@@ -2395,7 +3264,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get m31f960d6df => 'Регенерация за бой';
+
+  @override
   String get m8d7bd9deb6 => 'Regeneración de salud';
+
+  @override
+  String get mcc92a84937 => 'Регенерация здоровья в секунду';
 
   @override
   String get m40c71efeca => 'Regeneración de maná';
@@ -2420,6 +3295,24 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mcc5183e960 => 'Seguir el plan';
+
+  @override
+  String get m65afece11a => 'Резерв';
+
+  @override
+  String get m87b467fc74 => 'Резерв духа';
+
+  @override
+  String get m83821cf3c5 => 'Резерв здоровья';
+
+  @override
+  String get m5875fdc521 => 'Резерв маны';
+
+  @override
+  String get m39e887cdf0 => 'Резервная копия удалена.';
+
+  @override
+  String get m5a5fbf33f0 => 'Рейтинг отклонения';
 
   @override
   String get meba267d9f8 => 'Recursos';
@@ -2450,6 +3343,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get m15d7545f05 =>
       'La compilación PoB ya no está disponible. Actualice la lista de compilación.';
+
+  @override
+  String get m65456715bc => 'Сборка XML';
 
   @override
   String get m5b78f6ab13 => 'Desarrollo de compilación';
@@ -2493,13 +3389,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m460924c692 => 'Configuración actualizada';
 
   @override
-  String get ma8f340d211 => 'Configuración actualizada desde Path of Building';
-
-  @override
   String get md16bd478bc => 'No se encontró una build en este enlace.';
 
   @override
-  String get mc27d8aad03 => 'Configuración calculada con el Lua original';
+  String get mdb6b313a25 => 'Сборка рассчитана на Go · частичный результат';
 
   @override
   String get med0b7c459c => 'Ya existe un ensamblado con el mismo nombre.';
@@ -2523,6 +3416,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mffc0a40a76 => 'Reiniciar árbol';
 
   @override
+  String get mf7e4e16a61 => 'Сбросить путь';
+
+  @override
   String get mde7b2b9b0d => 'Restablecer combinaciones';
 
   @override
@@ -2532,13 +3428,28 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mdbd753f08d => 'Contraer resultados';
 
   @override
+  String get ma0c6a55b27 => 'Сверх';
+
+  @override
+  String get m75166a14a1 => 'Сверх лимита';
+
+  @override
+  String get mf6b692449c => 'Сверх предела';
+
+  @override
   String get mf0cd3a6033 => 'Luz';
+
+  @override
+  String get ma4a16368bb => 'Свирепость разорителя';
 
   @override
   String get mf873a07deb => 'Engarces libres:';
 
   @override
   String get ma50190234a => 'Propia...';
+
+  @override
+  String get m5b92542288 => 'Свойства ауры';
 
   @override
   String get m4adb0d6692 => 'Enlace para abrir el ensamblaje';
@@ -2599,13 +3510,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'La reducción de movimiento del sistema tiene prioridad';
 
   @override
-  String get me7d43ecc6d => 'Descargar Path of Building';
-
-  @override
   String get m0c90d97433 => 'Descargar PoB MCP';
 
   @override
   String get m0a8113a0b9 => 'Descargar actualización';
+
+  @override
+  String get m626e599278 => 'Скачать у GGG · 8,1 МиБ';
 
   @override
   String get mf02956c165 => 'Copiar';
@@ -2617,7 +3528,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m1fbb2aeab9 => 'Copiar diagnóstico';
 
   @override
-  String get m5dc92cdf64 => 'Copiar código de PoB';
+  String get mbc19d71edd => 'Скопировать код сборки';
 
   @override
   String get m0b087c396a => 'Copiar los parámetros de conexión a pob2mcp';
@@ -2632,10 +3543,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m70e98e3214 => 'Velocidad';
 
   @override
+  String get m7e919e7df6 => 'Скорость атак';
+
+  @override
   String get m43d758cbe5 => 'Velocidad de ataque/lanzamiento';
 
   @override
   String get mf99463341e => 'Velocidad de movimiento';
+
+  @override
+  String get mb637524b19 => 'Скорость снарядов от качества, %';
+
+  @override
+  String get m78778fa28c => 'Скорость сотворения чар';
+
+  @override
+  String get m66045ac8b4 => 'Скорость умений';
+
+  @override
+  String get m4cb47f4c36 => 'Скорость, +%';
 
   @override
   String get m601663f0e2 => 'Siguiente etapa';
@@ -2649,6 +3575,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get md3dbbaea9b =>
       'Para cambiar de clase hay que conectar o reiniciar el árbol';
+
+  @override
+  String get m1d119aa172 => 'Смена лиги';
 
   @override
   String get mba5ec4071c => 'Cambiar clase o ascendencia';
@@ -2670,6 +3599,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m59b50cc146 => 'Retire primero las piedras de soporte';
 
   @override
+  String get m31333ab630 => 'Снижение бронёй';
+
+  @override
+  String get m6674f003b5 => 'Снимок лиги';
+
+  @override
   String get m5ebbc9d7a5 => 'Se eliminan';
 
   @override
@@ -2682,7 +3617,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mf3f1d96087 => 'Propiedades propias';
 
   @override
-  String get m6f11661a5b => 'Gemas de asistencia compatibles';
+  String get m74ebc564da => 'Совпадений нет';
 
   @override
   String get m2cdbcd559d => 'Conexión restaurada';
@@ -2692,18 +3627,18 @@ class AppLocalizationsEs extends AppLocalizations {
       'Conectar el árbol puede gastar puntos pasivos. Reiniciarlo elimina todos los nodos asignados del árbol actual.';
 
   @override
-  String get m9071a1a6f4 => 'Se perdió la conexión a Lua';
+  String get mf9af43d127 => 'Соединение с движком прервано';
 
   @override
   String get mfad90441a7 => 'Conectar árbol';
 
   @override
-  String get m7ab8e7349a =>
-      'Crea un personaje o desbloquea XML de PoB. Todos los indicadores serán calculados por Lua.';
-
-  @override
   String get mb724f3e4cd =>
       'Crea un personaje o desbloquea XML de PoB. Los cálculos exitosos se guardan automáticamente.';
+
+  @override
+  String get m2383fab0d1 =>
+      'Создайте персонажа или откройте сохранённую сборку.';
 
   @override
   String get m854b38a710 => 'Se creó una copia de la configuración.';
@@ -2718,6 +3653,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get md79906423b => 'Crear configuración';
 
   @override
+  String get m503c6108e7 => 'Сопротивление молнии';
+
+  @override
+  String get m506204b87d => 'Сопротивление огню';
+
+  @override
+  String get m3d0f76fe55 => 'Сопротивление похищению, %';
+
+  @override
+  String get m5dba6fefc4 => 'Сопротивление хаосу';
+
+  @override
+  String get m93ec231a50 => 'Сопротивление холоду';
+
+  @override
   String get m62bb423bd3 => 'Resistencias';
 
   @override
@@ -2729,6 +3679,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'El estado de la interfaz cambió. Solicita un nuevo snapshot.';
 
   @override
+  String get m3314ef3560 => 'Состояния за цикл, урон/с';
+
+  @override
   String get m3ea1ec33fe => 'Estados del enemigo';
 
   @override
@@ -2736,6 +3689,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m2fe8f2fd72 => 'Guardado';
+
+  @override
+  String md8e9fffaa0(String p0) {
+    return 'Сохранено в новом файле $p0';
+  }
 
   @override
   String get mb4d30cae52 => 'Guardar';
@@ -2747,6 +3705,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m9af7509a85 => 'Guardar y calcular';
 
   @override
+  String get mc68b1be35e => 'Сохранить копию XML';
+
+  @override
+  String get m7b4e3e5f42 => 'Сохранить план JSON';
+
+  @override
+  String get m538155baf1 => 'Сохранить снимок';
+
+  @override
   String get mfca5aabf85 => 'Guardar paso';
 
   @override
@@ -2755,12 +3722,18 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get m4dbd78f6b5 => 'Союзники';
+
+  @override
   String mf534a9d6b4(String p0) {
     return 'Configuración de árbol $p0';
   }
 
   @override
   String get m651f75da98 => 'Lista de compras';
+
+  @override
+  String get mbc5f459d18 => 'Срабатываний метакамней';
 
   @override
   String get macf3060cc3 => 'Comparación de soportes';
@@ -2775,6 +3748,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m868f6bf490 => 'Comparar etapas';
 
   @override
+  String get m83b70468cd => 'Сравнить';
+
+  @override
   String get m18a29a98fa => 'Comparar soportes';
 
   @override
@@ -2787,10 +3763,37 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m9dba47b33c => 'Comparar configuraciones';
 
   @override
+  String get m306efaa8d3 => 'Среднее попадание';
+
+  @override
+  String get md4855b761b => 'Среднее число отравлений';
+
+  @override
   String get mc4268e6843 => 'Golpe promedio';
 
   @override
   String get ma775dcaa51 => 'Daño promedio';
+
+  @override
+  String get m5abd151f2d => 'Средний урон молнией';
+
+  @override
+  String get mbae15867c9 => 'Средний урон огнём';
+
+  @override
+  String get m6104ce6b0d => 'Средний урон приспешника за удар';
+
+  @override
+  String get maf6928484f => 'Средний урон хаосом';
+
+  @override
+  String get m13b26075ef => 'Средний урон холодом';
+
+  @override
+  String get mc1ac5f427b => 'Средний урон щитом';
+
+  @override
+  String get m498c7c602b => 'Средний физический урон';
 
   @override
   String get m57f9da1c61 => 'Enlace o código PoB';
@@ -2800,6 +3803,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get md3ae3e1986 => 'Después';
+
+  @override
+  String mf5b0d94011(String p0) {
+    return 'Стало · $p0';
+  }
 
   @override
   String get mabdae6b126 =>
@@ -2812,6 +3820,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m4a4e112cd2 => 'Tiro con arco';
 
   @override
+  String get m46a0edbb58 => 'Сумма';
+
+  @override
+  String get m5e1e24beb9 => 'Суммарное изменение, %';
+
+  @override
   String get m4ef88e033d => 'Resumen de propiedades';
 
   @override
@@ -2819,6 +3833,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mcda85a1ad9 => 'Texto del elemento';
+
+  @override
+  String m4c853af65e(String p0, String p1) {
+    return 'Текущая лига · $p0 · дерево $p1';
+  }
+
+  @override
+  String get mf19a130a30 => 'Текущая сохранённая сборка';
 
   @override
   String get m682f961a07 => 'Tema';
@@ -2836,6 +3858,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mefaf68e3d8 => 'Comercio';
 
   @override
+  String m2a3aade0b7(String p0, String p1, String p2) {
+    return 'Требования базы · Сила $p0 · Ловкость $p1 · Интеллект $p2';
+  }
+
+  @override
+  String m2e8bb2bd9b(String p0, String p1) {
+    return 'Требуется пакет $p0 для $p1';
+  }
+
+  @override
   String get m1eecfcaa7b => 'Oscuro';
 
   @override
@@ -2849,10 +3881,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m07cb650874 => 'Quitar';
 
   @override
+  String get m6aa0d59f8f => 'Убрать XML';
+
+  @override
   String get m94fde688e0 => 'Quitar gema';
 
   @override
   String get mcfa3d536f8 => 'Eliminar combinación';
+
+  @override
+  String get m9ff4330fee => 'Увеличение скорости';
+
+  @override
+  String get m2991c0be51 => 'Увеличение урона';
 
   @override
   String get mcacf1f7fd0 => 'Ampliar interfaz';
@@ -2866,6 +3907,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mbe99b13612 => 'Eliminar';
 
   @override
+  String get m4ab4f0d187 => 'Удалить резервную копию';
+
+  @override
   String get m9ba95f357c => 'Eliminar configuración';
 
   @override
@@ -2876,6 +3920,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get md9dc2e9ec2 => 'Eliminar paso';
+
+  @override
+  String get m10ce1700b1 => 'Удаляем копию пакета…';
+
+  @override
+  String get m978e457d4a => 'Удаляем резервную копию…';
 
   @override
   String get me77a383ee5 => 'Nodo';
@@ -2899,20 +3949,47 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get me260a51454 => 'Укажите вероятность от 0 до 100%';
+
+  @override
+  String get m3b917e507d => 'Укажите время применения на вкладке «Условия».';
+
+  @override
+  String get mb9277e42aa =>
+      'Укажите обычные очки отдельно от очков наборов. Каждое испытание даёт пару очков восхождения.';
+
+  @override
   String get mb68ab7d79e =>
       'Elige la carpeta de PoB manualmente o busca en la ubicación predeterminada.';
+
+  @override
+  String get m159701d103 => 'Укажите уровень от 1 до 100';
+
+  @override
+  String get m9fbfdf8a93 => 'Укажите число от 0 до миллиарда';
 
   @override
   String get mdba310a980 => 'Especifique un número del 1 al 200';
 
   @override
+  String mef689a5434(String p0, String p1) {
+    return 'Укажите число от $p0 до $p1';
+  }
+
+  @override
   String get mdf00fd3d66 => 'Evasión';
+
+  @override
+  String get mc5a19e17f3 => 'Уклонение противника';
 
   @override
   String get mdca021ee93 => 'Habilidad que se quiere asistir';
 
   @override
   String get m1a92bc6899 => 'Habilidad no seleccionada';
+
+  @override
+  String get mea8f55a2f5 => 'Умений в цикле';
 
   @override
   String get ma0c169b941 => 'Habilidades';
@@ -2925,6 +4002,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m7eac5d04d3 => 'Hacer la interfaz más pequeña';
+
+  @override
+  String get m7f1b4de382 => 'Управление пакетами';
 
   @override
   String m39a93dd212(String p0, String p1) {
@@ -2951,12 +4031,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mbb0ceac2d1 => 'El nivel y la calidad deben ser números enteros';
 
   @override
+  String get mda88c3dae1 => 'Уровень области';
+
+  @override
+  String m16ea489704(String p0) {
+    return 'Уровень области · $p0';
+  }
+
+  @override
   String get m6b99447edb => 'Nivel del personaje';
 
   @override
   String maa52e33902(String p0) {
     return 'Nivel del personaje: $p0';
   }
+
+  @override
+  String get mf5f32c759b => 'Уровень приспешников';
 
   @override
   String get mecb350422f => 'Nivel enemigo';
@@ -2966,6 +4057,45 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m9c6708a566 => 'Daño/defensa';
+
+  @override
+  String get m7f9ce466b1 => 'Урон атак';
+
+  @override
+  String get m3b23b40276 => 'Урон в ближнем бою';
+
+  @override
+  String get m5472356cb5 => 'Урон в секунду';
+
+  @override
+  String get mcbc7a540c7 => 'Урон в секунду · одна цель · частичный расчёт';
+
+  @override
+  String get mbc7df5cbc7 => 'Урон в среднем';
+
+  @override
+  String get m367d438a26 => 'Урон молнией';
+
+  @override
+  String get m1298355a2c => 'Урон огнём';
+
+  @override
+  String get m84bc1e2f35 => 'Урон снарядов';
+
+  @override
+  String get m3c5aa1b6a2 => 'Урон стихиями';
+
+  @override
+  String get mb079abab1b => 'Урон хаосом';
+
+  @override
+  String get mea83e9c3f1 => 'Урон холодом';
+
+  @override
+  String get m54f1e3367f => 'Урон чар';
+
+  @override
+  String get mef0ddd07af => 'Урон, +%';
 
   @override
   String get m908b6d3a83 => 'Configuración';
@@ -2981,14 +4111,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las condiciones de cálculo y los ajustes del grupo se toman de la primera configuración.';
 
   @override
-  String get m720408ab97 => 'Instalar componentes y conectar Lua';
+  String get ma7560dc68a => 'Установите компоненты и подключите Go';
 
   @override
   String get m4d9acf3506 =>
       'Instale los componentes para abrir el ensamblaje y obtener el cálculo real.';
-
-  @override
-  String get m750e822c58 => 'Instalar datos PoB';
 
   @override
   String get mfdeaa71380 => 'Instalar componentes';
@@ -3010,14 +4137,14 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get m1bff3dd3a5 => 'No se encontró la versión instalada';
-
-  @override
   String get m45b81fa451 =>
       'El par de componentes instalados está comprobado y conectado';
 
   @override
   String get m2d56da6df4 => 'Soportes instalados:';
+
+  @override
+  String get m0479cacba6 => 'Файл больше 1 МиБ';
 
   @override
   String get mb4dd85a98a =>
@@ -3036,6 +4163,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'El archivo existe. Para reemplazar, especifique overwrite=true.';
 
   @override
+  String get m7fa62475e3 => 'Физический';
+
+  @override
+  String get m8a912a57fa => 'Физический урон';
+
+  @override
+  String get mf9251b5de0 => 'Физический урон оружия';
+
+  @override
   String get m4aed2cd288 => 'Morado';
 
   @override
@@ -3051,6 +4187,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mcf8ae48616 => 'Atributo';
 
   @override
+  String get m5e2b9863fe => 'Характеристика на выбор';
+
+  @override
   String get ma07ca1b396 => 'Características';
 
   @override
@@ -3060,7 +4199,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m06984c12fe => 'Color de realce';
 
   @override
-  String get mb88cddfeb4 => 'NÚMEROS Y REGLAS · LUA POB';
+  String get mb446bde3b7 =>
+      'Цели добавляются по порядку. Для каждой выбирается ближайший путь от уже взятых узлов.';
+
+  @override
+  String get m296f7ea8fd => 'Чары';
+
+  @override
+  String get m65eedd12a2 => 'Чары пропущены из-за нехватки ресурсов';
+
+  @override
+  String get mf493ca2eb6 => 'Чары пропущены из-за перезарядки';
+
+  @override
+  String get m890dbd6956 => 'Чары со снарядом';
 
   @override
   String get mf381d2d571 => 'Cálculo parcial';
@@ -3075,10 +4227,23 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get m81ae9bc215 =>
+      'Часть механик не учтена. Проверьте ограничения расчёта.';
+
+  @override
+  String get mc622afdc9f => 'Часть свойств пропущена';
+
+  @override
   String get mdab05cc16d => 'Parte de la habilidad';
 
   @override
   String get m3eaf0b57cf => 'Leyendo la versión del motor…';
+
+  @override
+  String get m499f48fe3a => 'Что ещё нужно учесть';
+
+  @override
+  String get m161d6dbcb1 => 'Что не удалось перенести';
 
   @override
   String get me24055fecd => '¿Qué falta para la próxima etapa?';
@@ -3096,10 +4261,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m9c10fb432b => 'Posibilidad de congelación';
 
   @override
+  String get me46cb6c7aa => 'Шанс крита приспешника, %';
+
+  @override
+  String get m3ad08615e0 => 'Шанс крита, %';
+
+  @override
   String get mdf8f3ab9d3 => 'Probabilidad de golpe crítico';
 
   @override
+  String get ma4cc07bfa1 => 'Шанс критического удара, %';
+
+  @override
   String get mc82be563bc => 'Posibilidad de sangrado';
+
+  @override
+  String get m17d54d5c80 => 'Шанс отклонения';
 
   @override
   String get mdd380bd057 => 'Encender la oportunidad';
@@ -3108,10 +4285,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m75198457b7 => 'Posibilidad de acertar';
 
   @override
+  String get m7752a03a40 => 'Шанс попадания, %';
+
+  @override
+  String get m766af0b70f => 'Шанс уклонения';
+
+  @override
   String get m59245fe8a4 => 'Posibilidad de choque';
 
   @override
   String get m53d8cdfa9d => 'Casco';
+
+  @override
+  String get mf713b6d19e => 'Штраф';
 
   @override
   String get me43836c564 => 'Penalización a las resistencias';
@@ -3127,6 +4313,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m476baab3aa => 'El elemento de la interfaz ya no está disponible.';
+
+  @override
+  String get m6cfa7a3d9d => 'Энерг. щит';
+
+  @override
+  String get m891ebb8b96 => 'Энергетический щит';
+
+  @override
+  String get mfd590ce3d5 => 'Энергия';
 
   @override
   String get mf49983ccf6 => 'Escudo de energía';
@@ -3158,6 +4353,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Al asignar este nodo y todos los nodos que conducen a él, obtendrá:';
 
   @override
+  String get m4d99099cc5 => 'Эфф. здоровье (EHP)';
+
+  @override
   String get me39133631f => 'Efecto';
 
   @override
@@ -3172,22 +4370,51 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mf83e6d742f => 'Salud efectiva';
 
   @override
+  String get m76312b29a2 => 'Эффективность резерва вестников';
+
+  @override
+  String get m5698e760d3 => 'Эффективность резерва духа';
+
+  @override
+  String get m7f554f7fd0 => 'Эффективность резерва метаумений';
+
+  @override
+  String get m3e46067f58 => 'Эффективность резерва приспешников';
+
+  @override
+  String get m8b3f9c3659 => 'Эффективность резерва спутников';
+
+  @override
+  String get me5cdf2fbec => 'Эффективность резерва умений без приспешников';
+
+  @override
   String get md5f8b68df1 => 'Efectos de aliados';
 
   @override
   String get m612d4e1470 => 'Propiedades explícitas';
 
   @override
+  String get m77f7d702b0 => 'Яд газового облака, урон/с';
+
+  @override
+  String get mc5c4bcf37e => 'Яд, урон/с';
+
+  @override
   String get m5bd57038db => 'Idioma';
 
   @override
-  String get mdc9337ff5b => 'no';
+  String get m0b4b334806 => 'Ярость';
+
+  @override
+  String mf32e07f923(String p0) {
+    return 'клиента $p0';
+  }
+
+  @override
+  String get m8a2796de72 => 'неизвестная команда';
 
   @override
   String mfc1f7cd547(String p0) {
     return 'nivel. $p0';
   }
-
-  @override
-  String get m85436c1ab1 => 'daño por segundo';
 }
