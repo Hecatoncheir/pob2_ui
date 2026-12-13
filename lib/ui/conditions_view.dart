@@ -186,7 +186,7 @@ class _ConditionsViewState extends State<ConditionsView> {
   }
 
   String _order(ConditionDefinition entry) =>
-      '${const {'enemyIsBoss', 'resistancePenalty', 'enemySizePreset', 'enemyLevel'}.contains(entry.id) ? '0' : '1'}${entry.name.toLowerCase()}';
+      '${const {'areaLevel', 'enemyIsBoss', 'resistancePenalty', 'enemySizePreset', 'enemyLevel'}.contains(entry.id) ? '0' : '1'}${entry.name.toLowerCase()}';
 
   Widget _entry(BuildContext context, ConditionDefinition entry) {
     final config = widget.model.state.report!.config;

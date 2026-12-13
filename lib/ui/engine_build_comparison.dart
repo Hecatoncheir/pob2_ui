@@ -8,6 +8,7 @@ import 'item_comparison_panel.dart';
 
 final _statLabels = {
   for (final group in statGroups.values) ...group,
+  ...resistanceLabels,
   'TotalDPS': 'DPS умения',
   'FullDPS': 'Суммарный DPS',
   'TotalEHP': 'Эффективное здоровье',
@@ -46,7 +47,7 @@ class EngineBuildComparisonPanel extends StatelessWidget {
   );
 
   ItemComparisonRow _row(String label, EngineStatDelta delta) {
-    final percent = delta.name.endsWith('Resist') ? '%' : '';
+    final percent = resistanceLabels.containsKey(delta.name) ? '%' : '';
     final changed = delta.difference.abs() >= .005;
     final sign = delta.difference > 0 ? '+' : '';
     return ItemComparisonRow(

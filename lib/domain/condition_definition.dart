@@ -70,6 +70,9 @@ class ConditionDefinition {
         type == 'float' ? 'Введите число' : 'Введите целое число',
       );
     }
+    if (id == 'areaLevel' && (value < 1 || value > 100)) {
+      throw const FormatException('Укажите уровень области от 1 до 100');
+    }
     return value;
   }
 

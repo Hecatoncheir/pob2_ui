@@ -126,6 +126,40 @@ String formatStat(dynamic value, {String suffix = '', int? fractionDigits}) {
   return '$integer${parts.length == 2 ? ',${parts[1]}' : ''}$suffix';
 }
 
+const resourceStats = {
+  'Life': 'Здоровье',
+  'LifeReserved': 'Резерв здоровья',
+  'LifeUnreserved': 'Доступно здоровья',
+  'Mana': 'Мана',
+  'ManaReserved': 'Резерв маны',
+  'ManaUnreserved': 'Доступно маны',
+  'Spirit': 'Дух',
+  'SpiritReserved': 'Резерв духа',
+  'SpiritUnreserved': 'Доступно духа',
+};
+
+const resistanceStats = {
+  'FireResist': 'Огонь',
+  'ColdResist': 'Холод',
+  'LightningResist': 'Молния',
+  'ChaosResist': 'Хаос',
+};
+
+const resistanceRows = {
+  'Total': 'Сумма',
+  'Penalty': 'Штраф',
+  'Uncapped': 'Без предела',
+  'Max': 'Предел',
+  '': 'Действует',
+  'OverCap': 'Превышение',
+};
+
+final resistanceLabels = {
+  for (final type in resistanceStats.entries)
+    for (final row in resistanceRows.entries)
+      '${type.key}${row.key}': '${type.value} · ${row.value.toLowerCase()}',
+};
+
 const statGroups = <String, Map<String, String>>{
   'Урон': {
     'HitDPS': 'DPS одного попадания',
@@ -137,13 +171,11 @@ const statGroups = <String, Map<String, String>>{
     'HitChance': 'Шанс попадания',
   },
   'Ресурсы': {
+    ...resourceStats,
     'LifeBonus': 'Бонус здоровья',
     'ManaBonus': 'Бонус маны',
     'SpiritBonus': 'Бонус духа',
-    'Life': 'Здоровье',
     'EnergyShield': 'Энергощит',
-    'Mana': 'Мана',
-    'Spirit': 'Дух',
     'LifeRegen': 'Регенерация здоровья',
     'ManaRegen': 'Регенерация маны',
   },
@@ -153,12 +185,7 @@ const statGroups = <String, Map<String, String>>{
     'EffectiveHitPool': 'Эффективное здоровье',
     'BlockChance': 'Блок',
   },
-  'Сопротивления': {
-    'FireResist': 'Огонь',
-    'ColdResist': 'Холод',
-    'LightningResist': 'Молния',
-    'ChaosResist': 'Хаос',
-  },
+  'Сопротивления': resistanceStats,
   'Характеристики': {
     'Str': 'Сила',
     'Dex': 'Ловкость',

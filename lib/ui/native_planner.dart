@@ -5,6 +5,8 @@ import '../data/native_calculator.dart';
 import '../domain/native_plan.dart';
 import 'core/spark_theme.dart';
 import 'native_plan_cubit.dart';
+import 'resistance_table.dart';
+import 'resource_table.dart';
 
 part 'native_inputs.dart';
 part 'native_results.dart';

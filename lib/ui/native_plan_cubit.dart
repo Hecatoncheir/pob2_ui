@@ -60,6 +60,9 @@ class NativePlanCubit extends Cubit<NativeState> {
     });
   }
 
+  void level(String key, String value) =>
+      _schedule({...state.plan, key: int.tryParse(value.trim()) ?? 0});
+
   void changeClass(String name) {
     _schedule({
       ...state.plan,

@@ -88,6 +88,34 @@ class _Summary extends StatelessWidget {
 }
 
 const _statNames = <String, String>{
+  'life': 'Здоровье',
+  'mana': 'Мана',
+  'spirit': 'Дух',
+  'lifePct': 'Здоровье',
+  'manaPct': 'Мана',
+  'spiritPct': 'Дух',
+  'lifeMore': 'Множитель здоровья',
+  'manaMore': 'Множитель маны',
+  'heraldEfficiency': 'Эффективность резерва вестников',
+  'minionEfficiency': 'Эффективность резерва приспешников',
+  'otherEfficiency': 'Эффективность резерва умений без приспешников',
+  'metaEfficiency': 'Эффективность резерва метаумений',
+  'companionEfficiency': 'Эффективность резерва спутников',
+  'spiritEfficiency': 'Эффективность резерва духа',
+  'fireResist': 'Сопротивление огню',
+  'coldResist': 'Сопротивление холоду',
+  'lightningResist': 'Сопротивление молнии',
+  'chaosResist': 'Сопротивление хаосу',
+  'coldResistMax': 'Максимум сопротивления холоду',
+  'lightningResistMax': 'Максимум сопротивления молнии',
+  'chaosResistMax': 'Максимум сопротивления хаосу',
+  'chaosResistMore': 'Множитель сопротивления хаосу',
+  'lifeReservedPct': 'Резерв здоровья',
+  'lifeOverride': 'Максимум здоровья',
+  'manaOverride': 'Максимум маны',
+  'spiritOverride': 'Максимум духа',
+  'spiritPerLife': 'Единиц здоровья за 1 дух',
+  'manaPerLife': 'Единиц здоровья за 1 маны',
   'strength': 'Сила',
   'dexterity': 'Ловкость',
   'intelligence': 'Интеллект',
@@ -116,6 +144,14 @@ const _statNames = <String, String>{
   'choice': 'Характеристика на выбор',
 };
 const _flat = {
+  'life',
+  'mana',
+  'spirit',
+  'lifeOverride',
+  'manaOverride',
+  'spiritOverride',
+  'spiritPerLife',
+  'manaPerLife',
   'strength',
   'dexterity',
   'intelligence',
@@ -125,8 +161,11 @@ const _flat = {
   'choice',
 };
 
-String _bonus(String key, Object? value) =>
-    '${_statNames[key] ?? key} +${_number(value)}${_flat.contains(key) ? "" : "%"}';
+String _bonus(String key, Object? value) {
+  final absolute = key.endsWith('Override') || key.endsWith('PerLife');
+  final sign = !absolute && value is num && value > 0 ? '+' : '';
+  return '${_statNames[key] ?? key} $sign${_number(value)}${_flat.contains(key) ? "" : "%"}';
+}
 
 class _Report extends StatelessWidget {
   const _Report(this.state);
@@ -154,11 +193,21 @@ class _Report extends StatelessWidget {
               runSpacing: 8,
               children: [
                 for (final entry in totals.entries)
-                  Text(
-                    '${_statNames[entry.key] ?? entry.key}  ${_number(entry.value)}',
-                  ),
+                  if (!const {'life', 'mana', 'spirit'}.contains(entry.key))
+                    Text(
+                      '${_statNames[entry.key] ?? entry.key}  ${_number(entry.value)}',
+                    ),
               ],
             ),
+            if (totals.containsKey('life')) ...[
+              const Divider(height: 24),
+              ResourceTable.fromPlan(report),
+            ],
+            if (report.fields('resistances').isNotEmpty) ...[
+              const Divider(height: 24),
+              const Text('Сопротивления'),
+              ResistanceTable(report.fields('resistances')),
+            ],
             if (hit.isNotEmpty) ...[
               const Divider(height: 24),
               _line(

@@ -15,6 +15,32 @@ class _Targets extends StatelessWidget {
         runSpacing: 10,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
+          SizedBox(
+            width: 92,
+            child: TextFormField(
+              key: const Key('native-level'),
+              initialValue: (plan['level'] ?? 1).toString(),
+              onChanged: (value) => model.level('level', value),
+              decoration: const InputDecoration(
+                labelText: 'Уровень',
+                isDense: true,
+                border: OutlineInputBorder(),
+              ),
+            ),
+          ),
+          SizedBox(
+            width: 146,
+            child: TextFormField(
+              key: const Key('native-area-level'),
+              initialValue: (plan['areaLevel'] ?? 1).toString(),
+              onChanged: (value) => model.level('areaLevel', value),
+              decoration: const InputDecoration(
+                labelText: 'Уровень области',
+                isDense: true,
+                border: OutlineInputBorder(),
+              ),
+            ),
+          ),
           DropdownButton<String>(
             key: const Key('native-class'),
             value: plan['class'] as String,
@@ -102,8 +128,30 @@ class _Inputs extends StatelessWidget {
         'strength': '+ Сила',
         'dexterity': '+ Ловкость',
         'intelligence': '+ Интеллект',
+        'life': '+ Здоровье',
+        'mana': '+ Мана',
+        'spirit': '+ Дух',
       }),
       const SizedBox(height: 8),
+      const Text('Зарезервировано'),
+      const SizedBox(height: 10),
+      _fields(model, 'reserved', const {
+        'life': 'Здоровье',
+        'mana': 'Мана',
+        'spirit': 'Дух',
+      }),
+      ExpansionTile(
+        title: const Text('Сопротивления'),
+        tilePadding: EdgeInsets.zero,
+        children: [
+          _resistanceInputs(
+            model,
+            'resistances',
+            'Прибавки к сопротивлениям, %',
+          ),
+          _resistanceInputs(model, 'maxResistances', 'Изменения максимумов, %'),
+        ],
+      ),
       SwitchListTile(
         title: const Text('Расчёт одного попадания'),
         contentPadding: EdgeInsets.zero,
@@ -147,6 +195,22 @@ class _Inputs extends StatelessWidget {
       ],
     ]);
   }
+
+  Widget _resistanceInputs(NativePlanCubit model, String key, String label) =>
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label),
+          const SizedBox(height: 10),
+          _fields(model, key, const {
+            'fire': 'Огонь',
+            'cold': 'Холод',
+            'lightning': 'Молния',
+            'chaos': 'Хаос',
+          }),
+          const SizedBox(height: 12),
+        ],
+      );
 
   Widget _select(
     NativePlanCubit model,

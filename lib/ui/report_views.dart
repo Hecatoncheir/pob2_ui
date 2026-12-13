@@ -12,6 +12,8 @@ import 'core/panels.dart';
 import 'core/spark_art.dart';
 import 'core/spark_theme.dart';
 import 'shell_bloc.dart';
+import 'resistance_table.dart';
+import 'resource_table.dart';
 import 'workshop_cubit.dart';
 import 'core/frosted_surface.dart';
 
@@ -359,6 +361,21 @@ void statDetails(BuildContext context, BuildReport report, String key) =>
       ),
     );
 
+List<Widget> _statRows(BuildReport report, Map<String, String> entries) {
+  if (entries.containsKey('FireResist') &&
+      report.stats.containsKey('FireResistTotal')) {
+    return [ResistanceTable(report.stats)];
+  }
+  final showTable =
+      entries.containsKey('Life') && report.stats.containsKey('LifeReserved');
+  return [
+    if (showTable) ResourceTable(report.stats),
+    for (final entry in entries.entries)
+      if (!showTable || !resourceStats.containsKey(entry.key))
+        StatRow(report: report, stat: entry.key, label: entry.value),
+  ];
+}
+
 class _StatGroup extends StatelessWidget {
   const _StatGroup(this.report, this.title, this.entries);
   final BuildReport report;
@@ -370,12 +387,7 @@ class _StatGroup extends StatelessWidget {
     child: PanelExpansionTile(
       key: PageStorageKey('stat-group-$title'),
       title: title,
-      children: entries.entries
-          .map(
-            (entry) =>
-                StatRow(report: report, stat: entry.key, label: entry.value),
-          )
-          .toList(),
+      children: _statRows(report, entries),
     ),
   );
 }
@@ -580,10 +592,7 @@ class _CalculationGroup extends StatelessWidget {
       children: [
         AppText(title, style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 14),
-        ...entries.entries.map(
-          (entry) =>
-              StatRow(report: report, stat: entry.key, label: entry.value),
-        ),
+        ..._statRows(report, entries),
       ],
     ),
   );

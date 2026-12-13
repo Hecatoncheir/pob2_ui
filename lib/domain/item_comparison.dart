@@ -33,11 +33,18 @@ class ItemComparisonRow {
 
   ItemComparisonRow.fromJson(JsonMap json)
     : id = json['id'] as String,
-      label = json['label'] as String,
+      label = resistanceLabels[json['id']] ?? json['label'] as String,
       actor = json['actor'] as String? ?? 'player',
-      before = json['beforeText'] as String?,
-      after = json['afterText'] as String?,
-      change = json['changeText'] as String?;
+      before = _value(json, 'beforeText'),
+      after = _value(json, 'afterText'),
+      change = _value(json, 'changeText');
+
+  static String? _value(JsonMap json, String key) {
+    final text = json[key] as String?;
+    if (text == null || !resistanceLabels.containsKey(json['id'])) return text;
+    return text.contains('%') ? text : '$text%';
+  }
+
   final String id, label, actor;
   final String? before, after, change;
 }

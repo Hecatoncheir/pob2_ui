@@ -99,6 +99,27 @@ void main() {
       MaterialApp(home: NativePlanner(engine: calculator)),
     );
     await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('native-level')), '22');
+    await _settle(tester);
+    expect(calculator.inputs.last['level'], 22);
+    await tester.enterText(find.byKey(const Key('native-area-level')), '65');
+    await _settle(tester);
+    expect(calculator.inputs.last['areaLevel'], 65);
+    expect(calculator.inputs.last['level'], 22);
+    final reserve = find.byKey(const ValueKey('reserved.spirit'));
+    await tester.ensureVisible(reserve);
+    await tester.enterText(reserve, '30');
+    await _settle(tester);
+    expect(calculator.inputs.last.fields('reserved')['spirit'], 30);
+    final resistance = find.text('Сопротивления');
+    await tester.ensureVisible(resistance);
+    await tester.tap(resistance);
+    await tester.pumpAndSettle();
+    final maximum = find.byKey(const ValueKey('maxResistances.fire'));
+    await tester.ensureVisible(maximum);
+    await tester.enterText(maximum, '−5');
+    await _settle(tester);
+    expect(calculator.inputs.last.fields('maxResistances')['fire'], -5);
     final field = find.byKey(const ValueKey('hit.seconds'));
     await tester.ensureVisible(field);
     await tester.enterText(field, '1,25');
@@ -132,6 +153,27 @@ void main() {
     final engine = NativeEngine(executable: executable);
     final result = await engine.calculate(examplePlan, '');
     expect(result['points'], 7);
+    expect(result.fields('totals')['life'], 78);
+    final resources = await engine.calculate({
+      'version': 1,
+      'class': 'Witch',
+      'level': 22,
+      'areaLevel': 65,
+      'resistances': {'fire': 165, 'chaos': -5},
+      'maxResistances': {'fire': 20},
+      'base': {'spirit': 30},
+      'reserved': {'mana': 12, 'spirit': 40},
+    }, '');
+    final values = resources.fields('resistances');
+    expect(values['FireResist'], 90);
+    expect(values['FireResistOverCap'], 15);
+    expect(values['ColdResist'], -60);
+    expect(values['ChaosResist'], -5);
+    expect(resources.fields('totals')['mana'], 148);
+    expect(resources.fields('available')['mana'], 136);
+    expect(resources.fields('available')['spirit'], 0);
+    expect(resources.fields('deficit')['spirit'], 10);
+    expect(resources['status'], 'partial');
     expect(result.fields('hit')['dps'], closeTo(222.75, 1e-8));
     final partial = await engine.calculate({
       ...examplePlan,
