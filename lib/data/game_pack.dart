@@ -1,3 +1,5 @@
+import '../domain/game_version.dart';
+
 import 'dart:io';
 
 import '../domain/app_release.dart';
@@ -159,8 +161,8 @@ class GamePack {
       final copy = await source.copy(temp.uri.resolve(kind.name).toFilePath());
       if (await fileSha256(copy) != kind.sha256) {
         final version = kind == GameFile.tree
-            ? 'GGG 1.0.0'
-            : 'клиента 27340507';
+            ? 'GGG ${GameVersion.tree}'
+            : 'клиента ${GameVersion.client}';
         throw FormatException('Требуется пакет ${kind.name} для $version');
       }
       if (await _valid(installed)) {

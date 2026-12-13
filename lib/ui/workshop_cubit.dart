@@ -1,3 +1,5 @@
+import '../domain/game_version.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:grpc/grpc.dart';
 
@@ -1226,7 +1228,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       components.requiredComponents.map((key) => pair[key]!.commit).join('-');
 
   Future<NodePreview> previewNode(int id) async {
-    if (state.document?.tree?.version == '1.0.0') {
+    if (state.document?.tree?.version == GameVersion.tree) {
       return NodePreview(tooltip: await nodeTooltip(id));
     }
     final hovered = await _sharedNodeTooltip(
@@ -2495,7 +2497,8 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     bool needsScene = false,
   }) {
     _pendingTreeArtwork =
-        tree == null || tree.version == "1.0.0" && tree.original == null
+        tree == null ||
+            tree.version == GameVersion.tree && tree.original == null
         ? null
         : (tree: tree, snapshot: snapshot, needsScene: needsScene);
   }

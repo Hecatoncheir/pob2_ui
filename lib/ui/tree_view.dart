@@ -1,3 +1,4 @@
+import '../domain/game_version.dart';
 import 'core/dialog_close_button.dart';
 import 'core/app_text.dart';
 
@@ -95,7 +96,7 @@ class _TreeViewState extends State<TreeView>
   String? _gggClass;
 
   Future<void> _refreshGgg() async {
-    final name = widget.tree.version == '1.0.0'
+    final name = widget.tree.version == GameVersion.tree
         ? widget.model.state.report?.characterClass
         : null;
     if (_gggClass == name) return;
@@ -788,7 +789,8 @@ class _TreeViewState extends State<TreeView>
       TreeClassButton(
         widget.model,
         showLabel:
-            widget.tree.version == "1.0.0" && (viewport?.width ?? 0) > 600,
+            widget.tree.version == GameVersion.tree &&
+            (viewport?.width ?? 0) > 600,
       ),
       ArtIconButton.material(
         Icons.alt_route_rounded,
@@ -1037,7 +1039,8 @@ class _TreeViewState extends State<TreeView>
       return;
     }
     final point = scene.points[node.id]!;
-    if (widget.tree.version == '1.0.0' && widget.tree.original == null) {
+    if (widget.tree.version == GameVersion.tree &&
+        widget.tree.original == null) {
       // Старт и первые развилки класса остаются в поле зрения.
       final shift = Offset.fromDirection(
         (point - scene.center).direction,

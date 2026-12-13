@@ -1,3 +1,5 @@
+import '../domain/game_version.dart';
+
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -18,7 +20,7 @@ class _Sheet {
   final Map<String, Rect> frames;
 
   static Future<_Sheet> load(Archive zip, String name, {int? width}) async {
-    const prefix = 'poe2-skilltree-export-1.0.0/assets/';
+    const prefix = 'poe2-skilltree-export-${GameVersion.tree}/assets/';
     final data = zip.find('$prefix$name.webp')!.content;
     final metadata =
         jsonDecode(utf8.decode(zip.find('$prefix$name.json')!.content)) as Map;

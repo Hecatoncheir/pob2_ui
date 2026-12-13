@@ -1,3 +1,5 @@
+import '../domain/game_version.dart';
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -18,7 +20,7 @@ class AppHttp {
 
   static final treeArchive = Uri.https(
     'codeload.github.com',
-    '/grindinggear/poe2-skilltree-export/zip/refs/tags/1.0.0',
+    '/grindinggear/poe2-skilltree-export/zip/refs/tags/${GameVersion.tree}',
   );
 
   static bool trusted(Uri uri) =>

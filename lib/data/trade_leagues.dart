@@ -1,3 +1,5 @@
+import '../domain/game_version.dart';
+
 class TradeLeagues {
   TradeLeagues({Future<Object?> Function()? fetch}) : _fetch = fetch ?? _load;
 
@@ -45,6 +47,6 @@ class TradeLeagues {
   }
 
   static Future<Object?> _load() async => const [
-    {'Value': 'Conquerors of Wraeclast', 'IsCurrent': true},
+    {'Value': GameVersion.league, 'IsCurrent': true},
   ];
 }

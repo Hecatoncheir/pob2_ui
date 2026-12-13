@@ -70,10 +70,32 @@ def assemble(engine, bundle, version):
     return binary, mcp
 
 
+def pinned(name):
+    source = (ROOT / "lib/domain/game_version.dart").read_text(encoding="utf-8")
+    match = re.search(rf"static const {name} = '([^']+)';", source)
+    require(match, f"Не указано поле {name} выпуска GGG")
+    return match[1]
+
+
+def verify_league(binary, root, env):
+    def run(*args):
+        return json.loads(subprocess.check_output([binary, "league", *args], cwd=root, env=env))
+    snapshot = str(Path(root) / "league.json")
+    version = run("snapshot", "--out", snapshot)
+    require(version == run("version"), "Версия снимка отличается от версии движка")
+    report = run("compare", "--from", snapshot)
+    require(all(not group.get("entries") for group in report["changes"].values()),
+            "Сравнение одного выпуска выявило изменения")
+    history = run("compare", "--from", pinned("previousTree"))
+    require(history["from"]["tree"] == pinned("previousTree"), "Архив не совпадает с версией дерева")
+    require("gems" not in history["changes"], "В архиве отсутствуют таблицы камней")
+
+
 def verify_attack(w):
     hero = w.warrior(24)
-    require(hero["clientBuild"] == "27353744" and hero["dataLeague"] == "Conquerors of Wraeclast",
+    require(hero["clientBuild"] == pinned("client") and hero["dataLeague"] == pinned("league"),
             "Не совпала версия игровых данных")
+    require(hero["snapshot"]["treeVersion"] == pinned("tree"), "Не совпало дерево GGG")
     w.report("equip_item", slot="Weapon 1", raw="Rarity: Normal\nWooden Club")
     gem = dict(id="Metadata/Items/Gems/SkillGemEarthshatter", level=10)
     r = w.report("add_skill_group", gems=[gem])
@@ -111,6 +133,7 @@ def verify(binary, mcp, version):
         for exe in (binary, mcp):
             output = subprocess.check_output([exe, "--version"], env=env, cwd=root)
             require(json.loads(output)["version"] == version, "Не совпала версия движка")
+        verify_league(binary, root, env)
         subprocess.run([binary, "doctor"], cwd=root, env=env, check=True)
         with subprocess.Popen([binary, "workbench"], encoding="utf-8", cwd=root, env=env,
                               stdin=subprocess.PIPE, stdout=subprocess.PIPE) as process:

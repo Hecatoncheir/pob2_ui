@@ -1,4 +1,7 @@
 import 'dart:io';
+import 'dart:async';
+
+import 'data/league_service.dart';
 
 import 'package:flutter/services.dart';
 
@@ -138,6 +141,7 @@ Future<void> _runWorkshop(List<String> arguments) async {
       progress!.record('first-frame');
       exit(await checkInstalledBuild(model, initialization, check, progress));
     }
+    _rememberLeague(model, root, clientData);
     if (arguments.contains('--mcp-editor')) {
       await initialization;
       await model.waitForPrimarySession();
@@ -145,6 +149,15 @@ Future<void> _runWorkshop(List<String> arguments) async {
     }
   });
   if (check == null) language.add(const LanguageLoadRequested());
+}
+
+void _rememberLeague(WorkshopCubit model, Directory root, File? clientData) {
+  if (clientData == null) return;
+  final service = LeagueService(
+    model.components.engineExecutable ?? model.engine.executable,
+    root,
+  );
+  unawaited(service.rememberAtStartup());
 }
 
 Future<ProxyCubit> _configureProxy(Directory root, String? check) async {

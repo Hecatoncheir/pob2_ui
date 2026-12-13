@@ -1,3 +1,5 @@
+import 'domain/game_version.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -134,7 +136,7 @@ Future<void> _checkRestoredTreeArtwork(
   await model.waitForTreeArtwork();
   final tree = model.state.document?.tree;
   if (tree?.iconError case final error?) throw StateError(error);
-  _require(tree?.version == '1.0.0', model);
+  _require(tree?.version == GameVersion.tree, model);
   final art = await GggTreeArt.load(model.state.report!.characterClass);
   _require(art != null, model);
   progress.record('tree-artwork-ready');

@@ -1,3 +1,5 @@
+import '../domain/game_version.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -208,7 +210,11 @@ class _ComponentsViewState extends State<ComponentsView> {
     key: Key('client-catalog'),
     title: 'Данные игры',
     help: 'Для локальных файлов проверяется контрольная сумма.',
-    children: [AppText('Встроенное дерево GGG 1.0.0 - 10 классов')],
+    children: [
+      AppText(
+        'Встроенное дерево GGG ${GameVersion.tree} - ${GameVersion.classes} классов',
+      ),
+    ],
   );
 
   Widget _pack(GamePack pack) {

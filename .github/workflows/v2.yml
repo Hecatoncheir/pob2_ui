@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           repository: Hecatoncheir/pob2_engine
-          ref: b5f0944992846c493d663c0dc7aaba8ba90d4620
+          ref: 58637ae0290f3db486d13e4d0abb3666c62ff392
           path: engine
       - uses: actions/setup-go@v7.1.0
         with:
@@ -76,12 +76,13 @@ jobs:
           POB2_ENGINE_TEST_ATTRIBUTES: '1'
         run: |
           mkdir -p "$POB2_UI_HOME"
+          export POB2_LEAGUE_TEST_EXECUTABLE="$POB2_ENGINE_EXECUTABLE"
           export POB2_NATIVE_TEST_EXECUTABLE="$POB2_ENGINE_EXECUTABLE"
           if [[ "$PLATFORM" == linux ]]; then
             export POB2_ENGINE_TEST_EXECUTABLE="$POB2_ENGINE_EXECUTABLE"
             flutter test --no-pub -r expanded
           else
-            flutter test --no-pub -r expanded test/{game_bundle,game_art,game_profile,character_tables,native_planner,resistance_table,components_layout}_test.dart
+            flutter test --no-pub -r expanded test/{league,game_bundle,game_art,game_profile,character_tables,native_planner,resistance_table,components_layout}_test.dart
           fi
       - name: Запустить комплект, сохранить сборку и восстановить профиль
         run: |

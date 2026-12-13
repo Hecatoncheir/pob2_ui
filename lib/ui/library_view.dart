@@ -17,6 +17,7 @@ import 'mcp_editor_dialog.dart';
 import 'pob_character_dialog.dart';
 import 'shell_bloc.dart';
 import 'native_planner.dart';
+import 'league_dialog.dart';
 import 'workshop_cubit.dart';
 import 'build_notes_dialog.dart';
 import 'core/ui_translation.dart';
@@ -69,6 +70,7 @@ class _LibraryViewState extends State<LibraryView> {
           runSpacing: 8,
           children: [
             const NativePlannerButton(),
+            LeagueButton(model),
             BuildSetupAction(step, model),
             if (model.ready) BuildComparisonButton(model),
           ],
@@ -125,6 +127,7 @@ class _LibraryViewState extends State<LibraryView> {
         runSpacing: 8,
         children: [
           const NativePlannerButton(),
+          LeagueButton(model),
           if (step != null) BuildSetupAction(step, model),
           if (step == null && model.ready)
             OutlinedButton.icon(
