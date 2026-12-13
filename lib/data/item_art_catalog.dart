@@ -20,7 +20,7 @@ class ItemArtCatalog {
   static Future<ItemArtCatalog> load(GamePack pack) async {
     InputFileStream? input;
     try {
-      final file = await pack.verified();
+      final file = await pack.forReading();
       if (file != null) {
         input = InputFileStream(file.path);
         final zip = ZipDecoder().decodeStream(input);

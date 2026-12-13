@@ -82,7 +82,7 @@ Future<void> _runWorkshop(List<String> arguments) async {
   if (!await checkUpdateEngine(arguments)) exit(1);
   final proxy = await _configureProxy(root, check);
   final clientData = await ClientCatalog(root).resolveCatalog();
-  final clientArt = await GamePack(root, GameFile.pictures).verified();
+  final clientArt = await GamePack(root, GameFile.pictures).forReading();
   Map<String, String> engineEnvironment() => {
     if (clientData != null) 'POB2_GAME_DATA': clientData.absolute.path,
     if (clientArt != null) 'POB2_GAME_ART': clientArt.absolute.path,

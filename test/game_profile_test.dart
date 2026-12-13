@@ -37,6 +37,26 @@ void main() {
       expect((await pack.verified())?.path, pack.installed.path);
     },
   );
+  test('Отключение копии дожидается завершения чтения в Windows', () async {
+    final dir = await Directory.systemTemp.createTemp('profile-lock-');
+    addTearDown(() => dir.delete(recursive: true));
+    final pack = _LocalPack(dir);
+    await pack.install(pack.packaged);
+    final handle = await pack.installed.open();
+    final close = Future<void>.delayed(
+      const Duration(milliseconds: 200),
+      () async {
+        await handle.close();
+      },
+    );
+    try {
+      await pack.remove();
+    } finally {
+      await close;
+    }
+    expect(await pack.installed.exists(), isFalse);
+    expect(await fileSha256(pack.backup), GameFile.tree.sha256);
+  }, skip: !Platform.isWindows);
   test(
     'Ветка v2 обновляет кандидата до стабильного выпуска и исключает 1.x',
     () {

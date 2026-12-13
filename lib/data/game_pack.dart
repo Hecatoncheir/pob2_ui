@@ -75,6 +75,20 @@ class GamePack {
     return await _valid(fallback) ? fallback : null;
   }
 
+  // В Windows процесс движка держит поток ZIP открытым до завершения.
+  // Если встроенный архив совпадает с пакетом профиля, читаем неизменяемый файл.
+  Future<File?> forReading() async {
+    final active = await verified();
+    if (!Platform.isWindows ||
+        kind != GameFile.pictures ||
+        overrideFile != null) {
+      return active;
+    }
+    if (active?.path != installed.path) return active;
+    final bundled = packaged;
+    return await _valid(bundled) ? bundled : active;
+  }
+
   Future<bool> _valid(File? file) async {
     if (file == null) return false;
     try {
@@ -84,18 +98,33 @@ class GamePack {
     }
   }
 
+  // Загрузка атласа и проверка контрольной суммы могут ещё держать файл открытым.
+  // Повторяем только временные конфликты доступа Windows, сохраняя исходную ошибку.
+  Future<void> _move(File source, File target) async {
+    for (var attempt = 0; ; attempt++) {
+      try {
+        await source.rename(target.path);
+        return;
+      } on FileSystemException catch (error) {
+        final busy = const {32, 33}.contains(error.osError?.errorCode);
+        if (!Platform.isWindows || !busy || attempt >= 7) rethrow;
+        await Future<void>.delayed(Duration(milliseconds: 25 << attempt));
+      }
+    }
+  }
+
   Future<void> restore() async {
     if (!await _valid(backup)) {
       throw const FormatException(
         'Предыдущая копия повреждена или предназначена для другой версии.',
       );
     }
-    await backup.rename(installed.path);
+    await _move(backup, installed);
   }
 
   Future<void> remove() async {
     if (await _valid(installed)) {
-      await installed.rename(backup.path);
+      await _move(installed, backup);
     } else if (await installed.exists()) {
       await installed.delete();
     }
@@ -136,9 +165,9 @@ class GamePack {
       }
       if (await _valid(installed)) {
         final previous = await installed.copy('${temp.path}/previous');
-        await previous.rename(backup.path);
+        await _move(previous, backup);
       }
-      await copy.rename(installed.path);
+      await _move(copy, installed);
     } finally {
       await temp.delete(recursive: true);
     }
