@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pob2_ui/data/file_digest.dart';
 import 'package:pob2_ui/data/game_pack.dart';
 import 'package:pob2_ui/domain/app_release.dart';
 
@@ -21,7 +22,9 @@ void main() {
       final pack = _LocalPack(dir);
       await pack.install(pack.packaged);
       await pack.remove();
-      expect((await pack.verified())?.path, pack.packaged.path);
+      final bundled = (await pack.verified())!;
+      expect(bundled.path, isNot(pack.installed.path));
+      expect(await fileSha256(bundled), GameFile.tree.sha256);
       await pack.restore();
       expect((await pack.verified())?.path, pack.installed.path);
       await pack.install(pack.packaged);
