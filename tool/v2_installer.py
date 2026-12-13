@@ -4,11 +4,11 @@ import os
 from pathlib import Path
 import plistlib
 import subprocess
-import tempfile
 
 import release
 from check_installer import mount_macos
 from v2_accept import PROGRAMS, run_stage, shutdown
+from check_profile import temporary_profile
 from v2_bundle import build_version, digest, require
 
 BUILDERS = {"linux-x64": release.linux, "windows-x64": release.windows, "macos-arm64": release.macos}
@@ -84,8 +84,7 @@ def build_and_accept(target, output):
     package = output / release.filename(number, target)
     BUILDERS[target](number, output)
     checksum = digest(package)
-    with tempfile.TemporaryDirectory(prefix="v2-i-") as directory:
-        base = Path(directory)
+    with temporary_profile("v2-i-") as base:
         home = base / "profile"
         home.mkdir()
         if target == "macos-arm64":

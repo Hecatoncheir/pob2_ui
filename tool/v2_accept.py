@@ -1,12 +1,11 @@
 """Приёмка автономной мастерской в новом временном профиле."""
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
-import tempfile
 import time
 
+from check_profile import temporary_profile
 from v2_bundle import BUNDLES, ROOT, require
 
 PROGRAMS = {
@@ -51,8 +50,7 @@ def shutdown(engine, home):
 
 
 def accept(program):
-    with tempfile.TemporaryDirectory(prefix="v2-") as directory:
-        home = Path(directory)
+    with temporary_profile("v2-") as home:
         engine = program.with_name("pob2-engine" + program.suffix)
         try:
             saved = run_stage(program, home, "save")

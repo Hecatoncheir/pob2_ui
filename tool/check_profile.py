@@ -46,8 +46,8 @@ def remove_native_profile(temporary):
         try:
             temporary.cleanup()
         except PermissionError as error:
-            # После снятия записи Windows может ещё держать файлы двигателя.
-            if getattr(error, 'winerror', None) not in (32, 33):
+            # Windows иногда удерживает файлы движка и шрифты после завершения приложения.
+            if getattr(error, 'winerror', None) not in (5, 32, 33):
                 raise
             return False
         return True
