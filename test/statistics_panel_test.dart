@@ -8,6 +8,7 @@ import 'support/legacy/component_repository.dart';
 import 'package:pob2_ui/data/installation_store.dart';
 import 'package:pob2_ui/data/workbench_client.dart';
 import 'package:pob2_ui/domain/build_report.dart';
+import 'package:pob2_ui/ui/core/panels.dart';
 import 'package:pob2_ui/ui/core/spark_theme.dart';
 import 'package:pob2_ui/ui/report_views.dart';
 import 'package:pob2_ui/ui/shell_bloc.dart';
@@ -127,7 +128,10 @@ void main() {
           WorkbenchClient(),
           initialState: WorkshopState(
             document: (
-              report: fixture,
+              report: BuildReport.fromJson({
+                ...fixture.raw,
+                'stats': {...fixture.stats, 'CommonPointsLimit': 91},
+              }),
               tree: tree,
               stale: false,
               treeError: null,
@@ -193,6 +197,20 @@ void main() {
         await tester.pumpAndSettle();
         await _scrollToGroup(tester, 'Характеристики');
         expect(find.text('Ловкость'), findsOneWidget);
+        final footer = find.widgetWithText(
+          DotLabel,
+          'Расчёт на Go · данные GGG',
+        );
+        await tester.scrollUntilVisible(
+          footer,
+          150,
+          scrollable: find.byType(Scrollable).first,
+        );
+        final points = find.widgetWithText(PanelExpansionTile, 'Очки дерева');
+        expect(
+          tester.getTopLeft(footer).dy - tester.getBottomLeft(points).dy,
+          16,
+        );
         expect(tester.getRect(header), before);
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox.shrink());

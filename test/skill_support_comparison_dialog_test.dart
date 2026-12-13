@@ -13,6 +13,7 @@ import 'package:pob2_ui/l10n/generated/app_localizations.dart';
 import 'package:pob2_ui/ui/core/spark_theme.dart';
 import 'package:pob2_ui/ui/skill_group_cubit.dart';
 import 'package:pob2_ui/ui/skill_group_dialog.dart';
+import 'package:pob2_ui/ui/skill_socket_summary.dart';
 import 'package:pob2_ui/ui/skill_support_comparison_dialog.dart';
 import 'package:pob2_ui/ui/workshop_cubit.dart';
 import 'package:pob2_ui/ui/workshop_state.dart';
@@ -43,7 +44,7 @@ const _gems = [
 ];
 
 void main() {
-  testWidgets('Между сравнением поддержек и камнями есть отступ', (
+  testWidgets('В каталоге поддержек есть отступы перед поиском и камнями', (
     tester,
   ) async {
     final engine = EditorCatalogEngine(gemEntries: _gems);
@@ -74,6 +75,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    final summary = find.byType(SkillSocketSummary);
+    final search = find.byKey(const Key('gem-search'));
+    expect(tester.getTopLeft(search).dy - tester.getBottomLeft(summary).dy, 8);
     final compare = find.byKey(const Key('compare-supports'));
     final tile = find.byKey(const ValueKey('catalog-gem-$_valid'));
     expect(

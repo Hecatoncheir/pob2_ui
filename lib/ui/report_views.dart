@@ -72,11 +72,13 @@ class StatisticsPanel extends StatelessWidget {
                     (group) => _StatGroup(report, group.key, group.value),
                   ),
                   const SizedBox(height: 16),
-                  if (report.stats.containsKey('CommonPointsLimit'))
+                  if (report.stats.containsKey('CommonPointsLimit')) ...[
                     PanelExpansionTile(
                       title: 'Очки дерева',
                       children: [PointTable(report.stats)],
                     ),
+                    const SizedBox(height: 16),
+                  ],
                   const DotLabel('Расчёт на Go · данные GGG'),
                 ],
               ),

@@ -320,8 +320,10 @@ class SkillGemCatalog extends StatelessWidget {
                   ],
                 ),
               const SizedBox(height: 10),
-              if (supportMode && state.supportTarget != null)
+              if (supportMode && state.supportTarget != null) ...[
                 SkillSocketSummary(state),
+                const SizedBox(height: 8),
+              ],
               KeyedSubtree(
                 key: ValueKey(state.showSupports),
                 child: TextFormField(
