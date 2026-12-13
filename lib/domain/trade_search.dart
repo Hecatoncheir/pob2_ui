@@ -29,7 +29,7 @@ class TradeCatalog {
         ),
       ) {
     if (json['source'] != 'ggg-native')
-      throw const FormatException('Ожидался торговый каталог PoB');
+      throw const FormatException('Ожидался торговый каталог');
   }
   final List<TradeStat> stats;
   final List<String> bases;

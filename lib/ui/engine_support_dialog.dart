@@ -303,8 +303,8 @@ class _PreviewResult extends StatelessWidget {
         if (!fresh) const AppText('Выполните предпросмотр для текущей ревизии'),
         AppText(
           preview.compatible
-              ? 'PoB подтвердил совместимость'
-              : 'PoB не подтвердил совместимость поддержки',
+              ? 'Движок подтвердил совместимость'
+              : 'Движок не подтвердил совместимость поддержки',
         ),
         for (final delta in preview.deltas)
           if (_labels[delta.name] case final label?) _stat(label, delta),

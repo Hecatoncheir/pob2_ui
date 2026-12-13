@@ -74,7 +74,7 @@ class _PobLinkDialogState extends State<PobLinkDialog> {
               enabled: !state.busy,
               keyboardType: TextInputType.url,
               decoration: const InputDecoration(
-                label: AppText('Ссылка или код PoB'),
+                label: AppText('Ссылка или код сборки'),
                 hintText: 'https://poe.ninja/poe2/pob/…',
               ),
               onChanged: _model.changed,

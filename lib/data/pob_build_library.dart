@@ -26,7 +26,7 @@ typedef PobBuildVersion = ({
 class PobBuildSaveConflict extends StateError {
   PobBuildSaveConflict(this.copy)
     : super(
-        'Сборка изменена в PoB. Правки PoB II сохранены отдельно: ${copy.title}',
+        'Сборка изменилась на диске. Правки PoB II сохранены отдельно: ${copy.title}',
       );
   final LibraryEntry copy;
 }
@@ -177,13 +177,13 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
 
   Future<void> _checkRoot(Directory root) async {
     if (!path.equals(root.path, await root.resolveSymbolicLinks()))
-      throw FileSystemException('Папка сборок PoB изменилась.', root.path);
+      throw FileSystemException('Папка сборок изменилась.', root.path);
   }
 
   File _buildPath(Directory root, String id) {
     final file = File(path.normalize(path.join(root.path, id)));
     if (!_isBuild(file.path) || !path.isWithin(root.path, file.path)) {
-      throw const FormatException('Некорректный путь к сборке PoB.');
+      throw const FormatException('Некорректный путь к сборке.');
     }
     return file;
   }
@@ -192,11 +192,11 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
     final file = _buildPath(root, id);
     final parent = await file.parent.resolveSymbolicLinks();
     if (!path.equals(file.parent.path, parent)) {
-      throw const FormatException('Некорректный путь к сборке PoB.');
+      throw const FormatException('Некорректный путь к сборке.');
     }
     final type = await FileSystemEntity.type(file.path, followLinks: false);
     if (type != FileSystemEntityType.file) {
-      throw StateError('Сборка PoB больше недоступна. Обновите список сборок.');
+      throw StateError('Сборка больше недоступна. Обновите список сборок.');
     }
     return file;
   }
@@ -334,7 +334,7 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
     final target = path.join(parent, path.basename(file.path));
     if (idForPath(target) != null && await _occupied(file)) {
       throw StateError(
-        'Эта сборка уже есть в библиотеке PoB. Выберите другое имя для копии.',
+        'Эта сборка уже есть в библиотеке. Выберите другое имя для копии.',
       );
     }
   }
@@ -391,7 +391,7 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
     final root = _root;
     return _write(() async {
       if (!path.equals(root.path, _root.path)) {
-        throw StateError('Папка сборок PoB изменилась.');
+        throw StateError('Папка сборок изменилась.');
       }
       final next = state.withAppearance(id, appearance);
       await _checkRoot(root);
@@ -430,7 +430,7 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
     final root = _root;
     return _write(() async {
       if (!path.equals(root.path, _root.path)) {
-        throw StateError('Папка сборок PoB изменилась.');
+        throw StateError('Папка сборок изменилась.');
       }
       state.requireEntry(id);
       final file = await _file(root, id);
@@ -804,8 +804,9 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
     if (await file.readAsString() != before) throw _conflict();
   }
 
-  StateError _conflict() =>
-      StateError('Сборка изменилась на диске. Дождитесь обновления из PoB.');
+  StateError _conflict() => StateError(
+    'Сборка изменилась на диске. Дождитесь обновления библиотеки.',
+  );
 
   Future<void> _retire(File file, String before) async {
     await _check(file, before);

@@ -12,6 +12,7 @@ import 'package:pob2_ui/domain/skill_gem.dart';
 import 'package:pob2_ui/l10n/generated/app_localizations.dart';
 import 'package:pob2_ui/ui/core/spark_theme.dart';
 import 'package:pob2_ui/ui/skill_group_cubit.dart';
+import 'package:pob2_ui/ui/skill_group_dialog.dart';
 import 'package:pob2_ui/ui/skill_support_comparison_dialog.dart';
 import 'package:pob2_ui/ui/workshop_cubit.dart';
 import 'package:pob2_ui/ui/workshop_state.dart';
@@ -42,6 +43,45 @@ const _gems = [
 ];
 
 void main() {
+  testWidgets('Между сравнением поддержек и камнями есть отступ', (
+    tester,
+  ) async {
+    final engine = EditorCatalogEngine(gemEntries: _gems);
+    final model = EditorWorkshop(engine, report: workspaceReport());
+    addTearDown(model.close);
+    final group = model.state.report!.skillGroups.first;
+    final editor = SkillGroupCubit(
+      GameCatalogRepository(engine),
+      model.skillGroupEditor(1),
+      groupId: 1,
+      group: group,
+      initial: groupGemDrafts(group),
+    );
+    addTearDown(editor.close);
+    await editor.load();
+    await tester.pump();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: Spark.theme(),
+        home: Scaffold(
+          body: SkillGemCatalog(
+            editor,
+            editor.state,
+            supportsOnly: true,
+            compare: () {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final compare = find.byKey(const Key('compare-supports'));
+    final tile = find.byKey(const ValueKey('catalog-gem-$_valid'));
+    expect(
+      tester.getTopLeft(tile).dy - tester.getBottomLeft(compare).dy,
+      greaterThanOrEqualTo(8),
+    );
+  });
+
   testWidgets(
     'Сравнение в узком окне показывает дробный DPS и ошибки варианта',
     (tester) async {

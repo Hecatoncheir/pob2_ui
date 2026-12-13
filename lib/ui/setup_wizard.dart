@@ -31,7 +31,7 @@ Future<void> showSetupWizard(BuildContext context, WorkshopCubit model) async {
 
 enum _SetupStep {
   pob('Подключить данные игры'),
-  mcp('Скачать PoB MCP'),
+  mcp('Скачать MCP'),
   lua('Подключить Go'),
   folder('Подключить папку сборок'),
   builds('Открыть или создать сборку');

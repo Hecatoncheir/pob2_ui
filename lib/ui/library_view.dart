@@ -179,7 +179,7 @@ class _LibraryViewState extends State<LibraryView> {
             ? _noMatches(context)
             : const EmptyPanel(
                 title: 'Здесь будут ваши сборки',
-                message: 'Создайте персонажа или откройте XML из PoB. Успешные расчёты сохраняются автоматически.',
+                message: 'Создайте персонажа или откройте сохранённую сборку.',
                 art: 'components',
               ),
       );

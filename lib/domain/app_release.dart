@@ -1,5 +1,8 @@
 import 'app_info.dart';
 
+bool isReleaseLink(Uri uri) =>
+    uri.scheme == 'https' && uri.host.isNotEmpty && uri.userInfo.isEmpty;
+
 class AppVersion implements Comparable<AppVersion> {
   const AppVersion(this.major, this.minor, this.patch);
   final int major;

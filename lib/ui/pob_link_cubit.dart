@@ -59,7 +59,7 @@ class PobLinkCubit extends Cubit<PobLinkState> {
           emit((
             profile: state.profile,
             busy: true,
-            error: 'В буфере обмена нет кода PoB.',
+            error: 'В буфере обмена нет кода сборки.',
           ));
         return null;
       }

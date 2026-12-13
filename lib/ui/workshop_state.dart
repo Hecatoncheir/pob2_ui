@@ -17,7 +17,7 @@ typedef WorkshopDocument = ({
 enum WorkshopSetupStage {
   releases('Проверка выпусков'),
   pob('Загрузка каталога игры'),
-  mcp('Загрузка PoB MCP'),
+  mcp('Загрузка MCP'),
   compatibility('Проверка совместимости Go'),
   lua('Подключение Go');
 

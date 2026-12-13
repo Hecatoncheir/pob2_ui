@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import '../domain/app_release.dart';
 import 'managed_installation.dart';
 
 class AppInstaller {
@@ -53,8 +54,11 @@ class AppInstaller {
     );
   }
 
-  Future<void> openReleases() async {
-    const url = 'https://github.com/Hecatoncheir/pob2_ui/releases';
+  Future<void> openReleaseLink(Uri uri) async {
+    if (!isReleaseLink(uri)) {
+      throw const FormatException('Ожидалась ссылка HTTPS');
+    }
+    final url = uri.toString();
     final command = Platform.isWindows
         ? 'rundll32.exe'
         : Platform.isMacOS

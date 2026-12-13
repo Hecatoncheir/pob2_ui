@@ -81,7 +81,7 @@ class OriginalTreeArtwork {
   ui.BlendMode _blend(String mode) => switch (mode) {
     'ALPHA' || 'PREALPHA' => ui.BlendMode.srcOver,
     'ADDITIVE' => ui.BlendMode.plus,
-    _ => throw FormatException('Неизвестный режим сцены PoB: $mode'),
+    _ => throw FormatException('Неизвестный режим отрисовки дерева: $mode'),
   };
 
   void dispose() {

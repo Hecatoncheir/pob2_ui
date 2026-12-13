@@ -155,7 +155,7 @@ class _ItemEditorDialogState extends State<_ItemEditorDialog> {
           onChanged: editor.text,
           style: Spark.mono.copyWith(fontSize: 12),
           decoration: const InputDecoration(
-            hintText: 'Скопируйте предмет из игры или PoB',
+            hintText: 'Скопируйте предмет из игры',
           ),
         ),
       ),

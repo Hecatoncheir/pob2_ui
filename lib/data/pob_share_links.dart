@@ -53,7 +53,7 @@ class PobShareLinks {
       limit: pobShareCodeLimit,
     )).trim();
     if (code.isEmpty) {
-      throw const FormatException('Некорректный или обрезанный код PoB.');
+      throw const FormatException('Некорректный или обрезанный код сборки.');
     }
     return code;
   }

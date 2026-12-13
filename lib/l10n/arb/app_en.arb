@@ -124,11 +124,6 @@
     "description": "HTTP-прокси",
     "placeholders": {}
   },
-  "me9dd147860": "Lua did not return a gem description",
-  "@me9dd147860": {
-    "description": "Lua не вернул описание камня",
-    "placeholders": {}
-  },
   "mfb44154ecc": "PoB II · Автономный расчёт",
   "@mfb44154ecc": {
     "description": "PoB II · Автономный расчёт",
@@ -149,29 +144,9 @@
     "description": "PoB вернул неверные данные персонажа.",
     "placeholders": {}
   },
-  "mb8ddc14d08": "PoB did not return the correct search link",
-  "@mb8ddc14d08": {
-    "description": "PoB не вернул корректную ссылку поиска",
-    "placeholders": {}
-  },
   "m62db50eb37": "PoB was not found. Choose its application folder.",
   "@m62db50eb37": {
     "description": "PoB не найден. Выберите папку с приложением.",
-    "placeholders": {}
-  },
-  "m7610c788c5": "PoB found no path to this node",
-  "@m7610c788c5": {
-    "description": "PoB не нашёл путь к узлу",
-    "placeholders": {}
-  },
-  "m35a791a827": "PoB did not confirm support compatibility",
-  "@m35a791a827": {
-    "description": "PoB не подтвердил совместимость поддержки",
-    "placeholders": {}
-  },
-  "m4489788af8": "PoB confirmed compatibility",
-  "@m4489788af8": {
-    "description": "PoB подтвердил совместимость",
     "placeholders": {}
   },
   "mcc15d998ab": "PoB2Engine disconnected",
@@ -602,9 +577,9 @@
     "description": "В бою",
     "placeholders": {}
   },
-  "m60bb05b2f1": "There is no PoB code on the clipboard.",
-  "@m60bb05b2f1": {
-    "description": "В буфере обмена нет кода PoB.",
+  "m40926e0bf9": "There is no PoB II code on the clipboard.",
+  "@m40926e0bf9": {
+    "description": "В буфере обмена нет кода сборки.",
     "placeholders": {}
   },
   "mfd96d5c7e6": "The group has no active skills",
@@ -1084,6 +1059,11 @@
     "description": "Выбор этого узла не изменит показатели.",
     "placeholders": {}
   },
+  "mc984784caa": "The builds folder set in PoB II is unavailable.",
+  "@mc984784caa": {
+    "description": "Выбранная папка сборок недоступна.",
+    "placeholders": {}
+  },
   "m8046886f10": "The selected skill changed",
   "@m8046886f10": {
     "description": "Выбранное умение изменилось",
@@ -1242,11 +1222,6 @@
     "description": "ДАННЫЕ GGG · РАСЧЁТ GO",
     "placeholders": {}
   },
-  "m5ecb894ab9": "PoB data updated",
-  "@m5ecb894ab9": {
-    "description": "Данные PoB обновлены",
-    "placeholders": {}
-  },
   "m101ae77ad5": "Данные дерева © Grinding Gear Games. GGG не связана с приложением и не выступает в его поддержку.",
   "@m101ae77ad5": {
     "description": "Данные дерева © Grinding Gear Games. GGG не связана с приложением и не выступает в его поддержку.",
@@ -1255,6 +1230,11 @@
   "m0419a50285": "Данные игры",
   "@m0419a50285": {
     "description": "Данные игры",
+    "placeholders": {}
+  },
+  "m6175ca6553": "Game data updated",
+  "@m6175ca6553": {
+    "description": "Данные игры обновлены",
     "placeholders": {}
   },
   "m753a422b91": "Данные расчёта · {p0} · Steam {p1}",
@@ -1358,6 +1338,11 @@
     "description": "Движок не вернул каталог классов",
     "placeholders": {}
   },
+  "m2a06ec36e7": "PoB2Engine did not return the correct search link",
+  "@m2a06ec36e7": {
+    "description": "Движок не вернул корректную ссылку поиска",
+    "placeholders": {}
+  },
   "m1923e7c23c": "The engine did not return the library metadata",
   "@m1923e7c23c": {
     "description": "Движок не вернул метаданные библиотеки",
@@ -1413,6 +1398,11 @@
     "description": "Движок не ответил за 10 секунд.",
     "placeholders": {}
   },
+  "m94be8af44b": "PoB2Engine did not confirm support compatibility",
+  "@m94be8af44b": {
+    "description": "Движок не подтвердил совместимость поддержки",
+    "placeholders": {}
+  },
   "md544c22a4f": "This engine does not provide a shared session report",
   "@md544c22a4f": {
     "description": "Движок не предоставляет отчёт общей сессии",
@@ -1464,6 +1454,11 @@
   "m770dbc530f": "Движок отключён",
   "@m770dbc530f": {
     "description": "Движок отключён",
+    "placeholders": {}
+  },
+  "mc68953a833": "PoB2Engine confirmed compatibility",
+  "@mc68953a833": {
+    "description": "Движок подтвердил совместимость",
     "placeholders": {}
   },
   "mc02cd2c6df": "Движок применил разные условия расчёта",
@@ -1568,11 +1563,6 @@
   "m0b5173c45c": "Update the engine to select an item from the build.",
   "@m0b5173c45c": {
     "description": "Для выбора предмета из сборки обновите движок.",
-    "placeholders": {}
-  },
-  "m7c2e51e000": "For a finished PoB tree, update MCP to 0.7.0.",
-  "@m7c2e51e000": {
-    "description": "Для готового дерева PoB обновите MCP до 0.7.0.",
     "placeholders": {}
   },
   "mdb491b2fb7": "Tree needs MCP 0.5.0. Update component MCP.",
@@ -1949,9 +1939,9 @@
     "description": "Загружать обновления автоматически",
     "placeholders": {}
   },
-  "ma3d462aeec": "Downloading PoB MCP",
-  "@ma3d462aeec": {
-    "description": "Загрузка PoB MCP",
+  "m158309f7bf": "Downloading MCP",
+  "@m158309f7bf": {
+    "description": "Загрузка MCP",
     "placeholders": {}
   },
   "m674e4371ca": "Загрузка каталога игры",
@@ -2287,9 +2277,9 @@
     "description": "Искать на рынке",
     "placeholders": {}
   },
-  "m86da26d649": "Using a local copy of the PoB data",
-  "@m86da26d649": {
-    "description": "Используется локальная копия данных PoB",
+  "m06363d4c8f": "Using a local copy of the game data",
+  "@m06363d4c8f": {
+    "description": "Используется локальная копия данных игры",
     "placeholders": {}
   },
   "m7077043062": "Испытания",
@@ -2395,9 +2385,9 @@
     "description": "Каталог",
     "placeholders": {}
   },
-  "mbda80aa454": "The PoB catalog uses a different tree version",
-  "@mbda80aa454": {
-    "description": "Каталог PoB относится к другой версии дерева",
+  "m4b859d0601": "The PoB2Engine catalog uses a different tree version",
+  "@m4b859d0601": {
+    "description": "Каталог игры относится к другой версии дерева",
     "placeholders": {}
   },
   "m43c6960012": "Quality",
@@ -3368,9 +3358,9 @@
       }
     }
   },
-  "m88bb56b333": "Unknown PoB scene mode: {p0}",
-  "@m88bb56b333": {
-    "description": "Неизвестный режим сцены PoB: {p0}",
+  "mfa6babce61": "Unknown PoB II scene mode: {p0}",
+  "@mfa6babce61": {
+    "description": "Неизвестный режим отрисовки дерева: {p0}",
     "placeholders": {
       "p0": {
         "type": "String"
@@ -3432,9 +3422,9 @@
     "description": "Некорректные данные этапа",
     "placeholders": {}
   },
-  "m571195d148": "Incorrect PoB coordinates",
-  "@m571195d148": {
-    "description": "Некорректные координаты PoB",
+  "m6d8d1f4a7f": "Incorrect PoB II coordinates",
+  "@m6d8d1f4a7f": {
+    "description": "Некорректные координаты дерева",
     "placeholders": {}
   },
   "md50501d05c": "Invalid engine workspace address",
@@ -3452,9 +3442,9 @@
     "description": "Некорректный идентификатор сборки",
     "placeholders": {}
   },
-  "me6f835a444": "The PoB code is invalid or incomplete.",
-  "@me6f835a444": {
-    "description": "Некорректный или обрезанный код PoB.",
+  "mcdeeec496d": "The PoB II code is invalid or incomplete.",
+  "@mcdeeec496d": {
+    "description": "Некорректный или обрезанный код сборки.",
     "placeholders": {}
   },
   "m7021e46018": "Incorrect tree cache key",
@@ -3467,9 +3457,9 @@
     "description": "Некорректный план прокачки",
     "placeholders": {}
   },
-  "mbfa40c4fb1": "Invalid PoB build path.",
-  "@mbfa40c4fb1": {
-    "description": "Некорректный путь к сборке PoB.",
+  "mfb5e435b0f": "Invalid PoB II build path.",
+  "@mfb5e435b0f": {
+    "description": "Некорректный путь к сборке.",
     "placeholders": {}
   },
   "m6ddcbfade2": "Incorrect file size",
@@ -3492,9 +3482,9 @@
     "description": "Неподдерживаемый формат тега выпуска",
     "placeholders": {}
   },
-  "m7b3c2887b7": "Incomplete PoB render command",
-  "@m7b3c2887b7": {
-    "description": "Неполная команда отрисовки PoB",
+  "me8eccaffc5": "Incomplete PoB II render command",
+  "@me8eccaffc5": {
+    "description": "Неполная команда отрисовки дерева",
     "placeholders": {}
   },
   "m41d413ec96": "No data to clear.",
@@ -3682,6 +3672,11 @@
     "description": "Обновите PoB2Engine для создания сборки в общей сессии.",
     "placeholders": {}
   },
+  "md25773fded": "For a finished PoB II tree, update MCP to 0.7.0.",
+  "@md25773fded": {
+    "description": "Обновите движок для загрузки дерева.",
+    "placeholders": {}
+  },
   "mc3fa44f455": "Обновите комплект движка для смены лиги.",
   "@mc3fa44f455": {
     "description": "Обновите комплект движка для смены лиги.",
@@ -3846,6 +3841,11 @@
     "description": "Ожидает расчёта",
     "placeholders": {}
   },
+  "mb8103f6e4d": "Ожидалась ссылка HTTPS",
+  "@mb8103f6e4d": {
+    "description": "Ожидалась ссылка HTTPS",
+    "placeholders": {}
+  },
   "ma5eb9e2309": "Ожидалось описание предмета от движка",
   "@ma5eb9e2309": {
     "description": "Ожидалось описание предмета от движка",
@@ -3866,9 +3866,9 @@
     "description": "Ожидался план в формате JSON",
     "placeholders": {}
   },
-  "mab5f9b4d06": "PoB trade catalog was expected",
-  "@mab5f9b4d06": {
-    "description": "Ожидался торговый каталог PoB",
+  "mf587f90387": "PoB II trade catalog was expected",
+  "@mf587f90387": {
+    "description": "Ожидался торговый каталог",
     "placeholders": {}
   },
   "m57fd4800f7": "Waiting for the latest build revision",
@@ -4173,24 +4173,19 @@
     "description": "Папка сборок",
     "placeholders": {}
   },
-  "mcaef3568a0": "The PoB build folder has changed.",
-  "@mcaef3568a0": {
-    "description": "Папка сборок PoB изменилась.",
+  "mb898735b7f": "The PoB II build folder has changed.",
+  "@mb898735b7f": {
+    "description": "Папка сборок изменилась.",
     "placeholders": {}
   },
-  "md9960887f8": "PoB build folder unavailable: {p0}",
-  "@md9960887f8": {
-    "description": "Папка сборок PoB недоступна: {p0}",
+  "m610db38c9b": "PoB II build folder unavailable: {p0}",
+  "@m610db38c9b": {
+    "description": "Папка сборок недоступна: {p0}",
     "placeholders": {
       "p0": {
         "type": "String"
       }
     }
-  },
-  "med31458051": "The builds folder set in PoB is unavailable.",
-  "@med31458051": {
-    "description": "Папка сборок из настроек PoB недоступна.",
-    "placeholders": {}
   },
   "m83ffb870fe": "Component pair updated",
   "@m83ffb870fe": {
@@ -4428,9 +4423,9 @@
     "description": "Поджог, урон/с",
     "placeholders": {}
   },
-  "m54ab473017": "Default PoB folder connected",
-  "@m54ab473017": {
-    "description": "Подключена стандартная папка PoB",
+  "macb6e985d8": "Default PoB II folder connected",
+  "@macb6e985d8": {
+    "description": "Подключена стандартная папка сборок",
     "placeholders": {}
   },
   "mfb6a56985c": "Подключение Go",
@@ -5178,14 +5173,14 @@
     "description": "Путь B",
     "placeholders": {}
   },
-  "m1dc35191c6": "The PoB path includes nodes outside this stage",
-  "@m1dc35191c6": {
-    "description": "Путь PoB проходит через узлы вне этапа",
-    "placeholders": {}
-  },
   "m886e1844ee": "Path to the next node",
   "@m886e1844ee": {
     "description": "Путь к следующему узлу",
+    "placeholders": {}
+  },
+  "m18e30b5bde": "PoB2Engine found no path to this node",
+  "@m18e30b5bde": {
+    "description": "Путь к узлу не найден",
     "placeholders": {}
   },
   "m9d50152b55": "Путь от старта {p0}",
@@ -5200,6 +5195,11 @@
   "m9dba617454": "The profile path has changed.",
   "@m9dba617454": {
     "description": "Путь профиля изменился.",
+    "placeholders": {}
+  },
+  "m93aeac1941": "The PoB2Engine path includes nodes outside this stage",
+  "@m93aeac1941": {
+    "description": "Путь проходит через узлы вне этапа",
     "placeholders": {}
   },
   "m913b373c85": "Work in the application window. Click on a combination to change it.",
@@ -5507,14 +5507,14 @@
     "description": "Сборка",
     "placeholders": {}
   },
-  "m15d7545f05": "PoB build is no longer available. Update the build list.",
-  "@m15d7545f05": {
-    "description": "Сборка PoB больше недоступна. Обновите список сборок.",
-    "placeholders": {}
-  },
   "m65456715bc": "Сборка XML",
   "@m65456715bc": {
     "description": "Сборка XML",
+    "placeholders": {}
+  },
+  "m9d5856df9e": "PoB II build is no longer available. Update the build list.",
+  "@m9d5856df9e": {
+    "description": "Сборка больше недоступна. Обновите список сборок.",
     "placeholders": {}
   },
   "m5b78f6ab13": "Development build",
@@ -5522,19 +5522,19 @@
     "description": "Сборка для разработки",
     "placeholders": {}
   },
-  "mee1bd6d18c": "The build changed in PoB. PoB II edits saved separately: {p0}",
-  "@mee1bd6d18c": {
-    "description": "Сборка изменена в PoB. Правки PoB II сохранены отдельно: {p0}",
+  "m3dbc3943d6": "The build changed on disk. Wait for the update from PoB II.",
+  "@m3dbc3943d6": {
+    "description": "Сборка изменилась на диске. Дождитесь обновления библиотеки.",
+    "placeholders": {}
+  },
+  "m18ae022bd2": "The build changed in PoB II. PoB II edits saved separately: {p0}",
+  "@m18ae022bd2": {
+    "description": "Сборка изменилась на диске. Правки PoB II сохранены отдельно: {p0}",
     "placeholders": {
       "p0": {
         "type": "String"
       }
     }
-  },
-  "m7806bb3683": "The build changed on disk. Wait for the update from PoB.",
-  "@m7806bb3683": {
-    "description": "Сборка изменилась на диске. Дождитесь обновления из PoB.",
-    "placeholders": {}
   },
   "m66d08814d9": "The build changed. Wait for the new revision and try again.",
   "@m66d08814d9": {
@@ -5765,9 +5765,9 @@
     "description": "Системное уменьшение движения имеет приоритет",
     "placeholders": {}
   },
-  "m0c90d97433": "Download PoB MCP",
-  "@m0c90d97433": {
-    "description": "Скачать PoB MCP",
+  "m9237da6ec5": "Download MCP",
+  "@m9237da6ec5": {
+    "description": "Скачать MCP",
     "placeholders": {}
   },
   "m0a8113a0b9": "Download update",
@@ -5810,9 +5810,9 @@
     "description": "Скопировать ссылку",
     "placeholders": {}
   },
-  "m052e3a8cc9": "Copy an item from the game or PoB",
-  "@m052e3a8cc9": {
-    "description": "Скопируйте предмет из игры или PoB",
+  "m09736af501": "Copy an item from the game",
+  "@m09736af501": {
+    "description": "Скопируйте предмет из игры",
     "placeholders": {}
   },
   "m70e98e3214": "Speed",
@@ -5965,12 +5965,7 @@
     "description": "Соединить дерево",
     "placeholders": {}
   },
-  "mb724f3e4cd": "Create a character or open an XML build from PoB. Successful calculations are saved automatically.",
-  "@mb724f3e4cd": {
-    "description": "Создайте персонажа или откройте XML из PoB. Успешные расчёты сохраняются автоматически.",
-    "placeholders": {}
-  },
-  "m2383fab0d1": "Создайте персонажа или откройте сохранённую сборку.",
+  "m2383fab0d1": "Create a character or open a saved build.",
   "@m2383fab0d1": {
     "description": "Создайте персонажа или откройте сохранённую сборку.",
     "placeholders": {}
@@ -6232,9 +6227,9 @@
     "description": "Средний физический урон",
     "placeholders": {}
   },
-  "m57f9da1c61": "Link or PoB code",
-  "@m57f9da1c61": {
-    "description": "Ссылка или код PoB",
+  "m6c0b0ebce3": "Build link or code",
+  "@m6c0b0ebce3": {
+    "description": "Ссылка или код сборки",
     "placeholders": {}
   },
   "m91d6208508": "No stable releases yet",
@@ -6256,9 +6251,9 @@
       }
     }
   },
-  "mabdae6b126": "The default PoB folder was not found. Choose a folder manually.",
-  "@mabdae6b126": {
-    "description": "Стандартная папка PoB не найдена. Выберите папку вручную.",
+  "m3c4cbfb33e": "The default PoB II folder was not found. Choose a folder manually.",
+  "@m3c4cbfb33e": {
+    "description": "Стандартная папка сборок не найдена. Выберите папку вручную.",
     "placeholders": {}
   },
   "mf7eaffec2f": "Releases page",
@@ -6781,7 +6776,7 @@
     "description": "Установите компоненты и подключите Go",
     "placeholders": {}
   },
-  "m4d9acf3506": "Install the components to open a build and calculate it with Lua.",
+  "m4d9acf3506": "Install the components to open a build and calculate its stats.",
   "@m4d9acf3506": {
     "description": "Установите компоненты, чтобы открыть сборку и получить настоящий расчёт.",
     "placeholders": {}
@@ -7133,9 +7128,9 @@
     "description": "Эта поддержка не подходит выбранному умению",
     "placeholders": {}
   },
-  "mdfa94e9fd6": "This build is already in the PoB library. Choose another name for the copy.",
-  "@mdfa94e9fd6": {
-    "description": "Эта сборка уже есть в библиотеке PoB. Выберите другое имя для копии.",
+  "m419a8b5aaf": "This build is already in the PoB II library. Choose another name for the copy.",
+  "@m419a8b5aaf": {
+    "description": "Эта сборка уже есть в библиотеке. Выберите другое имя для копии.",
     "placeholders": {}
   },
   "mf6a53b4da2": "Milestone completed",

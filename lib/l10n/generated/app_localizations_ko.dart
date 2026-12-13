@@ -89,9 +89,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m90c737452b => 'HTTP 프록시';
 
   @override
-  String get me9dd147860 => 'Lua님이 돌에 대한 설명을 반환하지 않았습니다.';
-
-  @override
   String get mfb44154ecc => 'PoB II · Автономный расчёт';
 
   @override
@@ -104,19 +101,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mebbddaaf16 => 'PoB에서 잘못된 문자 데이터를 반환했습니다.';
 
   @override
-  String get mb8ddc14d08 => 'PoB가 올바른 검색 링크를 반환하지 않았습니다.';
-
-  @override
   String get m62db50eb37 => 'PoB를 찾을 수 없습니다. 앱 폴더를 선택하세요.';
-
-  @override
-  String get m7610c788c5 => 'PoB가 이 노드로 가는 경로를 찾지 못했습니다';
-
-  @override
-  String get m35a791a827 => 'PoB가 보조 젬의 호환성을 확인하지 못했습니다';
-
-  @override
-  String get m4489788af8 => 'PoB가 호환성을 확인했습니다';
 
   @override
   String get mcc15d998ab => 'PoB2Engine 연결 끊김';
@@ -355,7 +340,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m64b6cdf3e1 => 'В бою';
 
   @override
-  String get m60bb05b2f1 => '클립보드에 PoB 코드가 없습니다.';
+  String get m40926e0bf9 => '클립보드에 PoB II 코드가 없습니다.';
 
   @override
   String get mfd96d5c7e6 => '그룹에 활성 스킬이 없습니다';
@@ -650,6 +635,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m8d6db8b168 => '이 노드 할당으로 인해 변경된 사항은 없습니다.';
 
   @override
+  String get mc984784caa => 'PoB에서 설정한 빌드 폴더를 사용할 수 없습니다.';
+
+  @override
   String get m8046886f10 => '선택한 스킬이 변경되었습니다';
 
   @override
@@ -744,14 +732,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m5afe77af7f => 'ДАННЫЕ GGG · РАСЧЁТ GO';
 
   @override
-  String get m5ecb894ab9 => 'PoB 데이터가 업데이트되었습니다.';
-
-  @override
   String get m101ae77ad5 =>
       'Данные дерева © Grinding Gear Games. GGG не связана с приложением и не выступает в его поддержку.';
 
   @override
   String get m0419a50285 => 'Данные игры';
+
+  @override
+  String get m6175ca6553 => 'PoB2Engine 데이터가 업데이트되었습니다.';
 
   @override
   String m753a422b91(String p0, String p1) {
@@ -812,6 +800,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m8645a26380 => 'Движок не вернул каталог классов';
 
   @override
+  String get m2a06ec36e7 => 'PoB가 올바른 검색 링크를 반환하지 않았습니다.';
+
+  @override
   String get m1923e7c23c => '엔진이 라이브러리 메타데이터를 반환하지 않았습니다';
 
   @override
@@ -846,6 +837,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m5d4bfb22e3 => 'Движок не ответил за 10 секунд.';
 
   @override
+  String get m94be8af44b => 'PoB가 보조 젬의 호환성을 확인하지 못했습니다';
+
+  @override
   String get md544c22a4f => '이 엔진은 공유 세션 보고서를 제공하지 않습니다';
 
   @override
@@ -875,6 +869,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m770dbc530f => 'Движок отключён';
+
+  @override
+  String get mc68953a833 => 'PoB가 호환성을 확인했습니다';
 
   @override
   String get mc02cd2c6df => 'Движок применил разные условия расчёта';
@@ -938,9 +935,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m0b5173c45c => '빌드의 아이템을 선택하려면 엔진을 업데이트하세요.';
-
-  @override
-  String get m7c2e51e000 => '완성된 PoB 트리의 경우 MCP을 0.7.0으로 업데이트하세요.';
 
   @override
   String get mdb491b2fb7 => '트리에는 MCP 0.5.0이 필요합니다. 구성요소를 업데이트합니다.';
@@ -1167,7 +1161,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m230ebdecca => '자동으로 업데이트 다운로드';
 
   @override
-  String get ma3d462aeec => 'PoB MCP 다운로드 중';
+  String get m158309f7bf => 'MCP 다운로드 중';
 
   @override
   String get m674e4371ca => 'Загрузка каталога игры';
@@ -1371,7 +1365,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mb1f4f27181 => '시장 검색';
 
   @override
-  String get m86da26d649 => 'PoB 데이터의 로컬 복사본 사용';
+  String get m06363d4c8f => 'PoB2Engine 데이터의 로컬 복사본 사용';
 
   @override
   String get m7077043062 => 'Испытания';
@@ -1435,7 +1429,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get md0ef3540b0 => '카탈로그';
 
   @override
-  String get mbda80aa454 => 'PoB 목록의 트리 버전이 다릅니다';
+  String get m4b859d0601 => 'PoB2Engine 목록의 트리 버전이 다릅니다';
 
   @override
   String get m43c6960012 => '퀄리티';
@@ -1450,7 +1444,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ma860280b00 => 'Классы';
 
   @override
-  String get m82235c20b4 => 'PoB 코드';
+  String get m82235c20b4 => '빌드 코드';
 
   @override
   String get m0537605357 => 'Код сборки скопирован';
@@ -2010,8 +2004,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String m88bb56b333(String p0) {
-    return '알 수 없는 PoB 장면 모드: $p0';
+  String mfa6babce61(String p0) {
+    return '알 수 없는 PoB II 장면 모드: $p0';
   }
 
   @override
@@ -2048,7 +2042,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m07d242c77f => '단계 데이터가 올바르지 않습니다';
 
   @override
-  String get m571195d148 => '잘못된 PoB 좌표';
+  String get m6d8d1f4a7f => '잘못된 PoB II 좌표';
 
   @override
   String get md50501d05c => '엔진 작업 영역 주소가 올바르지 않습니다';
@@ -2060,7 +2054,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mc652a6b3a8 => '잘못된 어셈블리 ID';
 
   @override
-  String get me6f835a444 => 'PoB 코드가 잘못되었거나 불완전합니다.';
+  String get mcdeeec496d => 'PoB II 코드가 잘못되었거나 불완전합니다.';
 
   @override
   String get m7021e46018 => '잘못된 트리 캐시 키';
@@ -2069,7 +2063,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mac487ef90b => '잘못된 레벨링 계획';
 
   @override
-  String get mbfa40c4fb1 => 'PoB 어셈블리 경로가 잘못되었습니다.';
+  String get mfb5e435b0f => 'PoB II 어셈블리 경로가 잘못되었습니다.';
 
   @override
   String get m6ddcbfade2 => '잘못된 파일 크기';
@@ -2084,7 +2078,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mab1d20e880 => '지원되지 않는 릴리스 태그 형식';
 
   @override
-  String get m7b3c2887b7 => '불완전한 PoB 렌더링 명령';
+  String get me8eccaffc5 => '불완전한 PoB II 렌더링 명령';
 
   @override
   String get m41d413ec96 => '지울 데이터가 없습니다.';
@@ -2198,6 +2192,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m35e6427435 => '공유 세션에서 빌드를 만들려면 PoB2Engine을 업데이트하세요.';
 
   @override
+  String get md25773fded => '완성된 PoB II 트리의 경우 MCP을 0.7.0으로 업데이트하세요.';
+
+  @override
   String get mc3fa44f455 => 'Обновите комплект движка для смены лиги.';
 
   @override
@@ -2294,6 +2291,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m480c4531b2 => '계산 대기 중';
 
   @override
+  String get mb8103f6e4d => 'Ожидалась ссылка HTTPS';
+
+  @override
   String get ma5eb9e2309 => 'Ожидалось описание предмета от движка';
 
   @override
@@ -2306,7 +2306,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m85d261d66b => 'Ожидался план в формате JSON';
 
   @override
-  String get mab5f9b4d06 => 'PoB 거래 카탈로그가 예상되었습니다.';
+  String get mf587f90387 => 'PoB II 거래 카탈로그가 예상되었습니다.';
 
   @override
   String get m57fd4800f7 => '최신 빌드 리비전을 기다리는 중';
@@ -2490,15 +2490,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m8ce1a3f4ee => '빌드 폴더';
 
   @override
-  String get mcaef3568a0 => 'PoB 빌드 폴더가 변경되었습니다.';
+  String get mb898735b7f => 'PoB II 빌드 폴더가 변경되었습니다.';
 
   @override
-  String md9960887f8(String p0) {
-    return 'PoB 빌드 폴더를 사용할 수 없습니다: $p0';
+  String m610db38c9b(String p0) {
+    return 'PoB II 빌드 폴더를 사용할 수 없습니다: $p0';
   }
-
-  @override
-  String get med31458051 => 'PoB에서 설정한 빌드 폴더를 사용할 수 없습니다.';
 
   @override
   String get m83ffb870fe => '구성 요소 조합을 업데이트했습니다';
@@ -2637,7 +2634,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mf3e61320b6 => 'Поджог, урон/с';
 
   @override
-  String get m54ab473017 => 'PoB 기본 폴더에 연결됨';
+  String get macb6e985d8 => 'PoB II 기본 폴더에 연결됨';
 
   @override
   String get mfb6a56985c => 'Подключение Go';
@@ -3088,10 +3085,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m66413f01a4 => '경로 B';
 
   @override
-  String get m1dc35191c6 => 'PoB 경로에 이 단계에 없는 노드가 포함됩니다';
+  String get m886e1844ee => '다음 노드로 가는 경로';
 
   @override
-  String get m886e1844ee => '다음 노드로 가는 경로';
+  String get m18e30b5bde => 'PoB가 이 노드로 가는 경로를 찾지 못했습니다';
 
   @override
   String m9d50152b55(String p0) {
@@ -3100,6 +3097,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m9dba617454 => '프로필 경로가 변경되었습니다.';
+
+  @override
+  String get m93aeac1941 => 'PoB2Engine 경로에 이 단계에 없는 노드가 포함됩니다';
 
   @override
   String get m913b373c85 => '응용프로그램 창에서 작업합니다. 변경하려면 조합을 클릭하세요.';
@@ -3283,21 +3283,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m8c39bb691b => '빌드';
 
   @override
-  String get m15d7545f05 => 'PoB 빌드를 더 이상 사용할 수 없습니다. 빌드 목록을 업데이트합니다.';
+  String get m65456715bc => 'Сборка XML';
 
   @override
-  String get m65456715bc => 'Сборка XML';
+  String get m9d5856df9e => 'PoB II 빌드를 더 이상 사용할 수 없습니다. 빌드 목록을 업데이트합니다.';
 
   @override
   String get m5b78f6ab13 => '개발 빌드';
 
   @override
-  String mee1bd6d18c(String p0) {
-    return 'PoB에서 빌드가 변경되었습니다. PoB II 편집 내용을 별도로 저장했습니다: $p0';
-  }
+  String get m3dbc3943d6 => '디스크의 빌드가 변경되었습니다. PoB에서 업데이트될 때까지 기다리세요.';
 
   @override
-  String get m7806bb3683 => '디스크의 빌드가 변경되었습니다. PoB에서 업데이트될 때까지 기다리세요.';
+  String m18ae022bd2(String p0) {
+    return 'PoB에서 빌드가 변경되었습니다. PoB II 편집 내용을 별도로 저장했습니다: $p0';
+  }
 
   @override
   String get m66d08814d9 => '빌드가 변경되었습니다. 새 리비전을 기다린 후 다시 시도하세요.';
@@ -3437,7 +3437,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m9ea191ae12 => '시스템 모션 감소가 우선입니다.';
 
   @override
-  String get m0c90d97433 => 'PoB MCP 다운로드';
+  String get m9237da6ec5 => 'MCP 다운로드';
 
   @override
   String get m0a8113a0b9 => '업데이트 다운로드';
@@ -3464,7 +3464,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m8d81013698 => '링크 복사';
 
   @override
-  String get m052e3a8cc9 => '게임이나 PoB에서 아이템 복사';
+  String get m09736af501 => '게임에서 아이템 복사';
 
   @override
   String get m70e98e3214 => '속도';
@@ -3558,12 +3558,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mfad90441a7 => '트리 연결';
 
   @override
-  String get mb724f3e4cd =>
-      'PoB에서 캐릭터를 생성하거나 XML을 잠금 해제하세요. 성공적인 계산은 자동으로 저장됩니다.';
-
-  @override
-  String get m2383fab0d1 =>
-      'Создайте персонажа или откройте сохранённую сборку.';
+  String get m2383fab0d1 => '캐릭터를 생성하거나 저장된 빌드를 여세요.';
 
   @override
   String get m854b38a710 => '빌드 복사본이 생성되었습니다.';
@@ -3719,7 +3714,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m498c7c602b => 'Средний физический урон';
 
   @override
-  String get m57f9da1c61 => '링크 또는 PoB 코드';
+  String get m6c0b0ebce3 => '빌드 링크 또는 코드';
 
   @override
   String get m91d6208508 => '아직 안정적인 릴리스가 없습니다.';
@@ -3733,7 +3728,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get mabdae6b126 => 'PoB 기본 폴더를 찾을 수 없습니다. 폴더를 직접 선택하세요.';
+  String get m3c4cbfb33e => 'PoB II 기본 폴더를 찾을 수 없습니다. 폴더를 직접 선택하세요.';
 
   @override
   String get mf7eaffec2f => '릴리스 페이지';
@@ -4245,8 +4240,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m902b19aeea => '이 보조 젬은 선택한 스킬과 호환되지 않습니다';
 
   @override
-  String get mdfa94e9fd6 =>
-      '이 어셈블리는 이미 PoB 라이브러리에 있습니다. 복사본에 대해 다른 이름을 선택하십시오.';
+  String get m419a8b5aaf =>
+      '이 어셈블리는 이미 PoB II 라이브러리에 있습니다. 복사본에 대해 다른 이름을 선택하십시오.';
 
   @override
   String get mf6a53b4da2 => '단계 완료';

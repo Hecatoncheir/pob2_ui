@@ -7,7 +7,7 @@ enum Component {
     'Дерево GGG и локальные таблицы клиента',
   ),
   mcp(
-    'PoB MCP',
+    'MCP',
     'Hecatoncheir/pob2_engine',
     'Локальная связь интерфейса с расчётами',
   );

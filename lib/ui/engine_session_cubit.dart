@@ -392,7 +392,7 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
       throw StateError('Выполните предпросмотр для текущей ревизии');
     }
     if (!offer.preview.compatible) {
-      throw StateError('PoB не подтвердил совместимость поддержки');
+      throw StateError('Движок не подтвердил совместимость поддержки');
     }
     final snapshot = state.snapshot!;
     await _write(snapshot, (connection, id) async {

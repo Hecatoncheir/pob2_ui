@@ -336,13 +336,15 @@ class SkillGemCatalog extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              if (supportMode && compare != null)
+              if (supportMode && compare != null) ...[
                 OutlinedButton.icon(
                   key: const Key('compare-supports'),
                   onPressed: _canCompare ? compare : null,
                   icon: const Icon(Icons.bar_chart, size: 18),
                   label: const AppText('Сравнить поддержки'),
                 ),
+                const SizedBox(height: 8),
+              ],
             ],
           ),
         ),

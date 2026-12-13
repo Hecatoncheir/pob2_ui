@@ -75,7 +75,7 @@ void main() {
 
       expect(repository.attempts, 1);
       expect(find.byType(LinearProgressIndicator), findsOneWidget);
-      expect(find.textContaining('Загрузка PoB MCP'), findsOneWidget);
+      expect(find.textContaining('Загрузка MCP'), findsOneWidget);
       expect(find.text('Повторить'), findsNothing);
 
       repository.failDownload.complete();
@@ -88,7 +88,7 @@ void main() {
       expect(find.byType(LinearProgressIndicator), findsNothing);
       await tester.tap(find.text('Скопировать диагностику'));
       await tester.pump();
-      expect(clipboard, contains('Загрузка PoB MCP'));
+      expect(clipboard, contains('Загрузка MCP'));
       expect(clipboard, contains(_failure));
       expect(clipboard, contains('v1.0.0'));
       expect(clipboard, contains('v2.0.0'));

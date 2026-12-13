@@ -105,7 +105,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('pob-link-paste-code')));
     await tester.pumpAndSettle();
-    expect(find.text('В буфере обмена нет кода PoB.'), findsOneWidget);
+    expect(find.text('В буфере обмена нет кода сборки.'), findsOneWidget);
     expect(find.byType(PobLinkDialog), findsOneWidget);
     await tester.tap(find.text('Отмена'));
     await tester.pumpAndSettle();

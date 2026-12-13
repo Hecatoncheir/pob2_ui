@@ -43,10 +43,10 @@ class TreeDrawCommand {
 
   static List<double> _coordinates(dynamic value, int count) {
     if (value is! List || value.length != count)
-      throw const FormatException('Неполная команда отрисовки PoB');
+      throw const FormatException('Неполная команда отрисовки дерева');
     final result = value.map((v) => (v as num).toDouble()).toList();
     if (result.any((v) => !v.isFinite))
-      throw const FormatException('Некорректные координаты PoB');
+      throw const FormatException('Некорректные координаты дерева');
     return List.unmodifiable(result);
   }
 }

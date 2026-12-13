@@ -88,9 +88,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m90c737452b => 'HTTP 代理伺服器';
 
   @override
-  String get me9dd147860 => 'Lua 未回傳石頭的描述';
-
-  @override
   String get mfb44154ecc => 'PoB II · Автономный расчёт';
 
   @override
@@ -103,19 +100,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mebbddaaf16 => 'PoB 回傳了錯誤的字元資料。';
 
   @override
-  String get mb8ddc14d08 => 'PoB 未返回正確的搜尋鏈接';
-
-  @override
   String get m62db50eb37 => '找不到 PoB。請選擇應用程式資料夾。';
-
-  @override
-  String get m7610c788c5 => 'PoB 找不到通往此天賦節點的路徑';
-
-  @override
-  String get m35a791a827 => 'PoB 未確認輔助寶石的相容性';
-
-  @override
-  String get m4489788af8 => 'PoB 已確認相容性';
 
   @override
   String get mcc15d998ab => '尚未連線至 PoB2Engine';
@@ -353,7 +338,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m64b6cdf3e1 => 'В бою';
 
   @override
-  String get m60bb05b2f1 => '剪貼簿中沒有 PoB 代碼。';
+  String get m40926e0bf9 => '剪貼簿中沒有 PoB II 代碼。';
 
   @override
   String get mfd96d5c7e6 => '此組別沒有主動技能';
@@ -648,6 +633,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m8d6db8b168 => '指派此節點後沒有任何變更。';
 
   @override
+  String get mc984784caa => '無法存取 PoB II 設定中的流派資料夾。';
+
+  @override
   String get m8046886f10 => '所選技能已變更';
 
   @override
@@ -742,14 +730,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m5afe77af7f => 'ДАННЫЕ GGG · РАСЧЁТ GO';
 
   @override
-  String get m5ecb894ab9 => 'PoB資料已更新';
-
-  @override
   String get m101ae77ad5 =>
       'Данные дерева © Grinding Gear Games. GGG не связана с приложением и не выступает в его поддержку.';
 
   @override
   String get m0419a50285 => 'Данные игры';
+
+  @override
+  String get m6175ca6553 => 'PoB資料已更新';
 
   @override
   String m753a422b91(String p0, String p1) {
@@ -810,6 +798,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m8645a26380 => 'Движок не вернул каталог классов';
 
   @override
+  String get m2a06ec36e7 => 'PoB2Engine 未返回正確的搜尋鏈接';
+
+  @override
   String get m1923e7c23c => '引擎未傳回資料庫的中繼資料';
 
   @override
@@ -844,6 +835,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m5d4bfb22e3 => 'Движок не ответил за 10 секунд.';
 
   @override
+  String get m94be8af44b => 'PoB2Engine 未確認輔助寶石的相容性';
+
+  @override
   String get md544c22a4f => '此引擎不提供共用工作階段的報告';
 
   @override
@@ -873,6 +867,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m770dbc530f => 'Движок отключён';
+
+  @override
+  String get mc68953a833 => 'PoB2Engine 已確認相容性';
 
   @override
   String get mc02cd2c6df => 'Движок применил разные условия расчёта';
@@ -936,9 +933,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m0b5173c45c => '請更新引擎以選擇配置中的物品。';
-
-  @override
-  String get m7c2e51e000 => '對於完成的 PoB 樹，將 MCP 更新為 0.7.0。';
 
   @override
   String get mdb491b2fb7 => '樹需要 MCP 0.5.0。更新組件MCP。';
@@ -1164,7 +1158,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m230ebdecca => '自動下載更新';
 
   @override
-  String get ma3d462aeec => '正在下載 PoB MCP';
+  String get m158309f7bf => '正在下載 MCP';
 
   @override
   String get m674e4371ca => 'Загрузка каталога игры';
@@ -1367,7 +1361,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mb1f4f27181 => '搜尋市場';
 
   @override
-  String get m86da26d649 => '使用 PoB 資料的本機副本';
+  String get m06363d4c8f => '使用 PoB2Engine 資料的本機副本';
 
   @override
   String get m7077043062 => 'Испытания';
@@ -1431,7 +1425,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get md0ef3540b0 => '目錄';
 
   @override
-  String get mbda80aa454 => 'PoB 目錄使用不同版本的天賦樹';
+  String get m4b859d0601 => 'PoB2Engine 目錄使用不同版本的天賦樹';
 
   @override
   String get m43c6960012 => '品質';
@@ -1446,7 +1440,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ma860280b00 => 'Классы';
 
   @override
-  String get m82235c20b4 => 'PoB 代碼';
+  String get m82235c20b4 => '流派代碼';
 
   @override
   String get m0537605357 => 'Код сборки скопирован';
@@ -2006,8 +2000,8 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String m88bb56b333(String p0) {
-    return '未知 PoB 場景模式：$p0';
+  String mfa6babce61(String p0) {
+    return '未知 PoB II 場景模式：$p0';
   }
 
   @override
@@ -2044,7 +2038,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m07d242c77f => '階段資料無效';
 
   @override
-  String get m571195d148 => 'PoB 座標不正確';
+  String get m6d8d1f4a7f => 'PoB II 座標不正確';
 
   @override
   String get md50501d05c => '引擎工作區位址無效';
@@ -2056,7 +2050,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mc652a6b3a8 => '程序集 ID 不正確';
 
   @override
-  String get me6f835a444 => 'PoB 代碼無效或不完整。';
+  String get mcdeeec496d => 'PoB II 代碼無效或不完整。';
 
   @override
   String get m7021e46018 => '樹快取鍵不正確';
@@ -2065,7 +2059,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mac487ef90b => '無效的練等計畫';
 
   @override
-  String get mbfa40c4fb1 => 'PoB 組件的路徑不正確。';
+  String get mfb5e435b0f => 'PoB II 組件的路徑不正確。';
 
   @override
   String get m6ddcbfade2 => '檔案大小不正確';
@@ -2080,7 +2074,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mab1d20e880 => '不支援的發布標籤格式';
 
   @override
-  String get m7b3c2887b7 => '不完整的 PoB 渲染指令';
+  String get me8eccaffc5 => '不完整的 PoB II 渲染指令';
 
   @override
   String get m41d413ec96 => '沒有要清除的資料。';
@@ -2194,6 +2188,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m35e6427435 => '請更新 PoB2Engine 以在共用工作階段建立流派。';
 
   @override
+  String get md25773fded => '對於完成的 PoB II 樹，將 MCP 更新為 0.7.0。';
+
+  @override
   String get mc3fa44f455 => 'Обновите комплект движка для смены лиги.';
 
   @override
@@ -2289,6 +2286,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m480c4531b2 => '等待計算';
 
   @override
+  String get mb8103f6e4d => 'Ожидалась ссылка HTTPS';
+
+  @override
   String get ma5eb9e2309 => 'Ожидалось описание предмета от движка';
 
   @override
@@ -2301,7 +2301,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m85d261d66b => 'Ожидался план в формате JSON';
 
   @override
-  String get mab5f9b4d06 => 'PoB 交易目錄預計';
+  String get mf587f90387 => 'PoB II 交易目錄預計';
 
   @override
   String get m57fd4800f7 => '正在等待最新的配置修訂版本';
@@ -2484,15 +2484,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m8ce1a3f4ee => '配置資料夾';
 
   @override
-  String get mcaef3568a0 => 'PoB 建置資料夾已變更。';
+  String get mb898735b7f => 'PoB II 建置資料夾已變更。';
 
   @override
-  String md9960887f8(String p0) {
-    return 'PoB 建置資料夾不可用：$p0';
+  String m610db38c9b(String p0) {
+    return 'PoB II 建置資料夾不可用：$p0';
   }
-
-  @override
-  String get med31458051 => '無法存取 PoB 設定中的流派資料夾。';
 
   @override
   String get m83ffb870fe => '已更新元件組合';
@@ -2631,7 +2628,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mf3e61320b6 => 'Поджог, урон/с';
 
   @override
-  String get m54ab473017 => '已連接 PoB 預設資料夾';
+  String get macb6e985d8 => '已連接 PoB II 預設資料夾';
 
   @override
   String get mfb6a56985c => 'Подключение Go';
@@ -3082,10 +3079,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m66413f01a4 => '路徑B';
 
   @override
-  String get m1dc35191c6 => 'PoB 的路徑經過此階段以外的天賦節點';
+  String get m886e1844ee => '通往下一個天賦節點的路徑';
 
   @override
-  String get m886e1844ee => '通往下一個天賦節點的路徑';
+  String get m18e30b5bde => 'PoB2Engine 找不到通往此天賦節點的路徑';
 
   @override
   String m9d50152b55(String p0) {
@@ -3094,6 +3091,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m9dba617454 => '設定檔路徑已更改。';
+
+  @override
+  String get m93aeac1941 => 'PoB2Engine 的路徑經過此階段以外的天賦節點';
 
   @override
   String get m913b373c85 => '在應用程式視窗中工作。單擊組合即可更改它。';
@@ -3277,21 +3277,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m8c39bb691b => '配置';
 
   @override
-  String get m15d7545f05 => 'PoB 建置不再可用。更新建置清單。';
+  String get m65456715bc => 'Сборка XML';
 
   @override
-  String get m65456715bc => 'Сборка XML';
+  String get m9d5856df9e => 'PoB II 建置不再可用。更新建置清單。';
 
   @override
   String get m5b78f6ab13 => '開發構建';
 
   @override
-  String mee1bd6d18c(String p0) {
-    return '配置已在 PoB 中變更。PoB II 的編輯已另外儲存：$p0';
-  }
+  String get m3dbc3943d6 => '磁碟上的配置已變更。請等待 PoB II 的更新。';
 
   @override
-  String get m7806bb3683 => '磁碟上的配置已變更。請等待 PoB 的更新。';
+  String m18ae022bd2(String p0) {
+    return '配置已在 PoB II 中變更。PoB II 的編輯已另外儲存：$p0';
+  }
 
   @override
   String get m66d08814d9 => '流派已變更。請等待新的修訂後再試一次。';
@@ -3431,7 +3431,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m9ea191ae12 => '系統運動減少優先';
 
   @override
-  String get m0c90d97433 => '下載 PoB MCP';
+  String get m9237da6ec5 => '下載 MCP';
 
   @override
   String get m0a8113a0b9 => '下載更新';
@@ -3458,7 +3458,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m8d81013698 => '複製鏈接';
 
   @override
-  String get m052e3a8cc9 => '從遊戲或 PoB 複製項目';
+  String get m09736af501 => '從遊戲複製物品';
 
   @override
   String get m70e98e3214 => '速度';
@@ -3551,11 +3551,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mfad90441a7 => '連接天賦樹';
 
   @override
-  String get mb724f3e4cd => '建立角色或從 PoB 解鎖 XML。成功的計算會自動儲存。';
-
-  @override
-  String get m2383fab0d1 =>
-      'Создайте персонажа или откройте сохранённую сборку.';
+  String get m2383fab0d1 => '建立角色或開啟已儲存的流派。';
 
   @override
   String get m854b38a710 => '已建立配置副本。';
@@ -3711,7 +3707,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m498c7c602b => 'Средний физический урон';
 
   @override
-  String get m57f9da1c61 => '連結或 PoB 代碼';
+  String get m6c0b0ebce3 => '流派連結或代碼';
 
   @override
   String get m91d6208508 => '尚無穩定版本';
@@ -3725,7 +3721,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get mabdae6b126 => '找不到 PoB 預設資料夾。請手動選擇資料夾。';
+  String get m3c4cbfb33e => '找不到 PoB II 預設資料夾。請手動選擇資料夾。';
 
   @override
   String get mf7eaffec2f => '版本頁面';
@@ -4236,7 +4232,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m902b19aeea => '此輔助寶石與所選技能不相容';
 
   @override
-  String get mdfa94e9fd6 => '該組件已在 PoB 庫中。為副本選擇不同的名稱。';
+  String get m419a8b5aaf => '該組件已在 PoB II 庫中。為副本選擇不同的名稱。';
 
   @override
   String get mf6a53b4da2 => '階段已完成';
@@ -4397,9 +4393,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m90c737452b => 'HTTP 代理伺服器';
 
   @override
-  String get me9dd147860 => 'Lua 未回傳石頭的描述';
-
-  @override
   String get mfb44154ecc => 'PoB II · Автономный расчёт';
 
   @override
@@ -4412,19 +4405,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mebbddaaf16 => 'PoB 回傳了錯誤的字元資料。';
 
   @override
-  String get mb8ddc14d08 => 'PoB 未返回正確的搜尋鏈接';
-
-  @override
   String get m62db50eb37 => '找不到 PoB。請選擇應用程式資料夾。';
-
-  @override
-  String get m7610c788c5 => 'PoB 找不到通往此天賦節點的路徑';
-
-  @override
-  String get m35a791a827 => 'PoB 未確認輔助寶石的相容性';
-
-  @override
-  String get m4489788af8 => 'PoB 已確認相容性';
 
   @override
   String get mcc15d998ab => '尚未連線至 PoB2Engine';
@@ -4662,7 +4643,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m64b6cdf3e1 => 'В бою';
 
   @override
-  String get m60bb05b2f1 => '剪貼簿中沒有 PoB 代碼。';
+  String get m40926e0bf9 => '剪貼簿中沒有 PoB II 代碼。';
 
   @override
   String get mfd96d5c7e6 => '此組別沒有主動技能';
@@ -4957,6 +4938,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m8d6db8b168 => '指派此節點後沒有任何變更。';
 
   @override
+  String get mc984784caa => '無法存取 PoB II 設定中的流派資料夾。';
+
+  @override
   String get m8046886f10 => '所選技能已變更';
 
   @override
@@ -5051,14 +5035,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m5afe77af7f => 'ДАННЫЕ GGG · РАСЧЁТ GO';
 
   @override
-  String get m5ecb894ab9 => 'PoB資料已更新';
-
-  @override
   String get m101ae77ad5 =>
       'Данные дерева © Grinding Gear Games. GGG не связана с приложением и не выступает в его поддержку.';
 
   @override
   String get m0419a50285 => 'Данные игры';
+
+  @override
+  String get m6175ca6553 => 'PoB資料已更新';
 
   @override
   String m753a422b91(String p0, String p1) {
@@ -5119,6 +5103,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m8645a26380 => 'Движок не вернул каталог классов';
 
   @override
+  String get m2a06ec36e7 => 'PoB2Engine 未返回正確的搜尋鏈接';
+
+  @override
   String get m1923e7c23c => '引擎未傳回資料庫的中繼資料';
 
   @override
@@ -5153,6 +5140,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m5d4bfb22e3 => 'Движок не ответил за 10 секунд.';
 
   @override
+  String get m94be8af44b => 'PoB2Engine 未確認輔助寶石的相容性';
+
+  @override
   String get md544c22a4f => '此引擎不提供共用工作階段的報告';
 
   @override
@@ -5182,6 +5172,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m770dbc530f => 'Движок отключён';
+
+  @override
+  String get mc68953a833 => 'PoB2Engine 已確認相容性';
 
   @override
   String get mc02cd2c6df => 'Движок применил разные условия расчёта';
@@ -5245,9 +5238,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m0b5173c45c => '請更新引擎以選擇配置中的物品。';
-
-  @override
-  String get m7c2e51e000 => '對於完成的 PoB 樹，將 MCP 更新為 0.7.0。';
 
   @override
   String get mdb491b2fb7 => '樹需要 MCP 0.5.0。更新組件MCP。';
@@ -5473,7 +5463,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m230ebdecca => '自動下載更新';
 
   @override
-  String get ma3d462aeec => '正在下載 PoB MCP';
+  String get m158309f7bf => '正在下載 MCP';
 
   @override
   String get m674e4371ca => 'Загрузка каталога игры';
@@ -5676,7 +5666,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mb1f4f27181 => '搜尋市場';
 
   @override
-  String get m86da26d649 => '使用 PoB 資料的本機副本';
+  String get m06363d4c8f => '使用 PoB2Engine 資料的本機副本';
 
   @override
   String get m7077043062 => 'Испытания';
@@ -5740,7 +5730,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get md0ef3540b0 => '目錄';
 
   @override
-  String get mbda80aa454 => 'PoB 目錄使用不同版本的天賦樹';
+  String get m4b859d0601 => 'PoB2Engine 目錄使用不同版本的天賦樹';
 
   @override
   String get m43c6960012 => '品質';
@@ -5755,7 +5745,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get ma860280b00 => 'Классы';
 
   @override
-  String get m82235c20b4 => 'PoB 代碼';
+  String get m82235c20b4 => '流派代碼';
 
   @override
   String get m0537605357 => 'Код сборки скопирован';
@@ -6315,8 +6305,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String m88bb56b333(String p0) {
-    return '未知 PoB 場景模式：$p0';
+  String mfa6babce61(String p0) {
+    return '未知 PoB II 場景模式：$p0';
   }
 
   @override
@@ -6353,7 +6343,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m07d242c77f => '階段資料無效';
 
   @override
-  String get m571195d148 => 'PoB 座標不正確';
+  String get m6d8d1f4a7f => 'PoB II 座標不正確';
 
   @override
   String get md50501d05c => '引擎工作區位址無效';
@@ -6365,7 +6355,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mc652a6b3a8 => '程序集 ID 不正確';
 
   @override
-  String get me6f835a444 => 'PoB 代碼無效或不完整。';
+  String get mcdeeec496d => 'PoB II 代碼無效或不完整。';
 
   @override
   String get m7021e46018 => '樹快取鍵不正確';
@@ -6374,7 +6364,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mac487ef90b => '無效的練等計畫';
 
   @override
-  String get mbfa40c4fb1 => 'PoB 組件的路徑不正確。';
+  String get mfb5e435b0f => 'PoB II 組件的路徑不正確。';
 
   @override
   String get m6ddcbfade2 => '檔案大小不正確';
@@ -6389,7 +6379,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mab1d20e880 => '不支援的發布標籤格式';
 
   @override
-  String get m7b3c2887b7 => '不完整的 PoB 渲染指令';
+  String get me8eccaffc5 => '不完整的 PoB II 渲染指令';
 
   @override
   String get m41d413ec96 => '沒有要清除的資料。';
@@ -6503,6 +6493,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m35e6427435 => '請更新 PoB2Engine 以在共用工作階段建立流派。';
 
   @override
+  String get md25773fded => '對於完成的 PoB II 樹，將 MCP 更新為 0.7.0。';
+
+  @override
   String get mc3fa44f455 => 'Обновите комплект движка для смены лиги.';
 
   @override
@@ -6598,6 +6591,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m480c4531b2 => '等待計算';
 
   @override
+  String get mb8103f6e4d => 'Ожидалась ссылка HTTPS';
+
+  @override
   String get ma5eb9e2309 => 'Ожидалось описание предмета от движка';
 
   @override
@@ -6610,7 +6606,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m85d261d66b => 'Ожидался план в формате JSON';
 
   @override
-  String get mab5f9b4d06 => 'PoB 交易目錄預計';
+  String get mf587f90387 => 'PoB II 交易目錄預計';
 
   @override
   String get m57fd4800f7 => '正在等待最新的配置修訂版本';
@@ -6793,15 +6789,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m8ce1a3f4ee => '配置資料夾';
 
   @override
-  String get mcaef3568a0 => 'PoB 建置資料夾已變更。';
+  String get mb898735b7f => 'PoB II 建置資料夾已變更。';
 
   @override
-  String md9960887f8(String p0) {
-    return 'PoB 建置資料夾不可用：$p0';
+  String m610db38c9b(String p0) {
+    return 'PoB II 建置資料夾不可用：$p0';
   }
-
-  @override
-  String get med31458051 => '無法存取 PoB 設定中的流派資料夾。';
 
   @override
   String get m83ffb870fe => '已更新元件組合';
@@ -6940,7 +6933,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mf3e61320b6 => 'Поджог, урон/с';
 
   @override
-  String get m54ab473017 => '已連接 PoB 預設資料夾';
+  String get macb6e985d8 => '已連接 PoB II 預設資料夾';
 
   @override
   String get mfb6a56985c => 'Подключение Go';
@@ -7391,10 +7384,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m66413f01a4 => '路徑B';
 
   @override
-  String get m1dc35191c6 => 'PoB 的路徑經過此階段以外的天賦節點';
+  String get m886e1844ee => '通往下一個天賦節點的路徑';
 
   @override
-  String get m886e1844ee => '通往下一個天賦節點的路徑';
+  String get m18e30b5bde => 'PoB2Engine 找不到通往此天賦節點的路徑';
 
   @override
   String m9d50152b55(String p0) {
@@ -7403,6 +7396,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m9dba617454 => '設定檔路徑已更改。';
+
+  @override
+  String get m93aeac1941 => 'PoB2Engine 的路徑經過此階段以外的天賦節點';
 
   @override
   String get m913b373c85 => '在應用程式視窗中工作。單擊組合即可更改它。';
@@ -7586,21 +7582,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m8c39bb691b => '配置';
 
   @override
-  String get m15d7545f05 => 'PoB 建置不再可用。更新建置清單。';
+  String get m65456715bc => 'Сборка XML';
 
   @override
-  String get m65456715bc => 'Сборка XML';
+  String get m9d5856df9e => 'PoB II 建置不再可用。更新建置清單。';
 
   @override
   String get m5b78f6ab13 => '開發構建';
 
   @override
-  String mee1bd6d18c(String p0) {
-    return '配置已在 PoB 中變更。PoB II 的編輯已另外儲存：$p0';
-  }
+  String get m3dbc3943d6 => '磁碟上的配置已變更。請等待 PoB II 的更新。';
 
   @override
-  String get m7806bb3683 => '磁碟上的配置已變更。請等待 PoB 的更新。';
+  String m18ae022bd2(String p0) {
+    return '配置已在 PoB II 中變更。PoB II 的編輯已另外儲存：$p0';
+  }
 
   @override
   String get m66d08814d9 => '流派已變更。請等待新的修訂後再試一次。';
@@ -7740,7 +7736,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m9ea191ae12 => '系統運動減少優先';
 
   @override
-  String get m0c90d97433 => '下載 PoB MCP';
+  String get m9237da6ec5 => '下載 MCP';
 
   @override
   String get m0a8113a0b9 => '下載更新';
@@ -7767,7 +7763,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m8d81013698 => '複製鏈接';
 
   @override
-  String get m052e3a8cc9 => '從遊戲或 PoB 複製項目';
+  String get m09736af501 => '從遊戲複製物品';
 
   @override
   String get m70e98e3214 => '速度';
@@ -7860,11 +7856,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mfad90441a7 => '連接天賦樹';
 
   @override
-  String get mb724f3e4cd => '建立角色或從 PoB 解鎖 XML。成功的計算會自動儲存。';
-
-  @override
-  String get m2383fab0d1 =>
-      'Создайте персонажа или откройте сохранённую сборку.';
+  String get m2383fab0d1 => '建立角色或開啟已儲存的流派。';
 
   @override
   String get m854b38a710 => '已建立配置副本。';
@@ -8020,7 +8012,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m498c7c602b => 'Средний физический урон';
 
   @override
-  String get m57f9da1c61 => '連結或 PoB 代碼';
+  String get m6c0b0ebce3 => '流派連結或代碼';
 
   @override
   String get m91d6208508 => '尚無穩定版本';
@@ -8034,7 +8026,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get mabdae6b126 => '找不到 PoB 預設資料夾。請手動選擇資料夾。';
+  String get m3c4cbfb33e => '找不到 PoB II 預設資料夾。請手動選擇資料夾。';
 
   @override
   String get mf7eaffec2f => '版本頁面';
@@ -8545,7 +8537,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m902b19aeea => '此輔助寶石與所選技能不相容';
 
   @override
-  String get mdfa94e9fd6 => '該組件已在 PoB 庫中。為副本選擇不同的名稱。';
+  String get m419a8b5aaf => '該組件已在 PoB II 庫中。為副本選擇不同的名稱。';
 
   @override
   String get mf6a53b4da2 => '階段已完成';

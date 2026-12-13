@@ -10,7 +10,7 @@ import 'pob_build_document.dart';
 
 const _xmlLimit = 16 * 1024 * 1024;
 const pobShareCodeLimit = ((_xmlLimit + 2) ~/ 3) * 4;
-const _invalidCode = FormatException('Некорректный или обрезанный код PoB.');
+const _invalidCode = FormatException('Некорректный или обрезанный код сборки.');
 final _alphabet = RegExp(r'^[A-Za-z0-9_-]+={0,2}$');
 
 Future<String> decodePobShareCode(String code) =>
@@ -31,7 +31,7 @@ Future<String> encodePobShareCode(String xml) => Isolate.run(() {
 String _decode(String input) {
   final code = input.trim();
   if (code.isEmpty)
-    throw const FormatException('В буфере обмена нет кода PoB.');
+    throw const FormatException('В буфере обмена нет кода сборки.');
   if (code.length > pobShareCodeLimit) {
     throw const FormatException('Код сборки слишком велик.');
   }

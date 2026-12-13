@@ -252,10 +252,7 @@ class TreeIconRepository {
     bool Function()? canContinue,
   ) async {
     if (!engine.tools.contains('pob_tree_textures')) {
-      return tree.withIcons(
-        {},
-        'Для готового дерева PoB обновите MCP до 0.7.0.',
-      );
+      return tree.withIcons({}, 'Обновите движок для загрузки дерева.');
     }
     final cache = _cache.putIfAbsent((source, tree.version), () => {});
     final keys = tree.original!.commands

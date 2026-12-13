@@ -371,7 +371,7 @@ class _ReleaseStatus extends StatelessWidget {
         AppText(switch (update.status) {
           'available' => 'Доступно обновление',
           'up_to_date' => 'Версия актуальна',
-          'local_installation' => 'Используется локальная копия данных PoB',
+          'local_installation' => 'Используется локальная копия данных игры',
           'development_build' => 'Сборка для разработки',
           _ => 'Не удалось проверить версию',
         }),

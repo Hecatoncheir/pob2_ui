@@ -24,7 +24,7 @@ class TradeSearchRepository {
       final uri = Uri.tryParse(text);
       if (uri != null && validTradeLink(uri)) return uri;
     }
-    throw const FormatException('PoB не вернул корректную ссылку поиска');
+    throw const FormatException('Движок не вернул корректную ссылку поиска');
   }
 }
 

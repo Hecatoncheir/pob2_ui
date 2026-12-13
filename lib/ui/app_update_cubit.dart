@@ -173,9 +173,11 @@ class AppUpdateCubit extends Cubit<AppUpdateState> {
 
   void cancel() => downloader.cancel();
 
-  Future<void> openReleases() async {
+  Future<void> openReleases() => openReleaseLink(Uri.parse(appReleasesUrl));
+
+  Future<void> openReleaseLink(Uri uri) async {
     try {
-      await installer.openReleases();
+      await installer.openReleaseLink(uri);
     } on Object catch (failure) {
       _fail('Не удалось открыть страницу выпусков: $failure');
     }

@@ -1207,7 +1207,7 @@ class EngineSessionClient
       options: _calculationTimeout,
     );
     if (page.treeVersion != version) {
-      throw StateError('Каталог PoB относится к другой версии дерева');
+      throw StateError('Каталог игры относится к другой версии дерева');
     }
     final matches = page.entries.map(
       (entry) => (

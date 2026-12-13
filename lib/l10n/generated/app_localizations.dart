@@ -260,12 +260,6 @@ abstract class AppLocalizations {
   /// **'HTTP proxy'**
   String get m90c737452b;
 
-  /// Lua не вернул описание камня
-  ///
-  /// In en, this message translates to:
-  /// **'Lua did not return a gem description'**
-  String get me9dd147860;
-
   /// PoB II · Автономный расчёт
   ///
   /// In en, this message translates to:
@@ -290,35 +284,11 @@ abstract class AppLocalizations {
   /// **'PoB returned incorrect character data.'**
   String get mebbddaaf16;
 
-  /// PoB не вернул корректную ссылку поиска
-  ///
-  /// In en, this message translates to:
-  /// **'PoB did not return the correct search link'**
-  String get mb8ddc14d08;
-
   /// PoB не найден. Выберите папку с приложением.
   ///
   /// In en, this message translates to:
   /// **'PoB was not found. Choose its application folder.'**
   String get m62db50eb37;
-
-  /// PoB не нашёл путь к узлу
-  ///
-  /// In en, this message translates to:
-  /// **'PoB found no path to this node'**
-  String get m7610c788c5;
-
-  /// PoB не подтвердил совместимость поддержки
-  ///
-  /// In en, this message translates to:
-  /// **'PoB did not confirm support compatibility'**
-  String get m35a791a827;
-
-  /// PoB подтвердил совместимость
-  ///
-  /// In en, this message translates to:
-  /// **'PoB confirmed compatibility'**
-  String get m4489788af8;
 
   /// PoB2Engine не подключён
   ///
@@ -735,11 +705,11 @@ abstract class AppLocalizations {
   /// **'В бою'**
   String get m64b6cdf3e1;
 
-  /// В буфере обмена нет кода PoB.
+  /// В буфере обмена нет кода сборки.
   ///
   /// In en, this message translates to:
-  /// **'There is no PoB code on the clipboard.'**
-  String get m60bb05b2f1;
+  /// **'There is no PoB II code on the clipboard.'**
+  String get m40926e0bf9;
 
   /// В группе нет активных умений
   ///
@@ -1305,6 +1275,12 @@ abstract class AppLocalizations {
   /// **'No changes from allocating this node.'**
   String get m8d6db8b168;
 
+  /// Выбранная папка сборок недоступна.
+  ///
+  /// In en, this message translates to:
+  /// **'The builds folder set in PoB II is unavailable.'**
+  String get mc984784caa;
+
   /// Выбранное умение изменилось
   ///
   /// In en, this message translates to:
@@ -1485,12 +1461,6 @@ abstract class AppLocalizations {
   /// **'ДАННЫЕ GGG · РАСЧЁТ GO'**
   String get m5afe77af7f;
 
-  /// Данные PoB обновлены
-  ///
-  /// In en, this message translates to:
-  /// **'PoB data updated'**
-  String get m5ecb894ab9;
-
   /// Данные дерева © Grinding Gear Games. GGG не связана с приложением и не выступает в его поддержку.
   ///
   /// In en, this message translates to:
@@ -1502,6 +1472,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Данные игры'**
   String get m0419a50285;
+
+  /// Данные игры обновлены
+  ///
+  /// In en, this message translates to:
+  /// **'Game data updated'**
+  String get m6175ca6553;
 
   /// Данные расчёта · {p0} · Steam {p1}
   ///
@@ -1611,6 +1587,12 @@ abstract class AppLocalizations {
   /// **'Движок не вернул каталог классов'**
   String get m8645a26380;
 
+  /// Движок не вернул корректную ссылку поиска
+  ///
+  /// In en, this message translates to:
+  /// **'PoB2Engine did not return the correct search link'**
+  String get m2a06ec36e7;
+
   /// Движок не вернул метаданные библиотеки
   ///
   /// In en, this message translates to:
@@ -1677,6 +1659,12 @@ abstract class AppLocalizations {
   /// **'Движок не ответил за 10 секунд.'**
   String get m5d4bfb22e3;
 
+  /// Движок не подтвердил совместимость поддержки
+  ///
+  /// In en, this message translates to:
+  /// **'PoB2Engine did not confirm support compatibility'**
+  String get m94be8af44b;
+
   /// Движок не предоставляет отчёт общей сессии
   ///
   /// In en, this message translates to:
@@ -1730,6 +1718,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Движок отключён'**
   String get m770dbc530f;
+
+  /// Движок подтвердил совместимость
+  ///
+  /// In en, this message translates to:
+  /// **'PoB2Engine confirmed compatibility'**
+  String get mc68953a833;
 
   /// Движок применил разные условия расчёта
   ///
@@ -1850,12 +1844,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Update the engine to select an item from the build.'**
   String get m0b5173c45c;
-
-  /// Для готового дерева PoB обновите MCP до 0.7.0.
-  ///
-  /// In en, this message translates to:
-  /// **'For a finished PoB tree, update MCP to 0.7.0.'**
-  String get m7c2e51e000;
 
   /// Для дерева нужен MCP 0.5.0. Обновите компонент MCP.
   ///
@@ -2277,11 +2265,11 @@ abstract class AppLocalizations {
   /// **'Download updates automatically'**
   String get m230ebdecca;
 
-  /// Загрузка PoB MCP
+  /// Загрузка MCP
   ///
   /// In en, this message translates to:
-  /// **'Downloading PoB MCP'**
-  String get ma3d462aeec;
+  /// **'Downloading MCP'**
+  String get m158309f7bf;
 
   /// Загрузка каталога игры
   ///
@@ -2673,11 +2661,11 @@ abstract class AppLocalizations {
   /// **'Search the market'**
   String get mb1f4f27181;
 
-  /// Используется локальная копия данных PoB
+  /// Используется локальная копия данных игры
   ///
   /// In en, this message translates to:
-  /// **'Using a local copy of the PoB data'**
-  String get m86da26d649;
+  /// **'Using a local copy of the game data'**
+  String get m06363d4c8f;
 
   /// Испытания
   ///
@@ -2793,11 +2781,11 @@ abstract class AppLocalizations {
   /// **'Catalog'**
   String get md0ef3540b0;
 
-  /// Каталог PoB относится к другой версии дерева
+  /// Каталог игры относится к другой версии дерева
   ///
   /// In en, this message translates to:
-  /// **'The PoB catalog uses a different tree version'**
-  String get mbda80aa454;
+  /// **'The PoB2Engine catalog uses a different tree version'**
+  String get m4b859d0601;
 
   /// Качество
   ///
@@ -3814,11 +3802,11 @@ abstract class AppLocalizations {
   /// **'Unknown passive attribute: {p0}'**
   String m51629e8867(String p0);
 
-  /// Неизвестный режим сцены PoB: {p0}
+  /// Неизвестный режим отрисовки дерева: {p0}
   ///
   /// In en, this message translates to:
-  /// **'Unknown PoB scene mode: {p0}'**
-  String m88bb56b333(String p0);
+  /// **'Unknown PoB II scene mode: {p0}'**
+  String mfa6babce61(String p0);
 
   /// Неизвестный статус
   ///
@@ -3886,11 +3874,11 @@ abstract class AppLocalizations {
   /// **'Invalid milestone data'**
   String get m07d242c77f;
 
-  /// Некорректные координаты PoB
+  /// Некорректные координаты дерева
   ///
   /// In en, this message translates to:
-  /// **'Incorrect PoB coordinates'**
-  String get m571195d148;
+  /// **'Incorrect PoB II coordinates'**
+  String get m6d8d1f4a7f;
 
   /// Некорректный адрес рабочей копии движка
   ///
@@ -3910,11 +3898,11 @@ abstract class AppLocalizations {
   /// **'Invalid build ID'**
   String get mc652a6b3a8;
 
-  /// Некорректный или обрезанный код PoB.
+  /// Некорректный или обрезанный код сборки.
   ///
   /// In en, this message translates to:
-  /// **'The PoB code is invalid or incomplete.'**
-  String get me6f835a444;
+  /// **'The PoB II code is invalid or incomplete.'**
+  String get mcdeeec496d;
 
   /// Некорректный ключ кеша дерева
   ///
@@ -3928,11 +3916,11 @@ abstract class AppLocalizations {
   /// **'Invalid leveling plan'**
   String get mac487ef90b;
 
-  /// Некорректный путь к сборке PoB.
+  /// Некорректный путь к сборке.
   ///
   /// In en, this message translates to:
-  /// **'Invalid PoB build path.'**
-  String get mbfa40c4fb1;
+  /// **'Invalid PoB II build path.'**
+  String get mfb5e435b0f;
 
   /// Некорректный размер файла
   ///
@@ -3958,11 +3946,11 @@ abstract class AppLocalizations {
   /// **'Unsupported release tag format'**
   String get mab1d20e880;
 
-  /// Неполная команда отрисовки PoB
+  /// Неполная команда отрисовки дерева
   ///
   /// In en, this message translates to:
-  /// **'Incomplete PoB render command'**
-  String get m7b3c2887b7;
+  /// **'Incomplete PoB II render command'**
+  String get me8eccaffc5;
 
   /// Нет данных для очистки.
   ///
@@ -4186,6 +4174,12 @@ abstract class AppLocalizations {
   /// **'Update PoB2Engine to create a build in the shared session.'**
   String get m35e6427435;
 
+  /// Обновите движок для загрузки дерева.
+  ///
+  /// In en, this message translates to:
+  /// **'For a finished PoB II tree, update MCP to 0.7.0.'**
+  String get md25773fded;
+
   /// Обновите комплект движка для смены лиги.
   ///
   /// In en, this message translates to:
@@ -4366,6 +4360,12 @@ abstract class AppLocalizations {
   /// **'Awaiting calculation'**
   String get m480c4531b2;
 
+  /// Ожидалась ссылка HTTPS
+  ///
+  /// In en, this message translates to:
+  /// **'Ожидалась ссылка HTTPS'**
+  String get mb8103f6e4d;
+
   /// Ожидалось описание предмета от движка
   ///
   /// In en, this message translates to:
@@ -4390,11 +4390,11 @@ abstract class AppLocalizations {
   /// **'Ожидался план в формате JSON'**
   String get m85d261d66b;
 
-  /// Ожидался торговый каталог PoB
+  /// Ожидался торговый каталог
   ///
   /// In en, this message translates to:
-  /// **'PoB trade catalog was expected'**
-  String get mab5f9b4d06;
+  /// **'PoB II trade catalog was expected'**
+  String get mf587f90387;
 
   /// Ожидание актуальной ревизии сборки
   ///
@@ -4744,23 +4744,17 @@ abstract class AppLocalizations {
   /// **'Builds folder'**
   String get m8ce1a3f4ee;
 
-  /// Папка сборок PoB изменилась.
+  /// Папка сборок изменилась.
   ///
   /// In en, this message translates to:
-  /// **'The PoB build folder has changed.'**
-  String get mcaef3568a0;
+  /// **'The PoB II build folder has changed.'**
+  String get mb898735b7f;
 
-  /// Папка сборок PoB недоступна: {p0}
+  /// Папка сборок недоступна: {p0}
   ///
   /// In en, this message translates to:
-  /// **'PoB build folder unavailable: {p0}'**
-  String md9960887f8(String p0);
-
-  /// Папка сборок из настроек PoB недоступна.
-  ///
-  /// In en, this message translates to:
-  /// **'The builds folder set in PoB is unavailable.'**
-  String get med31458051;
+  /// **'PoB II build folder unavailable: {p0}'**
+  String m610db38c9b(String p0);
 
   /// Пара компонентов обновлена
   ///
@@ -5020,11 +5014,11 @@ abstract class AppLocalizations {
   /// **'Поджог, урон/с'**
   String get mf3e61320b6;
 
-  /// Подключена стандартная папка PoB
+  /// Подключена стандартная папка сборок
   ///
   /// In en, this message translates to:
-  /// **'Default PoB folder connected'**
-  String get m54ab473017;
+  /// **'Default PoB II folder connected'**
+  String get macb6e985d8;
 
   /// Подключение Go
   ///
@@ -5872,17 +5866,17 @@ abstract class AppLocalizations {
   /// **'Path B'**
   String get m66413f01a4;
 
-  /// Путь PoB проходит через узлы вне этапа
-  ///
-  /// In en, this message translates to:
-  /// **'The PoB path includes nodes outside this stage'**
-  String get m1dc35191c6;
-
   /// Путь к следующему узлу
   ///
   /// In en, this message translates to:
   /// **'Path to the next node'**
   String get m886e1844ee;
+
+  /// Путь к узлу не найден
+  ///
+  /// In en, this message translates to:
+  /// **'PoB2Engine found no path to this node'**
+  String get m18e30b5bde;
 
   /// Путь от старта {p0}
   ///
@@ -5895,6 +5889,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The profile path has changed.'**
   String get m9dba617454;
+
+  /// Путь проходит через узлы вне этапа
+  ///
+  /// In en, this message translates to:
+  /// **'The PoB2Engine path includes nodes outside this stage'**
+  String get m93aeac1941;
 
   /// Работают в окне приложения. Нажмите на сочетание, чтобы изменить его.
   ///
@@ -6238,17 +6238,17 @@ abstract class AppLocalizations {
   /// **'Build'**
   String get m8c39bb691b;
 
-  /// Сборка PoB больше недоступна. Обновите список сборок.
-  ///
-  /// In en, this message translates to:
-  /// **'PoB build is no longer available. Update the build list.'**
-  String get m15d7545f05;
-
   /// Сборка XML
   ///
   /// In en, this message translates to:
   /// **'Сборка XML'**
   String get m65456715bc;
+
+  /// Сборка больше недоступна. Обновите список сборок.
+  ///
+  /// In en, this message translates to:
+  /// **'PoB II build is no longer available. Update the build list.'**
+  String get m9d5856df9e;
 
   /// Сборка для разработки
   ///
@@ -6256,17 +6256,17 @@ abstract class AppLocalizations {
   /// **'Development build'**
   String get m5b78f6ab13;
 
-  /// Сборка изменена в PoB. Правки PoB II сохранены отдельно: {p0}
+  /// Сборка изменилась на диске. Дождитесь обновления библиотеки.
   ///
   /// In en, this message translates to:
-  /// **'The build changed in PoB. PoB II edits saved separately: {p0}'**
-  String mee1bd6d18c(String p0);
+  /// **'The build changed on disk. Wait for the update from PoB II.'**
+  String get m3dbc3943d6;
 
-  /// Сборка изменилась на диске. Дождитесь обновления из PoB.
+  /// Сборка изменилась на диске. Правки PoB II сохранены отдельно: {p0}
   ///
   /// In en, this message translates to:
-  /// **'The build changed on disk. Wait for the update from PoB.'**
-  String get m7806bb3683;
+  /// **'The build changed in PoB II. PoB II edits saved separately: {p0}'**
+  String m18ae022bd2(String p0);
 
   /// Сборка изменилась. Дождитесь новой ревизии и повторите действие
   ///
@@ -6538,11 +6538,11 @@ abstract class AppLocalizations {
   /// **'System motion reduction takes priority'**
   String get m9ea191ae12;
 
-  /// Скачать PoB MCP
+  /// Скачать MCP
   ///
   /// In en, this message translates to:
-  /// **'Download PoB MCP'**
-  String get m0c90d97433;
+  /// **'Download MCP'**
+  String get m9237da6ec5;
 
   /// Скачать обновление
   ///
@@ -6592,11 +6592,11 @@ abstract class AppLocalizations {
   /// **'Copy link'**
   String get m8d81013698;
 
-  /// Скопируйте предмет из игры или PoB
+  /// Скопируйте предмет из игры
   ///
   /// In en, this message translates to:
-  /// **'Copy an item from the game or PoB'**
-  String get m052e3a8cc9;
+  /// **'Copy an item from the game'**
+  String get m09736af501;
 
   /// Скорость
   ///
@@ -6778,16 +6778,10 @@ abstract class AppLocalizations {
   /// **'Connect tree'**
   String get mfad90441a7;
 
-  /// Создайте персонажа или откройте XML из PoB. Успешные расчёты сохраняются автоматически.
-  ///
-  /// In en, this message translates to:
-  /// **'Create a character or open an XML build from PoB. Successful calculations are saved automatically.'**
-  String get mb724f3e4cd;
-
   /// Создайте персонажа или откройте сохранённую сборку.
   ///
   /// In en, this message translates to:
-  /// **'Создайте персонажа или откройте сохранённую сборку.'**
+  /// **'Create a character or open a saved build.'**
   String get m2383fab0d1;
 
   /// Создана копия сборки.
@@ -7084,11 +7078,11 @@ abstract class AppLocalizations {
   /// **'Средний физический урон'**
   String get m498c7c602b;
 
-  /// Ссылка или код PoB
+  /// Ссылка или код сборки
   ///
   /// In en, this message translates to:
-  /// **'Link or PoB code'**
-  String get m57f9da1c61;
+  /// **'Build link or code'**
+  String get m6c0b0ebce3;
 
   /// Стабильных выпусков пока нет
   ///
@@ -7108,11 +7102,11 @@ abstract class AppLocalizations {
   /// **'Стало · {p0}'**
   String mf5b0d94011(String p0);
 
-  /// Стандартная папка PoB не найдена. Выберите папку вручную.
+  /// Стандартная папка сборок не найдена. Выберите папку вручную.
   ///
   /// In en, this message translates to:
-  /// **'The default PoB folder was not found. Choose a folder manually.'**
-  String get mabdae6b126;
+  /// **'The default PoB II folder was not found. Choose a folder manually.'**
+  String get m3c4cbfb33e;
 
   /// Страница выпусков
   ///
@@ -7663,7 +7657,7 @@ abstract class AppLocalizations {
   /// Установите компоненты, чтобы открыть сборку и получить настоящий расчёт.
   ///
   /// In en, this message translates to:
-  /// **'Install the components to open a build and calculate it with Lua.'**
+  /// **'Install the components to open a build and calculate its stats.'**
   String get m4d9acf3506;
 
   /// Установить компоненты
@@ -8068,11 +8062,11 @@ abstract class AppLocalizations {
   /// **'This support gem is incompatible with the selected skill'**
   String get m902b19aeea;
 
-  /// Эта сборка уже есть в библиотеке PoB. Выберите другое имя для копии.
+  /// Эта сборка уже есть в библиотеке. Выберите другое имя для копии.
   ///
   /// In en, this message translates to:
-  /// **'This build is already in the PoB library. Choose another name for the copy.'**
-  String get mdfa94e9fd6;
+  /// **'This build is already in the PoB II library. Choose another name for the copy.'**
+  String get m419a8b5aaf;
 
   /// Этап завершён
   ///

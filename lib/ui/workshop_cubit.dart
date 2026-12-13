@@ -1444,7 +1444,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       return await shared.configure(folder.path);
     } on FileSystemException catch (error) {
       if (sharedLibrary == null) rethrow;
-      addLog('Папка сборок PoB недоступна: $error');
+      addLog('Папка сборок недоступна: $error');
       return LibraryState(skipSessionRecovery: true);
     }
   }
@@ -1462,11 +1462,11 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     final directory = await buildLocations.find();
     if (directory == null) {
       throw StateError(
-        'Стандартная папка PoB не найдена. Выберите папку вручную.',
+        'Стандартная папка сборок не найдена. Выберите папку вручную.',
       );
     }
     await _usePobBuildFolder(directory);
-    _update(state.copyWith(status: 'Подключена стандартная папка PoB'));
+    _update(state.copyWith(status: 'Подключена стандартная папка сборок'));
   });
 
   Future<String?> _liveBuildDirectory() async {
@@ -1474,7 +1474,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     try {
       final directory = await pobWindow.buildDirectory(components.active);
       if (await Directory(directory).exists()) return directory;
-      throw StateError('Папка сборок из настроек PoB недоступна.');
+      throw StateError('Выбранная папка сборок недоступна.');
     } catch (error) {
       if (buildFolderReady) rethrow;
       addLog('Не удалось получить папку через мост PoB: $error');
@@ -1598,7 +1598,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
         addLog,
         validate: validate,
       ),
-      'Данные PoB обновлены',
+      'Данные игры обновлены',
     );
   });
 

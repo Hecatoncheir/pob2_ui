@@ -1,13 +1,13 @@
-import 'core/app_text.dart';
-
 import 'dart:io';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../domain/app_info.dart';
 import 'app_update_cubit.dart';
 import 'app_update_state.dart';
+import 'core/app_text.dart';
+import 'release_notes.dart';
 import 'workshop_cubit.dart';
 import 'workshop_state.dart';
 
@@ -34,7 +34,7 @@ class _UpdateDialog extends StatelessWidget {
         builder: (context, state) => AlertDialog(
           title: const AppText('Обновление PoB II'),
           content: SizedBox(
-            width: 460,
+            width: 560,
             child: SingleChildScrollView(child: _UpdateContent(state)),
           ),
           actions: [
@@ -71,10 +71,9 @@ class _UpdateContent extends StatelessWidget {
       AppText(state.message),
       if (state.release case final release?) ...[
         const SizedBox(height: 12),
-        AppText(
-          release.notes.isEmpty
-              ? 'Описание выпуска отсутствует'
-              : release.notes,
+        ReleaseNotes(
+          notes: release.notes,
+          onOpenLink: context.read<AppUpdateCubit>().openReleaseLink,
         ),
       ],
       if (state.phase == UpdatePhase.downloading) ...[

@@ -233,13 +233,13 @@ class TreeProgressionPanel extends StatelessWidget {
     }
     if (!context.mounted) return;
     if (path.isEmpty) {
-      _pathNotice(context, 'PoB не нашёл путь к узлу');
+      _pathNotice(context, 'Путь к узлу не найден');
       return;
     }
     if (path.any(
       (id) => !step.nodes.contains(id) && nodes[id]?.allocated == false,
     )) {
-      _pathNotice(context, 'Путь PoB проходит через узлы вне этапа');
+      _pathNotice(context, 'Путь проходит через узлы вне этапа');
     }
     onPath?.call(id, path);
   }
