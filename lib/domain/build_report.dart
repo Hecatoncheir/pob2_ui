@@ -160,20 +160,35 @@ final resistanceLabels = {
       '${type.key}${row.key}': '${type.value} · ${row.value.toLowerCase()}',
 };
 
+const skillDetails = {
+  'DotDPS': 'Постепенный урон в секунду',
+  'BaseDotDPS': 'Базовый постепенный урон в секунду',
+  'BaseDuration': 'Базовая длительность, с',
+  'ZombieLimit': 'Базовый предел зомби',
+  'ChargedZombieHitBonus': 'Бонус к урону усиленного зомби, %',
+  'ShieldArmour': 'Броня щита',
+  'PhysicalAverage': 'Средний физический урон',
+  'ColdAverage': 'Средний урон холодом',
+  'LightningAverage': 'Средний урон молнией',
+  'ConversionPct': 'Преобразование физического урона, %',
+};
+
 const statGroups = <String, Map<String, String>>{
   'Урон': {
-    'HitDPS': 'DPS одного попадания',
+    'HitDPS': 'DPS попадания',
+    ...skillDetails,
     'TotalDPS': 'DPS',
     'FullDPS': 'Полный DPS',
     'AverageDamage': 'Средний урон',
     'Speed': 'Скорость',
     'CastSeconds': 'Время сотворения, с',
-    'AttackSeconds': 'Время атаки, с',
-    'AttackDamagePct': 'Урон от оружия, %',
+    'AttackSeconds': 'Базовое время атаки, с',
+    'AttackDamagePct': 'Множитель урона атаки, %',
     'WeaponPhysicalMin': 'Мин. физ. урон оружия',
     'WeaponPhysicalMax': 'Макс. физ. урон оружия',
     'WeaponSpeed': 'Атак оружием в секунду',
     'BaseManaCost': 'Базовый расход маны',
+    'ManaCost': 'Расход маны с поддержками',
     'BaseCooldown': 'Перезарядка, с',
     'CritBonus': 'Критический урон сверх обычного, %',
     'CritChance': 'Шанс критического удара, %',

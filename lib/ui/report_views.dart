@@ -259,6 +259,21 @@ class _PrimaryStat extends StatelessWidget {
   const _PrimaryStat(this.report);
 
   (String, String) _baseValues(JsonMap stats, String? damage) {
+    if (stats.containsKey('ShieldArmour')) {
+      return (
+        'Средний урон щитом',
+        formatStat(stats['AverageDamage'], fractionDigits: 2),
+      );
+    }
+    if (stats.containsKey('ZombieLimit')) {
+      return ('Базовый предел зомби', formatStat(stats['ZombieLimit']));
+    }
+    if (damage == null && stats.containsKey('DotDPS')) {
+      return (
+        'Постепенный урон в секунду',
+        formatStat(stats['DotDPS'], fractionDigits: 2),
+      );
+    }
     if (stats.containsKey('WeaponPhysicalMin')) {
       return (
         'Физический урон оружия',
@@ -298,6 +313,12 @@ class _PrimaryStat extends StatelessWidget {
               'Укажите время применения на вкладке «Условия».',
               style: TextStyle(fontSize: 11),
             ),
+          if (stats['DotDPS'] case final num dot when damage != null)
+            AppText(
+              'Постепенный урон в секунду · ${formatStat(dot, fractionDigits: 2)}',
+            ),
+          if (stats['ManaCost'] case final num mana)
+            AppText('Расход маны · ${formatStat(mana)}'),
           const AppText('Частичный расчёт', style: TextStyle(fontSize: 11)),
         ],
       );
@@ -396,7 +417,9 @@ List<Widget> _statRows(BuildReport report, Map<String, String> entries) {
   return [
     if (showTable) ResourceTable(report.stats),
     for (final entry in entries.entries)
-      if (!showTable || !resourceStats.containsKey(entry.key))
+      if ((!showTable || !resourceStats.containsKey(entry.key)) &&
+          (!skillDetails.containsKey(entry.key) ||
+              report.stats.containsKey(entry.key)))
         StatRow(report: report, stat: entry.key, label: entry.value),
   ];
 }
@@ -441,6 +464,12 @@ class StatRow extends StatelessWidget {
           formatStat(
             report.stats[stat],
             suffix: stat.endsWith('Resist') ? ' %' : '',
+            fractionDigits:
+                stat.endsWith('DPS') ||
+                    stat.endsWith('Average') ||
+                    stat == 'AverageDamage'
+                ? 2
+                : null,
           ),
           style: Spark.mono.copyWith(fontSize: 12),
         ),

@@ -19,6 +19,41 @@ import 'support/dispose_widget_bloc.dart';
 import 'support/editor_fakes.dart';
 
 void main() {
+  testWidgets(
+    'Показатели умения отделяют постепенный урон от попадания и базовые затраты от итоговых',
+    (tester) async {
+      final report = BuildReport.fromJson({
+        ...fixture.raw,
+        'stats': {
+          'BaseManaCost': 20,
+          'ManaCost': 23,
+          'HitDPS': 75.5055,
+          'DotDPS': 19.7333,
+          'BaseDuration': 5,
+        },
+      });
+      final model = EditorWorkshop(EditorCatalogEngine(), report: report);
+      addTearDown(() async {
+        await tester.pumpWidget(const SizedBox.shrink());
+        await model.close();
+      });
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: CalculationsView(report: report, model: model),
+          ),
+        ),
+      );
+      expect(find.text('Базовый расход маны'), findsOneWidget);
+      expect(find.text('Расход маны с поддержками'), findsOneWidget);
+      expect(find.text('Постепенный урон в секунду'), findsOneWidget);
+      expect(find.text('19,73'), findsOneWidget);
+      expect(find.text('75,51'), findsOneWidget);
+      expect(find.text('Базовый предел зомби'), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('Расчёты показывают доступные части и варианты умения', (
     tester,
   ) async {

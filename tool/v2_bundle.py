@@ -107,6 +107,35 @@ def verify_attack(w):
     require("HitDPS" not in swapped["stats"], "Учтена булава из неактивного набора")
 
 
+def verify_supports(w):
+    w.warrior(90)
+    spell = check.FROSTBOLT
+    rapid = "Metadata/Items/Gems/SupportGemArcaneTempoTwo"
+    martial = "Metadata/Items/Gems/SupportGemMartialTempo"
+    options = w.call("gem_supports", gems=[spell], targetIndex=1)
+    require(rapid in options["supportIds"] and martial not in options["supportIds"],
+            "В списке поддержек чар неверно обработаны типы умений")
+    preview = w.call("preview_support", gems=[spell], targetIndex=1, supportId=rapid)
+    require(abs(preview["after"] - 78.96) < 1e-8, "Расчёт Быстрого сотворения II")
+    gem = dict(id="Metadata/Items/Gems/SupportGemControlledDestruction", level=1)
+    stats = w.report("add_skill_group", gems=[spell, gem])["stats"]
+    require(stats["CritChance"] == 0 and abs(stats["HitDPS"] - 76.375) < 1e-8,
+            "Запрет критических попаданий")
+    considered = dict(id="Metadata/Items/Gem/SupportGemConsideredCasting", level=1)
+    costs = w.report("update_skill_group", groupId=1, gems=[spell, considered])["stats"]
+    require(costs["BaseManaCost"] == 20 and costs["ManaCost"] == 23, "Множитель затрат маны")
+
+
+def verify_bow(w):
+    w.warrior(90)
+    w.report("equip_item", slot="Weapon 1", raw="Rarity: Normal\nCrude Bow")
+    arrow = dict(id="Metadata/Items/Gems/SkillGemLightningArrow", level=10)
+    stats = w.report("add_skill_group", gems=[arrow])["stats"]
+    require(stats["ConversionPct"] == 80 and stats["HitDPS"] > 0, "Стрела молнии")
+    require(abs(stats["PhysicalAverage"] + stats["LightningAverage"] - stats["AverageDamage"]) < 1e-8,
+            "Преобразованный урон учтён дважды")
+
+
 def verify_workshop(w):
     pools = check.resources(w)
     require(pools["level1"]["Life"] == 58 and pools["level100"]["Life"] == 1246, "Здоровье Воина")
@@ -121,6 +150,8 @@ def verify_workshop(w):
     require(abs(skill["default"]["HitDPS"] - 65.8) < 1e-8 and skill["status"] == "partial", "Морозная сфера")
     require(abs(skill["rapid"]["HitDPS"] - 60.536) < 1e-8, "Ускорение сотворения чар")
     verify_attack(w)
+    verify_supports(w)
+    verify_bow(w)
     character = check.character(w)
     require(character["ascendancyId"] > 0 and 3936 in character["nodes"], "Импорт персонажа")
     require(w.call("catalog", kind="gems", query="[DNT", limit=1)["total"] == 0, "Служебные записи")

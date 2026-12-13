@@ -53,7 +53,10 @@ extension WorkshopSkillSupports on WorkshopCubit {
         ? (
             ids: await engineSession.skillSupportReader!
                 .compatibleSkillSupports(snapshot, group, draft.targetIndex),
-            warnings: jsonStrings(state.report?.raw['warnings']).toList(),
+            warnings: [
+              'Подбор учитывает типы умения. Взаимодействия поддержек и условия боя проверены частично.',
+              ...jsonStrings(state.report?.raw['warnings']),
+            ],
           )
         : await catalogs.supports(
             draft.gems,

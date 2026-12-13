@@ -52,7 +52,7 @@ class SkillSocketSummary extends StatelessWidget {
         ],
         if (open == null)
           const AppTooltip(
-            message: 'PoB не предоставляет число доступных ячеек этого умения',
+            message: 'В данных умения нет числа открытых ячеек поддержки',
             child: AppText('Вместимость ячеек неизвестна'),
           )
         else ...[

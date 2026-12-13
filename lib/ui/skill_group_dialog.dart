@@ -311,7 +311,7 @@ class SkillGemCatalog extends StatelessWidget {
                           : (_) => editor.chooseSupports(false),
                     ),
                     ChoiceChip(
-                      label: const AppText('Совместимые камни поддержки'),
+                      label: const AppText('Поддержки по типу умения'),
                       selected: state.showSupports,
                       onSelected: state.saving || state.supportTarget == null
                           ? null
