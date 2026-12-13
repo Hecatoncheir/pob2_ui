@@ -91,6 +91,30 @@ def verify_league(binary, root, env):
     require("gems" not in history["changes"], "В архиве отсутствуют таблицы камней")
 
 
+def verify_league_mcp(binary, mcp, root, env):
+    def run(*args):
+        return json.loads(subprocess.check_output([binary, "league", *args], cwd=root, env=env))
+    endpoint = Path(root) / "mcp-editor" / "endpoint.json"
+    with subprocess.Popen([mcp, "--endpoint", endpoint], encoding="utf-8", cwd=root, env=env,
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE) as process:
+        try:
+            w = check.Workshop(process)
+            version = w.call("league_version")
+            require(version == run("version"), "Версии CLI и MCP различаются")
+            require(w.call("league_snapshot", name="first.json") == version, "Не сохранён снимок MCP")
+            run("snapshot", "--out", "@second.json")
+            files = w.call("league_list")
+            require(files == run("list") and len(files["files"]) == 2, "Архивы CLI и MCP различаются")
+            pair = w.call("league_compare", **{"from": "first.json", "to": "second.json", "summary": True})
+            require(pair["page"]["matched"] == 0, "Ложное изменение между одинаковыми снимками")
+            tree = pinned("previousTree")
+            page = w.call("league_compare", **{"from": tree, "to": "first.json", "category": "nodes", "limit": 2})
+            expected = run("compare", "--from", tree, "--to", "@first.json", "--category", "nodes", "--limit", "2")
+            require(page == expected and page["page"]["returned"] == 2, "Изменения узлов в CLI и MCP различаются")
+        finally:
+            process.stdin.close()
+
+
 def verify_attack(w):
     hero = w.warrior(24)
     require(hero["clientBuild"] == pinned("client") and hero["dataLeague"] == pinned("league"),
@@ -165,6 +189,7 @@ def verify(binary, mcp, version):
             output = subprocess.check_output([exe, "--version"], env=env, cwd=root)
             require(json.loads(output)["version"] == version, "Не совпала версия движка")
         verify_league(binary, root, env)
+        verify_league_mcp(binary, mcp, root, env)
         subprocess.run([binary, "doctor"], cwd=root, env=env, check=True)
         with subprocess.Popen([binary, "workbench"], encoding="utf-8", cwd=root, env=env,
                               stdin=subprocess.PIPE, stdout=subprocess.PIPE) as process:
