@@ -28,11 +28,12 @@ fi
 exec 9>"$prefix/.install.lock"
 flock -n 9 || { echo 'Уже выполняется установка' >&2; exit 1; }
 printf '%s\n' "$marker" > "$prefix/pob2-install.json"
-for name in versions pending-version pending-version.tmp pob2-ui; do
+for name in versions pending-version pending-version.tmp pob2-ui pob2-ui.new; do
   [ ! -L "$prefix/$name" ] || { echo 'Обнаружена ссылка в каталоге установки' >&2; exit 1; }
 done
 mkdir -p "$prefix/versions"
 stage=$(mktemp -d "$prefix/versions/.stage-XXXXXX")
+trap 'rm -rf -- "$stage"' EXIT
 line=$(awk '/^__POB2_PAYLOAD__$/ {print NR + 1; exit}' "$0")
 tail -n +"$line" "$0" | tar -xz -C "$stage"
 test -x "$stage/bundle/pob2_ui"

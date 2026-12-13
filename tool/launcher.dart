@@ -5,7 +5,6 @@ import 'dart:math';
 import '../lib/data/installation_store.dart';
 import '../lib/data/launcher_versions.dart';
 import '../lib/domain/app_info.dart';
-import '../lib/domain/app_release.dart';
 
 Future<void> main(List<String> arguments) async {
   final root = File(Platform.resolvedExecutable).parent;
@@ -33,11 +32,8 @@ Future<void> main(List<String> arguments) async {
 Future<String?> readVersion(Directory root, String name) async {
   final file = File.fromUri(root.uri.resolve(name));
   if (!await file.exists()) return null;
-  try {
-    return '${AppVersion.parse((await file.readAsString()).trim())}';
-  } on FormatException {
-    return null;
-  }
+  final value = (await file.readAsString()).trim();
+  return isInstalledVersion(value) ? value : null;
 }
 
 Future<void> writeVersion(Directory root, String name, String version) async {

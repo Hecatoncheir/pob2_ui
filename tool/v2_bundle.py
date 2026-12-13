@@ -112,13 +112,20 @@ def archive(bundle, target, version, output):
     print(path, checksum)
 
 
+def build_version():
+    text = (ROOT / "pubspec.yaml").read_text(encoding="utf-8")
+    match = re.search(r"^version: (2\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-(?:dev|rc)\.[1-9]\d*)?)\+\d+$", text, re.M)
+    require(match, "Для комплекта нужна версия 2.x из pubspec.yaml")
+    return match[1]
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("target", choices=BUNDLES)
     parser.add_argument("engine", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    version = re.search(r"^version: (2\.[^+\s]+)", (ROOT / "pubspec.yaml").read_text(encoding="utf-8"), re.M)[1]
+    version = build_version()
     bundle = ROOT / "build" / BUNDLES[args.target]
     binary, mcp = assemble(args.engine.resolve(), bundle, version)
     verify(binary, mcp, version)

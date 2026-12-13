@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 
 from v2_bundle import BUNDLES, ROOT, require
 
@@ -15,13 +16,24 @@ PROGRAMS = {
 }
 
 
-def run_stage(program, home, stage):
+def wait_for_report(output):
+    deadline = time.monotonic() + 90
+    while time.monotonic() < deadline:
+        try:
+            return json.loads(output.read_text(encoding="utf-8"))
+        except (FileNotFoundError, PermissionError, json.JSONDecodeError):
+            time.sleep(0.2)
+    raise TimeoutError(f"Нет отчёта {output.name}")
+
+
+def run_stage(program, home, stage, *, command=None):
     env = {k: v for k, v in os.environ.items() if not k.startswith("POB2_")}
     env.update(POB2_UI_HOME=str(home), POB2_UI_INSTALLER_CHECK=stage, POB2_UI_CHECK_TREE_CACHE="1")
-    app = subprocess.run([program, "--offline"], env=env, cwd=program.parent, timeout=100)
     output = home / f"installer-check-{stage}.json"
-    require(output.is_file(), f"Приложение не оставило результат этапа {stage}, код {app.returncode}")
-    result = json.loads(output.read_text(encoding="utf-8"))
+    output.unlink(missing_ok=True)
+    app = subprocess.run(command or [program, "--offline"], env=env, cwd=home, timeout=180)
+    require(app.returncode == 0 or output.is_file(), f"Сбой запуска {stage}, код {app.returncode}")
+    result = wait_for_report(output)
     if app.returncode != 0 or "error" in result:
         print((home / f"installer-progress-{stage}.jsonl").read_text(encoding="utf-8"))
         raise ValueError(result)
@@ -30,6 +42,12 @@ def run_stage(program, home, stage):
     require(result["dps"] == 58.75, f"Неверный урон {result}")
     print(stage, result, flush=True)
     return result
+
+
+def shutdown(engine, home):
+    subprocess.run([engine, "shutdown", "--profile", "pob2-ui",
+                    "--runtime-dir", home / "engine-run", "--data-dir", home / "engine-data"],
+                   cwd=home, timeout=20, check=False)
 
 
 def accept(program):
@@ -42,9 +60,7 @@ def accept(program):
                 current = run_stage(program, home, stage)
                 require(saved == current, f"Сборка изменилась на этапе {stage}")
         finally:
-            subprocess.run([engine, "shutdown", "--profile", "pob2-ui",
-                            "--runtime-dir", home / "engine-run", "--data-dir", home / "engine-data"],
-                           timeout=20, check=False)
+            shutdown(engine, home)
 
 
 if __name__ == "__main__":

@@ -21,74 +21,90 @@ void main() {
     await file.writeAsString('установленный исполняемый файл');
   }
 
+  test('Стабильный выпуск старше кандидатов той же версии', () async {
+    const expected = ['2.0.0', '2.0.0-rc.10', '2.0.0-rc.2', '2.0.0-dev.3'];
+    for (final version in [
+      ...expected,
+      '1.0.10',
+      '2.0.0-rc.02',
+      '2.0.0-rc.0',
+    ]) {
+      await install(version);
+    }
+    expect(
+      await versions.candidates(active: '1.0.10', pending: '../2.0.0'),
+      expected,
+    );
+  });
+
   test('Новая установленная версия выбирается без pending-version', () async {
-    await install('0.9.9');
-    await install('0.10.3');
-    expect(await versions.candidates(active: '0.9.9'), ['0.10.3', '0.9.9']);
+    await install('2.9.9');
+    await install('2.10.3');
+    expect(await versions.candidates(active: '2.9.9'), ['2.10.3', '2.9.9']);
   });
 
   test('Устаревший pending-version не понижает установленную версию', () async {
-    await install('0.10.3');
-    await install('0.11.0');
-    expect(await versions.candidates(active: '0.10.3', pending: '0.9.0'), [
-      '0.11.0',
-      '0.10.3',
-      '0.9.0',
+    await install('2.10.3');
+    await install('2.11.0');
+    expect(await versions.candidates(active: '2.10.3', pending: '2.9.0'), [
+      '2.11.0',
+      '2.10.3',
+      '2.9.0',
     ]);
   });
 
   test('Версии находятся и при отсутствии обоих маркеров', () async {
-    await install('0.9.0');
-    await install('0.10.3');
-    expect(await versions.candidates(), ['0.10.3', '0.9.0']);
+    await install('2.9.0');
+    await install('2.10.3');
+    expect(await versions.candidates(), ['2.10.3', '2.9.0']);
   });
 
   test('Незавершённые каталоги и нестабильные номера исключаются', () async {
-    for (final version in ['0.10.3', 'v0.12.0', '0.12.0-beta', '0.12.0+1']) {
+    for (final version in ['2.10.3', 'v2.12.0', '2.12.0-beta', '2.12.0+1']) {
       await install(version);
     }
-    await Directory(p.join(root.path, 'versions', '0.11.0')).create();
-    expect(await versions.candidates(), ['0.10.3']);
+    await Directory(p.join(root.path, 'versions', '2.11.0')).create();
+    expect(await versions.candidates(), ['2.10.3']);
   });
 
   test('Неудачная версия исключается и после нового запуска', () async {
-    await install('0.10.3');
-    await install('0.11.0');
-    await versions.reject('0.11.0');
-    expect(await LauncherVersions(root).candidates(active: '0.10.3'), [
-      '0.10.3',
+    await install('2.10.3');
+    await install('2.11.0');
+    await versions.reject('2.11.0');
+    expect(await LauncherVersions(root).candidates(active: '2.10.3'), [
+      '2.10.3',
     ]);
   });
 
   test(
     'Явная повторная установка разрешает проверку отклонённой версии',
     () async {
-      await install('0.10.3');
-      await install('0.11.0');
-      await versions.reject('0.11.0');
-      expect(await versions.candidates(active: '0.10.3', pending: '0.11.0'), [
-        '0.11.0',
-        '0.10.3',
+      await install('2.10.3');
+      await install('2.11.0');
+      await versions.reject('2.11.0');
+      expect(await versions.candidates(active: '2.10.3', pending: '2.11.0'), [
+        '2.11.0',
+        '2.10.3',
       ]);
-      await versions.allow('0.11.0');
-      expect(await versions.candidates(), ['0.11.0', '0.10.3']);
+      await versions.allow('2.11.0');
+      expect(await versions.candidates(), ['2.11.0', '2.10.3']);
     },
   );
 
   test(
     'Отсутствующий явный кандидат сохраняется для проверки и отката',
     () async {
-      await install('0.10.3');
-      expect(await versions.candidates(active: '0.10.3', pending: '0.11.0'), [
-        '0.11.0',
-        '0.10.3',
+      await install('2.10.3');
+      expect(await versions.candidates(active: '2.10.3', pending: '2.11.0'), [
+        '2.11.0',
+        '2.10.3',
       ]);
     },
   );
 
   test('Повреждённый индекс отказов не закрывает рабочую установку', () async {
-    await install('0.10.3');
+    await install('2.10.3');
     await File(p.join(root.path, 'rejected-versions.json')).writeAsString('{');
-    expect(await versions.candidates(), ['0.10.3']);
+    expect(await versions.candidates(), ['2.10.3']);
   });
 }

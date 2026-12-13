@@ -91,6 +91,14 @@ jobs:
             if [[ "$PLATFORM" == macos ]]; then export TMPDIR=/tmp; fi
             python -B tool/v2_accept.py "$TARGET"
           fi
+      - name: Установить комплект и проверить обновление с сохранением профиля
+        run: |
+          if [[ "$PLATFORM" == linux ]]; then
+            xvfb-run -a python -B tool/v2_installer.py "$TARGET"
+          else
+            if [[ "$PLATFORM" == macos ]]; then export TMPDIR=/tmp; fi
+            python -B tool/v2_installer.py "$TARGET"
+          fi
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: pob2-v2-${{ matrix.target }}

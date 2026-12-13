@@ -5,6 +5,33 @@ import 'package:path/path.dart' as p;
 
 import '../domain/app_release.dart';
 
+// Список установок может содержать кандидатов и каталоги прежней линии.
+final _installedVersion = RegExp(
+  r'^2\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(dev|rc)\.([1-9]\d*))?$',
+);
+
+bool isInstalledVersion(String value) {
+  final match = _installedVersion.firstMatch(value);
+  if (match == null) return false;
+  return [
+    match[1]!,
+    match[2]!,
+    match[4] ?? '0',
+  ].every((part) => int.tryParse(part) != null);
+}
+
+int _compareVersions(String a, String b) {
+  final left = _installedVersion.firstMatch(a)!;
+  final right = _installedVersion.firstMatch(b)!;
+  final base = AppVersion.parse(a.split('-').first)
+      .compareTo(AppVersion.parse(b.split('-').first));
+  if (base != 0) return base;
+  const order = {'dev': 0, 'rc': 1, null: 2};
+  final stage = order[left[3]]!.compareTo(order[right[3]]!);
+  if (stage != 0) return stage;
+  return int.parse(left[4] ?? '0').compareTo(int.parse(right[4] ?? '0'));
+}
+
 class LauncherVersions {
   LauncherVersions(this.root);
   final Directory root;
@@ -21,12 +48,10 @@ class LauncherVersions {
   Future<List<String>> candidates({String? active, String? pending}) async {
     final rejected = await _readRejected();
     final versions = {...await _installed(), ?active, ?pending}
+        .where(isInstalledVersion)
         .where((v) => !rejected.contains(v) || v == active || v == pending)
         .toList();
-    versions.sort(
-      (left, right) =>
-          AppVersion.parse(right).compareTo(AppVersion.parse(left)),
-    );
+    versions.sort((a, b) => _compareVersions(b, a));
     return versions;
   }
 
@@ -37,7 +62,7 @@ class LauncherVersions {
     await for (final entry in directory.list(followLinks: false)) {
       if (entry is! Directory) continue;
       final name = p.basename(entry.path);
-      if (!_canonical(name)) continue;
+      if (!isInstalledVersion(name)) continue;
       if (await executable(name).exists()) versions.add(name);
     }
     return versions;
@@ -62,7 +87,7 @@ class LauncherVersions {
         'schema': 1,
         'versions': final List<dynamic> values,
       }) {
-        return values.whereType<String>().where(_canonical).toSet();
+        return values.whereType<String>().where(isInstalledVersion).toSet();
       }
     } on FormatException {
       return {};
@@ -77,13 +102,5 @@ class LauncherVersions {
       flush: true,
     );
     await file.rename(p.join(root.path, 'rejected-versions.json'));
-  }
-
-  bool _canonical(String value) {
-    try {
-      return '${AppVersion.parse(value)}' == value;
-    } on FormatException {
-      return false;
-    }
   }
 }
