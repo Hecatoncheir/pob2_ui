@@ -90,11 +90,11 @@ Linux и macOS не менялись. Повторная публикация з
 
 ## Галерея
 
-[Раздел v0.12.1](https://hecatoncheir.github.io/pob2_ui/gallery.html#tree-v0121)
+[Раздел v0.12.1](https://github.com/Hecatoncheir/pob2_ui/blob/v1.0.27/docs/gallery.html#tree-v0121)
 опубликован из ревизии `0936613`: тёмная и светлая темы с одинаковой камерой,
 план прокачки с отступами между рядами узлов. Все три исходных PNG получены
 в работающем приложении с демонстрационными данными. Происхождение описано
-в [каталоге снимков](assets/screenshots/README.md).
+в [каталоге снимков](https://github.com/Hecatoncheir/pob2_ui/blob/v1.0.27/docs/assets/screenshots/README.md).
 
 Прошли 11 проверок сайта, включая наличие всех 38 изображений, их размеры
 и переводы подписей на три языка. [GitHub Pages](https://github.com/Hecatoncheir/pob2_ui/actions/runs/44733583363)

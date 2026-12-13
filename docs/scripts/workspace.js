@@ -39,8 +39,8 @@ function renderInspector() {
   const build = currentBuild();
   const values = selectedReportValues(build);
   const pins = build.pinnedStats || ['Life', 'EnergyShield', 'Mana', 'Spirit'];
-  const source = build.fixture === 'ranger' ? 'Снимок PoB' : 'Демо';
-  const changed = build.reportChanged ? 'Изменения ожидают расчёта Lua' : 'Lua не подключён';
+  const source = build.fixture === 'ranger' ? 'Пример отчёта' : 'Демо';
+  const changed = build.reportChanged ? 'Изменения без пересчёта' : 'Демонстрационные данные';
   return `<aside class="build-inspector ${state.statsVisible ? 'is-open' : ''}" id="build-inspector" aria-label="Показатели сборки"><div class="inspector-heading"><h2>Показатели</h2><div><button class="icon-button" data-action="pin-stats" aria-label="Настроить важные показатели" title="Настроить показатели">${uiIcon('settings')}</button><button class="icon-button inspector-close" data-action="close-stats" aria-label="Закрыть показатели">${uiIcon('close')}</button></div></div>
     <div class="inspector-summary"><button class="skill-picker" data-action="skill-options"><span><small>Основное умение</small><strong>${escapeHtml(selectedSkillName())}</strong></span>${uiIcon('chevron')}</button>
       <button class="primary-stat" data-stat="TotalDPS"><span>Урон в секунду</span><strong>${displayValue(values.TotalDPS)}</strong><small>${build.skillPart === 'hit' ? 'Попадания' : 'Вторичный эффект'} · ${source}</small></button>
@@ -202,19 +202,19 @@ function applyTreeTransform() {
 
 function renderSkills() {
   const skill = currentDemo()?.skill;
-  if (!skill) return `<div class="editor-note">${uiIcon('gem')}<h2>Найдите свою комбинацию</h2><p>Выберите умение из каталога после подключения Lua.</p></div>`;
-  return `<div class="editor-section-heading"><h2>Группы умений</h2><button class="button secondary" data-action="skill-options">Выбрать для расчёта</button></div><div class="skill-groups"><button class="skill-group-card ${currentBuild().skillGroup === 'main' ? 'active' : ''}" data-skill-group="main"><span class="gem-art">${uiIcon('gem')}</span><span><strong>${escapeHtml(skill)}</strong><small>Основное умение</small></span>${uiIcon('check')}</button><button class="skill-group-card" data-skill-group="movement"><span class="gem-art">${uiIcon('arrow')}</span><span><strong>Передвижение</strong><small>Пример дополнительной группы</small></span>${uiIcon('chevron')}</button></div><div class="subtle-panel"><h3>Камни поддержки</h3><p>${currentBuild().fixture === 'ranger' ? 'Камни поддержки не видны на исходном скриншоте. Их состав здесь не предполагается.' : 'Каталог камней и совместимость поддержек будут доступны через Lua.'}</p></div>`;
+  if (!skill) return `<div class="editor-note">${uiIcon('gem')}<h2>Найдите свою комбинацию</h2><p>Каталог доступен в настольном приложении.</p></div>`;
+  return `<div class="editor-section-heading"><h2>Группы умений</h2><button class="button secondary" data-action="skill-options">Выбрать для расчёта</button></div><div class="skill-groups"><button class="skill-group-card ${currentBuild().skillGroup === 'main' ? 'active' : ''}" data-skill-group="main"><span class="gem-art">${uiIcon('gem')}</span><span><strong>${escapeHtml(skill)}</strong><small>Основное умение</small></span>${uiIcon('check')}</button><button class="skill-group-card" data-skill-group="movement"><span class="gem-art">${uiIcon('arrow')}</span><span><strong>Передвижение</strong><small>Пример дополнительной группы</small></span>${uiIcon('chevron')}</button></div><div class="subtle-panel"><h3>Камни поддержки</h3><p>${currentBuild().fixture === 'ranger' ? 'Камни поддержки не видны на исходном скриншоте. Их состав здесь не предполагается.' : 'В макете показаны примеры камней.'}</p></div>`;
 }
 
 function renderCalculations() {
   const values = selectedReportValues(currentBuild());
-  const source = currentBuild().fixture === 'ranger' ? 'Значения со скриншота PoB' : 'Демонстрационный отчёт';
-  return `<div class="editor-section-heading"><div><h2>Расчёты</h2><p>${source}</p></div><button class="button secondary" data-action="compare-builds">${uiIcon('copy')}Сравнить</button></div><div class="report-notice">${uiIcon('info')}<span>Это сохранённый пример отчёта. Для пересчёта изменений нужен Lua.</span><button class="text-link" data-action="warnings">Предупреждения ${uiIcon('arrow')}</button></div><div class="report-cards">${REPORT_GROUPS.map(group => `<section class="report-card"><h3>${uiIcon(group.icon)}${group.title}</h3>${group.rows.map(row => renderStatRow(row, values)).join('')}</section>`).join('')}</div>`;
+  const source = currentBuild().fixture === 'ranger' ? 'Показатели из примера' : 'Демонстрационный отчёт';
+  return `<div class="editor-section-heading"><div><h2>Расчёты</h2><p>${source}</p></div><button class="button secondary" data-action="compare-builds">${uiIcon('copy')}Сравнить</button></div><div class="report-notice">${uiIcon('info')}<span>Это сохранённый пример отчёта. Расчёт доступен в настольной мастерской.</span><button class="text-link" data-action="warnings">Предупреждения ${uiIcon('arrow')}</button></div><div class="report-cards">${REPORT_GROUPS.map(group => `<section class="report-card"><h3>${uiIcon(group.icon)}${group.title}</h3>${group.rows.map(row => renderStatRow(row, values)).join('')}</section>`).join('')}</div>`;
 }
 
 function refreshReportStatus() {
   const status = page.querySelector('.inspector-warnings span');
-  if (status) status.textContent = currentBuild().reportChanged ? 'Изменения ожидают расчёта Lua' : 'Lua не подключён';
+  if (status) status.textContent = currentBuild().reportChanged ? 'Изменения без пересчёта' : 'Демонстрационные данные';
 }
 
 function refreshWorkspace() {

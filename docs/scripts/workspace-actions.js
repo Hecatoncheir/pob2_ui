@@ -8,7 +8,7 @@ function openWorkspaceDialog(title, content) {
 
 function openCharacter() {
   const build = currentBuild();
-  openWorkspaceDialog('Персонаж', `<form id="character-form"><label class="field">Класс<select id="character-class" name="className">${selectOptions(Object.fromEntries(CLASSES.map(name => [name, name])), build.className)}</select></label><div class="form-row"><label class="field">Восхождение<select name="ascendancy" id="character-ascendancy">${ascendancyOptions(build.className, build.ascendancy)}</select></label><label class="field">Уровень<input name="level" type="number" min="1" max="100" value="${build.level}" required></label></div><p class="form-note">Каталог в макете сокращён. Изменённому персонажу потребуется новый расчёт Lua.</p><div class="form-actions"><button class="button" type="submit">Применить</button></div></form>`);
+  openWorkspaceDialog('Персонаж', `<form id="character-form"><label class="field">Класс<select id="character-class" name="className">${selectOptions(Object.fromEntries(CLASSES.map(name => [name, name])), build.className)}</select></label><div class="form-row"><label class="field">Восхождение<select name="ascendancy" id="character-ascendancy">${ascendancyOptions(build.className, build.ascendancy)}</select></label><label class="field">Уровень<input name="level" type="number" min="1" max="100" value="${build.level}" required></label></div><p class="form-note">Каталог в макете сокращён. Показатели здесь не пересчитываются.</p><div class="form-actions"><button class="button" type="submit">Применить</button></div></form>`);
 }
 
 function ascendancyOptions(className, selected) {
@@ -31,8 +31,8 @@ function openStatDetails(id) {
   const row = STAT_INDEX[id];
   if (!row) return;
   const values = selectedReportValues(currentBuild());
-  const source = currentBuild().fixture === 'ranger' ? 'Число перенесено с присланного скриншота PoB.' : 'Демонстрационные данные макета.';
-  openWorkspaceDialog(row[1], `<div class="stat-detail-value">${displayValue(values[id])}<small>${values[id] ? row[2] : ''}</small></div><p>${source} Изменения в прототипе не пересчитывают показатели.</p><div class="subtle-panel"><h3>Из чего складывается показатель</h3><p>Здесь будет объяснение из отчёта оригинального Lua: вклад предметов, дерева, умений и действующих условий.</p></div><details class="technical-detail"><summary>Поле отчёта</summary><code>${id}</code><p>Привязку к API и доступность подробного отчёта нужно проверить при переносе во Flutter.</p></details>`);
+  const source = currentBuild().fixture === 'ranger' ? 'Значение из сохранённого примера.' : 'Демонстрационные данные макета.';
+  openWorkspaceDialog(row[1], `<div class="stat-detail-value">${displayValue(values[id])}<small>${values[id] ? row[2] : ''}</small></div><p>${source} Изменения в прототипе не пересчитывают показатели.</p><div class="subtle-panel"><h3>Из чего складывается показатель</h3><p>В макете показан пример отчёта.</p></div><details class="technical-detail"><summary>Поле отчёта</summary><code>${id}</code><p>Привязку к API и доступность подробного отчёта нужно проверить при переносе во Flutter.</p></details>`);
 }
 
 function openPinSettings() {
@@ -43,10 +43,10 @@ function openPinSettings() {
 
 function openWarnings() {
   const build = currentBuild();
-  const notices = [noticeCard('info', 'Lua не подключён', 'Показатели сохранены как пример и не обновляются при редактировании.')];
+  const notices = [noticeCard('info', 'Демонстрационные данные', 'Показатели сохранены как пример и не обновляются при редактировании.')];
   if (build.reportChanged) notices.push(noticeCard('warning', 'Есть изменения', 'Для текущего состояния сборки ещё нет нового расчёта.'));
-  if (build.pendingXml) notices.push(noticeCard('warning', 'XML ожидает импорта', 'Файл подготовлен локально. Сборку должен прочитать исходный Lua PoB.'));
-  openWorkspaceDialog('Состояние расчёта', `${notices.join('')}<details class="warning-examples"><summary>Как будут выглядеть ошибки сборки</summary>${noticeCard('warning', 'Пример: требования к предмету', 'Здесь появятся недостающие характеристики и ссылка на предмет.')}${noticeCard('warning', 'Пример: камень или модификатор', 'Здесь будет сообщение Lua об ошибке камня или неподдерживаемом эффекте.')}<p>Это образцы сообщений, а не найденные ошибки вашей сборки.</p></details>`);
+  if (build.pendingXml) notices.push(noticeCard('warning', 'XML ожидает импорта', 'Файл сохранён только в браузере.'));
+  openWorkspaceDialog('Состояние расчёта', `${notices.join('')}<details class="warning-examples"><summary>Как будут выглядеть ошибки сборки</summary>${noticeCard('warning', 'Пример: требования к предмету', 'Здесь появятся недостающие характеристики и ссылка на предмет.')}${noticeCard('warning', 'Пример: камень или модификатор', 'Здесь может появиться предупреждение о неподдерживаемом эффекте.')}<p>Это образцы сообщений, а не найденные ошибки вашей сборки.</p></details>`);
 }
 
 function noticeCard(kind, title, text) {
@@ -56,7 +56,7 @@ function noticeCard(kind, title, text) {
 function openNodeDetails() {
   if (state.selectedNode === null) { toast('Сначала выберите узел дерева'); return; }
   const name = NODE_LABELS[Math.floor(state.selectedNode / 10)];
-  openWorkspaceDialog(name, `<span class="tag">Узел макета ${state.selectedNode + 1}</span><p class="node-description">В рабочем редакторе здесь будут свойства узла, стоимость пути и изменение показателей из Lua.</p><p>В прототипе узлы иллюстративные и не соответствуют игровому дереву.</p>`);
+  openWorkspaceDialog(name, `<span class="tag">Узел макета ${state.selectedNode + 1}</span><p class="node-description">В настольной мастерской здесь показаны свойства узла и стоимость пути.</p><p>В прототипе узлы иллюстративные и не соответствуют игровому дереву.</p>`);
 }
 
 function confirmReset() {
@@ -75,8 +75,8 @@ function resetNodes() {
 
 function openTransfer(mode = 'json') {
   document.getElementById('import-dialog').close();
-  const tabs = `<div class="transfer-tabs"><button data-transfer="json" aria-pressed="${mode === 'json'}">Файл прототипа</button><button data-transfer="xml" aria-pressed="${mode === 'xml'}">XML PoB</button></div>`;
-  const content = mode === 'json' ? `<p>Сохраните свою идею или откройте JSON, экспортированный из этого прототипа.</p><label class="field">Открыть файл<input type="file" id="import-file" accept="application/json,.json"></label><p id="import-error" class="error-text" role="alert"></p><button class="button" data-action="export">${uiIcon('upload')}Экспортировать JSON</button>` : `<p>Подготовьте XML для импорта в приложение. Прототип сохранит текст локально до подключения Lua.</p><label class="field">Файл XML<input type="file" id="xml-file" accept=".xml,text/xml,application/xml"></label><label class="field xml-field">Или вставьте XML<textarea id="pending-xml" rows="5" maxlength="2000000" placeholder="&lt;PathOfBuilding2&gt;…&lt;/PathOfBuilding2&gt;">${escapeHtml(currentBuild().pendingXml)}</textarea></label><p id="xml-error" class="error-text" role="alert"></p><button class="button" data-action="stage-xml">Подготовить импорт</button><p class="transfer-note">Импорт в сборку и экспорт XML выполняются только через Lua.</p>`;
+  const tabs = `<div class="transfer-tabs"><button data-transfer="json" aria-pressed="${mode === 'json'}">Файл прототипа</button><button data-transfer="xml" aria-pressed="${mode === 'xml'}">XML сборки</button></div>`;
+  const content = mode === 'json' ? `<p>Сохраните свою идею или откройте JSON, экспортированный из этого прототипа.</p><label class="field">Открыть файл<input type="file" id="import-file" accept="application/json,.json"></label><p id="import-error" class="error-text" role="alert"></p><button class="button" data-action="export">${uiIcon('upload')}Экспортировать JSON</button>` : `<p>Подготовьте XML для импорта в приложение. Макет сохранит текст в браузере.</p><label class="field">Файл XML<input type="file" id="xml-file" accept=".xml,text/xml,application/xml"></label><label class="field xml-field">Или вставьте XML<textarea id="pending-xml" rows="5" maxlength="2000000" placeholder="&lt;PathOfBuilding2&gt;…&lt;/PathOfBuilding2&gt;">${escapeHtml(currentBuild().pendingXml)}</textarea></label><p id="xml-error" class="error-text" role="alert"></p><button class="button" data-action="stage-xml">Подготовить импорт</button><p class="transfer-note">Макет не переносит изменения в настольную мастерскую.</p>`;
   openWorkspaceDialog('Импорт и экспорт', tabs + `<div class="transfer-content">${content}</div>`);
 }
 
@@ -86,11 +86,11 @@ function stageXml() {
   if (!raw) { error.textContent = 'Добавьте XML сборки.'; return; }
   const parsed = new DOMParser().parseFromString(raw, 'application/xml');
   const correctRoot = ['PathOfBuilding', 'PathOfBuilding2'].includes(parsed.documentElement.nodeName);
-  if (parsed.querySelector('parsererror') || !correctRoot) { error.textContent = 'Нужен корректный XML Path of Building.'; return; }
+  if (parsed.querySelector('parsererror') || !correctRoot) { error.textContent = 'Нужен корректный XML сборки.'; return; }
   currentBuild().pendingXml = raw;
   persist();
   document.getElementById('workspace-dialog').close();
-  toast('XML подготовлен · для импорта нужен Lua');
+  toast('XML сохранён в браузере');
 }
 
 function openBuildComparison() {

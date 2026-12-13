@@ -40,7 +40,7 @@
 - После исправления поиска кнопки все три нативных сценария редакторов повторно прошли на Windows одним запуском за 5 минут 19 секунд; статический анализ и предел сложности 10 также соблюдены.
 - [Полный CI кандидата](https://github.com/Hecatoncheir/pob2_ui/actions/runs/44787901803) и [релизный CI](https://github.com/Hecatoncheir/pob2_ui/actions/runs/44810433432) прошли на Windows x64, Linux x64 и macOS arm64. Подтверждены установка, обновление с последнего стабильного v0.12.1, сохранность XML/заметок/настроек, восстановление без сети, откат, редакторы, управление через MCP и десять языков. В предварительном прогоне GitHub сначала не выделил macOS runner; повтор только macOS завершился успешно с сохранением результатов Windows/Linux.
 
-![Сравнение поддержек в нативном сценарии Windows](assets/acceptance/support-comparison-v0130.png)
+[Архивный снимок сравнения поддержек в Windows](https://github.com/Hecatoncheir/pob2_ui/blob/v1.0.27/docs/assets/acceptance/support-comparison-v0130.png)
 
 ## Результаты выпуска
 

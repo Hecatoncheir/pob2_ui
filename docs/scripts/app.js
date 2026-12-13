@@ -87,7 +87,7 @@ function render() {
 }
 
 function renderLibrary() {
-  return `<div class="page-heading"><div><p class="eyebrow" style="margin-bottom:12px">ВАШЕ ПРОСТРАНСТВО ДЛЯ ИДЕЙ</p><h1>Мои сборки</h1></div><div class="heading-actions"><button class="button secondary" data-action="import" aria-label="Импортировать сборку">${uiIcon('download')}<span class="action-label">Импорт</span></button><button class="button" data-action="new" aria-label="Новая сборка">${uiIcon('plus')}<span class="action-label">Новая сборка</span></button></div></div><div class="library-tools"><label class="search-field">${uiIcon('search')}<input id="build-search" type="search" placeholder="Найти сборку" aria-label="Найти сборку" value="${escapeHtml(state.query)}"></label><select class="sort-select" id="build-sort" aria-label="Порядок сборок"><option value="recent" ${state.sort === 'recent' ? 'selected' : ''}>По последним</option><option value="name" ${state.sort === 'name' ? 'selected' : ''}>По названию</option><option value="level" ${state.sort === 'level' ? 'selected' : ''}>По уровню</option></select></div><div id="build-grid" class="build-grid">${renderBuildCards()}</div><p class="page-bottom-note">${uiIcon('info')}Снимок PoB и примеры оформления. Ваши идеи сохраняются в этом браузере.</p>`;
+  return `<div class="page-heading"><div><p class="eyebrow" style="margin-bottom:12px">ВАШЕ ПРОСТРАНСТВО ДЛЯ ИДЕЙ</p><h1>Мои сборки</h1></div><div class="heading-actions"><button class="button secondary" data-action="import" aria-label="Импортировать сборку">${uiIcon('download')}<span class="action-label">Импорт</span></button><button class="button" data-action="new" aria-label="Новая сборка">${uiIcon('plus')}<span class="action-label">Новая сборка</span></button></div></div><div class="library-tools"><label class="search-field">${uiIcon('search')}<input id="build-search" type="search" placeholder="Найти сборку" aria-label="Найти сборку" value="${escapeHtml(state.query)}"></label><select class="sort-select" id="build-sort" aria-label="Порядок сборок"><option value="recent" ${state.sort === 'recent' ? 'selected' : ''}>По последним</option><option value="name" ${state.sort === 'name' ? 'selected' : ''}>По названию</option><option value="level" ${state.sort === 'level' ? 'selected' : ''}>По уровню</option></select></div><div id="build-grid" class="build-grid">${renderBuildCards()}</div><p class="page-bottom-note">${uiIcon('info')}Примеры оформления. Ваши идеи сохраняются в этом браузере.</p>`;
 }
 
 function renderBuildCards() {
@@ -101,7 +101,7 @@ function renderBuildCards() {
 function emptyLibrary() { return `<div class="empty-state"><h2>Начните с искры</h2><p>Создайте первую сборку.</p><button class="button" data-action="new">Новая сборка</button></div>`; }
 
 function renderComponents() {
-  return `<div class="page-heading"><div><p class="eyebrow" style="margin-bottom:12px">ОСНОВА МАСТЕРСКОЙ</p><h1>Компоненты</h1></div><button class="button secondary" data-action="check" id="check-button">${uiIcon('refresh')}<span class="action-label">Проверить</span></button></div><p class="component-intro">Два компонента — одна рабочая среда.<br>Интерфейс отдельно. Расчёты — в оригинальном PoB.</p><div class="component-grid">${componentCard('pob', 'Path of Building', 'Движок Lua и игровые данные PoE 2')}${componentCard('mcp', 'MCP-адаптер', 'Связь интерфейса с локальным движком')}</div><div class="component-info">${uiIcon('shield')}<span id="component-status">Демонстрация установки. Файлы не загружаются, система не изменяется.</span></div><div class="component-actions"><button class="text-link" data-action="doctor">${uiIcon('check')}Проверить совместимость</button><button class="text-link" data-action="rollback">${uiIcon('back')}Предыдущая пара</button></div><p class="page-bottom-note">${uiIcon('info')}В приложении новая пара активируется после настоящей проверки Lua.</p>`;
+  return `<div class="page-heading"><div><p class="eyebrow" style="margin-bottom:12px">ОСНОВА МАСТЕРСКОЙ</p><h1>Компоненты</h1></div><button class="button secondary" data-action="check" id="check-button">${uiIcon('refresh')}<span class="action-label">Проверить</span></button></div><p class="component-intro">Архивный макет управления компонентами.</p><div class="component-grid">${componentCard('pob', 'PoB2Engine', 'Движок на Go и данные игры')}${componentCard('mcp', 'MCP-адаптер', 'Связь интерфейса с локальным движком')}</div><div class="component-info">${uiIcon('shield')}<span id="component-status">Демонстрация установки. Файлы не загружаются, система не изменяется.</span></div><div class="component-actions"><button class="text-link" data-action="doctor">${uiIcon('check')}Проверить совместимость</button><button class="text-link" data-action="rollback">${uiIcon('back')}Предыдущая пара</button></div><p class="page-bottom-note">${uiIcon('info')}В версии 2 движок входит в установщик.</p>`;
 }
 
 function componentCard(id, name, description) {
@@ -111,7 +111,7 @@ function componentCard(id, name, description) {
 
 function renderItems() {
   const items = currentDemo()?.items;
-  if (!items) return `<div class="editor-note">${uiIcon('sword')}<h2>Место для снаряжения</h2><p>Редактор предметов будет получать данные и правила из Lua PoB.</p></div>`;
+  if (!items) return `<div class="editor-note">${uiIcon('sword')}<h2>Место для снаряжения</h2><p>Предметы можно редактировать в настольном приложении.</p></div>`;
   return `<div class="editor-grid"><section><h2 class="section-title">Снаряжение</h2><div class="item-list">${items.map((name, index) => itemRow(name, ['Двуручное оружие', 'Нагрудная броня', 'Кольцо'][index], ['sword', 'shield', 'gem'][index], index)).join('')}</div></section><div><h2 class="section-title">Флаконы</h2><div class="item-list">${itemRow('Глоток рассвета', 'Флакон здоровья', 'flask', 3)}${itemRow('Тихий источник', 'Флакон маны', 'flask', 4)}</div><p class="page-bottom-note">Предметы вымышлены для демонстрации дизайна.</p></div></div>`;
 }
 
@@ -122,7 +122,7 @@ function itemRow(name, description, icon, index) {
 function renderConfig() {
   const build = currentBuild();
   const options = [['boss', 'Бой с боссом', 'Условия противника'], ['charges', 'Заряды активны', 'Эффекты персонажа'], ['lowLife', 'Мало здоровья', 'Состояние персонажа']];
-  return `<div class="editor-grid"><section class="panel"><div class="panel-head"><h2>Условия расчёта</h2><span class="tag">Демо</span></div>${options.map(([key, label, description]) => `<div class="config-row"><div>${label}<small>${description}</small></div><label class="switch"><input type="checkbox" data-config="${key}" aria-label="${label}" ${build.config[key] ? 'checked' : ''}><span></span></label></div>`).join('')}<p class="page-bottom-note">Переключатели сохраняют выбор. Расчёт не выполняется.</p><details class="party-options"><summary>Группа и эффекты союзников</summary><label class="plain-check"><input type="checkbox" id="party-enabled" ${build.party ? 'checked' : ''}>Учитывать союзников</label><p>Состав группы и каталог эффектов подключаются через Lua. В макете сохраняется только выбор режима.</p></details></section><section class="panel"><div class="panel-head"><h2>Заметки к сборке</h2>${uiIcon('book')}</div><label class="field"><span class="muted">Что хочется попробовать?</span><textarea class="notes-field" id="build-notes" maxlength="10000" placeholder="Оставьте мысль для следующего эксперимента…">${escapeHtml(build.notes)}</textarea></label><p class="page-bottom-note" id="notes-status">${storageAvailable ? 'Сохраняется автоматически в браузере' : 'Хранилище недоступно — используйте экспорт'}</p></section></div>`;
+  return `<div class="editor-grid"><section class="panel"><div class="panel-head"><h2>Условия расчёта</h2><span class="tag">Демо</span></div>${options.map(([key, label, description]) => `<div class="config-row"><div>${label}<small>${description}</small></div><label class="switch"><input type="checkbox" data-config="${key}" aria-label="${label}" ${build.config[key] ? 'checked' : ''}><span></span></label></div>`).join('')}<p class="page-bottom-note">Переключатели сохраняют выбор. Расчёт не выполняется.</p><details class="party-options"><summary>Группа и эффекты союзников</summary><label class="plain-check"><input type="checkbox" id="party-enabled" ${build.party ? 'checked' : ''}>Учитывать союзников</label><p>В макете сохраняется только выбор режима.</p></details></section><section class="panel"><div class="panel-head"><h2>Заметки к сборке</h2>${uiIcon('book')}</div><label class="field"><span class="muted">Что хочется попробовать?</span><textarea class="notes-field" id="build-notes" maxlength="10000" placeholder="Оставьте мысль для следующего эксперимента…">${escapeHtml(build.notes)}</textarea></label><p class="page-bottom-note" id="notes-status">${storageAvailable ? 'Сохраняется автоматически в браузере' : 'Хранилище недоступно — используйте экспорт'}</p></section></div>`;
 }
 
 function openBuild(id) {
@@ -184,7 +184,7 @@ function showItem(index) {
   const extras = { skill: demo.skill, move: 'Шаг сквозь тень', buff: 'Внутренняя искра' };
   const name = extras[index] || names[Number(index)] || names[0];
   const icon = extras[index] ? 'gem' : ['sword', 'shield', 'gem', 'flask', 'flask', 'gem'][Number(index)];
-  showDetail(name, icon, 'Пример карточки для будущего редактора. Название и свойства вымышлены. Реальные данные и доступные действия будут поступать из исходного Lua PoB.');
+  showDetail(name, icon, 'Пример карточки для будущего редактора. Название и свойства вымышлены. В настольном приложении используются данные игры.');
 }
 
 async function simulateInstall(id) {
@@ -192,7 +192,7 @@ async function simulateInstall(id) {
   const progress = document.getElementById(`progress-${id}`);
   button.disabled = true;
   progress.hidden = false;
-  const phases = ['Загрузка · демо', 'Проверка Lua · демо', 'Активация · демо'];
+  const phases = ['Загрузка · демо', 'Проверка · демо', 'Активация · демо'];
   for (const [index, label] of phases.entries()) {
     button.innerHTML = `${uiIcon('refresh', 'spinning')}${label}`;
     progress.firstElementChild.style.width = `${(index + 1) * 33}%`;
@@ -224,7 +224,7 @@ const actions = {
   settings: () => { document.getElementById('info-dialog').close(); document.getElementById('settings-dialog').showModal(); },
   'zoom-in': () => zoomTree(.15), 'zoom-out': () => zoomTree(-.15), 'zoom-reset': () => zoomTree(0),
   check: simulateCheck,
-  doctor: () => showDetail('Проверка совместимости', 'shield', 'В рабочем приложении настоящий Lua проверяет новую пару компонентов. Здесь показано оформление результата; реальная проверка не запускалась.'),
+  doctor: () => showDetail('Проверка совместимости', 'shield', 'В макете показан пример результата проверки.'),
   rollback: () => showDetail('Предыдущая пара', 'box', 'После обновления в приложении можно будет вернуться к предыдущей проверенной паре компонентов. В прототипе компоненты не устанавливаются.'),
   ...workspaceActions,
   import: () => openTransfer()
@@ -240,7 +240,7 @@ document.addEventListener('click', event => {
   if (target.dataset.build) { openBuild(target.dataset.build); return; }
   if (target.dataset.install) { simulateInstall(target.dataset.install); return; }
   if (target.hasAttribute('data-node')) { selectNode(Number(target.dataset.node)); return; }
-  if (target.hasAttribute('data-support')) { showDetail('Камень умения', 'gem', 'Пример карточки камня. В приложении список умений, совместимость поддержек и эффекты будет определять исходный Lua PoB.'); return; }
+  if (target.hasAttribute('data-support')) { showDetail('Камень умения', 'gem', 'Пример карточки камня. Каталог умений и поддержек доступен в настольной мастерской.'); return; }
   if (target.hasAttribute('data-item')) showItem(target.dataset.item);
 });
 
