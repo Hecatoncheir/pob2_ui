@@ -2,8 +2,11 @@ name: Проверить и собрать автономную мастерск
 
 on:
   push:
-    branches: [v2.x.x]
+    branches: [main]
+    paths-ignore: ['docs/**', '**/*.md']
     tags: ['v2.*']
+  pull_request:
+    paths-ignore: ['docs/**', '**/*.md']
   workflow_dispatch:
 
 permissions:
@@ -35,7 +38,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           repository: Hecatoncheir/pob2_engine
-          ref: e139cc5708df0debc54d4b179a268cd3d8e1a933
+          ref: b8448106534abe6ebdd203352c9d20c1dbd524fc
           path: engine
       - uses: actions/setup-go@v7.1.0
         with:
@@ -52,9 +55,20 @@ jobs:
           diff -r ../engine/gen/dart/lib packages/pob2_engine_api/lib
           flutter analyze --no-pub
           (cd ../engine && go test ./internal/domain/... ./internal/engine)
+      - name: Проверить выпуск, форматирование и сложность
+        if: runner.os == 'Linux'
+        run: |
+          dart format --output=none --set-exit-if-changed lib test tool integration_test test_driver
+          python -B tool/check_complexity.py
+          python -B -m unittest discover -s tool -p 'test_*.py'
+          python -B tool/localize_ui.py
+          flutter gen-l10n
+          dart format lib/l10n lib/ui/core/ui_messages.g.dart
+          git diff --exit-code -- lib/l10n lib/ui/core/ui_messages.g.dart
       - name: Собрать приложение со встроенными ресурсами, движком и MCP
         run: |
           version=$(sed -n 's/^version: //p' pubspec.yaml)
+          [[ "$(cat tool/engine-release.txt)" == "v${version%+*}" ]]
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then
             [[ "$GITHUB_REF_NAME" == "v${version%+*}" ]]
           fi

@@ -1,0 +1,39 @@
+name: Загрузить проверенные комплекты v2 в черновик
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Тег версии
+        type: string
+        required: true
+      run:
+        description: Номер запуска сборки по тегу
+        type: string
+        required: true
+      release:
+        description: Идентификатор черновика выпуска
+        type: string
+        required: true
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  draft:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: tool
+      - name: Сверить тег и контрольные суммы, дополнить только черновик
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          BUILD_RUN: ${{ inputs.run }}
+          DRAFT_ID: ${{ inputs.release }}
+        run: python3 -B tool/v2_draft.py

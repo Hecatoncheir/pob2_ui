@@ -1,4 +1,4 @@
-"""Перенос проверенных комплектов из CI в существующий черновик кандидата."""
+"""Перенос проверенных комплектов из CI в существующий черновик выпуска."""
 import hashlib
 import json
 import os
@@ -28,8 +28,8 @@ def verify_run(tag, run_id):
 
 def draft(tag, release_id):
     release = api(f"releases/{release_id}")
-    require(release["tag_name"] == tag and release["draft"] and release["prerelease"],
-            "Для этого тега нужен черновик предварительного выпуска")
+    require(release["tag_name"] == tag and release["draft"], "Ожидается черновик для выбранного тега")
+    require(release["prerelease"] == ("-rc." in tag), "Статус черновика не соответствует тегу")
     return {f["name"]: f["digest"] for f in release["assets"]}
 
 
@@ -54,7 +54,7 @@ def sha256(path):
 
 
 def stage(tag, run, release):
-    require(re.fullmatch(r"v2\.\d+\.\d+-rc\.[1-9]\d*", tag), "Нужен тег кандидата v2")
+    require(re.fullmatch(r"v2\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-rc\.[1-9]\d*)?", tag), "Нужен тег выпуска или кандидата v2")
     require(type(run) is int and type(release) is int, "Нужны номера запуска и черновика")
     verify_run(tag, run)
     draft(tag, release)
@@ -73,4 +73,4 @@ def stage(tag, run, release):
 
 
 if __name__ == "__main__":
-    stage(**json.loads(Path("releases/candidate.json").read_text(encoding="utf-8")))
+    stage(os.environ["RELEASE_TAG"], int(os.environ["BUILD_RUN"]), int(os.environ["DRAFT_ID"]))
