@@ -212,6 +212,12 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
   Future<void> waitForSnapshot() => _applying;
 
   Future<void> waitForRevision(String session, int revision) async {
+    await waitForEvent(session, revision);
+    if (state.snapshot?.sessionId == session) await waitForSnapshot();
+  }
+
+  // Обновление вида откладывается до конца правки. Событие движка приходит сразу.
+  Future<void> waitForEvent(String session, int revision) async {
     bool waiting(EngineSessionState value) =>
         value.connected &&
         value.snapshot?.sessionId == session &&
@@ -224,7 +230,6 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
           )
           .firstWhere((value) => !waiting(value), orElse: () => state);
     }
-    if (state.snapshot?.sessionId == session) await waitForSnapshot();
   }
 
   Future<void> _applySnapshot(

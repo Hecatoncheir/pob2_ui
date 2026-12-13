@@ -32,9 +32,7 @@ class AppUpdateState {
     UpdatePhase.installing => true,
     _ => false,
   };
-  bool get available =>
-      release != null &&
-      release!.version.compareTo(AppVersion.parse(appVersion)) > 0;
+  bool get available => release != null && release!.version.updates(appVersion);
 
   AppUpdateState copyWith({
     AppRelease? release,

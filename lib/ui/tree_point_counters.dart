@@ -14,12 +14,14 @@ class TreePointCounters extends StatelessWidget {
     this.mode = TreeAllocationMode.common,
     this.onModeChanged,
     this.counts,
+    this.limits,
     this.activeSet = 1,
   });
   final TreeAllocationMode mode;
   final ValueChanged<TreeAllocationMode>? onModeChanged;
   final String display;
   final List<int>? counts;
+  final List<int?>? limits;
   final int activeSet;
 
   @override
@@ -44,6 +46,11 @@ class TreePointCounters extends StatelessWidget {
     );
   }
 
+  int? _limit(int i) => limits?.length == 4 ? limits![i] : null;
+  String _spent(int i, int value) =>
+      _limit(i) == null ? '$value' : '$value/${_limit(i)}';
+  bool _excess(int i, int value) => value > (_limit(i) ?? value);
+
   Widget _modes(BuildContext context, List<int> values) => Wrap(
     spacing: 3,
     runSpacing: 3,
@@ -60,22 +67,24 @@ class TreePointCounters extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
               child: Text(
-                '$label  ${values[i]}',
+                '$label  ${_spent(i, values[i])}',
                 key: ValueKey('tree-counter-$i'),
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  color: _color(context, i),
+                  color: _excess(i, values[i])
+                      ? Spark.of(context).danger
+                      : _color(context, i),
                 ),
               ),
             ),
           ),
         ),
-      if (values[3] > 0)
+      if (values[3] > 0 || (_limit(3) ?? 0) > 0)
         AppTooltip(
           message: 'Потрачено очков восхождения',
           child: Text(
-            '✦ ${values[3]}',
+            '✦ ${_spent(3, values[3])}',
             key: const Key('tree-counter-3'),
             style: const TextStyle(fontSize: 12),
           ),

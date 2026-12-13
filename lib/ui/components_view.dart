@@ -238,12 +238,31 @@ class _ComponentsViewState extends State<ComponentsView> {
             OutlinedButton(
               onPressed: _action(
                 () => _run('Удаляем копию пакета…', () async {
-                  await pack.installed.delete();
-                  _message =
-                      'Копия из профиля удалена. Исходный файл сохранён.';
+                  await pack.remove();
+                  _message = 'Копия отключена. Перезапустите приложение.';
                 }),
               ),
-              child: const AppText('Удалить копию'),
+              child: const AppText('Отключить копию'),
+            ),
+          if (pack.backup.existsSync())
+            OutlinedButton(
+              onPressed: _action(
+                () => _run('Восстанавливаем пакет…', () async {
+                  await pack.restore();
+                  _message = 'Копия восстановлена. Перезапустите приложение.';
+                }),
+              ),
+              child: const AppText('Восстановить копию'),
+            ),
+          if (pack.backup.existsSync())
+            OutlinedButton(
+              onPressed: _action(
+                () => _run('Удаляем резервную копию…', () async {
+                  await pack.backup.delete();
+                  _message = 'Резервная копия удалена.';
+                }),
+              ),
+              child: const AppText('Удалить резервную копию'),
             ),
         ]),
       ],
@@ -256,19 +275,21 @@ class _ComponentsViewState extends State<ComponentsView> {
         _message = 'Изображения дерева сохранены. Перезапустите приложение.';
       });
 
-  Future<void> _installPack(GamePack pack) =>
-      _run('Проверяем пакет…', () async {
-        final type = pack.kind == GameFile.catalog ? 'json' : 'zip';
-        final file = await openFile(
-          confirmButtonText: 'Подключить пакет',
-          acceptedTypeGroups: [
-            XTypeGroup(label: pack.kind.name, extensions: [type]),
-          ],
-        );
-        if (file == null) return;
-        await pack.install(File(file.path));
-        _message = 'Копия пакета сохранена в профиле.';
-      });
+  Future<void> _installPack(GamePack pack) => _run(
+    'Проверяем пакет…',
+    () async {
+      final type = pack.kind == GameFile.catalog ? 'json' : 'zip';
+      final file = await openFile(
+        confirmButtonText: 'Подключить пакет',
+        acceptedTypeGroups: [
+          XTypeGroup(label: pack.kind.name, extensions: [type]),
+        ],
+      );
+      if (file == null) return;
+      await pack.install(File(file.path));
+      _message = 'Копия пакета сохранена в профиле. Перезапустите приложение.';
+    },
+  );
 }
 
 class _Actions extends StatelessWidget {

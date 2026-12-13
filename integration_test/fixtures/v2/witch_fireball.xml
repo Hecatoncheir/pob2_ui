@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+  <Build level="90" mainSocketGroup="1" characterLevelAutoMode="false" ascendClassName="None" viewMode="TREE" className="Witch"/>
+  <Tree activeSpec="1">
+    <Spec classId="1" classInternalId="1" nodes="54447" ascendClassId="0" treeVersion="1.0.0" masteryEffects=""/>
+  </Tree>
+  <Items activeItemSet="1"><ItemSet id="1"/></Items>
+  <Skills activeSkillSet="1">
+    <SkillSet id="1">
+      <Skill mainActiveSkillCalcs="1" label="Проверка поддержки" enabled="true" mainActiveSkill="1" includeInFullDPS="true">
+        <Gem skillId="FireballPlayer" gemId="Metadata/Items/Gems/SkillGemFireball" level="1" enabled="true" variantId="Fireball" quality="10" nameSpec="Fireball" enableGlobal1="true" enableGlobal2="false"/>
+        <Gem skillId="SupportRapidCastingPlayer" gemId="Metadata/Items/Gems/SupportGemArcaneTempo" level="1" enabled="true" variantId="RapidCastingSupport" quality="0" nameSpec="Rapid Casting I" enableGlobal1="true" enableGlobal2="false"/>
+      </Skill>
+    </SkillSet>
+  </Skills>
+  <Config activeConfigSet="1">
+    <ConfigSet id="1">
+      <Input name="areaLevel" number="67"/>
+    </ConfigSet>
+  </Config>
+</PathOfBuilding2>

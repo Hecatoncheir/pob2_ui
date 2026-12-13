@@ -9,10 +9,13 @@ class EquipmentItem {
       base = json['base'] as String? ?? '',
       raw = json['raw'] as String,
       rarity = json['rarity'] as String? ?? 'NORMAL',
+      definition = jsonMap(json['definition']),
+      candidates = List.unmodifiable(jsonRows(json['candidates'])),
       unsupported = List.unmodifiable(jsonRows(json['unsupported']));
   final int? id;
   final String name, base, raw, rarity;
-  final List<JsonMap> unsupported;
+  final JsonMap definition;
+  final List<JsonMap> unsupported, candidates;
   String get displayName => readableItemName(name, base);
 }
 

@@ -16,7 +16,7 @@ class ClientCatalog extends GamePack {
         : Directory.fromUri(base.uri.resolve('v2/'));
   }
 
-  Future<File?> resolveCatalog() async => await verified() ?? current;
+  Future<File?> resolveCatalog() => verified();
 
   Future<GameDictionary> dictionary(String language) async {
     final file = await verified();

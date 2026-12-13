@@ -34,9 +34,15 @@ class GamePack {
 
   File get installed => File.fromUri(root.uri.resolve(kind.name));
 
-  File? get current {
+  File get backup => File('${installed.path}.previous');
+
+  File? get overrideFile {
     final path = Platform.environment[kind.environment];
-    if (path != null && path.isNotEmpty) return File(path);
+    return path == null || path.isEmpty ? null : File(path);
+  }
+
+  File? get current {
+    if (overrideFile case final explicit?) return explicit;
     if (installed.existsSync()) return installed;
     final parent = File(defaultEngineExecutable()).parent;
     final bundled = File.fromUri(parent.uri.resolve(kind.name));
@@ -61,13 +67,38 @@ class GamePack {
 
   Future<File?> verified() async {
     final file = current;
-    if (file == null || !await file.exists()) return null;
-    if (await fileSha256(file) == kind.sha256) return file;
-    // Устаревший пакет профиля не должен заслонять встроенный после обновления.
-    if (Platform.environment[kind.environment]?.isNotEmpty == true) return null;
+    if (await _valid(file)) return file;
+    // Явный путь используют разработчики для проверки конкретного выпуска.
+    if (overrideFile != null) return null;
     final fallback = packaged;
-    if (fallback == null || fallback.path == file.path) return null;
-    return await fileSha256(fallback) == kind.sha256 ? fallback : null;
+    if (fallback?.path == file?.path) return null;
+    return await _valid(fallback) ? fallback : null;
+  }
+
+  Future<bool> _valid(File? file) async {
+    if (file == null) return false;
+    try {
+      return await file.exists() && await fileSha256(file) == kind.sha256;
+    } on FileSystemException {
+      return false;
+    }
+  }
+
+  Future<void> restore() async {
+    if (!await _valid(backup)) {
+      throw const FormatException(
+        'Предыдущая копия повреждена или предназначена для другой версии.',
+      );
+    }
+    await backup.rename(installed.path);
+  }
+
+  Future<void> remove() async {
+    if (await _valid(installed)) {
+      await installed.rename(backup.path);
+    } else if (await installed.exists()) {
+      await installed.delete();
+    }
   }
 
   static Future<void> downloadTree(Directory root) async {
@@ -86,7 +117,7 @@ class GamePack {
         temp,
         onProgress: (_) {},
       );
-      await file.rename(pack.installed.path);
+      await pack.install(file);
     } finally {
       await temp.delete(recursive: true);
     }
@@ -102,6 +133,10 @@ class GamePack {
             ? 'GGG 1.0.0'
             : 'клиента 27340507';
         throw FormatException('Требуется пакет ${kind.name} для $version');
+      }
+      if (await _valid(installed)) {
+        final previous = await installed.copy('${temp.path}/previous');
+        await previous.rename(backup.path);
       }
       await copy.rename(installed.path);
     } finally {

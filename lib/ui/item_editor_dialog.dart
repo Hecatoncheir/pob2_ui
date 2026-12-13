@@ -236,6 +236,8 @@ class _ItemEditorDialogState extends State<_ItemEditorDialog> {
           ),
         ),
       if (state.preview case final preview?) ...[
+        if (preview.item.candidates.isNotEmpty)
+          _chooseBase(preview.item.candidates, preview.item.raw),
         if (preview.comparison case final comparison?) ...[
           ItemComparisonPanel(comparison),
           const SizedBox(height: 14),
@@ -251,6 +253,26 @@ class _ItemEditorDialogState extends State<_ItemEditorDialog> {
           padding: EdgeInsets.all(20),
           child: AppText(
             'Проверьте текст, чтобы увидеть описание и совместимость',
+          ),
+        ),
+    ],
+  );
+
+  Widget _chooseBase(List<JsonMap> choices, String raw) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      const AppText(
+        'В каталоге несколько баз с этим названием. Выберите подходящую.',
+      ),
+      for (final base in choices)
+        OutlinedButton(
+          onPressed: () {
+            text.text = '$raw\nBase ID: ${base["id"]}';
+            editor.text(text.text);
+            editor.preview();
+          },
+          child: Text(
+            '${base["ru"]} · ${base["id"].toString().split("/").last}\nБроня ${base["armour"]} · Уклонение ${base["evasion"]} · Щит ${base["energyShield"]}',
           ),
         ),
     ],

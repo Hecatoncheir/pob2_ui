@@ -32,6 +32,7 @@ import 'tree_jewel_artwork.dart';
 import 'original_tree_artwork.dart';
 import 'attribute_picker.dart';
 import 'tree_point_counters.dart';
+import 'character_tables.dart';
 import 'tree_path_cubit.dart';
 import 'tree_path_panel.dart';
 import '../domain/node_power.dart';
@@ -728,6 +729,10 @@ class _TreeViewState extends State<TreeView>
   Widget _pointCounters() => TreePointCounters(
     widget.model.state.report!.points,
     mode: widget.model.state.treeMode,
+    limits: [
+      for (final key in pointKeys)
+        widget.model.state.report!.stats['${key}Limit'] as int?,
+    ],
     counts: (widget.model.state.report!.raw['pointCounts'] as List?)
         ?.cast<int>(),
     activeSet: widget.model.state.report!.weaponSet,

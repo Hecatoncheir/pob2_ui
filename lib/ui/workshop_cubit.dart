@@ -1682,6 +1682,11 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     staleMessage: _staleBuild,
     apply: (current) async {
       final (:xml, :progression) = splitTreeProgression(current.build!.xml);
+      if (effects.keys.any((key) => key != PartyEffect.aura)) {
+        throw const FormatException(
+          'Поддерживаются только свойства ауры союзника.',
+        );
+      }
       final candidate = PobBuildDocument(xml).withPartyEffects(effects);
       await _withTemporaryWorkbench((client) async {
         await client.call('pob_import_xml', {'xml': candidate});
@@ -3964,7 +3969,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
         backgroundTree: backgroundTree,
       );
       committed = true;
-      if (calculate) unawaited(_calculateEngineCondition(confirmed));
+      if (calculate) await _calculateEngineCondition(confirmed);
     });
     return (
       committed: committed,
@@ -3993,6 +3998,10 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   Future<void> _calculateEngineCondition(EngineSnapshot snapshot) async {
     try {
       await engineSession.calculate(snapshot);
+      await engineSession.waitForEvent(
+        snapshot.sessionId,
+        snapshot.revision + 1,
+      );
     } catch (error) {
       if (!isClosed && !_closing) addLog(error.toString());
     }

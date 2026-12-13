@@ -343,8 +343,21 @@ class TreePainter extends CustomPainter {
     for (final node in scene.tree.nodes) {
       if (!visible.contains(scene.points[node.id]!)) continue;
       paintNode(canvas, node);
+      if (node.disconnected) _disconnected(canvas, node);
       if (change != null) _progressionRing(canvas, node, change);
     }
+  }
+
+  void _disconnected(Canvas canvas, TreeNode node) {
+    final center = scene.points[node.id]!;
+    final r = _radius(node) + 5 / zoom;
+    final pen = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.2 / zoom
+      ..color = const Color(0xffff805f);
+    canvas.drawCircle(center, r, pen);
+    final slash = Offset(r * .7, -r * .7);
+    canvas.drawLine(center - slash, center + slash, pen);
   }
 
   void _progressionRing(

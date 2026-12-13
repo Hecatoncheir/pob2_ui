@@ -1,0 +1,7 @@
+<PathOfBuilding2>
+  <Build className="Witch" level="40"/>
+  <Party>
+    <ExportedBuffs name="Aura">+40 to maximum Life
++1 to Strength</ExportedBuffs>
+  </Party>
+</PathOfBuilding2>

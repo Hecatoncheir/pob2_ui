@@ -21,6 +21,8 @@ import 'package:pob2_ui/domain/party_effect.dart';
 import 'package:pob2_ui/domain/tree_allocation_mode.dart';
 import 'package:pob2_ui/domain/tree_progression.dart';
 import 'package:pob2_ui/ui/condition_editor_cubit.dart';
+import 'package:pob2_ui/ui/ggg_tree_art.dart';
+import 'package:pob2_ui/data/game_pack.dart';
 import 'package:pob2_ui/ui/node_power_cubit.dart';
 import 'package:pob2_ui/ui/workshop_cubit.dart';
 import 'package:xml/xml.dart';
@@ -29,6 +31,7 @@ import 'support/engine_mcp_peer.dart';
 import 'support/temporary_directory.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   final executable = Platform.environment['POB2_ENGINE_TEST_EXECUTABLE'];
   test(
     'Настоящие CLI/MCP доставляют правки Dart-клиенту, повтор и перезапуск не теряют события',
@@ -58,7 +61,7 @@ void main() {
       var connection = await EngineSessionClient.open(options);
       addTearDown(() => connection.close());
       await connection.create('main', 'Начальная', 'create');
-      final xml = await File('integration_test/fixtures/witch_fireball.xml')
+      final xml = await File('integration_test/fixtures/v2/witch_fireball.xml')
           .readAsString();
       final imported = await connection.create(
         'workshop',
@@ -158,7 +161,7 @@ void main() {
       executable != null && Platform.environment['POB2_UI_HOME'] != null;
   final workshopSkip = canUseWorkshop
       ? false
-      : 'Нужен отдельный профиль PoB II с Lua и MCP и бинарник движка';
+      : 'Нужен отдельный профиль PoB II с MCP и бинарник движка';
   test(
     'Штатное условие в общей сборке сохраняется в XML и переживает перезапуск',
     () => _checkSharedCondition(executable!),
@@ -210,7 +213,7 @@ void main() {
     timeout: const Timeout(Duration(minutes: 2)),
   );
   test(
-    'Аура союзника меняет расчёт Lua и сохраняется в XML и истории',
+    'Аура союзника меняет расчёт характеристик и сохраняется в XML и истории',
     () => _checkSharedParty(executable!),
     skip: _skipWorkshopRelease(canUseWorkshop),
     timeout: const Timeout(Duration(minutes: 2)),
@@ -310,7 +313,7 @@ Future<void> _checkLibraryMetadata(String executable) async {
   if (!await metadata.available) return;
   const fileName = 'Ведьма огня.xml';
   final builds = await Directory.fromUri(root.uri.resolve('builds')).create();
-  await File('integration_test/fixtures/witch_fireball.xml')
+  await File('integration_test/fixtures/v2/witch_fireball.xml')
       .copy(builds.uri.resolve(fileName).toFilePath());
   await File.fromUri(root.uri.resolve('pob-builds.json'))
       .writeAsString(jsonEncode({'directory': builds.path, 'migrated': true}));
@@ -369,7 +372,7 @@ Future<void> _checkSharedCondition(String executable) async {
     executable,
     'witch_fireball',
   );
-  expect(model.state.report!.config['enemyLevel'], 67);
+  expect(model.state.report!.config['areaLevel'], 67);
   final mcp = EngineMcpPeer(
     await Process.start(executable, ['mcp', '--attach', 'main', ...flags]),
   );
@@ -385,7 +388,7 @@ Future<void> _checkSharedCondition(String executable) async {
     bindCurrentBuild: true,
     useSessionXml: true,
   );
-  expect(model.state.report!.config['enemyLevel'], 79);
+  expect(model.state.report!.config['areaLevel'], 79);
   final saved = await file.readAsString();
   expect(await _cliBuildXml(executable, flags), saved);
   await _rejectDivergedFile(model, file, saved);
@@ -429,8 +432,8 @@ Future<void> _rejectDivergedFile(
 ) async {
   final form = _conditionForm(model)..text('81');
   final external = saved.replaceFirst(
-    'name="enemyLevel" number="79"',
-    'name="enemyLevel" number="80"',
+    'name="areaLevel" number="79"',
+    'name="areaLevel" number="80"',
   );
   expect(external, isNot(saved));
   await file.writeAsString(external);
@@ -483,7 +486,7 @@ Future<void> _checkPrimaryLibrary(String executable) async {
   final initialFile = File.fromUri(root.uri.resolve('builds/Fireball.xml'));
   expect(
     await initialFile.readAsBytes(),
-    await File('integration_test/fixtures/witch_fireball.xml').readAsBytes(),
+    await File('integration_test/fixtures/v2/witch_fireball.xml').readAsBytes(),
   );
   final file = await _renamePrimaryBuild(model, root);
   expect(
@@ -512,8 +515,7 @@ Future<void> _checkPrimaryLibrary(String executable) async {
   expect(resumed.state.document!.tree!.nodes, isNotEmpty);
   expect(resumed.state.document!.tree!.original, isNull);
   await resumed.waitForTreeArtwork();
-  expect(resumed.state.document!.tree?.original, isNotNull);
-  expect(resumed.state.document!.tree!.icons, isNotEmpty);
+  await _checkSharedArtwork(resumed);
   expect(resumed.state.document!.tree!.iconError, isNull);
   expect(await resumed.loadClasses(), isTrue);
   expect(resumed.engineSession.state.snapshot!.sessionId, id);
@@ -567,13 +569,17 @@ Future<void> _checkPrimaryWorkbenchIsolation(
   await model.requestTree();
   final captured = await model.captureProgression(model.progressionKey!);
   expect(captured, isNotNull, reason: model.state.error);
-  expect(captured!.parts, {ProgressionPart.tree, ProgressionPart.skills});
+  expect(captured!.parts, {
+    ProgressionPart.tree,
+    ProgressionPart.skills,
+    ProgressionPart.equipment,
+  });
 
   late WorkbenchClient temporary;
   final preview = await model.withWorkbenchPreview((client) async {
     temporary = client;
     await client.call('pob_set_config', {
-      'values': {'enemyLevel': 77},
+      'values': {'areaLevel': 77},
     });
     return client.exportBuildXml();
   });
@@ -581,18 +587,18 @@ Future<void> _checkPrimaryWorkbenchIsolation(
   expect(temporary.connected, isFalse);
   final condition = XmlDocument.parse(preview)
       .findAllElements('Input')
-      .singleWhere((input) => input.getAttribute('name') == 'enemyLevel');
+      .singleWhere((input) => input.getAttribute('name') == 'areaLevel');
   expect(condition.getAttribute('number'), '77');
   expect(PobBuildDocument(preview).notes, PobBuildDocument(xml).notes);
   expect(model.engineSession.state.snapshot, same(before));
   expect(await file.readAsString(), xml);
 
   await model.executeMcpEditorTool('pob_set_config', {
-    'values': {'enemyLevel': 81},
+    'values': {'areaLevel': 81},
   }, edit: true);
   final confirmed = model.engineSession.state.changes.last;
   expect(confirmed.snapshot.revision, before.revision + 1);
-  expect(model.state.report!.config['enemyLevel'], 81);
+  expect(model.state.report!.config['areaLevel'], 81);
   expect(await file.readAsString(), confirmed.snapshot.build!.xml);
 }
 
@@ -618,7 +624,7 @@ Future<void> _checkStaleWorkbenchPreview(WorkshopCubit model) async {
   await expectLater(
     model.withWorkbenchPreview((client) async {
       temporary = client;
-      await external.setCondition(before, 'enemyLevel', 82, 'preview-conflict');
+      await external.setCondition(before, 'areaLevel', 82, 'preview-conflict');
       await change;
       return client.exportBuildXml();
     }),
@@ -626,7 +632,7 @@ Future<void> _checkStaleWorkbenchPreview(WorkshopCubit model) async {
   );
   expect(temporary.connected, isFalse);
   await model.engineSession.waitForSnapshot();
-  expect(model.state.report!.config['enemyLevel'], 82);
+  expect(model.state.report!.config['areaLevel'], 82);
 }
 
 Future<void> _checkPrimaryCreation(WorkshopCubit model) async {
@@ -689,8 +695,8 @@ Future<void> _checkBuildFactory(String executable) async {
   final created = _expectFirstRevision(model, 'Ведьма из формы', 12);
   await _checkRejectedCreation(model, created, witch);
 
-  await model.importPobCharacter('Персонаж из PoB');
-  final imported = _expectFirstRevision(model, 'Персонаж из PoB', 42);
+  await model.importPobCharacter('Персонаж из данных GGG');
+  final imported = _expectFirstRevision(model, 'Персонаж из данных GGG', 42);
   expect(imported.sessionId, isNot(created.sessionId));
   expect(await model.exportXml(), imported.build!.xml);
   window.valid = false;
@@ -721,7 +727,7 @@ Future<void> _checkRejectedCreation(
   int witch,
 ) async {
   await model.createBuild(999, 12, name: 'Несуществующий класс');
-  expect(model.state.error, contains('Класс не найден'));
+  expect(model.state.error, contains('неизвестный класс GGG'));
   expect(model.engineSession.state.snapshot, same(created));
   final connection = await EngineSessionClient.open(
     model.engineSession.state.options,
@@ -765,10 +771,7 @@ class _CharacterWindow extends PobWindowRepository {
         'name': name,
         'class': 'Witch',
         'level': 42,
-        if (valid)
-          'passives': {
-            'hashes': [54447, 51184],
-          },
+        'passives': [valid ? _sharedPassive : 61419],
       };
 }
 
@@ -923,10 +926,10 @@ Future<_SharedWorkshop> _startWorkshop(
   );
 }
 
-const _sharedPassive = 51184;
+const _sharedPassive = 44871;
 
 Future<void> _checkSharedTree(String executable) async {
-  final opened = await _startWorkshop(executable, 'witch_weapon_paths');
+  final opened = await _startWorkshop(executable, 'witch_fireball');
   final mcp = EngineMcpPeer(
     await Process.start(executable, [
       'mcp',
@@ -1061,6 +1064,12 @@ Future<void> _checkSharedWorkshopEdits(String executable) async {
     {'id': 'Metadata/Items/Gems/SkillGemFlameWall', 'level': 1, 'quality': 0},
   ]);
   expect(add.committed, isTrue, reason: add.error);
+  final immediate = await model.previewEquipmentItem(
+    'Ring 1',
+    raw: 'Rarity: NORMAL\nLazuli Ring\n--------\n+25 to maximum Mana',
+  );
+  expect(immediate.compatible, isTrue);
+  expect(immediate.buildRevision, model.engineSession.state.snapshot!.revision);
   final groups = await opened.file.readAsString();
   expect(groups, contains('Дополнительная группа'));
   expect(await _cliBuildXml(executable, opened.flags), groups);
@@ -1072,8 +1081,9 @@ Future<void> _checkSharedParty(String executable) async {
   final opened = await _startWorkshop(executable, 'witch_fireball');
   final model = opened.model;
   final before = model.state.report!.stats['Life'] as num;
-  final exported = await File('integration_test/fixtures/party_aura_export.xml')
-      .readAsString();
+  final exported = await File(
+    'integration_test/fixtures/v2/party_aura_export.xml',
+  ).readAsString();
   final windowsXml = exported.replaceAll('\r\n', '\n').replaceAll('\n', '\r\n');
   final code = await encodePobShareCode(windowsXml);
   final effects = PobBuildDocument(await decodePobShareCode(code))
@@ -1265,7 +1275,7 @@ Future<void> _checkWorkshopReads(String executable) async {
   final graph = jsonDecode(geometry) as Map;
   expect(tree.nodes.length, (graph['nodes'] as List).length);
   expect(tree.edges.length, (graph['edges'] as List).length);
-  expect(tree.original, isNotNull);
+  expect(tree.version, '1.0.0');
   expect(await model.progressionPath(13397), [3936, 13397]);
   if (Platform.environment['POB2_ENGINE_TEST_WORKSHOP_TEXTURES'] == '1') {
     await _checkSharedArtwork(model);
@@ -1277,20 +1287,23 @@ Future<void> _checkWorkshopReads(String executable) async {
 Future<void> _checkSharedArtwork(WorkshopCubit model) async {
   await model.waitForTreeArtwork();
   final tree = model.state.document!.tree!;
-  final scene = tree.original!;
-  expect(scene.assetId, matches(RegExp(r'^[a-f0-9]{64}$')));
-  expect(tree.iconError, isNull);
+  expect(tree.version, '1.0.0');
   expect(
-    tree.icons.keys.toSet(),
-    scene.commands.map((command) => command.texture).toSet(),
+    tree.nodes.where((node) => (node.icon ?? '').isNotEmpty).length,
+    greaterThan(1000),
   );
+  final art = await GggTreeArt.load(
+    model.state.report!.characterClass,
+    pack: GamePack(Directory('assets/ggg'), GameFile.tree),
+  );
+  expect(art, isNotNull);
+  expect(tree.iconError, isNull);
 }
 
 Future<void> _checkSharedPower(WorkshopCubit model) async {
   final hovered = await model.previewNode(13397);
   expect(hovered.path, [13397, 3936]);
-  expect(hovered.scene?.assetId, isNotNull);
-  expect(hovered.images, isNotEmpty);
+  expect(hovered.lines, isNotEmpty);
 
   final power = NodePowerCubit(
     model.engine,
@@ -1305,12 +1318,18 @@ Future<void> _checkSharedPower(WorkshopCubit model) async {
   });
   addTearDown(subscription.cancel);
   await power.load();
-  expect(power.state.metrics.map((metric) => metric['id']), contains('Life'));
-  await power.configure((stat: 'Life', distance: 8, allocation: 'unallocated'));
+  expect(
+    power.state.metrics.map((metric) => metric['id']),
+    contains('armourPct'),
+  );
+  await power.configure((
+    stat: 'armourPct',
+    distance: 8,
+    allocation: 'unallocated',
+  ));
   await power.calculate();
   expect(power.state.error, isNull);
-  expect(power.state.report?.scene?.assetId, hovered.scene!.assetId);
-  expect(power.state.report?.images, isNotEmpty);
+
   expect(power.state.report?.entries, isNotEmpty);
   expect(updates, isNotEmpty);
 }
@@ -1343,7 +1362,7 @@ Future<void> _checkWorkshopForms(String executable) async {
   final model = opened.model;
   final before = await opened.file.readAsString();
   final conditions = jsonRows(model.state.report!.raw['conditionDefinitions']);
-  expect(conditions.any((row) => row['id'] == 'enemyLevel'), isTrue);
+  expect(conditions.any((row) => row['id'] == 'areaLevel'), isTrue);
   final description = await model.equipmentRepository().inspect(
     slot: 'Weapon 1',
     itemId: 1,
@@ -1351,7 +1370,12 @@ Future<void> _checkWorkshopForms(String executable) async {
   );
   expect(description.item.base, 'Wooden Club');
   expect(description.lines, isNotEmpty);
-  expect(description.comparison?.rows, isNotEmpty);
+  final ring = await model.equipmentRepository().inspect(
+    slot: 'Ring 1',
+    raw: 'Rarity: NORMAL\nLazuli Ring\n--------\n+25 to maximum Mana',
+    compare: true,
+  );
+  expect(ring.comparison?.rows, isNotEmpty);
   expect(
     description.buildRevision,
     model.engineSession.state.snapshot!.revision,
@@ -1381,15 +1405,17 @@ Future<void> _checkWorkshopSkillChoice(String executable) async {
   final options = before.skillStatSetSelector;
   final base = options['selected'] as int;
   final infused =
-      jsonRows(options['entries'])
-              .singleWhere((row) => row['label'] == 'Fire-Infused')['id']
+      jsonRows(options['entries']).singleWhere(
+            (row) => row['label'] == 'Взрыв с усилением огнём',
+          )['id']
           as int;
   final choose = model.mainSkillEditor();
   await choose('statSets', infused);
   expect(model.state.error, isNull);
   final after = model.state.report!;
   expect(after.skillStatSetSelector['selected'], infused);
-  expect(after.stats['TotalDPS'], isNot(before.stats['TotalDPS']));
+  expect(after.stats['AverageDamage'], 24);
+  expect(after.stats['HitDPS'], greaterThan(before.stats['HitDPS'] as num));
   final saved = await opened.file.readAsString();
   expect(saved, await _cliBuildXml(executable, opened.flags));
 
@@ -1518,14 +1544,14 @@ Future<void> _rejectStaleJewelPreview(
   final before = await mcp.call('export_build');
   final old = await model.previewSharedJewel(edit);
   final seen = model.stream.firstWhere(
-    (state) => !state.busy && state.report?.config['enemyLevel'] == 68,
+    (state) => !state.busy && state.report?.config['areaLevel'] == 68,
   );
   await mcp.call('edit_build', {
     'expected_revision': before['revision'],
     'request_id': 'jewel-outdated',
     'edit': {
       'config': {
-        'name': 'enemyLevel',
+        'name': 'areaLevel',
         'value': {'type': 'number', 'value': '68'},
       },
     },
@@ -1581,7 +1607,9 @@ Future<void> _checkSharedTreeSpecs(String executable) async {
   expect(model.state.report?.activeTreeSpec, 2);
   expect(model.state.report?.characterClass, 'Witch');
   expect(model.state.report?.socketedItems[61419]?['id'], 2);
-  expect(model.state.report?.stats['FireResist'], 27);
+  expect(model.state.report?.stats['FireResistTotal'], 17);
+  expect(model.state.report?.stats['FireResistPenalty'], -20);
+  expect(model.state.report?.stats['FireResist'], -3);
   expect(model.state.treeMode, TreeAllocationMode.weaponTwo);
   final selected = await mcp.call('export_build');
   expect(await file.readAsString(), selected['xml']);
@@ -1617,14 +1645,14 @@ Future<void> _rejectStaleSpecMenu(
   final oldSelection = model.treeSpecSelection();
   final original = await mcp.call('export_build');
   final updated = model.stream.firstWhere(
-    (state) => !state.busy && state.report?.config['enemyLevel'] == 41,
+    (state) => !state.busy && state.report?.config['areaLevel'] == 41,
   );
   await mcp.call('edit_build', {
     'expected_revision': original['revision'],
     'request_id': 'spec-stale',
     'edit': {
       'config': {
-        'name': 'enemyLevel',
+        'name': 'areaLevel',
         'value': {'type': 'number', 'value': '41'},
       },
     },
@@ -1646,14 +1674,14 @@ Future<void> _rejectStaleTreePreview(
   final old = await model.previewSharedTreeNode(_sharedPassive);
   expect(await mcp.call('export_build'), before);
   final seen = model.stream.firstWhere(
-    (state) => !state.busy && state.report?.config['enemyLevel'] == 68,
+    (state) => !state.busy && state.report?.config['areaLevel'] == 68,
   );
   await mcp.call('edit_build', {
     'expected_revision': before['revision'],
     'request_id': 'tree-outdated',
     'edit': {
       'config': {
-        'name': 'enemyLevel',
+        'name': 'areaLevel',
         'value': {'type': 'number', 'value': '68'},
       },
     },
@@ -1723,7 +1751,7 @@ Future<WorkshopCubit> _openWorkshop(
   EngineOptions? primary,
 }) async {
   final builds = await Directory.fromUri(root.uri.resolve('builds/')).create();
-  await File('integration_test/fixtures/$fixture.xml')
+  await File('integration_test/fixtures/v2/$fixture.xml')
       .copy(builds.uri.resolve('Fireball.xml').toFilePath());
   final library = PobBuildLibrary(root);
   await library.configure(builds.path);
@@ -1734,11 +1762,11 @@ Future<WorkshopCubit> _openWorkshop(
 ConditionEditorCubit _conditionForm(WorkshopCubit model) {
   final editor = ConditionEditorCubit(
     ConditionDefinition(
-      id: 'enemyLevel',
+      id: 'areaLevel',
       name: 'Уровень противника',
       type: 'count',
     ),
-    model.state.report!.config['enemyLevel'],
+    model.state.report!.config['areaLevel'],
     model.conditionEditorCommit(),
   );
   addTearDown(editor.close);
@@ -1751,14 +1779,14 @@ Future<void> _editWorkshopCondition(
 ) async {
   final stale = _conditionForm(model);
   final afterExternal = model.stream.firstWhere(
-    (state) => !state.busy && state.report?.config['enemyLevel'] == 68,
+    (state) => !state.busy && state.report?.config['areaLevel'] == 68,
   );
   await mcp.call('edit_build', {
     'expected_revision': 1,
     'request_id': 'condition-mcp',
     'edit': {
       'config': {
-        'name': 'enemyLevel',
+        'name': 'areaLevel',
         'value': {'type': 'number', 'value': '68'},
       },
     },
@@ -1769,9 +1797,9 @@ Future<void> _editWorkshopCondition(
   expect(stale.state.error, contains('Сборка изменилась'));
   final editor = _conditionForm(model)..text('79');
   expect(await editor.save(), isTrue, reason: editor.state.error);
-  expect(model.state.report!.config['enemyLevel'], 79);
+  expect(model.state.report!.config['areaLevel'], 79);
   final exported = await mcp.call('export_build');
-  expect(exported['xml'], contains('name="enemyLevel" number="79"'));
+  expect(exported['xml'], contains('name="areaLevel" number="79"'));
   final timer = Stopwatch()..start();
   while (model.engineSession.state.snapshot?.build?.calculation == null) {
     if (timer.elapsed > const Duration(seconds: 25)) {

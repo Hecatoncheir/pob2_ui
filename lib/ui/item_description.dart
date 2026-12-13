@@ -51,6 +51,29 @@ class ItemDescription extends StatelessWidget {
     },
   );
 
+  Widget _baseStats(Map<String, dynamic> base) => Padding(
+    padding: const EdgeInsets.only(top: 12),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (base['requirements']
+            case [final int str, final int dex, final int intel]
+            when str + dex + intel > 0)
+          AppText(
+            'Требования базы · Сила $str · Ловкость $dex · Интеллект $intel',
+          ),
+        if (base['attacksPerSecond'] case final num speed) ...[
+          AppText(
+            'Базовый физический урон ${base["physicalMin"]}–${base["physicalMax"]}',
+          ),
+          AppText(
+            'Атак в секунду ${speed.toStringAsFixed(2)} · Крит. шанс ${base["critChance"]}%',
+          ),
+        ],
+      ],
+    ),
+  );
+
   Widget _details(BuildContext context) => Column(
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -68,6 +91,8 @@ class ItemDescription extends StatelessWidget {
             bold: (line['size'] as num? ?? 14) >= 20,
             textAlign: TextAlign.center,
           ),
+      if (inspection.item.definition.isNotEmpty)
+        _baseStats(inspection.item.definition),
       if (inspection.item.unsupported.isNotEmpty) ...[
         const SizedBox(height: 16),
         const AppText(

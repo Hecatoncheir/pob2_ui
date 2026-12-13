@@ -153,11 +153,16 @@ void main() {
     final engine = NativeEngine(executable: executable);
     final result = await engine.calculate(examplePlan, '');
     expect(result['points'], 7);
+    expect(result.fields('pointBudget')['used'], [7, 0, 0, 0]);
+    // 100 на экипировке и 40 от дерева.
+    expect(result.fields('defenceBase')['Armour'], 140);
+    expect(result.fields('defenceBase')['Evasion'], 7);
     expect(result.fields('totals')['life'], 78);
     final resources = await engine.calculate({
       'version': 1,
       'class': 'Witch',
       'level': 22,
+      'rewards': {'weapon': 12, 'passives': 2, 'trials': 3},
       'areaLevel': 65,
       'resistances': {'fire': 165, 'chaos': -5},
       'maxResistances': {'fire': 20},
@@ -166,6 +171,7 @@ void main() {
     }, '');
     final values = resources.fields('resistances');
     expect(values['FireResist'], 90);
+    expect(resources.fields('pointBudget')['limits'], [35, 12, 12, 6]);
     expect(values['FireResistOverCap'], 15);
     expect(values['ColdResist'], -60);
     expect(values['ChaosResist'], -5);

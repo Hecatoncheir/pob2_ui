@@ -122,6 +122,10 @@ const _statNames = <String, String>{
   'armour': 'Броня',
   'evasion': 'Уклонение',
   'energyShield': 'Энергетический щит',
+  'passiveBonus': 'Очки пассивов',
+  'weaponConverted': 'Очки, доступные наборам',
+  'armourMore': 'Множитель брони',
+  'evasionMore': 'Множитель уклонения',
   'armourPct': 'Броня',
   'evasionPct': 'Уклонение',
   'energyShieldPct': 'Энергетический щит',
@@ -144,6 +148,8 @@ const _statNames = <String, String>{
   'choice': 'Характеристика на выбор',
 };
 const _flat = {
+  'passiveBonus',
+  'weaponConverted',
   'life',
   'mana',
   'spirit',
@@ -166,6 +172,10 @@ String _bonus(String key, Object? value) {
   final sign = !absolute && value is num && value > 0 ? '+' : '';
   return '${_statNames[key] ?? key} $sign${_number(value)}${_flat.contains(key) ? "" : "%"}';
 }
+
+bool _inDefenceTable(PlanJson report, String key) =>
+    report.fields('defenceBase').isNotEmpty &&
+    const {'armour', 'evasion', 'energyShield'}.contains(key);
 
 class _Report extends StatelessWidget {
   const _Report(this.state);
@@ -193,7 +203,8 @@ class _Report extends StatelessWidget {
               runSpacing: 8,
               children: [
                 for (final entry in totals.entries)
-                  if (!const {'life', 'mana', 'spirit'}.contains(entry.key))
+                  if (!const {'life', 'mana', 'spirit'}.contains(entry.key) &&
+                      !_inDefenceTable(report, entry.key))
                     Text(
                       '${_statNames[entry.key] ?? entry.key}  ${_number(entry.value)}',
                     ),
@@ -202,6 +213,16 @@ class _Report extends StatelessWidget {
             if (totals.containsKey('life')) ...[
               const Divider(height: 24),
               ResourceTable.fromPlan(report),
+            ],
+            if (report.fields('defenceBase').isNotEmpty) ...[
+              const Divider(height: 24),
+              const Text('Защита'),
+              DefenceTable.fromPlan(report),
+            ],
+            if (report.fields('pointBudget').isNotEmpty) ...[
+              const Divider(height: 24),
+              const Text('Очки дерева'),
+              PointTable.fromPlan(report.fields('pointBudget')),
             ],
             if (report.fields('resistances').isNotEmpty) ...[
               const Divider(height: 24),

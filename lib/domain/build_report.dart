@@ -167,6 +167,7 @@ const statGroups = <String, Map<String, String>>{
     'FullDPS': 'Полный DPS',
     'AverageDamage': 'Средний урон',
     'Speed': 'Скорость',
+    'CastSeconds': 'Базовое время, с',
     'CritChance': 'Крит. шанс',
     'HitChance': 'Шанс попадания',
   },

@@ -152,6 +152,21 @@ class _Inputs extends StatelessWidget {
           _resistanceInputs(model, 'maxResistances', 'Изменения максимумов, %'),
         ],
       ),
+      ExpansionTile(
+        title: const Text('Награды за задания и испытания'),
+        tilePadding: EdgeInsets.zero,
+        children: [
+          const Text(
+            'Укажите обычные очки отдельно от очков наборов. Каждое испытание даёт пару очков восхождения.',
+          ),
+          const SizedBox(height: 12),
+          _fields(model, 'rewards', const {
+            'passives': 'Обычные',
+            'weapon': 'Для наборов',
+            'trials': 'Испытания',
+          }),
+        ],
+      ),
       SwitchListTile(
         title: const Text('Расчёт одного попадания'),
         contentPadding: EdgeInsets.zero,

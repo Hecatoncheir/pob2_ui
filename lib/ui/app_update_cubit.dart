@@ -121,7 +121,7 @@ class AppUpdateCubit extends Cubit<AppUpdateState> {
       );
       return;
     }
-    if (release.version.compareTo(AppVersion.parse(appVersion)) <= 0) {
+    if (!release.version.updates(appVersion)) {
       _update(
         state.copyWith(
           phase: UpdatePhase.idle,

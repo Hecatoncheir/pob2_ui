@@ -2,13 +2,13 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/widgets.dart' show WidgetsBinding;
-import 'package:path/path.dart' as path;
 
-import 'domain/component.dart';
+import 'data/game_pack.dart';
+import 'ui/ggg_tree_art.dart';
 import 'ui/workshop_cubit.dart';
 
-const _name = 'Installer check';
-const _notes = 'Installer check notes';
+const _name = 'Проверка установки';
+const _notes = 'Проверка сохранения заметок';
 const _ring =
     'Item Class: Rings\nRarity: Rare\nTide Loop\nLazuli Ring\n'
     '--------\nItem Level: 80\n--------\n+50 to maximum Life\n';
@@ -78,15 +78,14 @@ Future<Map<String, Object?>> _checkBuild(
     if (stage == 'cleanup') await _cleanAndRollback(model, progress);
     if (stage == 'save') {
       progress.record('components');
-      if (!model.ready) await model.prepareComponents();
-      _require(model.state.error == null && model.luaReady, model);
+      _require(model.state.error == null && model.ready, model);
       await _saveBuild(model, progress);
     }
     progress.record(stage == 'save' ? 'xml-saved' : 'xml-reopened');
     final sessionId = await _checkInstalledSession(model, progress);
     final report = model.state.report;
     final id = model.state.library.activeId;
-    _require(model.state.error == null && model.luaReady, model);
+    _require(model.state.error == null && model.workspaceConnected, model);
     _require(report != null && id != null, model);
     _require(await model.buildNotes.readNotes(id!) == _notes, model);
     await _checkRestoredTreeArtwork(model, stage, progress);
@@ -96,7 +95,7 @@ Future<Map<String, Object?>> _checkBuild(
       'id': id,
       'level': report.level,
       'life': report.stats['Life'],
-      'dps': report.stats['TotalDPS'],
+      'dps': report.stats['HitDPS'],
     };
   } finally {
     await model.close();
@@ -135,7 +134,9 @@ Future<void> _checkRestoredTreeArtwork(
   await model.waitForTreeArtwork();
   final tree = model.state.document?.tree;
   if (tree?.iconError case final error?) throw StateError(error);
-  _require(tree != null && tree.icons.isNotEmpty, model);
+  _require(tree?.version == '1.0.0', model);
+  final art = await GggTreeArt.load(model.state.report!.characterClass);
+  _require(art != null, model);
   progress.record('tree-artwork-ready');
 }
 
@@ -143,35 +144,22 @@ Future<void> _cleanAndRollback(
   WorkshopCubit model,
   InstallerCheckProgress progress,
 ) async {
-  final repository = model.components;
-  final root = repository.store.root;
-  final original = repository.active[Component.pob]!.directory;
-  final rollback = repository.store.previous[Component.pob]?.directory;
-  if (rollback != null) _require(!path.equals(original, rollback), model);
   _checkWitch(model);
-  final obsolete = path.join('versions', 'pob-obsolete');
-  final entries = await model.previewProfileCleanup();
-  _require(entries.any((entry) => entry.relativePath == obsolete), model);
+  final pack = GamePack(model.components.store.root, GameFile.tree);
+  final bundled = pack.packaged;
   _require(
-    entries.any(
-      (entry) => path.split(entry.relativePath).first == 'tree-cache',
-    ),
+    bundled != null &&
+        !await pack.installed.exists() &&
+        !await pack.backup.exists(),
     model,
   );
-  final result = await model.cleanProfile(entries.toSet());
-  if (result.skipped.isNotEmpty) {
-    throw StateError(result.skipped.toString());
-  }
-  _require(result.bytes > 0, model);
-  _require(!await Directory(path.join(root.path, obsolete)).exists(), model);
+  await pack.install(bundled!);
+  await pack.remove();
+  _require(await pack.verified() != null, model);
+  await pack.restore();
+  _require((await pack.verified())?.path == pack.installed.path, model);
   _checkWitch(model);
-  progress.record('profile-cleaned');
-  if (rollback != null) {
-    await model.rollback();
-    _require(repository.active[Component.pob]?.directory == rollback, model);
-    _checkWitch(model);
-    progress.record('components-rollback-checked');
-  }
+  progress.record('game-pack-rollback-checked');
 }
 
 Future<Map<String, Object?>> _checkLink(
@@ -180,7 +168,7 @@ Future<Map<String, Object?>> _checkLink(
 ) async {
   final path = Platform.environment['POB2_UI_CHECK_LINK'];
   final previous = model.state.library.activeId;
-  _require(path != null && previous != null && model.luaReady, model);
+  _require(path != null && previous != null && model.workspaceConnected, model);
   final count = model.state.library.entries.length;
   progress.record('open-share-link');
   await model.importShareLink(await File(path!).readAsString());
@@ -192,7 +180,7 @@ Future<Map<String, Object?>> _checkLink(
   return {
     'source': model.state.report!.raw['source'],
     'id': id,
-    'dps': model.state.report!.stats['TotalDPS'],
+    'dps': model.state.report!.stats['HitDPS'],
   };
 }
 
@@ -207,9 +195,17 @@ Future<void> _saveBuild(
   progress.record('calculate-and-save');
   final before = model.state.report?.stats['Life'];
   _require(before is num && before > 0, model);
-  final edited = await model.equipItem('Ring 1', raw: _ring);
+  final preview = await model.previewEquipmentItem('Ring 1', raw: _ring);
+  final edited = await model.equipItem(
+    'Ring 1',
+    raw: _ring,
+    expectedRevision: preview.buildRevision,
+  );
   final after = model.state.report?.stats['Life'];
-  _require(edited.committed && after is num && after > (before as num), model);
+  _require(
+    edited.committed && after is num && after == (before as num) + 50,
+    model,
+  );
   final id = model.state.library.activeId!;
   await model.writeMcpNotes(id, _notes);
   await model.checkpoint();
@@ -230,13 +226,20 @@ Future<void> _openWitch(WorkshopCubit model) async {
   final classes = await model.loadNewBuildClasses();
   final witch = classes.firstWhere((row) => row['name'] == 'Witch');
   await model.createBuild(witch['id'] as int, 90, name: _name);
+  final added = await model.addSkillGroup('Морозная сфера', [
+    {'id': 'Metadata/Items/Gems/SkillGemFrostbolt', 'level': 10, 'quality': 0},
+  ]);
+  _require(
+    added.committed && model.state.report?.stats['HitDPS'] == 58.75,
+    model,
+  );
 }
 
 void _checkWitch(WorkshopCubit model) {
   final report = model.state.report;
   _require(report?.raw['source'] == 'ggg-native', model);
-  final dps = report?.stats['TotalDPS'];
-  _require(dps is num && (dps - 12.817708).abs() < 0.00001, model);
+  _require(report?.characterClass == 'Witch' && report?.level == 90, model);
+  _require(report?.raw['status'] == 'partial', model);
 }
 
 void _require(bool condition, WorkshopCubit model) {

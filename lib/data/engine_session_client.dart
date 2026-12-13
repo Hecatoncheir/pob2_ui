@@ -809,6 +809,7 @@ class EngineSessionClient
     portrait: value.portrait.isEmpty ? null : value.portrait,
     background: value.background.isEmpty ? null : value.background,
     preview: value.preview,
+    disconnected: value.disconnected,
   );
 
   @override

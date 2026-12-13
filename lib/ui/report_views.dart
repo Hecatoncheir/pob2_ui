@@ -14,6 +14,8 @@ import 'core/spark_theme.dart';
 import 'shell_bloc.dart';
 import 'resistance_table.dart';
 import 'resource_table.dart';
+import 'character_tables.dart';
+import 'modifier_sources.dart';
 import 'workshop_cubit.dart';
 import 'core/frosted_surface.dart';
 
@@ -70,6 +72,11 @@ class StatisticsPanel extends StatelessWidget {
                     (group) => _StatGroup(report, group.key, group.value),
                   ),
                   const SizedBox(height: 16),
+                  if (report.stats.containsKey('CommonPointsLimit'))
+                    PanelExpansionTile(
+                      title: 'Очки дерева',
+                      children: [PointTable(report.stats)],
+                    ),
                   const DotLabel('Расчёт на Go · данные GGG'),
                 ],
               ),
@@ -366,6 +373,13 @@ List<Widget> _statRows(BuildReport report, Map<String, String> entries) {
       report.stats.containsKey('FireResistTotal')) {
     return [ResistanceTable(report.stats)];
   }
+  if (entries.containsKey('Armour') && report.stats.containsKey('ArmourBase')) {
+    return [
+      DefenceTable(report.stats),
+      for (final key in ['EffectiveHitPool', 'BlockChance'])
+        StatRow(report: report, stat: key, label: statLabel(key)),
+    ];
+  }
   final showTable =
       entries.containsKey('Life') && report.stats.containsKey('LifeReserved');
   return [
@@ -511,23 +525,43 @@ class CalculationsView extends StatelessWidget {
         Wrap(
           spacing: 20,
           runSpacing: 20,
-          children: statGroups.entries
-              .map(
-                (group) => SizedBox(
-                  width: constraints.maxWidth < 360
-                      ? constraints.maxWidth - 44
-                      : 300,
-                  child: _CalculationGroup(
-                    report: report,
-                    title: group.key,
-                    entries: group.value,
+          children: [
+            if (report.stats.containsKey('CommonPointsLimit'))
+              SizedBox(
+                width: constraints.maxWidth < 360
+                    ? constraints.maxWidth - 44
+                    : 300,
+                child: SurfacePanel(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      AppText(
+                        'Очки дерева',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 14),
+                      PointTable(report.stats),
+                    ],
                   ),
                 ),
-              )
-              .toList(),
+              ),
+            ...statGroups.entries.map(
+              (group) => SizedBox(
+                width: constraints.maxWidth < 360
+                    ? constraints.maxWidth - 44
+                    : 300,
+                child: _CalculationGroup(
+                  report: report,
+                  title: group.key,
+                  entries: group.value,
+                ),
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 20),
         WarningButton(report: report),
+        if (report.raw['modifiers'] is List) ModifierSources(report),
         ExpansionTile(
           title: const AppText('Все показатели Go'),
           children: report.stats.entries

@@ -28,6 +28,9 @@ class _PartyEffectsDialog extends StatefulWidget {
 
 class _PartyEffectsDialogState extends State<_PartyEffectsDialog> {
   final _code = TextEditingController();
+  late final _aura = TextEditingController(
+    text: widget.editor.effects[PartyEffect.aura],
+  );
   late final _effects = {...widget.editor.effects};
   late final _selected = widget.editor.effects.keys.toSet();
   String? _error;
@@ -39,6 +42,7 @@ class _PartyEffectsDialogState extends State<_PartyEffectsDialog> {
 
   @override
   void dispose() {
+    _aura.dispose();
     _code.dispose();
     super.dispose();
   }
@@ -56,7 +60,26 @@ class _PartyEffectsDialogState extends State<_PartyEffectsDialog> {
           mainAxisSize: MainAxisSize.min,
           children: [
             const AppText(
-              'В оригинальном PoB включите Export Support и скопируйте код сборки союзника. Доступны только эффекты из этого экспорта.',
+              'Введите итоговые свойства ауры по одному на строку, например «+40 to maximum Life». Неучтённые строки появятся в отчёте.',
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
+              key: const Key('party-aura'),
+              controller: _aura,
+              enabled: !_busy,
+              minLines: 2,
+              maxLines: 6,
+              decoration: const InputDecoration(
+                label: AppText('Свойства ауры'),
+              ),
+              onChanged: (value) => setState(() {
+                _effects[PartyEffect.aura] = value.trim();
+                if (value.trim().isEmpty) {
+                  _selected.remove(PartyEffect.aura);
+                } else {
+                  _selected.add(PartyEffect.aura);
+                }
+              }),
             ),
             const SizedBox(height: 12),
             TextField(
@@ -143,11 +166,12 @@ class _PartyEffectsDialogState extends State<_PartyEffectsDialog> {
       final imported = PobBuildDocument(xml).partyEffects(exported: true);
       setState(() {
         _busy = false;
-        if (imported.isEmpty) {
-          _error = 'В коде PoB нет экспортированных эффектов союзника.';
+        if (!imported.containsKey(PartyEffect.aura)) {
+          _error = 'В коде нет свойств ауры союзника.';
         } else {
-          _effects.addAll(imported);
-          _selected.addAll(imported.keys);
+          _aura.text = imported[PartyEffect.aura]!;
+          _effects[PartyEffect.aura] = _aura.text;
+          _selected.add(PartyEffect.aura);
           _code.clear();
         }
       });

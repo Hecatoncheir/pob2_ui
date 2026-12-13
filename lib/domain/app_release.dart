@@ -19,6 +19,14 @@ class AppVersion implements Comparable<AppVersion> {
     );
   }
 
+  // Сервер возвращает стабильные выпуски. Кандидат можно обновить до той же базовой версии.
+  bool updates(String installed) {
+    if (major < 2) return false;
+    final base = installed.split('-').first;
+    final order = compareTo(AppVersion.parse(base));
+    return order > 0 || (order == 0 && installed.contains('-'));
+  }
+
   @override
   int compareTo(AppVersion other) {
     final left = [major, minor, patch];

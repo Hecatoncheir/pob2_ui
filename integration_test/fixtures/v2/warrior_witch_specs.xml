@@ -1,0 +1,31 @@
+<PathOfBuilding2>
+  <Build className="Warrior" ascendClassName="None" level="40" characterLevelAutoMode="false" mainSocketGroup="1" />
+  <Items activeItemSet="1">
+    <ItemSet id="1"><Slot name="Weapon 1" itemId="1" /></ItemSet>
+    <Item id="1">Rarity: NORMAL
+Wooden Club</Item>
+    <Item id="2">Rarity: RARE
+Reference Ruby
+Ruby
+--------
++17% to Fire Resistance</Item>
+  </Items>
+  <Skills activeSkillSet="1">
+    <SkillSet id="1">
+      <Skill label="Attack" enabled="true" includeInFullDPS="true" mainActiveSkill="1" mainActiveSkillCalcs="1" groupCount="1">
+        <Gem nameSpec="Rolling Slam" gemId="Metadata/Items/Gems/SkillGemRollingSlam" variantId="RollingSlam" skillId="RollingSlamPlayer" level="1" quality="0" enabled="true" statSetIndex="1" />
+      </Skill>
+    </SkillSet>
+  </Skills>
+  <Tree activeSpec="1">
+    <Spec title="Воин" treeVersion="1.0.0" classId="6" classInternalId="6" ascendClassId="0" nodes="47175,38646" />
+    <Spec title="Ведьма" treeVersion="1.0.0" classId="1" classInternalId="1" ascendClassId="0" nodes="54447,4739,22419,18407,47555,39886,56935,57710,8616,46819,14543,5314,29009,59362,62677,11736,18651,63863,8821,26905,61419,44871">
+      <WeaponSet2 nodes="44871" />
+      <Sockets><Socket nodeId="61419" itemId="2" /></Sockets>
+    </Spec>
+  </Tree>
+  <Config activeConfigSet="1">
+    <ConfigSet id="1"><Input name="areaLevel" number="1" /></ConfigSet>
+  </Config>
+  <Notes>Обе спецификации и заметка должны сохраниться.</Notes>
+</PathOfBuilding2>
