@@ -179,6 +179,20 @@ final resistanceLabels = {
       '${type.key}${row.key}': '${type.value} · ${row.value.toLowerCase()}',
 };
 
+const armourEventStats = {
+  'BaseArmourBreak': 'Базовое разрушение за удар',
+  'ArmourBreakPerHit': 'Разрушение брони за попадание',
+  'ArmourBreakSeconds': 'Длительность разрушения, с',
+  'FirstArmourBreakSeconds': 'До полного разрушения, с',
+  'ArmourBreakCount': 'Полных разрушений',
+  'ArmourBreakUptimePct': 'Броня полностью разрушена, % времени',
+  'SunderCount': 'Наложений расколотой брони',
+  'SunderedUptimePct': 'Броня расколота, % времени',
+  'ArmourBreakConsumed': 'Поглощений разрушения',
+  'ArmourBreakExpired': 'Истечений эффекта разрушения',
+  'FinalEnemyArmour': 'Броня в конце боя',
+};
+
 const skillDetails = {
   'BlinkCooldown': 'Перезарядка Скачка, с',
   'ManaPerRemnant': 'Мана за сгусток',
@@ -263,6 +277,12 @@ const skillDetails = {
   'DecayApplied': 'Накоплено разложения',
   'ContagionSpreadPct': 'Усиление инфекции при переносе, %',
   'TornadoElementalDPS': 'Стихийная часть урона торнадо в секунду',
+  'EnemyArmour': 'Оставшаяся броня цели',
+  'EnemyArmourLost': 'Разрушено брони цели',
+  'EnemyPhysicalHitTakenPct': 'Дополнительный физический урон от попаданий, %',
+  'EnemyPhysicalReduction': 'Снижение физического урона вручную, %',
+  ...armourEventStats,
+  'FullPhysicalBonusDPS': 'Дополнительный DPS от разрушения брони',
   'ManaWaitSeconds': 'Ожидание восстановления маны, с',
   'SummonedAttacks': 'Завершённых атак призванных зомби',
   'SummonedAttackSeconds': 'Суммарное время атак зомби, с',

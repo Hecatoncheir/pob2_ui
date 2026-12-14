@@ -393,6 +393,12 @@ abstract class AppLocalizations {
   /// **'Авто · {p0}'**
   String m1e2d243fd8(String p0);
 
+  /// Авто по цели или умению
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic based on target or skill'**
+  String get mb97241f045;
+
   /// Автоматическая оценка использует заданное здоровье или ориентир по уровню и типу цели. Значения для конкретных монстров не подтверждены. Введённые вручную пороги имеют приоритет.
   ///
   /// In en, this message translates to:
@@ -501,6 +507,18 @@ abstract class AppLocalizations {
   /// **'Базовая броня'**
   String get m0ec805f186;
 
+  /// Базовая броня определяется по уровню при выборе противника или использовании «Разрушителя брони». Введённое количество имеет приоритет, в том числе ноль. Снижение урона оценивается отдельно для каждого попадания.
+  ///
+  /// In en, this message translates to:
+  /// **'Selecting an enemy or using Armour Breaker enables level-based armour. A manual value, including zero, takes precedence. Damage reduction is estimated per hit.'**
+  String get mf61bf2c40d;
+
+  /// Базовая броня показана для справки. Для её учёта выберите противника или включите расчёт брони в условиях.
+  ///
+  /// In en, this message translates to:
+  /// **'Base armour is shown for reference. Select an enemy or enable armour calculation in the conditions to apply it.'**
+  String get maf593c1213;
+
   /// Базовая длительность, с
   ///
   /// In en, this message translates to:
@@ -512,6 +530,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Базовое время атаки, с'**
   String get m7d0691fa13;
+
+  /// Базовое разрушение за удар
+  ///
+  /// In en, this message translates to:
+  /// **'Base armour break per hit'**
+  String get m0893c33d3d;
 
   /// Базовые атаки всей группы, урон/с
   ///
@@ -693,6 +717,54 @@ abstract class AppLocalizations {
   /// **'Armour'**
   String get mb1ff29da2c;
 
+  /// Броня в конце боя
+  ///
+  /// In en, this message translates to:
+  /// **'Armour at the end of combat'**
+  String get m8f9ee46af1;
+
+  /// Броня в начале боя
+  ///
+  /// In en, this message translates to:
+  /// **'Armour at the start of combat'**
+  String get m4fc34d21b4;
+
+  /// Броня в ротации
+  ///
+  /// In en, this message translates to:
+  /// **'Armour during rotation'**
+  String get mf6d42b8ef5;
+
+  /// Броня полностью разрушена
+  ///
+  /// In en, this message translates to:
+  /// **'Fully broken armour'**
+  String get mecc50ddd01;
+
+  /// Броня полностью разрушена, % времени
+  ///
+  /// In en, this message translates to:
+  /// **'Fully broken armour uptime, %'**
+  String get m3a83b0d233;
+
+  /// Броня полностью разрушена. Бонус действует на попадания и не усиливает постепенный урон.
+  ///
+  /// In en, this message translates to:
+  /// **'Armour is fully broken. The bonus applies to hits and has no effect on damage over time.'**
+  String get m5980f8e1b3;
+
+  /// Броня расколота
+  ///
+  /// In en, this message translates to:
+  /// **'Sundered armour'**
+  String get mecda543085;
+
+  /// Броня расколота, % времени
+  ///
+  /// In en, this message translates to:
+  /// **'Sundered armour uptime, %'**
+  String get m80da647281;
+
   /// Броня щита
   ///
   /// In en, this message translates to:
@@ -830,6 +902,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'В процессе боя'**
   String get mdd6be0d609;
+
+  /// В ротации броня меняется после попаданий. Отдельное умение показано для начала боя.
+  ///
+  /// In en, this message translates to:
+  /// **'In the rotation, armour changes after hits. Individual skill damage is shown for the start of combat.'**
+  String get mf9e7ac9701;
 
   /// В этом сценарии средний урон равен нулю. EHP не определено.
   ///
@@ -2001,6 +2079,12 @@ abstract class AppLocalizations {
   /// **'Длительность боя, с'**
   String get mc5ab49e318;
 
+  /// Длительность разрушения, с
+  ///
+  /// In en, this message translates to:
+  /// **'Break duration, s'**
+  String get m70235b684d;
+
   /// Длительность цикла, с
   ///
   /// In en, this message translates to:
@@ -2156,6 +2240,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'До ограничений запаса'**
   String get mcf1802a3e3;
+
+  /// До полного разрушения, с
+  ///
+  /// In en, this message translates to:
+  /// **'Time to fully break armour, s'**
+  String get mf3d310dfb9;
 
   /// До убийства при победе, с
   ///
@@ -2331,6 +2421,12 @@ abstract class AppLocalizations {
   /// **'Additional slots'**
   String get mf0216281b8;
 
+  /// Дополнительный DPS от разрушения брони
+  ///
+  /// In en, this message translates to:
+  /// **'Extra DPS from broken armour'**
+  String get m0824280f46;
+
   /// Дополнительный периодический урон по герою от Истощения, %
   ///
   /// In en, this message translates to:
@@ -2342,6 +2438,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Broken Stance damage before mitigation'**
   String get mb086acee47;
+
+  /// Дополнительный физический урон от попаданий, %
+  ///
+  /// In en, this message translates to:
+  /// **'Increased physical damage taken from hits, %'**
+  String get md2f08a24ab;
 
   /// Дополнительных ударов
   ///
@@ -2583,11 +2685,23 @@ abstract class AppLocalizations {
   /// **'Loading: HTTP {p0}'**
   String m7ac5d410c5(String p0);
 
+  /// Заданная броня цели
+  ///
+  /// In en, this message translates to:
+  /// **'Specified enemy armour'**
+  String get m480449acdf;
+
   /// Заданные
   ///
   /// In en, this message translates to:
   /// **'Configured'**
   String get m09fef6d0df;
+
+  /// Заданный процент, включая ноль, заменяет оценку снижения урона по броне. Бонус за полное разрушение учитывается отдельно.
+  ///
+  /// In en, this message translates to:
+  /// **'A manual percentage, including zero, overrides estimated armour mitigation. The Fully Broken Armour bonus applies separately.'**
+  String get m83502aa616;
 
   /// Заданный удар
   ///
@@ -3032,6 +3146,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Истекло'**
   String get md5cd524fe2;
+
+  /// Истечений эффекта разрушения
+  ///
+  /// In en, this message translates to:
+  /// **'Armour breaks expired'**
+  String get mbb13a53474;
 
   /// Источники показателей
   ///
@@ -3812,6 +3932,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Decay applied'**
   String get ma315d214c5;
+
+  /// Наложений расколотой брони
+  ///
+  /// In en, this message translates to:
+  /// **'Sundered armour applications'**
+  String get m3997f5142f;
 
   /// Наложено проколов
   ///
@@ -4948,6 +5074,18 @@ abstract class AppLocalizations {
   /// **'Особых атак и команд'**
   String get me4ba7f3da5;
 
+  /// Оставшаяся броня цели
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining enemy armour'**
+  String get m533ec261c4;
+
+  /// Оставшееся время уже наложенного эффекта. Без этого значения начальное разрушение сохраняется весь бой, а при наличии умений разрушения действует их обычный срок.
+  ///
+  /// In en, this message translates to:
+  /// **'Time left on an existing effect. If omitted, the initial break lasts throughout combat or for its regular duration when using armour break skills.'**
+  String get meec915e117;
+
   /// Осталось
   ///
   /// In en, this message translates to:
@@ -5163,6 +5301,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Preview support'**
   String get m28af538cbc;
+
+  /// Оценка по базовой броне для уровня противника
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated from base armour at the target’s level'**
+  String get m91b0d4f1ab;
+
+  /// Оценка по заданной броне противника
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated from the specified enemy armour'**
+  String get m8e8a1f5556;
 
   /// Оценка ≈ {p0}
   ///
@@ -5536,6 +5686,12 @@ abstract class AppLocalizations {
   /// **'Повторы Высвобождения'**
   String get mc62ebe1747;
 
+  /// Поглощений разрушения
+  ///
+  /// In en, this message translates to:
+  /// **'Full armour breaks consumed'**
+  String get m9f1b0d3e90;
+
   /// Поглощений электризации
   ///
   /// In en, this message translates to:
@@ -5758,6 +5914,12 @@ abstract class AppLocalizations {
   /// **'Show more'**
   String get mc6826c7837;
 
+  /// Полное разрушение брони увеличивает физический урон от попаданий на 25%. Расколотая броня добавляет ещё 25% и требует полного разрушения.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully Broken Armour increases physical damage taken from hits by 25%. Sundered Armour adds another 25% and requires Fully Broken Armour.'**
+  String get md10a18c40f;
+
   /// Полнота расчёта
   ///
   /// In en, this message translates to:
@@ -5787,6 +5949,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Полный щит, % времени'**
   String get m9de8552cfb;
+
+  /// Полных разрушений
+  ///
+  /// In en, this message translates to:
+  /// **'Full armour breaks'**
+  String get mcab93f4308;
 
   /// Получаемый урон молнией
   ///
@@ -6670,6 +6838,18 @@ abstract class AppLocalizations {
   /// **'Allow editing via pob2mcp'**
   String get mf37e6a26e7;
 
+  /// Разрушение брони за попадание
+  ///
+  /// In en, this message translates to:
+  /// **'Armour break per hit'**
+  String get m0f99fa71d3;
+
+  /// Разрушено брони цели
+  ///
+  /// In en, this message translates to:
+  /// **'Armour broken on target'**
+  String get m0cfec391ad;
+
   /// Разрядов сфер
   ///
   /// In en, this message translates to:
@@ -7461,6 +7641,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Снижение сопротивления, %'**
   String get m90c79fbb5d;
+
+  /// Снижение физического урона вручную, %
+  ///
+  /// In en, this message translates to:
+  /// **'Manual physical damage reduction, %'**
+  String get m0b68b0da51;
+
+  /// Снижение физического урона задано вручную. Броня не применяется повторно.
+  ///
+  /// In en, this message translates to:
+  /// **'Physical damage reduction is set manually. Armour does not apply a second time.'**
+  String get mc963c470bb;
 
   /// Снимок лиги
   ///
@@ -8277,6 +8469,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Укажите число от {p0} до {p1}'**
   String mef689a5434(String p0, String p1);
+
+  /// Укажите, сколько брони разрушено к началу боя. При достижении исходной брони выше нуля включается полное разрушение.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the amount of armour already broken at the start of combat. Reaching the positive initial armour value fully breaks it.'**
+  String get m870e73bc51;
 
   /// Уклонение
   ///

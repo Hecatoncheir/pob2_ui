@@ -178,6 +178,9 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get mb97241f045 => 'Авто по цели или умению';
+
+  @override
   String get mf175ce8f5e =>
       'Автоматическая оценка использует заданное здоровье или ориентир по уровню и типу цели. Значения для конкретных монстров не подтверждены. Введённые вручную пороги имеют приоритет.';
 
@@ -239,10 +242,21 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m0ec805f186 => 'Базовая броня';
 
   @override
+  String get mf61bf2c40d =>
+      'Базовая броня определяется по уровню при выборе противника или использовании «Разрушителя брони». Введённое количество имеет приоритет, в том числе ноль. Снижение урона оценивается отдельно для каждого попадания.';
+
+  @override
+  String get maf593c1213 =>
+      'Базовая броня показана для справки. Для её учёта выберите противника или включите расчёт брони в условиях.';
+
+  @override
   String get m7b23de0a47 => 'Базовая длительность, с';
 
   @override
   String get m7d0691fa13 => 'Базовое время атаки, с';
+
+  @override
+  String get m0893c33d3d => 'Базовое разрушение за удар';
 
   @override
   String get mcb101f0514 => 'Базовые атаки всей группы, урон/с';
@@ -337,6 +351,31 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mb1ff29da2c => 'Armadura';
 
   @override
+  String get m8f9ee46af1 => 'Броня в конце боя';
+
+  @override
+  String get m4fc34d21b4 => 'Броня в начале боя';
+
+  @override
+  String get mf6d42b8ef5 => 'Броня в ротации';
+
+  @override
+  String get mecc50ddd01 => 'Броня полностью разрушена';
+
+  @override
+  String get m3a83b0d233 => 'Броня полностью разрушена, % времени';
+
+  @override
+  String get m5980f8e1b3 =>
+      'Броня полностью разрушена. Бонус действует на попадания и не усиливает постепенный урон.';
+
+  @override
+  String get mecda543085 => 'Броня расколота';
+
+  @override
+  String get m80da647281 => 'Броня расколота, % времени';
+
+  @override
   String get mc5e24db5ab => 'Броня щита';
 
   @override
@@ -412,6 +451,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mdd6be0d609 => 'В процессе боя';
+
+  @override
+  String get mf9e7ac9701 =>
+      'В ротации броня меняется после попаданий. Отдельное умение показано для начала боя.';
 
   @override
   String get mf3194a3cde =>
@@ -1035,6 +1078,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mc5ab49e318 => 'Длительность боя, с';
 
   @override
+  String get m70235b684d => 'Длительность разрушения, с';
+
+  @override
   String get m64ecf082bb => 'Длительность цикла, с';
 
   @override
@@ -1119,6 +1165,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mcf1802a3e3 => 'До ограничений запаса';
+
+  @override
+  String get mf3d310dfb9 => 'До полного разрушения, с';
 
   @override
   String get m2f36f5f0a5 => 'До убийства при победе, с';
@@ -1214,11 +1263,17 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mf0216281b8 => 'Células adicionais';
 
   @override
+  String get m0824280f46 => 'Дополнительный DPS от разрушения брони';
+
+  @override
   String get m39aae66532 =>
       'Дополнительный периодический урон по герою от Истощения, %';
 
   @override
   String get mb086acee47 => 'Дополнительный урон от разбитой стойки до защиты';
+
+  @override
+  String get md2f08a24ab => 'Дополнительный физический урон от попаданий, %';
 
   @override
   String get m18becb1cb2 => 'Дополнительных ударов';
@@ -1355,7 +1410,14 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get m480449acdf => 'Заданная броня цели';
+
+  @override
   String get m09fef6d0df => 'Configurado';
+
+  @override
+  String get m83502aa616 =>
+      'Заданный процент, включая ноль, заменяет оценку снижения урона по броне. Бонус за полное разрушение учитывается отдельно.';
 
   @override
   String get m051fff3e5a => 'Заданный удар';
@@ -1582,6 +1644,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get md5cd524fe2 => 'Истекло';
+
+  @override
+  String get mbb13a53474 => 'Истечений эффекта разрушения';
 
   @override
   String get mf166866e49 => 'Источники показателей';
@@ -1988,6 +2053,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get ma315d214c5 => 'Накоплено разложения';
+
+  @override
+  String get m3997f5142f => 'Наложений расколотой брони';
 
   @override
   String get m4e96976606 => 'Наложено проколов';
@@ -2640,6 +2708,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get me4ba7f3da5 => 'Особых атак и команд';
 
   @override
+  String get m533ec261c4 => 'Оставшаяся броня цели';
+
+  @override
+  String get meec915e117 =>
+      'Оставшееся время уже наложенного эффекта. Без этого значения начальное разрушение сохраняется весь бой, а при наличии умений разрушения действует их обычный срок.';
+
+  @override
   String get m0246a2516c => 'Осталось';
 
   @override
@@ -2748,6 +2823,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m28af538cbc => 'Avaliar suporte';
+
+  @override
+  String get m91b0d4f1ab => 'Оценка по базовой броне для уровня противника';
+
+  @override
+  String get m8e8a1f5556 => 'Оценка по заданной броне противника';
 
   @override
   String m1f7a191cf3(String p0) {
@@ -2960,6 +3041,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mc62ebe1747 => 'Повторы Высвобождения';
 
   @override
+  String get m9f1b0d3e90 => 'Поглощений разрушения';
+
+  @override
   String get md76d0ef44c => 'Поглощений электризации';
 
   @override
@@ -3073,6 +3157,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mc6826c7837 => 'Mostrar mais';
 
   @override
+  String get md10a18c40f =>
+      'Полное разрушение брони увеличивает физический урон от попаданий на 25%. Расколотая броня добавляет ещё 25% и требует полного разрушения.';
+
+  @override
   String get m8776693037 => 'Полнота расчёта';
 
   @override
@@ -3086,6 +3174,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m9de8552cfb => 'Полный щит, % времени';
+
+  @override
+  String get mcab93f4308 => 'Полных разрушений';
 
   @override
   String get m56f7dfa459 => 'Dano de Relâmpago Capturado';
@@ -3562,6 +3653,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mf37e6a26e7 => 'Permitir edição pelo pob2mcp';
 
   @override
+  String get m0f99fa71d3 => 'Разрушение брони за попадание';
+
+  @override
+  String get m0cfec391ad => 'Разрушено брони цели';
+
+  @override
   String get m1f41c24875 => 'Разрядов сфер';
 
   @override
@@ -3986,6 +4083,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m90c79fbb5d => 'Снижение сопротивления, %';
+
+  @override
+  String get m0b68b0da51 => 'Снижение физического урона вручную, %';
+
+  @override
+  String get mc963c470bb =>
+      'Снижение физического урона задано вручную. Броня не применяется повторно.';
 
   @override
   String get m6674f003b5 => 'Снимок лиги';
@@ -4424,6 +4528,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String mef689a5434(String p0, String p1) {
     return 'Укажите число от $p0 до $p1';
   }
+
+  @override
+  String get m870e73bc51 =>
+      'Укажите, сколько брони разрушено к началу боя. При достижении исходной брони выше нуля включается полное разрушение.';
 
   @override
   String get mdf00fd3d66 => 'Evasão';
@@ -5152,6 +5260,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
+  String get mb97241f045 => 'Авто по цели или умению';
+
+  @override
   String get mf175ce8f5e =>
       'Автоматическая оценка использует заданное здоровье или ориентир по уровню и типу цели. Значения для конкретных монстров не подтверждены. Введённые вручную пороги имеют приоритет.';
 
@@ -5213,10 +5324,21 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m0ec805f186 => 'Базовая броня';
 
   @override
+  String get mf61bf2c40d =>
+      'Базовая броня определяется по уровню при выборе противника или использовании «Разрушителя брони». Введённое количество имеет приоритет, в том числе ноль. Снижение урона оценивается отдельно для каждого попадания.';
+
+  @override
+  String get maf593c1213 =>
+      'Базовая броня показана для справки. Для её учёта выберите противника или включите расчёт брони в условиях.';
+
+  @override
   String get m7b23de0a47 => 'Базовая длительность, с';
 
   @override
   String get m7d0691fa13 => 'Базовое время атаки, с';
+
+  @override
+  String get m0893c33d3d => 'Базовое разрушение за удар';
 
   @override
   String get mcb101f0514 => 'Базовые атаки всей группы, урон/с';
@@ -5311,6 +5433,31 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mb1ff29da2c => 'Armadura';
 
   @override
+  String get m8f9ee46af1 => 'Броня в конце боя';
+
+  @override
+  String get m4fc34d21b4 => 'Броня в начале боя';
+
+  @override
+  String get mf6d42b8ef5 => 'Броня в ротации';
+
+  @override
+  String get mecc50ddd01 => 'Броня полностью разрушена';
+
+  @override
+  String get m3a83b0d233 => 'Броня полностью разрушена, % времени';
+
+  @override
+  String get m5980f8e1b3 =>
+      'Броня полностью разрушена. Бонус действует на попадания и не усиливает постепенный урон.';
+
+  @override
+  String get mecda543085 => 'Броня расколота';
+
+  @override
+  String get m80da647281 => 'Броня расколота, % времени';
+
+  @override
   String get mc5e24db5ab => 'Броня щита';
 
   @override
@@ -5386,6 +5533,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get mdd6be0d609 => 'В процессе боя';
+
+  @override
+  String get mf9e7ac9701 =>
+      'В ротации броня меняется после попаданий. Отдельное умение показано для начала боя.';
 
   @override
   String get mf3194a3cde =>
@@ -6009,6 +6160,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mc5ab49e318 => 'Длительность боя, с';
 
   @override
+  String get m70235b684d => 'Длительность разрушения, с';
+
+  @override
   String get m64ecf082bb => 'Длительность цикла, с';
 
   @override
@@ -6093,6 +6247,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get mcf1802a3e3 => 'До ограничений запаса';
+
+  @override
+  String get mf3d310dfb9 => 'До полного разрушения, с';
 
   @override
   String get m2f36f5f0a5 => 'До убийства при победе, с';
@@ -6188,11 +6345,17 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mf0216281b8 => 'Células adicionais';
 
   @override
+  String get m0824280f46 => 'Дополнительный DPS от разрушения брони';
+
+  @override
   String get m39aae66532 =>
       'Дополнительный периодический урон по герою от Истощения, %';
 
   @override
   String get mb086acee47 => 'Дополнительный урон от разбитой стойки до защиты';
+
+  @override
+  String get md2f08a24ab => 'Дополнительный физический урон от попаданий, %';
 
   @override
   String get m18becb1cb2 => 'Дополнительных ударов';
@@ -6329,7 +6492,14 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
+  String get m480449acdf => 'Заданная броня цели';
+
+  @override
   String get m09fef6d0df => 'Configurado';
+
+  @override
+  String get m83502aa616 =>
+      'Заданный процент, включая ноль, заменяет оценку снижения урона по броне. Бонус за полное разрушение учитывается отдельно.';
 
   @override
   String get m051fff3e5a => 'Заданный удар';
@@ -6556,6 +6726,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get md5cd524fe2 => 'Истекло';
+
+  @override
+  String get mbb13a53474 => 'Истечений эффекта разрушения';
 
   @override
   String get mf166866e49 => 'Источники показателей';
@@ -6962,6 +7135,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get ma315d214c5 => 'Накоплено разложения';
+
+  @override
+  String get m3997f5142f => 'Наложений расколотой брони';
 
   @override
   String get m4e96976606 => 'Наложено проколов';
@@ -7614,6 +7790,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get me4ba7f3da5 => 'Особых атак и команд';
 
   @override
+  String get m533ec261c4 => 'Оставшаяся броня цели';
+
+  @override
+  String get meec915e117 =>
+      'Оставшееся время уже наложенного эффекта. Без этого значения начальное разрушение сохраняется весь бой, а при наличии умений разрушения действует их обычный срок.';
+
+  @override
   String get m0246a2516c => 'Осталось';
 
   @override
@@ -7722,6 +7905,12 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m28af538cbc => 'Avaliar suporte';
+
+  @override
+  String get m91b0d4f1ab => 'Оценка по базовой броне для уровня противника';
+
+  @override
+  String get m8e8a1f5556 => 'Оценка по заданной броне противника';
 
   @override
   String m1f7a191cf3(String p0) {
@@ -7934,6 +8123,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mc62ebe1747 => 'Повторы Высвобождения';
 
   @override
+  String get m9f1b0d3e90 => 'Поглощений разрушения';
+
+  @override
   String get md76d0ef44c => 'Поглощений электризации';
 
   @override
@@ -8047,6 +8239,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mc6826c7837 => 'Mostrar mais';
 
   @override
+  String get md10a18c40f =>
+      'Полное разрушение брони увеличивает физический урон от попаданий на 25%. Расколотая броня добавляет ещё 25% и требует полного разрушения.';
+
+  @override
   String get m8776693037 => 'Полнота расчёта';
 
   @override
@@ -8060,6 +8256,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m9de8552cfb => 'Полный щит, % времени';
+
+  @override
+  String get mcab93f4308 => 'Полных разрушений';
 
   @override
   String get m56f7dfa459 => 'Dano de Relâmpago Capturado';
@@ -8536,6 +8735,12 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mf37e6a26e7 => 'Permitir edição pelo pob2mcp';
 
   @override
+  String get m0f99fa71d3 => 'Разрушение брони за попадание';
+
+  @override
+  String get m0cfec391ad => 'Разрушено брони цели';
+
+  @override
   String get m1f41c24875 => 'Разрядов сфер';
 
   @override
@@ -8960,6 +9165,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m90c79fbb5d => 'Снижение сопротивления, %';
+
+  @override
+  String get m0b68b0da51 => 'Снижение физического урона вручную, %';
+
+  @override
+  String get mc963c470bb =>
+      'Снижение физического урона задано вручную. Броня не применяется повторно.';
 
   @override
   String get m6674f003b5 => 'Снимок лиги';
@@ -9398,6 +9610,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String mef689a5434(String p0, String p1) {
     return 'Укажите число от $p0 до $p1';
   }
+
+  @override
+  String get m870e73bc51 =>
+      'Укажите, сколько брони разрушено к началу боя. При достижении исходной брони выше нуля включается полное разрушение.';
 
   @override
   String get mdf00fd3d66 => 'Evasão';

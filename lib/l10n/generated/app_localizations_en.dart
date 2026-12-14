@@ -177,6 +177,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get mb97241f045 => 'Automatic based on target or skill';
+
+  @override
   String get mf175ce8f5e =>
       'Автоматическая оценка использует заданное здоровье или ориентир по уровню и типу цели. Значения для конкретных монстров не подтверждены. Введённые вручную пороги имеют приоритет.';
 
@@ -238,10 +241,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m0ec805f186 => 'Базовая броня';
 
   @override
+  String get mf61bf2c40d =>
+      'Selecting an enemy or using Armour Breaker enables level-based armour. A manual value, including zero, takes precedence. Damage reduction is estimated per hit.';
+
+  @override
+  String get maf593c1213 =>
+      'Base armour is shown for reference. Select an enemy or enable armour calculation in the conditions to apply it.';
+
+  @override
   String get m7b23de0a47 => 'Базовая длительность, с';
 
   @override
   String get m7d0691fa13 => 'Базовое время атаки, с';
+
+  @override
+  String get m0893c33d3d => 'Base armour break per hit';
 
   @override
   String get mcb101f0514 => 'Базовые атаки всей группы, урон/с';
@@ -336,6 +350,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mb1ff29da2c => 'Armour';
 
   @override
+  String get m8f9ee46af1 => 'Armour at the end of combat';
+
+  @override
+  String get m4fc34d21b4 => 'Armour at the start of combat';
+
+  @override
+  String get mf6d42b8ef5 => 'Armour during rotation';
+
+  @override
+  String get mecc50ddd01 => 'Fully broken armour';
+
+  @override
+  String get m3a83b0d233 => 'Fully broken armour uptime, %';
+
+  @override
+  String get m5980f8e1b3 =>
+      'Armour is fully broken. The bonus applies to hits and has no effect on damage over time.';
+
+  @override
+  String get mecda543085 => 'Sundered armour';
+
+  @override
+  String get m80da647281 => 'Sundered armour uptime, %';
+
+  @override
   String get mc5e24db5ab => 'Броня щита';
 
   @override
@@ -411,6 +450,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mdd6be0d609 => 'В процессе боя';
+
+  @override
+  String get mf9e7ac9701 =>
+      'In the rotation, armour changes after hits. Individual skill damage is shown for the start of combat.';
 
   @override
   String get mf3194a3cde =>
@@ -1030,6 +1073,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mc5ab49e318 => 'Длительность боя, с';
 
   @override
+  String get m70235b684d => 'Break duration, s';
+
+  @override
   String get m64ecf082bb => 'Длительность цикла, с';
 
   @override
@@ -1114,6 +1160,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mcf1802a3e3 => 'До ограничений запаса';
+
+  @override
+  String get mf3d310dfb9 => 'Time to fully break armour, s';
 
   @override
   String get m2f36f5f0a5 => 'До убийства при победе, с';
@@ -1208,10 +1257,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mf0216281b8 => 'Additional slots';
 
   @override
+  String get m0824280f46 => 'Extra DPS from broken armour';
+
+  @override
   String get m39aae66532 => 'Increased damage over time taken from Withered, %';
 
   @override
   String get mb086acee47 => 'Broken Stance damage before mitigation';
+
+  @override
+  String get md2f08a24ab => 'Increased physical damage taken from hits, %';
 
   @override
   String get m18becb1cb2 => 'Дополнительных ударов';
@@ -1348,7 +1403,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get m480449acdf => 'Specified enemy armour';
+
+  @override
   String get m09fef6d0df => 'Configured';
+
+  @override
+  String get m83502aa616 =>
+      'A manual percentage, including zero, overrides estimated armour mitigation. The Fully Broken Armour bonus applies separately.';
 
   @override
   String get m051fff3e5a => 'Заданный удар';
@@ -1574,6 +1636,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get md5cd524fe2 => 'Истекло';
+
+  @override
+  String get mbb13a53474 => 'Armour breaks expired';
 
   @override
   String get mf166866e49 => 'Источники показателей';
@@ -1982,6 +2047,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ma315d214c5 => 'Decay applied';
+
+  @override
+  String get m3997f5142f => 'Sundered armour applications';
 
   @override
   String get m4e96976606 => 'Impales inflicted';
@@ -2630,6 +2698,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get me4ba7f3da5 => 'Особых атак и команд';
 
   @override
+  String get m533ec261c4 => 'Remaining enemy armour';
+
+  @override
+  String get meec915e117 =>
+      'Time left on an existing effect. If omitted, the initial break lasts throughout combat or for its regular duration when using armour break skills.';
+
+  @override
   String get m0246a2516c => 'Осталось';
 
   @override
@@ -2737,6 +2812,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m28af538cbc => 'Preview support';
+
+  @override
+  String get m91b0d4f1ab => 'Estimated from base armour at the target’s level';
+
+  @override
+  String get m8e8a1f5556 => 'Estimated from the specified enemy armour';
 
   @override
   String m1f7a191cf3(String p0) {
@@ -2945,6 +3026,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mc62ebe1747 => 'Повторы Высвобождения';
 
   @override
+  String get m9f1b0d3e90 => 'Full armour breaks consumed';
+
+  @override
   String get md76d0ef44c => 'Electrocutes consumed';
 
   @override
@@ -3057,6 +3141,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mc6826c7837 => 'Show more';
 
   @override
+  String get md10a18c40f =>
+      'Fully Broken Armour increases physical damage taken from hits by 25%. Sundered Armour adds another 25% and requires Fully Broken Armour.';
+
+  @override
   String get m8776693037 => 'Полнота расчёта';
 
   @override
@@ -3070,6 +3158,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m9de8552cfb => 'Полный щит, % времени';
+
+  @override
+  String get mcab93f4308 => 'Full armour breaks';
 
   @override
   String get m56f7dfa459 => 'Taken Lightning dmg';
@@ -3544,6 +3635,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mf37e6a26e7 => 'Allow editing via pob2mcp';
 
   @override
+  String get m0f99fa71d3 => 'Armour break per hit';
+
+  @override
+  String get m0cfec391ad => 'Armour broken on target';
+
+  @override
   String get m1f41c24875 => 'Разрядов сфер';
 
   @override
@@ -3964,6 +4061,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m90c79fbb5d => 'Снижение сопротивления, %';
+
+  @override
+  String get m0b68b0da51 => 'Manual physical damage reduction, %';
+
+  @override
+  String get mc963c470bb =>
+      'Physical damage reduction is set manually. Armour does not apply a second time.';
 
   @override
   String get m6674f003b5 => 'Снимок лиги';
@@ -4402,6 +4506,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String mef689a5434(String p0, String p1) {
     return 'Укажите число от $p0 до $p1';
   }
+
+  @override
+  String get m870e73bc51 =>
+      'Enter the amount of armour already broken at the start of combat. Reaching the positive initial armour value fully breaks it.';
 
   @override
   String get mdf00fd3d66 => 'Evasion';

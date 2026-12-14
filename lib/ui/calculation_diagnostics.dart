@@ -80,13 +80,21 @@ class EncounterSummary extends StatelessWidget {
   final BuildReport report;
   @override
   Widget build(BuildContext context) {
-    final s = report.stats;
+    final s = {
+      ...report.stats,
+      if (report.config['enemyArmour'] case final num rating)
+        'EnemyArmourBeforeBreak': rating,
+    };
     final target = jsonMap(report.raw['opponent']);
     final known = s['EnemyHitPool'] != null;
     final configured = report.config.containsKey('enemyProfile');
     final hasHits = s.containsKey('ShieldUptimePct');
     final hasDamage = s['FullDPS'] is num && target.containsKey('combatMode');
-    if (!known && !configured && !hasHits && !hasDamage)
+    if (!known &&
+        !configured &&
+        !hasHits &&
+        !hasDamage &&
+        report.armourLabel == null)
       return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(bottom: 18),
@@ -103,6 +111,11 @@ class EncounterSummary extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 6),
                 child: AppText('Состояние персонажа · $mode'),
               ),
+            if (report.armourLabel case final armour?)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: AppText(armour),
+              ),
             for (final field in const {
               'enemyAilmentThreshold': 'Порог состояний',
               'electrocutionThreshold': 'Урон до электризации',
@@ -117,10 +130,25 @@ class EncounterSummary extends StatelessWidget {
               spacing: 18,
               runSpacing: 7,
               children: [
-                for (final e in const {
+                for (final e in {
                   'EnemyLife': 'Здоровье',
                   'EnemyEnergyShield': 'Щит',
-                  'EnemyBaseArmour': 'Базовая броня',
+                  if (!s.containsKey('FinalEnemyArmour')) ...{
+                    if (s.containsKey('EnemyArmourBeforeBreak'))
+                      'EnemyArmourBeforeBreak': 'Заданная броня цели'
+                    else
+                      'EnemyBaseArmour': 'Базовая броня',
+                    if (s['EnemyArmourLost'] != 0) ...{
+                      'EnemyArmourLost': 'Разрушено брони цели',
+                      'EnemyArmour': 'Оставшаяся броня цели',
+                    },
+                    'FullPhysicalBonusDPS':
+                        'Дополнительный DPS от разрушения брони',
+                  },
+                  'EnemyPhysicalHitTakenPct':
+                      'Дополнительный физический урон от попаданий, %',
+                  'EnemyPhysicalReduction':
+                      'Снижение физического урона вручную, %',
                   'EnemyAccuracy': 'Меткость',
                   'EnemyEvasion': 'Уклонение',
                   'EnemyLightningResist': 'Сопротивление молнии, %',
@@ -142,6 +170,7 @@ class EncounterSummary extends StatelessWidget {
                     ),
               ],
             ),
+            if (s.containsKey('FinalEnemyArmour')) _ArmourSummary(s),
             if (configured && !known)
               const Padding(
                 padding: EdgeInsets.only(top: 10),
@@ -154,4 +183,80 @@ class EncounterSummary extends StatelessWidget {
       ),
     );
   }
+}
+
+class _ArmourSummary extends StatelessWidget {
+  const _ArmourSummary(this.stats);
+  final JsonMap stats;
+
+  Iterable<String> get fields => [
+    'EnemyArmour',
+    'FinalEnemyArmour',
+    'ArmourBreakPerHit',
+    'ArmourBreakSeconds',
+    'FirstArmourBreakSeconds',
+    'ArmourBreakCount',
+    if (stats['SunderCount'] != 0) 'SunderCount',
+    if (stats['ArmourBreakConsumed'] != 0) 'ArmourBreakConsumed',
+    if (stats['ArmourBreakExpired'] != 0) 'ArmourBreakExpired',
+    'FullPhysicalBonusDPS',
+  ];
+
+  String label(String key) =>
+      key == 'EnemyArmour' ? 'Броня в начале боя' : statLabel(key);
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Divider(height: 28),
+      AppText(
+        'Броня в ротации',
+        style: Theme.of(context).textTheme.titleMedium,
+      ),
+      const SizedBox(height: 8),
+      Wrap(
+        spacing: 18,
+        runSpacing: 6,
+        children: [
+          for (final key in fields)
+            if (stats[key] case final num value)
+              AppText(
+                '${label(key)}  ${formatStat(value, fractionDigits: value == value.roundToDouble() ? 0 : 2)}',
+              ),
+        ],
+      ),
+      if (stats['ArmourBreakUptimePct'] case final num uptime)
+        _ArmourUptime('Броня полностью разрушена', uptime),
+      if (stats['SunderedUptimePct'] case final num uptime when uptime > 0)
+        _ArmourUptime('Броня расколота', uptime),
+    ],
+  );
+}
+
+class _ArmourUptime extends StatelessWidget {
+  const _ArmourUptime(this.label, this.percent);
+  final String label;
+  final num percent;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 12),
+    child: Column(
+      children: [
+        Row(
+          children: [
+            Expanded(child: AppText(label)),
+            const SizedBox(width: 8),
+            AppText(
+              '${formatStat(percent, fractionDigits: 2)}%',
+              style: Spark.mono,
+            ),
+          ],
+        ),
+        const SizedBox(height: 5),
+        LinearProgressIndicator(value: (percent / 100).clamp(0, 1).toDouble()),
+      ],
+    ),
+  );
 }

@@ -90,7 +90,11 @@ class ConditionDefinition {
       'enemyEnergyShield' => (0, 1000000000000),
       'initialShield' => (0, 1000000000),
       'rotationSeconds' => (1, 120),
-      'initialMana' || 'minionBaseHit' => (0, 1000000000),
+      'enemyArmourBreakRemaining' => (0.01, 120),
+      'enemyArmour' ||
+      'enemyArmourBreak' ||
+      'initialMana' ||
+      'minionBaseHit' => (0, 1000000000),
       'initialLife' => (1, 1000000000),
       'minionCount' || 'minionLevel' => (1, 100),
       'empoweredZombies' => (0, 10),

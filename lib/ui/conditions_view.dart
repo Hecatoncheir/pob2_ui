@@ -77,6 +77,7 @@ class _ConditionsViewState extends State<ConditionsView> {
     'target' =>
       id.startsWith('enemy') ||
           const {
+            'useEnemyArmour',
             'nearbyEnemies',
             'presenceDistance',
             'thresholdMode',
@@ -280,6 +281,13 @@ class _ConditionsViewState extends State<ConditionsView> {
       'enemyLevel',
       'areaLevel',
       'enemyLife',
+      'useEnemyArmour',
+      'enemyArmour',
+      'enemyArmourBreak',
+      'enemyArmourBreakRemaining',
+      'enemyBrokenArmour',
+      'enemySunderedArmour',
+      'enemyPhysicalReduction',
       'stormOrder',
       'rotationSeconds',
     ];
@@ -338,6 +346,7 @@ class _ConditionsViewState extends State<ConditionsView> {
       'Авто · ${widget.model.state.report!.combatLabel ?? 'Начало боя'}',
     'thresholdMode' => 'Оценивать незаданные пороги',
     'electrocutionThreshold' => 'Не задано',
+    'useEnemyArmour' => 'Авто по цели или умению',
     'enemyProfile' => 'По условиям сборки',
     'stormOrder' => 'Гроза → сферы → прямые чары',
     'enemyResistanceVariant' => 'Вариант 1',
@@ -346,6 +355,13 @@ class _ConditionsViewState extends State<ConditionsView> {
 
   String _automaticTarget(ConditionDefinition entry) {
     final r = widget.model.state.report!;
+    if (entry.id == 'enemyBrokenArmour' &&
+        r.stats.containsKey('EnemyPhysicalHitTakenPct')) {
+      return 'Да';
+    }
+    if (entry.id == 'enemyArmour' && r.stats.containsKey('EnemyArmour')) {
+      return 'Авто · ${formatStat(r.stats["EnemyBaseArmour"])}';
+    }
     if (!entry.id.startsWith('enemy')) return 'По умолчанию';
     final key = 'E${entry.id.substring(1)}';
     final value = r.stats[key];

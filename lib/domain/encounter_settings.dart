@@ -36,6 +36,26 @@ extension EncounterSettings on BuildReport {
     return null;
   }
 
+  String? get armourLabel {
+    if (stats['EnemyPhysicalReduction'] is num) {
+      return 'Снижение физического урона задано вручную. Броня не применяется повторно.';
+    }
+    if (stats['FinalEnemyArmour'] is num) {
+      return 'В ротации броня меняется после попаданий. Отдельное умение показано для начала боя.';
+    }
+    if (stats['EnemyPhysicalHitTakenPct'] is num) {
+      return 'Броня полностью разрушена. Бонус действует на попадания и не усиливает постепенный урон.';
+    }
+    if (stats['EnemyArmour'] is! num) {
+      return stats.containsKey('EnemyBaseArmour')
+          ? 'Базовая броня показана для справки. Для её учёта выберите противника или включите расчёт брони в условиях.'
+          : null;
+    }
+    return config['enemyArmour'] == null
+        ? 'Оценка по базовой броне для уровня противника'
+        : 'Оценка по заданной броне противника';
+  }
+
   String? thresholdLabel(String id) {
     final key = switch (id) {
       'enemyAilmentThreshold' => 'AilmentThreshold',

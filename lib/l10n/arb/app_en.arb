@@ -295,6 +295,11 @@
       }
     }
   },
+  "mb97241f045": "Automatic based on target or skill",
+  "@mb97241f045": {
+    "description": "Авто по цели или умению",
+    "placeholders": {}
+  },
   "mf175ce8f5e": "Автоматическая оценка использует заданное здоровье или ориентир по уровню и типу цели. Значения для конкретных монстров не подтверждены. Введённые вручную пороги имеют приоритет.",
   "@mf175ce8f5e": {
     "description": "Автоматическая оценка использует заданное здоровье или ориентир по уровню и типу цели. Значения для конкретных монстров не подтверждены. Введённые вручную пороги имеют приоритет.",
@@ -400,6 +405,16 @@
     "description": "Базовая броня",
     "placeholders": {}
   },
+  "mf61bf2c40d": "Selecting an enemy or using Armour Breaker enables level-based armour. A manual value, including zero, takes precedence. Damage reduction is estimated per hit.",
+  "@mf61bf2c40d": {
+    "description": "Базовая броня определяется по уровню при выборе противника или использовании «Разрушителя брони». Введённое количество имеет приоритет, в том числе ноль. Снижение урона оценивается отдельно для каждого попадания.",
+    "placeholders": {}
+  },
+  "maf593c1213": "Base armour is shown for reference. Select an enemy or enable armour calculation in the conditions to apply it.",
+  "@maf593c1213": {
+    "description": "Базовая броня показана для справки. Для её учёта выберите противника или включите расчёт брони в условиях.",
+    "placeholders": {}
+  },
   "m7b23de0a47": "Базовая длительность, с",
   "@m7b23de0a47": {
     "description": "Базовая длительность, с",
@@ -408,6 +423,11 @@
   "m7d0691fa13": "Базовое время атаки, с",
   "@m7d0691fa13": {
     "description": "Базовое время атаки, с",
+    "placeholders": {}
+  },
+  "m0893c33d3d": "Base armour break per hit",
+  "@m0893c33d3d": {
+    "description": "Базовое разрушение за удар",
     "placeholders": {}
   },
   "mcb101f0514": "Базовые атаки всей группы, урон/с",
@@ -567,6 +587,46 @@
     "description": "Броня",
     "placeholders": {}
   },
+  "m8f9ee46af1": "Armour at the end of combat",
+  "@m8f9ee46af1": {
+    "description": "Броня в конце боя",
+    "placeholders": {}
+  },
+  "m4fc34d21b4": "Armour at the start of combat",
+  "@m4fc34d21b4": {
+    "description": "Броня в начале боя",
+    "placeholders": {}
+  },
+  "mf6d42b8ef5": "Armour during rotation",
+  "@mf6d42b8ef5": {
+    "description": "Броня в ротации",
+    "placeholders": {}
+  },
+  "mecc50ddd01": "Fully broken armour",
+  "@mecc50ddd01": {
+    "description": "Броня полностью разрушена",
+    "placeholders": {}
+  },
+  "m3a83b0d233": "Fully broken armour uptime, %",
+  "@m3a83b0d233": {
+    "description": "Броня полностью разрушена, % времени",
+    "placeholders": {}
+  },
+  "m5980f8e1b3": "Armour is fully broken. The bonus applies to hits and has no effect on damage over time.",
+  "@m5980f8e1b3": {
+    "description": "Броня полностью разрушена. Бонус действует на попадания и не усиливает постепенный урон.",
+    "placeholders": {}
+  },
+  "mecda543085": "Sundered armour",
+  "@mecda543085": {
+    "description": "Броня расколота",
+    "placeholders": {}
+  },
+  "m80da647281": "Sundered armour uptime, %",
+  "@m80da647281": {
+    "description": "Броня расколота, % времени",
+    "placeholders": {}
+  },
   "mc5e24db5ab": "Броня щита",
   "@mc5e24db5ab": {
     "description": "Броня щита",
@@ -688,6 +748,11 @@
   "mdd6be0d609": "В процессе боя",
   "@mdd6be0d609": {
     "description": "В процессе боя",
+    "placeholders": {}
+  },
+  "mf9e7ac9701": "In the rotation, armour changes after hits. Individual skill damage is shown for the start of combat.",
+  "@mf9e7ac9701": {
+    "description": "В ротации броня меняется после попаданий. Отдельное умение показано для начала боя.",
     "placeholders": {}
   },
   "mf3194a3cde": "В этом сценарии средний урон равен нулю. EHP не определено.",
@@ -1707,6 +1772,11 @@
     "description": "Длительность боя, с",
     "placeholders": {}
   },
+  "m70235b684d": "Break duration, s",
+  "@m70235b684d": {
+    "description": "Длительность разрушения, с",
+    "placeholders": {}
+  },
   "m64ecf082bb": "Длительность цикла, с",
   "@m64ecf082bb": {
     "description": "Длительность цикла, с",
@@ -1835,6 +1905,11 @@
   "mcf1802a3e3": "До ограничений запаса",
   "@mcf1802a3e3": {
     "description": "До ограничений запаса",
+    "placeholders": {}
+  },
+  "mf3d310dfb9": "Time to fully break armour, s",
+  "@mf3d310dfb9": {
+    "description": "До полного разрушения, с",
     "placeholders": {}
   },
   "m2f36f5f0a5": "До убийства при победе, с",
@@ -1990,6 +2065,11 @@
     "description": "Дополнительные ячейки",
     "placeholders": {}
   },
+  "m0824280f46": "Extra DPS from broken armour",
+  "@m0824280f46": {
+    "description": "Дополнительный DPS от разрушения брони",
+    "placeholders": {}
+  },
   "m39aae66532": "Increased damage over time taken from Withered, %",
   "@m39aae66532": {
     "description": "Дополнительный периодический урон по герою от Истощения, %",
@@ -1998,6 +2078,11 @@
   "mb086acee47": "Broken Stance damage before mitigation",
   "@mb086acee47": {
     "description": "Дополнительный урон от разбитой стойки до защиты",
+    "placeholders": {}
+  },
+  "md2f08a24ab": "Increased physical damage taken from hits, %",
+  "@md2f08a24ab": {
+    "description": "Дополнительный физический урон от попаданий, %",
     "placeholders": {}
   },
   "m18becb1cb2": "Дополнительных ударов",
@@ -2224,9 +2309,19 @@
       }
     }
   },
+  "m480449acdf": "Specified enemy armour",
+  "@m480449acdf": {
+    "description": "Заданная броня цели",
+    "placeholders": {}
+  },
   "m09fef6d0df": "Configured",
   "@m09fef6d0df": {
     "description": "Заданные",
+    "placeholders": {}
+  },
+  "m83502aa616": "A manual percentage, including zero, overrides estimated armour mitigation. The Fully Broken Armour bonus applies separately.",
+  "@m83502aa616": {
+    "description": "Заданный процент, включая ноль, заменяет оценку снижения урона по броне. Бонус за полное разрушение учитывается отдельно.",
     "placeholders": {}
   },
   "m051fff3e5a": "Заданный удар",
@@ -2597,6 +2692,11 @@
   "md5cd524fe2": "Истекло",
   "@md5cd524fe2": {
     "description": "Истекло",
+    "placeholders": {}
+  },
+  "mbb13a53474": "Armour breaks expired",
+  "@mbb13a53474": {
+    "description": "Истечений эффекта разрушения",
     "placeholders": {}
   },
   "mf166866e49": "Источники показателей",
@@ -3270,6 +3370,11 @@
   "ma315d214c5": "Decay applied",
   "@ma315d214c5": {
     "description": "Накоплено разложения",
+    "placeholders": {}
+  },
+  "m3997f5142f": "Sundered armour applications",
+  "@m3997f5142f": {
+    "description": "Наложений расколотой брони",
     "placeholders": {}
   },
   "m4e96976606": "Impales inflicted",
@@ -4351,6 +4456,16 @@
     "description": "Особых атак и команд",
     "placeholders": {}
   },
+  "m533ec261c4": "Remaining enemy armour",
+  "@m533ec261c4": {
+    "description": "Оставшаяся броня цели",
+    "placeholders": {}
+  },
+  "meec915e117": "Time left on an existing effect. If omitted, the initial break lasts throughout combat or for its regular duration when using armour break skills.",
+  "@meec915e117": {
+    "description": "Оставшееся время уже наложенного эффекта. Без этого значения начальное разрушение сохраняется весь бой, а при наличии умений разрушения действует их обычный срок.",
+    "placeholders": {}
+  },
   "m0246a2516c": "Осталось",
   "@m0246a2516c": {
     "description": "Осталось",
@@ -4529,6 +4644,16 @@
   "m28af538cbc": "Preview support",
   "@m28af538cbc": {
     "description": "Оценить поддержку",
+    "placeholders": {}
+  },
+  "m91b0d4f1ab": "Estimated from base armour at the target’s level",
+  "@m91b0d4f1ab": {
+    "description": "Оценка по базовой броне для уровня противника",
+    "placeholders": {}
+  },
+  "m8e8a1f5556": "Estimated from the specified enemy armour",
+  "@m8e8a1f5556": {
+    "description": "Оценка по заданной броне противника",
     "placeholders": {}
   },
   "m1f7a191cf3": "Оценка ≈ {p0}",
@@ -4886,6 +5011,11 @@
     "description": "Повторы Высвобождения",
     "placeholders": {}
   },
+  "m9f1b0d3e90": "Full armour breaks consumed",
+  "@m9f1b0d3e90": {
+    "description": "Поглощений разрушения",
+    "placeholders": {}
+  },
   "md76d0ef44c": "Electrocutes consumed",
   "@md76d0ef44c": {
     "description": "Поглощений электризации",
@@ -5071,6 +5201,11 @@
     "description": "Показать ещё",
     "placeholders": {}
   },
+  "md10a18c40f": "Fully Broken Armour increases physical damage taken from hits by 25%. Sundered Armour adds another 25% and requires Fully Broken Armour.",
+  "@md10a18c40f": {
+    "description": "Полное разрушение брони увеличивает физический урон от попаданий на 25%. Расколотая броня добавляет ещё 25% и требует полного разрушения.",
+    "placeholders": {}
+  },
   "m8776693037": "Полнота расчёта",
   "@m8776693037": {
     "description": "Полнота расчёта",
@@ -5094,6 +5229,11 @@
   "m9de8552cfb": "Полный щит, % времени",
   "@m9de8552cfb": {
     "description": "Полный щит, % времени",
+    "placeholders": {}
+  },
+  "mcab93f4308": "Full armour breaks",
+  "@mcab93f4308": {
+    "description": "Полных разрушений",
     "placeholders": {}
   },
   "m56f7dfa459": "Taken Lightning dmg",
@@ -5879,6 +6019,16 @@
     "description": "Разрешить правки через pob2mcp",
     "placeholders": {}
   },
+  "m0f99fa71d3": "Armour break per hit",
+  "@m0f99fa71d3": {
+    "description": "Разрушение брони за попадание",
+    "placeholders": {}
+  },
+  "m0cfec391ad": "Armour broken on target",
+  "@m0cfec391ad": {
+    "description": "Разрушено брони цели",
+    "placeholders": {}
+  },
   "m1f41c24875": "Разрядов сфер",
   "@m1f41c24875": {
     "description": "Разрядов сфер",
@@ -6565,6 +6715,16 @@
   "m90c79fbb5d": "Снижение сопротивления, %",
   "@m90c79fbb5d": {
     "description": "Снижение сопротивления, %",
+    "placeholders": {}
+  },
+  "m0b68b0da51": "Manual physical damage reduction, %",
+  "@m0b68b0da51": {
+    "description": "Снижение физического урона вручную, %",
+    "placeholders": {}
+  },
+  "mc963c470bb": "Physical damage reduction is set manually. Armour does not apply a second time.",
+  "@mc963c470bb": {
+    "description": "Снижение физического урона задано вручную. Броня не применяется повторно.",
     "placeholders": {}
   },
   "m6674f003b5": "Снимок лиги",
@@ -7305,6 +7465,11 @@
         "type": "String"
       }
     }
+  },
+  "m870e73bc51": "Enter the amount of armour already broken at the start of combat. Reaching the positive initial armour value fully breaks it.",
+  "@m870e73bc51": {
+    "description": "Укажите, сколько брони разрушено к началу боя. При достижении исходной брони выше нуля включается полное разрушение.",
+    "placeholders": {}
   },
   "mdf00fd3d66": "Evasion",
   "@mdf00fd3d66": {

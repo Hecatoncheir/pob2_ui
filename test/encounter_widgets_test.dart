@@ -42,6 +42,76 @@ void main() {
     expect(report.modeSelection('combatMode'), 'opening');
   });
 
+  testWidgets('Сводка различает броню в начале и конце ротации', (
+    tester,
+  ) async {
+    final report = BuildReport.fromJson({
+      'source': 'ggg-native',
+      'stats': {
+        'EnemyLevel': 82,
+        'EnemyArmour': 500,
+        'FinalEnemyArmour': 0,
+        'ArmourBreakExpired': 0,
+        'FirstArmourBreakSeconds': 3,
+        'ArmourBreakUptimePct': 70,
+        'SunderedUptimePct': 50,
+      },
+      'opponent': {'combatMode': 'opening'},
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: Spark.theme(),
+        home: Scaffold(body: EncounterSummary(report)),
+      ),
+    );
+    expect(find.textContaining('Броня в начале боя  500'), findsOneWidget);
+    expect(find.textContaining('Броня в конце боя  0'), findsOneWidget);
+    expect(find.textContaining('До полного разрушения, с  3'), findsOneWidget);
+    expect(find.text('Броня расколота'), findsOneWidget);
+    final bars = tester.widgetList<LinearProgressIndicator>(
+      find.byType(LinearProgressIndicator),
+    );
+    expect(bars.map((bar) => bar.value), [0.7, 0.5]);
+    expect(find.textContaining('Заданная броня цели'), findsNothing);
+    expect(find.textContaining('Истечений эффекта разрушения'), findsNothing);
+    expect(find.textContaining('Оставшаяся броня цели'), findsNothing);
+    expect(report.armourLabel, contains('после попаданий'));
+  });
+
+  testWidgets('В сводке видны остаток брони и ручное снижение даже при нуле', (
+    tester,
+  ) async {
+    final report = BuildReport.fromJson({
+      'source': 'ggg-native',
+      'stats': {
+        'EnemyLevel': 82,
+        'EnemyBaseArmour': 5375,
+        'EnemyArmour': 250,
+        'EnemyArmourLost': 750,
+        'EnemyPhysicalReduction': 0,
+      },
+      'config': {
+        'enemyArmour': 1000,
+        'enemyArmourBreak': 750,
+        'enemyPhysicalReduction': 0,
+      },
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: Spark.theme(),
+        home: Scaffold(body: EncounterSummary(report)),
+      ),
+    );
+    expect(find.textContaining('Заданная броня цели'), findsOneWidget);
+    expect(find.textContaining('Базовая броня'), findsNothing);
+    expect(find.textContaining('Оставшаяся броня цели  250'), findsOneWidget);
+    expect(find.textContaining('Разрушено брони цели  750'), findsOneWidget);
+    expect(
+      find.textContaining('Броня не применяется повторно'),
+      findsOneWidget,
+    );
+  });
+
   test('Режим определяет, какие условия редактируются', () {
     for (final mode in ['opening', 'manual', 'combat']) {
       final report = BuildReport.fromJson({
