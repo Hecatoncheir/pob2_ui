@@ -76,6 +76,58 @@ void main() {
     'Warrior',
     pack: GamePack(root, GameFile.tree),
   );
+  test(
+    'Для каждой характеристики в атласе GGG есть значок нужного цвета',
+    () async {
+      final art = (await warrior)!;
+      const names = ['Strength', 'Dexterity', 'Intelligence'];
+      final recorder = ui.PictureRecorder();
+      final canvas = ui.Canvas(recorder);
+      for (final (index, name) in names.indexed) {
+        final node = TreeNode(
+          id: index + 1,
+          x: 0,
+          y: 0,
+          name: name,
+          kind: 'Normal',
+          allocated: true,
+          isAttribute: true,
+          icon: 'Art/2DArt/SkillIcons/passives/plus${name.toLowerCase()}.png',
+        );
+        expect(
+          art.node(canvas, node, ui.Offset(50 + index * 100.0, 50), 1, true),
+          isTrue,
+        );
+        final dot = treeNodeColor(node);
+        final channels = [dot.r, dot.g, dot.b];
+        expect(channels[index], greaterThan(.8));
+        expect(channels.where((c) => c > .8), hasLength(1));
+      }
+      final picture = recorder.endRecording();
+      final image = await picture.toImage(300, 100);
+      final pixels = (await image.toByteData())!;
+      image.dispose();
+      picture.dispose();
+      // В центре всех значков белый плюс. Сравниваем каналы за его пределами.
+      for (var index = 0; index < names.length; index++) {
+        final offset = (300 * 60 + index * 100 + 60) * 4;
+        final channels = [
+          for (var c = 0; c < 3; c++) pixels.getUint8(offset + c),
+        ];
+        expect(
+          channels[index],
+          greaterThan(channels[(index + 1) % 3]),
+          reason: names[index],
+        );
+        expect(
+          channels[index],
+          greaterThan(channels[(index + 2) % 3]),
+          reason: names[index],
+        );
+      }
+    },
+  );
+
   test('Дуги и прямые соответствуют связям дерева GGG', () async {
     final art = await warrior;
     final orbits = art!.orbits;

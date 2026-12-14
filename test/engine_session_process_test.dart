@@ -961,6 +961,15 @@ Future<void> _checkSharedAttributes(String executable) async {
   final opened = await _startWorkshop(executable, 'witch_fireball');
   final model = opened.model;
   const nodeId = 18407;
+  void expectAttribute(String name) {
+    final node = model.state.document!.tree!.nodes.singleWhere(
+      (n) => n.id == nodeId,
+    );
+    expect(node.name, name);
+    expect(node.isAttribute, isTrue);
+    expect(node.icon, endsWith('/plus${name.toLowerCase()}.png'));
+  }
+
   expect(model.engineSession.supportsTreeAttributes, isTrue);
   final allocate = await model.previewSharedTreeNode(
     nodeId,
@@ -970,6 +979,8 @@ Future<void> _checkSharedAttributes(String executable) async {
   expect(allocate.offer.preview.added, contains(nodeId));
   final added = await model.applySharedTreeNode(allocate);
   expect(added.committed, isTrue, reason: added.error);
+  await model.requestTree();
+  expectAttribute('Dexterity');
   final xml = await opened.file.readAsString();
   final swap = await model.previewSharedTreeNode(
     nodeId,
@@ -986,8 +997,11 @@ Future<void> _checkSharedAttributes(String executable) async {
     ),
   ]);
   expect(await opened.file.readAsString(), xml);
+  expectAttribute('Dexterity');
   final applied = await model.applySharedTreeNode(swap);
   expect(applied.committed, isTrue, reason: applied.error);
+  await model.requestTree();
+  expectAttribute('Intelligence');
   final snapshot = model.engineSession.state.snapshot!;
   expect(
     snapshot.build!.tree!.attributes[nodeId],

@@ -14,6 +14,17 @@ const treeCanvasExtent = 1800.0;
 const firstTreePathColor = Color(0xFFFFB454);
 const secondTreePathColor = Color(0xFF51D9D1);
 
+// В упрощённом режиме и на мини-карте вместо значка GGG рисуется точка.
+Color treeNodeColor(TreeNode node, {bool match = false}) {
+  return switch ((node.allocated, node.isAttribute, node.name)) {
+    (true, true, 'Strength') => const Color(0xfff34d41),
+    (true, true, 'Dexterity') => const Color(0xff55d84d),
+    (true, true, 'Intelligence') => const Color(0xff657dff),
+    _ when match => const Color(0xffe9c68f),
+    _ => node.allocated ? Spark.sage : const Color(0xff69715e),
+  };
+}
+
 class TreeScene {
   TreeScene(this.tree, {TreeOrbits? orbits})
     : orbits = orbits ?? const TreeOrbits.empty() {
@@ -534,11 +545,10 @@ class TreePainter extends CustomPainter {
     double radius,
     bool match,
   ) {
-    final fill = node.allocated ? Spark.sage : const Color(0xFF69715E);
     canvas.drawCircle(
       point,
       radius,
-      Paint()..color = match ? const Color(0xFFE9C68F) : fill,
+      Paint()..color = treeNodeColor(node, match: match),
     );
     final image = icons[node.icon];
     if (image != null && radius * zoom >= 6) {

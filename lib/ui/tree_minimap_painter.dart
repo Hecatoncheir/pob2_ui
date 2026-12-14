@@ -47,11 +47,15 @@ class TreeMinimapPainter extends CustomPainter {
         ..color = Spark.sage
         ..strokeWidth = 1.15 * pixel,
     );
-    canvas.drawRawPoints(
-      PointMode.points,
-      geometry.allocatedNodes,
-      pen..strokeWidth = 1.9 * pixel,
-    );
+    for (final entry in geometry.allocatedNodes.entries) {
+      canvas.drawRawPoints(
+        PointMode.points,
+        entry.value,
+        pen
+          ..color = entry.key
+          ..strokeWidth = 1.9 * pixel,
+      );
+    }
     if (scene.points[selected] case final point?) {
       canvas.drawCircle(point, 3 * pixel, pen..color = _background);
       canvas.drawCircle(
@@ -72,22 +76,27 @@ class TreeMinimapPainter extends CustomPainter {
 
 class _MinimapGeometry {
   _MinimapGeometry(TreeScene scene) {
-    final inactive = <double>[], allocated = <double>[];
+    final inactive = <double>[], allocated = <Color, List<double>>{};
     for (final node in scene.tree.nodes) {
       final point = scene.points[node.id]!;
-      final coordinates = node.allocated ? allocated : inactive;
+      final coordinates = node.allocated
+          ? (allocated[treeNodeColor(node)] ??= [])
+          : inactive;
       coordinates
         ..add(point.dx)
         ..add(point.dy);
     }
     nodes = Float32List.fromList(inactive);
-    allocatedNodes = Float32List.fromList(allocated);
+    allocatedNodes = allocated.map(
+      (color, points) => MapEntry(color, Float32List.fromList(points)),
+    );
     for (final (a, b) in scene.tree.edges) {
       _addLink(scene, a, b);
     }
   }
 
-  late final Float32List nodes, allocatedNodes;
+  late final Float32List nodes;
+  late final Map<Color, Float32List> allocatedNodes;
   final links = Path(), allocatedLinks = Path();
 
   void _addLink(TreeScene scene, int a, int b) {
