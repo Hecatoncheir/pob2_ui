@@ -88,7 +88,8 @@ class EncounterSummary extends StatelessWidget {
     final target = jsonMap(report.raw['opponent']);
     final known = s['EnemyHitPool'] != null;
     final configured = report.config.containsKey('enemyProfile');
-    final hasHits = s.containsKey('ShieldUptimePct');
+    final hasHits =
+        s.containsKey('ShieldUptimePct') || s.containsKey('DefenceHits');
     final hasDamage = s['FullDPS'] is num && target.containsKey('combatMode');
     if (!known &&
         !configured &&
@@ -155,6 +156,11 @@ class EncounterSummary extends StatelessWidget {
                   'TargetKillPct': 'Победы, %',
                   'TargetKillSeconds': 'До убийства при победе, с',
                   'EstimatedKillSeconds': 'До убийства, с',
+                  'DefenceHits': 'Проверка защиты · попадания',
+                  'DefenceLifeLeft': 'Остаток здоровья после серии',
+                  'DefenceManaLeft': 'Остаток маны после серии',
+                  'DefenceShieldLeft': 'Остаток щита после серии',
+                  'DefenceDeathSeconds': 'Время до гибели в серии, с',
                   'IncomingHits': 'Получено ударов',
                   'HitRecentlyUptimePct': 'Недавний удар, % времени',
                   'ShieldUptimePct': 'Есть щит, % времени',

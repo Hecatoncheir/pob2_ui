@@ -1035,6 +1035,11 @@
     "description": "Время действия увечья, %",
     "placeholders": {}
   },
+  "mb7dd65d933": "Время до гибели в серии, с",
+  "@mb7dd65d933": {
+    "description": "Время до гибели в серии, с",
+    "placeholders": {}
+  },
   "m573bbcebdf": "Lifetime after summoning, s",
   "@m573bbcebdf": {
     "description": "Время жизни после призыва, с",
@@ -4476,6 +4481,21 @@
     "description": "Остаток",
     "placeholders": {}
   },
+  "m62e9bbab8f": "Остаток здоровья после серии",
+  "@m62e9bbab8f": {
+    "description": "Остаток здоровья после серии",
+    "placeholders": {}
+  },
+  "mf5091916bc": "Остаток маны после серии",
+  "@mf5091916bc": {
+    "description": "Остаток маны после серии",
+    "placeholders": {}
+  },
+  "m792cf07d7c": "Остаток щита после серии",
+  "@m792cf07d7c": {
+    "description": "Остаток щита после серии",
+    "placeholders": {}
+  },
   "m8647bb509c": "Остаток энергии",
   "@m8647bb509c": {
     "description": "Остаток энергии",
@@ -5785,6 +5805,11 @@
   "m25ee4bf0ec": "Verification of releases completed",
   "@m25ee4bf0ec": {
     "description": "Проверка выпусков завершена",
+    "placeholders": {}
+  },
+  "m143d3f1a03": "Проверка защиты · попадания",
+  "@m143d3f1a03": {
+    "description": "Проверка защиты · попадания",
     "placeholders": {}
   },
   "m6f4c708fbf": "Package check before installation failed",

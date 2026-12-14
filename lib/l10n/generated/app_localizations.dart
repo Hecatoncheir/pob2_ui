@@ -1245,6 +1245,12 @@ abstract class AppLocalizations {
   /// **'Maim uptime, %'**
   String get m7051ce25dc;
 
+  /// Время до гибели в серии, с
+  ///
+  /// In en, this message translates to:
+  /// **'Время до гибели в серии, с'**
+  String get mb7dd65d933;
+
   /// Время жизни после призыва, с
   ///
   /// In en, this message translates to:
@@ -5098,6 +5104,24 @@ abstract class AppLocalizations {
   /// **'Остаток'**
   String get m93c53d4855;
 
+  /// Остаток здоровья после серии
+  ///
+  /// In en, this message translates to:
+  /// **'Остаток здоровья после серии'**
+  String get m62e9bbab8f;
+
+  /// Остаток маны после серии
+  ///
+  /// In en, this message translates to:
+  /// **'Остаток маны после серии'**
+  String get mf5091916bc;
+
+  /// Остаток щита после серии
+  ///
+  /// In en, this message translates to:
+  /// **'Остаток щита после серии'**
+  String get m792cf07d7c;
+
   /// Остаток энергии
   ///
   /// In en, this message translates to:
@@ -6573,6 +6597,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Verification of releases completed'**
   String get m25ee4bf0ec;
+
+  /// Проверка защиты · попадания
+  ///
+  /// In en, this message translates to:
+  /// **'Проверка защиты · попадания'**
+  String get m143d3f1a03;
 
   /// Проверка пакета перед установкой не пройдена
   ///

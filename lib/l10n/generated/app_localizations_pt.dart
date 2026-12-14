@@ -629,6 +629,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m7051ce25dc => 'Время действия увечья, %';
 
   @override
+  String get mb7dd65d933 => 'Время до гибели в серии, с';
+
+  @override
   String get m573bbcebdf => 'Время жизни после призыва, с';
 
   @override
@@ -2721,6 +2724,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m93c53d4855 => 'Остаток';
 
   @override
+  String get m62e9bbab8f => 'Остаток здоровья после серии';
+
+  @override
+  String get mf5091916bc => 'Остаток маны после серии';
+
+  @override
+  String get m792cf07d7c => 'Остаток щита после серии';
+
+  @override
   String get m8647bb509c => 'Остаток энергии';
 
   @override
@@ -3509,6 +3521,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m25ee4bf0ec => 'Verificação de lançamentos concluída';
+
+  @override
+  String get m143d3f1a03 => 'Проверка защиты · попадания';
 
   @override
   String get m6f4c708fbf =>
@@ -5711,6 +5726,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m7051ce25dc => 'Время действия увечья, %';
 
   @override
+  String get mb7dd65d933 => 'Время до гибели в серии, с';
+
+  @override
   String get m573bbcebdf => 'Время жизни после призыва, с';
 
   @override
@@ -7803,6 +7821,15 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m93c53d4855 => 'Остаток';
 
   @override
+  String get m62e9bbab8f => 'Остаток здоровья после серии';
+
+  @override
+  String get mf5091916bc => 'Остаток маны после серии';
+
+  @override
+  String get m792cf07d7c => 'Остаток щита после серии';
+
+  @override
   String get m8647bb509c => 'Остаток энергии';
 
   @override
@@ -8591,6 +8618,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m25ee4bf0ec => 'Verificação de lançamentos concluída';
+
+  @override
+  String get m143d3f1a03 => 'Проверка защиты · попадания';
 
   @override
   String get m6f4c708fbf =>

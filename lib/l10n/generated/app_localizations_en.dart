@@ -627,6 +627,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m7051ce25dc => 'Maim uptime, %';
 
   @override
+  String get mb7dd65d933 => 'Время до гибели в серии, с';
+
+  @override
   String get m573bbcebdf => 'Lifetime after summoning, s';
 
   @override
@@ -2711,6 +2714,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m93c53d4855 => 'Остаток';
 
   @override
+  String get m62e9bbab8f => 'Остаток здоровья после серии';
+
+  @override
+  String get mf5091916bc => 'Остаток маны после серии';
+
+  @override
+  String get m792cf07d7c => 'Остаток щита после серии';
+
+  @override
   String get m8647bb509c => 'Остаток энергии';
 
   @override
@@ -3493,6 +3505,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m25ee4bf0ec => 'Verification of releases completed';
+
+  @override
+  String get m143d3f1a03 => 'Проверка защиты · попадания';
 
   @override
   String get m6f4c708fbf => 'Package check before installation failed';

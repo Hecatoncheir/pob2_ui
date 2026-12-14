@@ -58,6 +58,7 @@ class _ConditionsViewState extends State<ConditionsView> {
     'stormOrder',
     'rotationSeconds',
     'skipRemnants',
+    'independentCooldowns',
     'pickupDelay',
     'singleOrbCast',
     'outsideOrbs',

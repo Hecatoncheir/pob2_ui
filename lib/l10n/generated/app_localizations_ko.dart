@@ -626,6 +626,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m7051ce25dc => 'Время действия увечья, %';
 
   @override
+  String get mb7dd65d933 => 'Время до гибели в серии, с';
+
+  @override
   String get m573bbcebdf => 'Время жизни после призыва, с';
 
   @override
@@ -2684,6 +2687,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m93c53d4855 => 'Остаток';
 
   @override
+  String get m62e9bbab8f => 'Остаток здоровья после серии';
+
+  @override
+  String get mf5091916bc => 'Остаток маны после серии';
+
+  @override
+  String get m792cf07d7c => 'Остаток щита после серии';
+
+  @override
   String get m8647bb509c => 'Остаток энергии';
 
   @override
@@ -3465,6 +3477,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m25ee4bf0ec => '릴리스 확인 완료';
+
+  @override
+  String get m143d3f1a03 => 'Проверка защиты · попадания';
 
   @override
   String get m6f4c708fbf => '설치 전 패키지 확인 실패';
