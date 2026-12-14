@@ -1,8 +1,10 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/ggg_sign_in.dart';
 import '../data/league_service.dart';
 import 'core/dialog_close_button.dart';
 import 'core/motion.dart';
@@ -26,21 +28,41 @@ Future<void> showCharacterImport(
         ['character'],
         build: (name: 'GGG', read: () async => text),
       ),
+      refresh: model.state.report == null
+          ? null
+          : (text) async {
+              final xml = await model.exportXml();
+              if (xml == null)
+                throw const FormatException(
+                  'Не удалось прочитать текущую сборку.',
+                );
+              return service.run(
+                ['character', '--with-plan'],
+                build: (
+                  name: 'GGG',
+                  read: () async =>
+                      jsonEncode({'data': jsonDecode(text), 'build': xml}),
+                ),
+              );
+            },
     ),
   );
   if (xml != null && !model.isClosed) await model.importXml(xml);
 }
 
 class _ImportCubit extends Cubit<_ImportState> {
-  _ImportCubit(this.read) : super((busy: false, error: null, preview: null));
-  final CharacterReader read;
-
+  _ImportCubit() : super((busy: false, error: null, preview: null));
   void reset() => emit((busy: false, error: null, preview: null));
 
-  Future<void> check(String text) async {
+  Future<void> check(
+    Future<String> Function() source,
+    CharacterReader read,
+  ) async {
     if (state.busy) return;
     emit((busy: true, error: null, preview: null));
     try {
+      final text = await source();
+      if (isClosed) return;
       if (utf8.encode(text).length > 1048576 || jsonDecode(text) is! Map) {
         throw const FormatException(
           'Нужен JSON персонажа GGG размером до 1 МиБ.',
@@ -67,18 +89,50 @@ class _ImportCubit extends Cubit<_ImportState> {
 }
 
 class CharacterImportDialog extends StatefulWidget {
-  const CharacterImportDialog(this.read, {super.key});
+  const CharacterImportDialog(this.read, {this.refresh, super.key});
+  final CharacterReader? refresh;
   final CharacterReader read;
   @override
   State<CharacterImportDialog> createState() => _CharacterImportState();
 }
 
 class _CharacterImportState extends State<CharacterImportDialog> {
-  late final cubit = _ImportCubit(widget.read);
+  final cubit = _ImportCubit();
+  final clientId = TextEditingController(
+    text: Platform.environment['POB2_GGG_CLIENT_ID'],
+  );
+  final redirect = TextEditingController(
+    text:
+        Platform.environment['POB2_GGG_REDIRECT_URI'] ??
+        'http://127.0.0.1:8080/callback',
+  );
+  final name = TextEditingController();
+  GggSignIn? login;
+  bool online = false;
+  bool keepPlan = false;
+
+  Future<String> _source() async {
+    if (!online) return input.text.trim();
+    final client = GggClient(
+      clientId.text.trim(),
+      redirect.text.trim(),
+      name.text.trim(),
+    );
+    login = GggSignIn();
+    return login!.read(client);
+  }
+
+  void _check() =>
+      cubit.check(_source, keepPlan ? widget.refresh! : widget.read);
+
   final input = TextEditingController();
 
   @override
   void dispose() {
+    login?.close();
+    name.dispose();
+    clientId.dispose();
+    redirect.dispose();
     cubit.close();
     input.dispose();
     super.dispose();
@@ -107,33 +161,95 @@ class _CharacterImportState extends State<CharacterImportDialog> {
           ),
         ] else
           FilledButton(
-            onPressed: state.busy ? null : () => cubit.check(input.text.trim()),
-            child: const Text('Проверить'),
+            onPressed: state.busy ? null : _check,
+            child: Text(online ? 'Войти и проверить' : 'Проверить'),
           ),
       ],
     ),
+  );
+
+  Widget _login(bool busy) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      const Text(
+        'Нужен публичный клиент GGG с правом account:characters. Вход откроется в браузере. Токен используется один раз и не сохраняется.',
+      ),
+      const SizedBox(height: 12),
+      for (final (controller, label) in [
+        (clientId, 'Публичный client_id'),
+        (redirect, 'Адрес возврата'),
+        (name, 'Имя персонажа'),
+      ])
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: TextField(
+            enabled: !busy,
+            controller: controller,
+            autocorrect: false,
+            enableSuggestions: false,
+            decoration: InputDecoration(labelText: label),
+          ),
+        ),
+      if (busy) const Text('Ожидаем подтверждение в браузере и ответ GGG…'),
+    ],
   );
 
   Widget _input(_ImportState state) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     mainAxisSize: MainAxisSize.min,
     children: [
-      const Text(
-        'Вставьте JSON персонажа или ответ API GGG. Проверка выполняется на этом компьютере.',
+      Wrap(
+        spacing: 8,
+        children: [
+          for (final (mode, label) in [
+            (false, 'JSON без сети'),
+            (true, 'Аккаунт GGG'),
+          ])
+            ChoiceChip(
+              label: Text(label),
+              selected: online == mode,
+              onSelected: state.busy
+                  ? null
+                  : (_) {
+                      cubit.reset();
+                      setState(() => online = mode);
+                    },
+            ),
+        ],
       ),
-      const SizedBox(height: 14),
-      TextField(
-        key: const Key('ggg-character-json'),
-        controller: input,
-        enabled: !state.busy,
-        minLines: 4,
-        maxLines: 8,
-        autocorrect: false,
-        enableSuggestions: false,
-        decoration: const InputDecoration(
-          hintText: '{"class":"Warrior","level":22}',
+      const SizedBox(height: 12),
+      if (online)
+        _login(state.busy)
+      else ...[
+        const Text(
+          'Вставьте JSON персонажа или ответ API GGG. Проверка выполняется на этом компьютере.',
         ),
-      ),
+        const SizedBox(height: 14),
+        TextField(
+          key: const Key('ggg-character-json'),
+          controller: input,
+          enabled: !state.busy,
+          minLines: 4,
+          maxLines: 8,
+          autocorrect: false,
+          enableSuggestions: false,
+          decoration: const InputDecoration(
+            hintText: '{"class":"Warrior","level":22}',
+          ),
+        ),
+      ],
+      if (widget.refresh != null)
+        CheckboxListTile(
+          contentPadding: EdgeInsets.zero,
+          value: keepPlan,
+          onChanged: state.busy
+              ? null
+              : (value) => setState(() => keepPlan = value ?? false),
+          title: const Text('Перенести план и заметки текущей сборки в копию'),
+          subtitle: const Text(
+            'Требуется тот же класс, восхождение и версия дерева. Остальные параметры берутся из импорта.',
+          ),
+        ),
       if (state.busy) const LinearProgressIndicator(),
       if (state.error case final message?)
         Text(
@@ -167,6 +283,8 @@ class _CharacterImportState extends State<CharacterImportDialog> {
         Text(
           'Пассивы — ${data['passives']}   ·   Предметы — ${data['equipment']}   ·   Группы умений — ${data['skills']}',
         ),
+        if (keepPlan)
+          const Text('План и заметки перенесены в предварительную копию.'),
         if (skipped.isNotEmpty) ...[
           const SizedBox(height: 16),
           const Text(

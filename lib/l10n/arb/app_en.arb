@@ -154,9 +154,29 @@
     "description": "EHP учитывает блок, уклонение и отклонение в серии одинаковых ударов без восстановления. В таблице показан прошедший удар.",
     "placeholders": {}
   },
+  "m9b526d7fec": "GGG не выдал разрешение на чтение персонажа.",
+  "@m9b526d7fec": {
+    "description": "GGG не выдал разрешение на чтение персонажа.",
+    "placeholders": {}
+  },
+  "mdc9e672ce1": "GGG не подтвердил доступ к персонажам.",
+  "@mdc9e672ce1": {
+    "description": "GGG не подтвердил доступ к персонажам.",
+    "placeholders": {}
+  },
+  "ma9546e6538": "GGG отклонил запрос. Проверьте client_id, адрес возврата и разрешение account:characters.",
+  "@ma9546e6538": {
+    "description": "GGG отклонил запрос. Проверьте client_id, адрес возврата и разрешение account:characters.",
+    "placeholders": {}
+  },
   "m90c737452b": "HTTP proxy",
   "@m90c737452b": {
     "description": "HTTP-прокси",
+    "placeholders": {}
+  },
+  "mf39a2c2eff": "JSON без сети",
+  "@mf39a2c2eff": {
+    "description": "JSON без сети",
     "placeholders": {}
   },
   "mfb44154ecc": "PoB II · Автономный расчёт",
@@ -369,9 +389,19 @@
     "description": "Автономный расчёт",
     "placeholders": {}
   },
+  "m87c6eb8ae7": "Адрес возврата",
+  "@m87c6eb8ae7": {
+    "description": "Адрес возврата",
+    "placeholders": {}
+  },
   "mfdee5c1897": "Address and port",
   "@mfdee5c1897": {
     "description": "Адрес и порт",
+    "placeholders": {}
+  },
+  "m26b8689f23": "Аккаунт GGG",
+  "@m26b8689f23": {
+    "description": "Аккаунт GGG",
     "placeholders": {}
   },
   "md82f3ee405": "Активаций огненным умением",
@@ -904,6 +934,11 @@
     "description": "Введите число",
     "placeholders": {}
   },
+  "m1130566cf4": "Вернитесь в PoB II. Эту вкладку можно закрыть.",
+  "@m1130566cf4": {
+    "description": "Вернитесь в PoB II. Эту вкладку можно закрыть.",
+    "placeholders": {}
+  },
   "m7361a59bc3": "Вернуть архив GGG",
   "@m7361a59bc3": {
     "description": "Вернуть архив GGG",
@@ -1039,6 +1074,11 @@
     "description": "Возможных запусков дротиков вне итогового DPS",
     "placeholders": {}
   },
+  "m52bdbd4d74": "Войти и проверить",
+  "@m52bdbd4d74": {
+    "description": "Войти и проверить",
+    "placeholders": {}
+  },
   "m7dd401b691": "Восприимчивость, % времени",
   "@m7dd401b691": {
     "description": "Восприимчивость, % времени",
@@ -1147,6 +1187,11 @@
   "m5ce0fb2eb5": "Time per stage, s",
   "@m5ce0fb2eb5": {
     "description": "Время накопления стадии, с",
+    "placeholders": {}
+  },
+  "m3c1b40b30a": "Время ожидания GGG истекло. Повторите вход.",
+  "@m3c1b40b30a": {
+    "description": "Время ожидания GGG истекло. Повторите вход.",
     "placeholders": {}
   },
   "m83053a4c26": "Время под шоком в ротации, %",
@@ -1283,6 +1328,11 @@
   "m99068c6fe4": "Second build",
   "@m99068c6fe4": {
     "description": "Вторая сборка",
+    "placeholders": {}
+  },
+  "m86ca99d178": "Вход отменён.",
+  "@m86ca99d178": {
+    "description": "Вход отменён.",
     "placeholders": {}
   },
   "mea642413c7": "Choose an attribute",
@@ -2537,6 +2587,11 @@
     "description": "Запас применений",
     "placeholders": {}
   },
+  "m1c96d8920d": "Запрос не принят.",
+  "@m1c96d8920d": {
+    "description": "Запрос не принят.",
+    "placeholders": {}
+  },
   "m5f5979b1b0": "Running diagnostics…",
   "@m5f5979b1b0": {
     "description": "Запускаем диагностику…",
@@ -2824,6 +2879,11 @@
   "me95acf38f2": "The shared session name will be saved in the open assembly. When you change the assembly, the binding will be disabled.",
   "@me95acf38f2": {
     "description": "Имя общей сессии будет сохранено в открытой сборке. При смене сборки привязка отключится.",
+    "placeholders": {}
+  },
+  "m71e6a7282a": "Имя персонажа",
+  "@m71e6a7282a": {
+    "description": "Имя персонажа",
     "placeholders": {}
   },
   "mb5244a442a": "Имя противника или ID GGG",
@@ -3633,6 +3693,11 @@
     "description": "Не удалось включить правки через pob2mcp. Проверьте установку PoB2Engine.",
     "placeholders": {}
   },
+  "m0e8c0051dc": "Не удалось войти. Проверьте браузер, свободный порт и соединение с GGG.",
+  "@m0e8c0051dc": {
+    "description": "Не удалось войти. Проверьте браузер, свободный порт и соединение с GGG.",
+    "placeholders": {}
+  },
   "mcf4205d2e9": "Failed to restore state after error: {p0}",
   "@mcf4205d2e9": {
     "description": "Не удалось восстановить состояние после ошибки: {p0}",
@@ -3901,6 +3966,11 @@
       }
     }
   },
+  "mcc677f5e61": "Не удалось прочитать текущую сборку.",
+  "@mcc677f5e61": {
+    "description": "Не удалось прочитать текущую сборку.",
+    "placeholders": {}
+  },
   "mbefc941808": "Failed to read node: {p0}",
   "@mbefc941808": {
     "description": "Не удалось прочитать узел: {p0}",
@@ -4140,6 +4210,11 @@
     "description": "Некорректный ключ кеша дерева",
     "placeholders": {}
   },
+  "m2e1511ba4d": "Некорректный ответ GGG.",
+  "@m2e1511ba4d": {
+    "description": "Некорректный ответ GGG.",
+    "placeholders": {}
+  },
   "mac487ef90b": "Invalid leveling plan",
   "@mac487ef90b": {
     "description": "Некорректный план прокачки",
@@ -4288,6 +4363,16 @@
   "md90f3b7ecd": "An absolute path is needed.",
   "@md90f3b7ecd": {
     "description": "Нужен абсолютный путь.",
+    "placeholders": {}
+  },
+  "ma6c07614e8": "Нужен зарегистрированный адрес вида http://127.0.0.1:8080/callback.",
+  "@ma6c07614e8": {
+    "description": "Нужен зарегистрированный адрес вида http://127.0.0.1:8080/callback.",
+    "placeholders": {}
+  },
+  "m0c3dd103cf": "Нужен публичный клиент GGG с правом account:characters. Вход откроется в браузере. Токен используется один раз и не сохраняется.",
+  "@m0c3dd103cf": {
+    "description": "Нужен публичный клиент GGG с правом account:characters. Вход откроется в браузере. Токен используется один раз и не сохраняется.",
     "placeholders": {}
   },
   "md72a4c2675": "We need a stable version like 0.2.0",
@@ -4568,6 +4653,11 @@
     "description": "Одно попадание до защиты цели. План сохраняется вручную в JSON.",
     "placeholders": {}
   },
+  "m1db28b3797": "Ожидаем подтверждение в браузере и ответ GGG…",
+  "@m1db28b3797": {
+    "description": "Ожидаем подтверждение в браузере и ответ GGG…",
+    "placeholders": {}
+  },
   "mb5d6941b26": "Estimated time to kill, s",
   "@mb5d6941b26": {
     "description": "Ожидаемое время боя, с",
@@ -4721,6 +4811,11 @@
   "m957e42d5d4": "From 1 to 200 points",
   "@m957e42d5d4": {
     "description": "От 1 до 200 очков",
+    "placeholders": {}
+  },
+  "m3ee891b2ab": "Ответ GGG превышает 1 МиБ.",
+  "@m3ee891b2ab": {
+    "description": "Ответ GGG превышает 1 МиБ.",
     "placeholders": {}
   },
   "mcdc8c3d8af": "Response exceeds allowed size",
@@ -4975,6 +5070,15 @@
     "description": "Очков дерева",
     "placeholders": {}
   },
+  "m2c59f0769d": "Ошибка GGG (HTTP {p0}).",
+  "@m2c59f0769d": {
+    "description": "Ошибка GGG (HTTP {p0}).",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "mefe256475e": "Error: {p0}",
   "@mefe256475e": {
     "description": "Ошибка: {p0}",
@@ -5110,6 +5214,11 @@
     "description": "Перезарядка, с",
     "placeholders": {}
   },
+  "m54b95b4560": "Перенести план и заметки текущей сборки в копию",
+  "@m54b95b4560": {
+    "description": "Перенести план и заметки текущей сборки в копию",
+    "placeholders": {}
+  },
   "m9af13a3399": "Drag support gems into the list to add them or out to remove them",
   "@m9af13a3399": {
     "description": "Перенос в список добавляет поддержку, обратно — убирает",
@@ -5140,6 +5249,16 @@
     "description": "Периодический урон по герою с Истощением в секунду",
     "placeholders": {}
   },
+  "m3f19ca30f5": "Персонаж не найден.",
+  "@m3f19ca30f5": {
+    "description": "Персонаж не найден.",
+    "placeholders": {}
+  },
+  "m88b0a4b3d2": "Персонаж не найден. Проверьте имя и аккаунт.",
+  "@m88b0a4b3d2": {
+    "description": "Персонаж не найден. Проверьте имя и аккаунт.",
+    "placeholders": {}
+  },
   "m98aa5e2776": "Gloves",
   "@m98aa5e2776": {
     "description": "Перчатки",
@@ -5158,6 +5277,11 @@
   "m610d4c2115": "Plan",
   "@m610d4c2115": {
     "description": "План",
+    "placeholders": {}
+  },
+  "m4287fd6737": "План и заметки перенесены в предварительную копию.",
+  "@m4287fd6737": {
+    "description": "План и заметки перенесены в предварительную копию.",
     "placeholders": {}
   },
   "m48d5bea474": "Leveling plan",
@@ -6118,6 +6242,11 @@
     "description": "Проверьте данные",
     "placeholders": {}
   },
+  "ma5297601bd": "Проверьте имя персонажа.",
+  "@ma5297601bd": {
+    "description": "Проверьте имя персонажа.",
+    "placeholders": {}
+  },
   "md0f5f4d4e7": "Проверьте пакет данных",
   "@md0f5f4d4e7": {
     "description": "Проверьте пакет данных",
@@ -6220,6 +6349,11 @@
   "md678e0479a": "Read effects",
   "@md678e0479a": {
     "description": "Прочитать эффекты",
+    "placeholders": {}
+  },
+  "mc04a15498a": "Публичный client_id",
+  "@mc04a15498a": {
+    "description": "Публичный client_id",
     "placeholders": {}
   },
   "mee97fbe2f9": "Path A",
@@ -7007,6 +7141,11 @@
     "description": "Слишком большая иконка",
     "placeholders": {}
   },
+  "m3dd92d1153": "Слишком много запросов к GGG. Попробуйте позже.",
+  "@m3dd92d1153": {
+    "description": "Слишком много запросов к GGG. Попробуйте позже.",
+    "placeholders": {}
+  },
   "m126aa994ee": "Too many redirects",
   "@m126aa994ee": {
     "description": "Слишком много перенаправлений",
@@ -7652,6 +7791,11 @@
       }
     }
   },
+  "m8c882c5cf7": "Требуется тот же класс, восхождение и версия дерева. Остальные параметры берутся из импорта.",
+  "@m8c882c5cf7": {
+    "description": "Требуется тот же класс, восхождение и версия дерева. Остальные параметры берутся из импорта.",
+    "placeholders": {}
+  },
   "m86eb2e935f": "Требуются данные",
   "@m86eb2e935f": {
     "description": "Требуются данные",
@@ -7858,6 +8002,11 @@
   "mb68ab7d79e": "Choose the PoB folder manually or look in the default location.",
   "@mb68ab7d79e": {
     "description": "Укажите папку PoB вручную или попробуйте найти её по стандартному пути.",
+    "placeholders": {}
+  },
+  "mf9413fcc91": "Укажите публичный client_id, зарегистрированный у GGG.",
+  "@mf9413fcc91": {
+    "description": "Укажите публичный client_id, зарегистрированный у GGG.",
     "placeholders": {}
   },
   "m159701d103": "Укажите уровень от 1 до 100",

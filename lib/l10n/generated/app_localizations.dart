@@ -296,11 +296,35 @@ abstract class AppLocalizations {
   /// **'EHP учитывает блок, уклонение и отклонение в серии одинаковых ударов без восстановления. В таблице показан прошедший удар.'**
   String get mb2cb4230f0;
 
+  /// GGG не выдал разрешение на чтение персонажа.
+  ///
+  /// In en, this message translates to:
+  /// **'GGG не выдал разрешение на чтение персонажа.'**
+  String get m9b526d7fec;
+
+  /// GGG не подтвердил доступ к персонажам.
+  ///
+  /// In en, this message translates to:
+  /// **'GGG не подтвердил доступ к персонажам.'**
+  String get mdc9e672ce1;
+
+  /// GGG отклонил запрос. Проверьте client_id, адрес возврата и разрешение account:characters.
+  ///
+  /// In en, this message translates to:
+  /// **'GGG отклонил запрос. Проверьте client_id, адрес возврата и разрешение account:characters.'**
+  String get ma9546e6538;
+
   /// HTTP-прокси
   ///
   /// In en, this message translates to:
   /// **'HTTP proxy'**
   String get m90c737452b;
+
+  /// JSON без сети
+  ///
+  /// In en, this message translates to:
+  /// **'JSON без сети'**
+  String get mf39a2c2eff;
 
   /// PoB II · Автономный расчёт
   ///
@@ -477,11 +501,23 @@ abstract class AppLocalizations {
   /// **'Автономный расчёт'**
   String get m1760ab0cac;
 
+  /// Адрес возврата
+  ///
+  /// In en, this message translates to:
+  /// **'Адрес возврата'**
+  String get m87c6eb8ae7;
+
   /// Адрес и порт
   ///
   /// In en, this message translates to:
   /// **'Address and port'**
   String get mfdee5c1897;
+
+  /// Аккаунт GGG
+  ///
+  /// In en, this message translates to:
+  /// **'Аккаунт GGG'**
+  String get m26b8689f23;
 
   /// Активаций огненным умением
   ///
@@ -1083,6 +1119,12 @@ abstract class AppLocalizations {
   /// **'Enter number'**
   String get m005a65ad56;
 
+  /// Вернитесь в PoB II. Эту вкладку можно закрыть.
+  ///
+  /// In en, this message translates to:
+  /// **'Вернитесь в PoB II. Эту вкладку можно закрыть.'**
+  String get m1130566cf4;
+
   /// Вернуть архив GGG
   ///
   /// In en, this message translates to:
@@ -1245,6 +1287,12 @@ abstract class AppLocalizations {
   /// **'Available dart triggers excluded from total DPS'**
   String get m896de3903a;
 
+  /// Войти и проверить
+  ///
+  /// In en, this message translates to:
+  /// **'Войти и проверить'**
+  String get m52bdbd4d74;
+
   /// Восприимчивость, % времени
   ///
   /// In en, this message translates to:
@@ -1376,6 +1424,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Time per stage, s'**
   String get m5ce0fb2eb5;
+
+  /// Время ожидания GGG истекло. Повторите вход.
+  ///
+  /// In en, this message translates to:
+  /// **'Время ожидания GGG истекло. Повторите вход.'**
+  String get m3c1b40b30a;
 
   /// Время под шоком в ротации, %
   ///
@@ -1526,6 +1580,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Second build'**
   String get m99068c6fe4;
+
+  /// Вход отменён.
+  ///
+  /// In en, this message translates to:
+  /// **'Вход отменён.'**
+  String get m86ca99d178;
 
   /// Выберите атрибут
   ///
@@ -2949,6 +3009,12 @@ abstract class AppLocalizations {
   /// **'Stored uses'**
   String get m6766620610;
 
+  /// Запрос не принят.
+  ///
+  /// In en, this message translates to:
+  /// **'Запрос не принят.'**
+  String get m1c96d8920d;
+
   /// Запускаем диагностику…
   ///
   /// In en, this message translates to:
@@ -3290,6 +3356,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The shared session name will be saved in the open assembly. When you change the assembly, the binding will be disabled.'**
   String get me95acf38f2;
+
+  /// Имя персонажа
+  ///
+  /// In en, this message translates to:
+  /// **'Имя персонажа'**
+  String get m71e6a7282a;
 
   /// Имя противника или ID GGG
   ///
@@ -4227,6 +4299,12 @@ abstract class AppLocalizations {
   /// **'Could not enable editing via pob2mcp. Check the PoB2Engine installation.'**
   String get ma4994eb416;
 
+  /// Не удалось войти. Проверьте браузер, свободный порт и соединение с GGG.
+  ///
+  /// In en, this message translates to:
+  /// **'Не удалось войти. Проверьте браузер, свободный порт и соединение с GGG.'**
+  String get m0e8c0051dc;
+
   /// Не удалось восстановить состояние после ошибки: {p0}
   ///
   /// In en, this message translates to:
@@ -4443,6 +4521,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Не удалось прочитать портрет Вестника войны. {p0}'**
   String mb0f98afc26(String p0);
+
+  /// Не удалось прочитать текущую сборку.
+  ///
+  /// In en, this message translates to:
+  /// **'Не удалось прочитать текущую сборку.'**
+  String get mcc677f5e61;
 
   /// Не удалось прочитать узел: {p0}
   ///
@@ -4702,6 +4786,12 @@ abstract class AppLocalizations {
   /// **'Incorrect tree cache key'**
   String get m7021e46018;
 
+  /// Некорректный ответ GGG.
+  ///
+  /// In en, this message translates to:
+  /// **'Некорректный ответ GGG.'**
+  String get m2e1511ba4d;
+
   /// Некорректный план прокачки
   ///
   /// In en, this message translates to:
@@ -4881,6 +4971,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'An absolute path is needed.'**
   String get md90f3b7ecd;
+
+  /// Нужен зарегистрированный адрес вида http://127.0.0.1:8080/callback.
+  ///
+  /// In en, this message translates to:
+  /// **'Нужен зарегистрированный адрес вида http://127.0.0.1:8080/callback.'**
+  String get ma6c07614e8;
+
+  /// Нужен публичный клиент GGG с правом account:characters. Вход откроется в браузере. Токен используется один раз и не сохраняется.
+  ///
+  /// In en, this message translates to:
+  /// **'Нужен публичный клиент GGG с правом account:characters. Вход откроется в браузере. Токен используется один раз и не сохраняется.'**
+  String get m0c3dd103cf;
 
   /// Нужна стабильная версия вида 0.2.0
   ///
@@ -5194,6 +5296,12 @@ abstract class AppLocalizations {
   /// **'Одно попадание до защиты цели. План сохраняется вручную в JSON.'**
   String get m62dc7fdcb5;
 
+  /// Ожидаем подтверждение в браузере и ответ GGG…
+  ///
+  /// In en, this message translates to:
+  /// **'Ожидаем подтверждение в браузере и ответ GGG…'**
+  String get m1db28b3797;
+
   /// Ожидаемое время боя, с
   ///
   /// In en, this message translates to:
@@ -5379,6 +5487,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From 1 to 200 points'**
   String get m957e42d5d4;
+
+  /// Ответ GGG превышает 1 МиБ.
+  ///
+  /// In en, this message translates to:
+  /// **'Ответ GGG превышает 1 МиБ.'**
+  String get m3ee891b2ab;
 
   /// Ответ превышает допустимый размер
   ///
@@ -5668,6 +5782,12 @@ abstract class AppLocalizations {
   /// **'Очков дерева'**
   String get m9e0c80a069;
 
+  /// Ошибка GGG (HTTP {p0}).
+  ///
+  /// In en, this message translates to:
+  /// **'Ошибка GGG (HTTP {p0}).'**
+  String m2c59f0769d(String p0);
+
   /// Ошибка: {p0}
   ///
   /// In en, this message translates to:
@@ -5800,6 +5920,12 @@ abstract class AppLocalizations {
   /// **'Перезарядка, с'**
   String get m8ac138d14c;
 
+  /// Перенести план и заметки текущей сборки в копию
+  ///
+  /// In en, this message translates to:
+  /// **'Перенести план и заметки текущей сборки в копию'**
+  String get m54b95b4560;
+
   /// Перенос в список добавляет поддержку, обратно — убирает
   ///
   /// In en, this message translates to:
@@ -5836,6 +5962,18 @@ abstract class AppLocalizations {
   /// **'Damage taken per second after Withered'**
   String get ma2284a035e;
 
+  /// Персонаж не найден.
+  ///
+  /// In en, this message translates to:
+  /// **'Персонаж не найден.'**
+  String get m3f19ca30f5;
+
+  /// Персонаж не найден. Проверьте имя и аккаунт.
+  ///
+  /// In en, this message translates to:
+  /// **'Персонаж не найден. Проверьте имя и аккаунт.'**
+  String get m88b0a4b3d2;
+
   /// Перчатки
   ///
   /// In en, this message translates to:
@@ -5859,6 +5997,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Plan'**
   String get m610d4c2115;
+
+  /// План и заметки перенесены в предварительную копию.
+  ///
+  /// In en, this message translates to:
+  /// **'План и заметки перенесены в предварительную копию.'**
+  String get m4287fd6737;
 
   /// План прокачки
   ///
@@ -6952,6 +7096,12 @@ abstract class AppLocalizations {
   /// **'Проверьте данные'**
   String get mc3b35f43be;
 
+  /// Проверьте имя персонажа.
+  ///
+  /// In en, this message translates to:
+  /// **'Проверьте имя персонажа.'**
+  String get ma5297601bd;
+
   /// Проверьте пакет данных
   ///
   /// In en, this message translates to:
@@ -7071,6 +7221,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Read effects'**
   String get md678e0479a;
+
+  /// Публичный client_id
+  ///
+  /// In en, this message translates to:
+  /// **'Публичный client_id'**
+  String get mc04a15498a;
 
   /// Путь A
   ///
@@ -7966,6 +8122,12 @@ abstract class AppLocalizations {
   /// **'Icon is too big'**
   String get m09b17c9d35;
 
+  /// Слишком много запросов к GGG. Попробуйте позже.
+  ///
+  /// In en, this message translates to:
+  /// **'Слишком много запросов к GGG. Попробуйте позже.'**
+  String get m3dd92d1153;
+
   /// Слишком много перенаправлений
   ///
   /// In en, this message translates to:
@@ -8668,6 +8830,12 @@ abstract class AppLocalizations {
   /// **'Требуется пакет {p0} для {p1}'**
   String m2e8bb2bd9b(String p0, String p1);
 
+  /// Требуется тот же класс, восхождение и версия дерева. Остальные параметры берутся из импорта.
+  ///
+  /// In en, this message translates to:
+  /// **'Требуется тот же класс, восхождение и версия дерева. Остальные параметры берутся из импорта.'**
+  String get m8c882c5cf7;
+
   /// Требуются данные
   ///
   /// In en, this message translates to:
@@ -8907,6 +9075,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose the PoB folder manually or look in the default location.'**
   String get mb68ab7d79e;
+
+  /// Укажите публичный client_id, зарегистрированный у GGG.
+  ///
+  /// In en, this message translates to:
+  /// **'Укажите публичный client_id, зарегистрированный у GGG.'**
+  String get mf9413fcc91;
 
   /// Укажите уровень от 1 до 100
   ///

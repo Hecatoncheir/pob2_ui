@@ -108,7 +108,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'EHP учитывает блок, уклонение и отклонение в серии одинаковых ударов без восстановления. В таблице показан прошедший удар.';
 
   @override
+  String get m9b526d7fec => 'GGG не выдал разрешение на чтение персонажа.';
+
+  @override
+  String get mdc9e672ce1 => 'GGG не подтвердил доступ к персонажам.';
+
+  @override
+  String get ma9546e6538 =>
+      'GGG отклонил запрос. Проверьте client_id, адрес возврата и разрешение account:characters.';
+
+  @override
   String get m90c737452b => 'HTTP proxy';
+
+  @override
+  String get mf39a2c2eff => 'JSON без сети';
 
   @override
   String get mfb44154ecc => 'PoB II · Автономный расчёт';
@@ -223,7 +236,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m1760ab0cac => 'Автономный расчёт';
 
   @override
+  String get m87c6eb8ae7 => 'Адрес возврата';
+
+  @override
   String get mfdee5c1897 => 'Address and port';
+
+  @override
+  String get m26b8689f23 => 'Аккаунт GGG';
 
   @override
   String get md82f3ee405 => 'Активаций огненным умением';
@@ -547,6 +566,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m005a65ad56 => 'Enter number';
 
   @override
+  String get m1130566cf4 => 'Вернитесь в PoB II. Эту вкладку можно закрыть.';
+
+  @override
   String get m7361a59bc3 => 'Вернуть архив GGG';
 
   @override
@@ -630,6 +652,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m896de3903a => 'Available dart triggers excluded from total DPS';
 
   @override
+  String get m52bdbd4d74 => 'Войти и проверить';
+
+  @override
   String get m7dd401b691 => 'Восприимчивость, % времени';
 
   @override
@@ -694,6 +719,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m5ce0fb2eb5 => 'Time per stage, s';
+
+  @override
+  String get m3c1b40b30a => 'Время ожидания GGG истекло. Повторите вход.';
 
   @override
   String get m83053a4c26 => 'Время под шоком в ротации, %';
@@ -775,6 +803,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m99068c6fe4 => 'Second build';
+
+  @override
+  String get m86ca99d178 => 'Вход отменён.';
 
   @override
   String get mea642413c7 => 'Choose an attribute';
@@ -1543,6 +1574,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m6766620610 => 'Stored uses';
 
   @override
+  String get m1c96d8920d => 'Запрос не принят.';
+
+  @override
   String get m5f5979b1b0 => 'Running diagnostics…';
 
   @override
@@ -1716,6 +1750,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get me95acf38f2 =>
       'The shared session name will be saved in the open assembly. When you change the assembly, the binding will be disabled.';
+
+  @override
+  String get m71e6a7282a => 'Имя персонажа';
 
   @override
   String get mb5244a442a => 'Имя противника или ID GGG';
@@ -2207,6 +2244,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not enable editing via pob2mcp. Check the PoB2Engine installation.';
 
   @override
+  String get m0e8c0051dc =>
+      'Не удалось войти. Проверьте браузер, свободный порт и соединение с GGG.';
+
+  @override
   String mcf4205d2e9(String p0) {
     return 'Failed to restore state after error: $p0';
   }
@@ -2363,6 +2404,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get mcc677f5e61 => 'Не удалось прочитать текущую сборку.';
+
+  @override
   String mbefc941808(String p0) {
     return 'Failed to read node: $p0';
   }
@@ -2504,6 +2548,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m7021e46018 => 'Incorrect tree cache key';
 
   @override
+  String get m2e1511ba4d => 'Некорректный ответ GGG.';
+
+  @override
   String get mac487ef90b => 'Invalid leveling plan';
 
   @override
@@ -2595,6 +2642,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get md90f3b7ecd => 'An absolute path is needed.';
+
+  @override
+  String get ma6c07614e8 =>
+      'Нужен зарегистрированный адрес вида http://127.0.0.1:8080/callback.';
+
+  @override
+  String get m0c3dd103cf =>
+      'Нужен публичный клиент GGG с правом account:characters. Вход откроется в браузере. Токен используется один раз и не сохраняется.';
 
   @override
   String get md72a4c2675 => 'We need a stable version like 0.2.0';
@@ -2766,6 +2821,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Одно попадание до защиты цели. План сохраняется вручную в JSON.';
 
   @override
+  String get m1db28b3797 => 'Ожидаем подтверждение в браузере и ответ GGG…';
+
+  @override
   String get mb5d6941b26 => 'Estimated time to kill, s';
 
   @override
@@ -2858,6 +2916,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m957e42d5d4 => 'From 1 to 200 points';
+
+  @override
+  String get m3ee891b2ab => 'Ответ GGG превышает 1 МиБ.';
 
   @override
   String get mcdc8c3d8af => 'Response exceeds allowed size';
@@ -3012,6 +3073,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m9e0c80a069 => 'Очков дерева';
 
   @override
+  String m2c59f0769d(String p0) {
+    return 'Ошибка GGG (HTTP $p0).';
+  }
+
+  @override
   String mefe256475e(String p0) {
     return 'Error: $p0';
   }
@@ -3086,6 +3152,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m8ac138d14c => 'Перезарядка, с';
 
   @override
+  String get m54b95b4560 => 'Перенести план и заметки текущей сборки в копию';
+
+  @override
   String get m9af13a3399 =>
       'Drag support gems into the list to add them or out to remove them';
 
@@ -3106,6 +3175,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ma2284a035e => 'Damage taken per second after Withered';
 
   @override
+  String get m3f19ca30f5 => 'Персонаж не найден.';
+
+  @override
+  String get m88b0a4b3d2 => 'Персонаж не найден. Проверьте имя и аккаунт.';
+
+  @override
   String get m98aa5e2776 => 'Gloves';
 
   @override
@@ -3116,6 +3191,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m610d4c2115 => 'Plan';
+
+  @override
+  String get m4287fd6737 =>
+      'План и заметки перенесены в предварительную копию.';
 
   @override
   String get m48d5bea474 => 'Leveling plan';
@@ -3696,6 +3775,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mc3b35f43be => 'Проверьте данные';
 
   @override
+  String get ma5297601bd => 'Проверьте имя персонажа.';
+
+  @override
   String get md0f5f4d4e7 => 'Проверьте пакет данных';
 
   @override
@@ -3757,6 +3839,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get md678e0479a => 'Read effects';
+
+  @override
+  String get mc04a15498a => 'Публичный client_id';
 
   @override
   String get mee97fbe2f9 => 'Path A';
@@ -4238,6 +4323,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m09b17c9d35 => 'Icon is too big';
 
   @override
+  String get m3dd92d1153 => 'Слишком много запросов к GGG. Попробуйте позже.';
+
+  @override
   String get m126aa994ee => 'Too many redirects';
 
   @override
@@ -4621,6 +4709,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get m8c882c5cf7 =>
+      'Требуется тот же класс, восхождение и версия дерева. Остальные параметры берутся из импорта.';
+
+  @override
   String get m86eb2e935f => 'Требуются данные';
 
   @override
@@ -4746,6 +4838,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mb68ab7d79e =>
       'Choose the PoB folder manually or look in the default location.';
+
+  @override
+  String get mf9413fcc91 =>
+      'Укажите публичный client_id, зарегистрированный у GGG.';
 
   @override
   String get m159701d103 => 'Укажите уровень от 1 до 100';
