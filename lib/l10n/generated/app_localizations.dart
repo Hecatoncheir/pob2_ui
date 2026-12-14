@@ -759,6 +759,12 @@ abstract class AppLocalizations {
   /// **'Warcries'**
   String get mcfc5b8cfb6;
 
+  /// Болтов за зарядку
+  ///
+  /// In en, this message translates to:
+  /// **'Bolts per reload'**
+  String get mf359f105b1;
+
   /// Больше урона от близости цели, %
   ///
   /// In en, this message translates to:
@@ -1443,6 +1449,12 @@ abstract class AppLocalizations {
   /// **'Время ожидания GGG истекло. Повторите вход.'**
   String get m3c1b40b30a;
 
+  /// Время перезарядки, с
+  ///
+  /// In en, this message translates to:
+  /// **'Reload time, s'**
+  String get m8c44601f58;
+
   /// Время под шоком в ротации, %
   ///
   /// In en, this message translates to:
@@ -1826,6 +1838,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Another MCP command is running.'**
   String get md681d62567;
+
+  /// Выстрелов в секунду без перезарядки
+  ///
+  /// In en, this message translates to:
+  /// **'Shots per second before reloads'**
+  String get mbfd6cc258b;
 
   /// Выше
   ///
@@ -2858,6 +2876,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Application termination is not available.'**
   String get mf1cb1d0eae;
+
+  /// Завершено перезарядок
+  ///
+  /// In en, this message translates to:
+  /// **'Completed reloads'**
+  String get md533174a04;
 
   /// Завершено применений
   ///

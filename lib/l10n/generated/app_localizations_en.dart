@@ -376,6 +376,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mcfc5b8cfb6 => 'Warcries';
 
   @override
+  String get mf359f105b1 => 'Bolts per reload';
+
+  @override
   String get m74e4c7eb29 => 'Больше урона от близости цели, %';
 
   @override
@@ -732,6 +735,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m3c1b40b30a => 'Время ожидания GGG истекло. Повторите вход.';
 
   @override
+  String get m8c44601f58 => 'Reload time, s';
+
+  @override
   String get m83053a4c26 => 'Время под шоком в ротации, %';
 
   @override
@@ -929,6 +935,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get md681d62567 => 'Another MCP command is running.';
+
+  @override
+  String get mbfd6cc258b => 'Shots per second before reloads';
 
   @override
   String get m357ccc3e75 => 'Move up';
@@ -1492,6 +1501,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mf1cb1d0eae => 'Application termination is not available.';
+
+  @override
+  String get md533174a04 => 'Completed reloads';
 
   @override
   String get mbcfebdd706 => 'Completed uses';

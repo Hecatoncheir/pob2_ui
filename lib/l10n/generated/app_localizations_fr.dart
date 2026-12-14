@@ -377,6 +377,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mcfc5b8cfb6 => 'Cris de guerre';
 
   @override
+  String get mf359f105b1 => 'Carreaux par rechargement';
+
+  @override
   String get m74e4c7eb29 => 'Больше урона от близости цели, %';
 
   @override
@@ -738,6 +741,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m3c1b40b30a => 'Время ожидания GGG истекло. Повторите вход.';
 
   @override
+  String get m8c44601f58 => 'Temps de rechargement (s)';
+
+  @override
   String get m83053a4c26 => 'Время под шоком в ротации, %';
 
   @override
@@ -940,6 +946,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get md681d62567 => 'Une autre commande MCP est en cours d\'exécution.';
+
+  @override
+  String get mbfd6cc258b => 'Tirs par seconde hors rechargement';
 
   @override
   String get m357ccc3e75 => 'Monter';
@@ -1516,6 +1525,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get mf1cb1d0eae =>
       'La terminaison de l\'application n\'est pas disponible.';
+
+  @override
+  String get md533174a04 => 'Rechargements terminés';
 
   @override
   String get mbcfebdd706 => 'Завершено применений';

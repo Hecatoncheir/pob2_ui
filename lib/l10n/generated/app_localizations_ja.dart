@@ -375,6 +375,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mcfc5b8cfb6 => 'ウォークライ';
 
   @override
+  String get mf359f105b1 => '装填ごとのボルト数';
+
+  @override
   String get m74e4c7eb29 => 'Больше урона от близости цели, %';
 
   @override
@@ -731,6 +734,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m3c1b40b30a => 'Время ожидания GGG истекло. Повторите вход.';
 
   @override
+  String get m8c44601f58 => 'リロード時間（秒）';
+
+  @override
   String get m83053a4c26 => 'Время под шоком в ротации, %';
 
   @override
@@ -927,6 +933,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get md681d62567 => '別の MCP コマンドが実行中です。';
+
+  @override
+  String get mbfd6cc258b => 'リロードを除く毎秒の発射数';
 
   @override
   String get m357ccc3e75 => '上に移動';
@@ -1479,6 +1488,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mf1cb1d0eae => 'アプリケーションの終了はできません。';
+
+  @override
+  String get md533174a04 => 'リロード完了回数';
 
   @override
   String get mbcfebdd706 => 'Завершено применений';

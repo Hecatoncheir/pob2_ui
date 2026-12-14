@@ -86,6 +86,19 @@ class BuildReport {
         (issue['path'] as String).replaceFirst('config.', ''),
   };
 
+  String? get rotationHint {
+    if (stats['FullDPS'] is num) return null;
+    for (final issue in jsonRows(raw['issues'])) {
+      if (issue case {
+        'path': 'rotation.unavailable',
+        'message': final String text,
+      }) {
+        return text;
+      }
+    }
+    return null;
+  }
+
   bool get estimated =>
       jsonMap(raw['coverage'])['status'] == 'estimated' && warnings.isEmpty;
 

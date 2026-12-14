@@ -376,6 +376,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mcfc5b8cfb6 => 'เสียงคำราม';
 
   @override
+  String get mf359f105b1 => 'จำนวนลูกดอกต่อการบรรจุ';
+
+  @override
   String get m74e4c7eb29 => 'Больше урона от близости цели, %';
 
   @override
@@ -732,6 +735,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m3c1b40b30a => 'Время ожидания GGG истекло. Повторите вход.';
 
   @override
+  String get m8c44601f58 => 'เวลาบรรจุ (วินาที)';
+
+  @override
   String get m83053a4c26 => 'Время под шоком в ротации, %';
 
   @override
@@ -929,6 +935,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get md681d62567 => 'คำสั่ง MCP อื่นกำลังทำงานอยู่';
+
+  @override
+  String get mbfd6cc258b => 'จำนวนครั้งที่ยิงต่อวินาที ไม่รวมเวลาบรรจุ';
 
   @override
   String get m357ccc3e75 => 'เลื่อนขึ้น';
@@ -1485,6 +1494,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get mf1cb1d0eae => 'ไม่มีการยุติแอปพลิเคชัน';
+
+  @override
+  String get md533174a04 => 'จำนวนครั้งที่บรรจุสำเร็จ';
 
   @override
   String get mbcfebdd706 => 'Завершено применений';

@@ -327,7 +327,16 @@ class _PrimaryStat extends StatelessWidget {
             ),
           if (stats['ManaCost'] case final num mana)
             AppText('Расход маны · ${formatStat(mana)}'),
-          const AppText('Частичный расчёт', style: TextStyle(fontSize: 11)),
+          if (report.rotationHint case final String hint)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: AppText(
+                hint,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            )
+          else
+            const AppText('Частичный расчёт', style: TextStyle(fontSize: 11)),
         ],
       );
     }

@@ -10,6 +10,12 @@ class RotationDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (report.rotationHint case final String message) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 16),
+        child: AppText(message),
+      );
+    }
     final groups = report.groups.where(
       (group) => report.stats["Group${group['id']}Uses"] is num,
     );
@@ -40,6 +46,10 @@ class RotationDetails extends StatelessWidget {
             ),
             _Values(report.stats, "Group${group['id']}", const {
               'Uses': 'Завершено применений',
+              'BoltCount': 'Болтов за зарядку',
+              'BoltFiringRate': 'Выстрелов в секунду без перезарядки',
+              'BoltReloadSeconds': 'Время перезарядки, с',
+              'BoltReloads': 'Завершено перезарядок',
               'Unfinished': 'Начато без завершения',
               'Strikes': 'Ударов до проверки меткости',
               'FirstHitSeconds': 'Первый удар, с',

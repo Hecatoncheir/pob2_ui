@@ -4,6 +4,66 @@ import 'package:pob2_ui/domain/build_report.dart';
 import 'package:pob2_ui/ui/rotation_details.dart';
 
 void main() {
+  testWidgets(
+    'Пустой план объясняет отсутствие DPS, нулевой урон остаётся числом',
+    (tester) async {
+      const message = 'Добавьте умение на вкладке «Умения».';
+      final data = {
+        'source': 'ggg-native',
+        'issues': [
+          {'path': 'rotation.unavailable', 'code': 'info', 'message': message},
+        ],
+      };
+      final report = BuildReport.fromJson(data);
+      expect(report.warnings, isEmpty);
+      await tester.pumpWidget(
+        MaterialApp(home: Scaffold(body: RotationDetails(report))),
+      );
+      expect(find.text(message), findsOneWidget);
+      expect(
+        BuildReport.fromJson({
+          ...data,
+          'stats': {'FullDPS': 0},
+        }).rotationHint,
+        isNull,
+      );
+    },
+  );
+
+  testWidgets('Перезарядка показана только у своей группы', (tester) async {
+    final report = BuildReport.fromJson({
+      'source': 'ggg-native',
+      'groups': [
+        {'id': 1, 'label': 'Леденящий болт'},
+        {'id': 2, 'label': 'Чары'},
+      ],
+      'stats': {
+        'Group1Uses': 9,
+        'Group1BoltCount': 2,
+        'Group1BoltReloads': 5,
+        'Group1BoltReloadSeconds': 0.8,
+        'Group1BoltFiringRate': 1.6,
+        'Group2Uses': 1,
+        'FullDPS': 21,
+      },
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: SizedBox(width: 248, child: RotationDetails(report)),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('События ротации'));
+    await tester.pumpAndSettle();
+    expect(find.text('Завершено перезарядок'), findsOneWidget);
+    expect(find.text('0,80'), findsOneWidget);
+    expect(find.text('5'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('События разделяют завершённые действия и удары в узком окне', (
     tester,
   ) async {

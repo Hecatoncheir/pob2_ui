@@ -630,6 +630,11 @@
     "description": "Боевые кличи",
     "placeholders": {}
   },
+  "mf359f105b1": "Bolts per reload",
+  "@mf359f105b1": {
+    "description": "Болтов за зарядку",
+    "placeholders": {}
+  },
   "m74e4c7eb29": "Больше урона от близости цели, %",
   "@m74e4c7eb29": {
     "description": "Больше урона от близости цели, %",
@@ -1208,6 +1213,11 @@
     "description": "Время ожидания GGG истекло. Повторите вход.",
     "placeholders": {}
   },
+  "m8c44601f58": "Reload time, s",
+  "@m8c44601f58": {
+    "description": "Время перезарядки, с",
+    "placeholders": {}
+  },
   "m83053a4c26": "Время под шоком в ротации, %",
   "@m83053a4c26": {
     "description": "Время под шоком в ротации, %",
@@ -1537,6 +1547,11 @@
   "md681d62567": "Another MCP command is running.",
   "@md681d62567": {
     "description": "Выполняется другая команда MCP.",
+    "placeholders": {}
+  },
+  "mbfd6cc258b": "Shots per second before reloads",
+  "@mbfd6cc258b": {
+    "description": "Выстрелов в секунду без перезарядки",
     "placeholders": {}
   },
   "m357ccc3e75": "Move up",
@@ -2456,6 +2471,11 @@
   "mf1cb1d0eae": "Application termination is not available.",
   "@mf1cb1d0eae": {
     "description": "Завершение приложения недоступно.",
+    "placeholders": {}
+  },
+  "md533174a04": "Completed reloads",
+  "@md533174a04": {
+    "description": "Завершено перезарядок",
     "placeholders": {}
   },
   "mbcfebdd706": "Completed uses",

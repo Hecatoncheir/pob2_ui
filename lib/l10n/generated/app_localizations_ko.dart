@@ -375,6 +375,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mcfc5b8cfb6 => '함성';
 
   @override
+  String get mf359f105b1 => '재장전당 쇠뇌 화살 수';
+
+  @override
   String get m74e4c7eb29 => 'Больше урона от близости цели, %';
 
   @override
@@ -731,6 +734,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m3c1b40b30a => 'Время ожидания GGG истекло. Повторите вход.';
 
   @override
+  String get m8c44601f58 => '재장전 시간(초)';
+
+  @override
   String get m83053a4c26 => 'Время под шоком в ротации, %';
 
   @override
@@ -927,6 +933,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get md681d62567 => '또 다른 MCP 명령이 실행 중입니다.';
+
+  @override
+  String get mbfd6cc258b => '재장전 제외 초당 발사 수';
 
   @override
   String get m357ccc3e75 => '위로 이동';
@@ -1479,6 +1488,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mf1cb1d0eae => '애플리케이션 종료가 불가능합니다.';
+
+  @override
+  String get md533174a04 => '재장전 완료 횟수';
 
   @override
   String get mbcfebdd706 => 'Завершено применений';

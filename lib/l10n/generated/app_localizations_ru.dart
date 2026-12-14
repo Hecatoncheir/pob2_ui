@@ -376,6 +376,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mcfc5b8cfb6 => 'Боевые кличи';
 
   @override
+  String get mf359f105b1 => 'Болтов за зарядку';
+
+  @override
   String get m74e4c7eb29 => 'Больше урона от близости цели, %';
 
   @override
@@ -732,6 +735,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m3c1b40b30a => 'Время ожидания GGG истекло. Повторите вход.';
 
   @override
+  String get m8c44601f58 => 'Время перезарядки, с';
+
+  @override
   String get m83053a4c26 => 'Время под шоком в ротации, %';
 
   @override
@@ -928,6 +934,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get md681d62567 => 'Выполняется другая команда MCP.';
+
+  @override
+  String get mbfd6cc258b => 'Выстрелов в секунду без перезарядки';
 
   @override
   String get m357ccc3e75 => 'Выше';
@@ -1487,6 +1496,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mf1cb1d0eae => 'Завершение приложения недоступно.';
+
+  @override
+  String get md533174a04 => 'Завершено перезарядок';
 
   @override
   String get mbcfebdd706 => 'Завершено применений';

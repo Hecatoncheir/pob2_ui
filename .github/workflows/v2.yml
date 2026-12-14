@@ -20,7 +20,7 @@ jobs:
         include:
           - {os: ubuntu-22.04, platform: linux, target: linux-x64, engine: build/linux/x64/release/bundle/pob2-engine}
           - {os: windows-2022, platform: windows, target: windows-x64, engine: build/windows/x64/runner/Release/pob2-engine.exe}
-          - {os: macos-15, platform: macos, target: macos-arm64, engine: 'build/macos/Build/Products/Release/PoB II.app/Contents/MacOS/pob2-engine'}
+          - {os: macos-26, platform: macos, target: macos-arm64, engine: 'build/macos/Build/Products/Release/PoB II.app/Contents/MacOS/pob2-engine'}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     defaults:
@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           repository: Hecatoncheir/pob2_engine
-          ref: 81d5ff1312209e7046b6478a6d4a950c9aa74672
+          ref: 682268333046f152aa2a6a9c04dd803ac0bbebd7
           path: engine
       - uses: actions/setup-go@v7.1.0
         with:

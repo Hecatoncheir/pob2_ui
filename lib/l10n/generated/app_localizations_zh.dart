@@ -373,6 +373,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mcfc5b8cfb6 => '戰吼';
 
   @override
+  String get mf359f105b1 => '每次裝填的弩箭數';
+
+  @override
   String get m74e4c7eb29 => 'Больше урона от близости цели, %';
 
   @override
@@ -729,6 +732,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m3c1b40b30a => 'Время ожидания GGG истекло. Повторите вход.';
 
   @override
+  String get m8c44601f58 => '裝填時間（秒）';
+
+  @override
   String get m83053a4c26 => 'Время под шоком в ротации, %';
 
   @override
@@ -925,6 +931,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get md681d62567 => '另一個 MCP 指令正在運作。';
+
+  @override
+  String get mbfd6cc258b => '每秒射擊次數（不含裝填）';
 
   @override
   String get m357ccc3e75 => '上移';
@@ -1476,6 +1485,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mf1cb1d0eae => '應用程式終止不可用。';
+
+  @override
+  String get md533174a04 => '完成裝填次數';
 
   @override
   String get mbcfebdd706 => 'Завершено применений';
@@ -5748,6 +5760,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mcfc5b8cfb6 => '戰吼';
 
   @override
+  String get mf359f105b1 => '每次裝填的弩箭數';
+
+  @override
   String get m74e4c7eb29 => 'Больше урона от близости цели, %';
 
   @override
@@ -6104,6 +6119,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m3c1b40b30a => 'Время ожидания GGG истекло. Повторите вход.';
 
   @override
+  String get m8c44601f58 => '裝填時間（秒）';
+
+  @override
   String get m83053a4c26 => 'Время под шоком в ротации, %';
 
   @override
@@ -6300,6 +6318,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get md681d62567 => '另一個 MCP 指令正在運作。';
+
+  @override
+  String get mbfd6cc258b => '每秒射擊次數（不含裝填）';
 
   @override
   String get m357ccc3e75 => '上移';
@@ -6851,6 +6872,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mf1cb1d0eae => '應用程式終止不可用。';
+
+  @override
+  String get md533174a04 => '完成裝填次數';
 
   @override
   String get mbcfebdd706 => 'Завершено применений';
