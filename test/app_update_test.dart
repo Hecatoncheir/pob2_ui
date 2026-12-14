@@ -43,6 +43,9 @@ class RoutedClient implements HttpClient {
 }
 
 class FakeInstaller extends AppInstaller {
+  ManagedInstallation? installation;
+  @override
+  Future<ManagedInstallation?> detect() async => installation;
   bool started = false;
   @override
   Future<void> start(
@@ -51,6 +54,15 @@ class FakeInstaller extends AppInstaller {
     required String version,
   }) async {
     started = true;
+  }
+}
+
+class TestReleases extends AppReleaseService {
+  int calls = 0;
+  @override
+  Future<AppRelease?> latest(String target) async {
+    calls++;
+    return AppRelease(version: const AppVersion(999, 0, 0), notes: 'Проверка');
   }
 }
 
@@ -380,6 +392,92 @@ void main() {
       temporary.absolute.path,
     );
   });
+
+  test(
+    'После запуска проверяется выпуск и читается настройка загрузки',
+    () async {
+      final releases = TestReleases();
+      final installer = FakeInstaller()
+        ..installation = ManagedInstallation(
+          root: temporary,
+          kind: 'linux-run',
+        );
+      final model = AppUpdateCubit(
+        root: temporary,
+        installer: installer,
+        releases: releases,
+      );
+      addTearDown(model.close);
+      await Directory.fromUri(temporary.uri.resolve('versions/')).create();
+      await model.preferences.writeAsString('{"autoDownload":true}');
+      await model.initialize();
+      expect(releases.calls, 1);
+      expect(model.state.installation, installer.installation);
+      expect(model.state.autoDownload, isTrue);
+      expect(model.state.phase, UpdatePhase.available);
+      expect(temporary.listSync(recursive: true), hasLength(2));
+    },
+  );
+
+  test(
+    'Переносная копия и --offline обходятся без запросов к GitHub',
+    () async {
+      final releases = TestReleases();
+      final installer = FakeInstaller();
+      final model = AppUpdateCubit(
+        root: temporary,
+        installer: installer,
+        releases: releases,
+      );
+      addTearDown(model.close);
+      await model.initialize();
+      expect(model.state.message, contains('Переносные'));
+      expect(model.state.message, isNot(contains('запись')));
+      installer.installation = ManagedInstallation(
+        root: temporary,
+        kind: 'linux-run',
+      );
+      await model.initialize(offline: true);
+      expect(model.state.message, contains('--offline'));
+      await model.check();
+      expect(releases.calls, 0);
+      expect(temporary.listSync(), isEmpty);
+    },
+  );
+
+  test('Отдельное сообщение при недоступном каталоге версий', () async {
+    final releases = TestReleases();
+    final installer = FakeInstaller()
+      ..installation = ManagedInstallation(root: temporary, kind: 'linux-run');
+    final model = AppUpdateCubit(
+      root: temporary,
+      installer: installer,
+      releases: releases,
+    );
+    addTearDown(model.close);
+    await File.fromUri(temporary.uri.resolve('versions')).create();
+    await model.initialize();
+    expect(model.state.message, contains('права на запись'));
+    expect(model.state.error, isNotNull);
+    expect(model.state.installation, isNull);
+    expect(releases.calls, 0);
+  });
+
+  test('Маркер должен принадлежать именно установленной версии', () async {
+    final folder = await Directory.fromUri(
+      temporary.uri.resolve('versions/2.0.3/'),
+    ).create(recursive: true);
+    final app = await File.fromUri(folder.uri.resolve('pob2_ui')).create();
+    expect(await ManagedInstallation.detect(executable: app.path), isNull);
+    final kind = Platform.isWindows ? 'windows-inno' : 'linux-run';
+    final marker = File.fromUri(temporary.uri.resolve('pob2-install.json'));
+    await marker.writeAsString(
+      jsonEncode({'id': 'dev.hecatoncheir.pob2Ui', 'schema': 1, 'kind': kind}),
+    );
+    final detected = await ManagedInstallation.detect(executable: app.path);
+    expect(detected?.kind, kind);
+    await detected!.checkWritable();
+  }, skip: Platform.isMacOS);
 
   test(
     'Автоматическая загрузка выключена по умолчанию и сохраняется явно',

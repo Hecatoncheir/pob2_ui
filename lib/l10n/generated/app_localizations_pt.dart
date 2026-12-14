@@ -2021,6 +2021,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mcb5613d7e6 => 'Falha ao obter SHA256SUMS';
 
   @override
+  String get mf8d23dfa17 =>
+      'Не удалось получить доступ к файлам установки. Проверьте права на запись или установите PoB II в доступную папку.';
+
+  @override
   String get m57c6abe340 => 'Falha ao obter resposta do servidor';
 
   @override
@@ -2418,6 +2422,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String m425b17d88a(String p0) {
     return 'Atualização não iniciada: $p0';
   }
+
+  @override
+  String get mdf90069586 =>
+      'Обновления отключены параметром --offline. Для проверки запустите приложение без этого параметра.';
 
   @override
   String get m1eb91e3a52 => 'Atualizações de aplicativos';
@@ -3283,9 +3291,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m25ee4bf0ec => 'Verificação de lançamentos concluída';
 
   @override
-  String get m3e4c852ed2 => 'A verificação ainda não foi realizada';
-
-  @override
   String get m6f4c708fbf =>
       'Verificação do pacote antes da falha na instalação';
 
@@ -3319,6 +3324,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m1d1347fc69 => 'Verificando o perfil...';
+
+  @override
+  String get m76c043f9bb => 'Проверяем установку…';
 
   @override
   String get m62ed32eb22 => 'Verificando...';
@@ -4423,6 +4431,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mfdeaa71380 => 'Instalar componentes';
 
   @override
+  String get m2f0975e427 =>
+      'Установка не найдена. Запустите PoB II из меню приложений или скачайте установщик со страницы выпусков. Переносные и тестовые копии обновляются вручную.';
+
+  @override
   String get mfcb7c67f91 => 'Versão atual instalada';
 
   @override
@@ -4663,10 +4675,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mf01a70caff => 'Энергощит за убийство врага под шоком';
-
-  @override
-  String get m2b2c6df514 =>
-      'Esta cópia foi iniciada sem um instalador ou a partir de um diretório não gravável. Instale a nova versão na página de lançamentos.';
 
   @override
   String get m902b19aeea =>
@@ -6776,6 +6784,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mcb5613d7e6 => 'Falha ao obter SHA256SUMS';
 
   @override
+  String get mf8d23dfa17 =>
+      'Не удалось получить доступ к файлам установки. Проверьте права на запись или установите PoB II в доступную папку.';
+
+  @override
   String get m57c6abe340 => 'Falha ao obter resposta do servidor';
 
   @override
@@ -7173,6 +7185,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String m425b17d88a(String p0) {
     return 'Atualização não iniciada: $p0';
   }
+
+  @override
+  String get mdf90069586 =>
+      'Обновления отключены параметром --offline. Для проверки запустите приложение без этого параметра.';
 
   @override
   String get m1eb91e3a52 => 'Atualizações de aplicativos';
@@ -8038,9 +8054,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m25ee4bf0ec => 'Verificação de lançamentos concluída';
 
   @override
-  String get m3e4c852ed2 => 'A verificação ainda não foi realizada';
-
-  @override
   String get m6f4c708fbf =>
       'Verificação do pacote antes da falha na instalação';
 
@@ -8074,6 +8087,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m1d1347fc69 => 'Verificando o perfil...';
+
+  @override
+  String get m76c043f9bb => 'Проверяем установку…';
 
   @override
   String get m62ed32eb22 => 'Verificando...';
@@ -9178,6 +9194,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mfdeaa71380 => 'Instalar componentes';
 
   @override
+  String get m2f0975e427 =>
+      'Установка не найдена. Запустите PoB II из меню приложений или скачайте установщик со страницы выпусков. Переносные и тестовые копии обновляются вручную.';
+
+  @override
   String get mfcb7c67f91 => 'Versão atual instalada';
 
   @override
@@ -9418,10 +9438,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get mf01a70caff => 'Энергощит за убийство врага под шоком';
-
-  @override
-  String get m2b2c6df514 =>
-      'Esta cópia foi iniciada sem um instalador ou a partir de um diretório não gravável. Instale a nova versão na página de lançamentos.';
 
   @override
   String get m902b19aeea =>

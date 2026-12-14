@@ -141,6 +141,7 @@ Future<void> _runWorkshop(List<String> arguments) async {
       progress!.record('first-frame');
       exit(await checkInstalledBuild(model, initialization, check, progress));
     }
+    unawaited(updates.initialize(offline: arguments.contains('--offline')));
     _rememberLeague(model, root, clientData);
     if (arguments.contains('--mcp-editor')) {
       await initialization;

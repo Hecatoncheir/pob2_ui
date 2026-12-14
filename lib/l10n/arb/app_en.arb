@@ -3332,6 +3332,11 @@
     "description": "Не удалось получить SHA256SUMS",
     "placeholders": {}
   },
+  "mf8d23dfa17": "Не удалось получить доступ к файлам установки. Проверьте права на запись или установите PoB II в доступную папку.",
+  "@mf8d23dfa17": {
+    "description": "Не удалось получить доступ к файлам установки. Проверьте права на запись или установите PoB II в доступную папку.",
+    "placeholders": {}
+  },
   "m57c6abe340": "Failed to get server response",
   "@m57c6abe340": {
     "description": "Не удалось получить ответ сервера",
@@ -3986,6 +3991,11 @@
         "type": "String"
       }
     }
+  },
+  "mdf90069586": "Обновления отключены параметром --offline. Для проверки запустите приложение без этого параметра.",
+  "@mdf90069586": {
+    "description": "Обновления отключены параметром --offline. Для проверки запустите приложение без этого параметра.",
+    "placeholders": {}
   },
   "m1eb91e3a52": "Application updates",
   "@m1eb91e3a52": {
@@ -5427,11 +5437,6 @@
     "description": "Проверка выпусков завершена",
     "placeholders": {}
   },
-  "m3e4c852ed2": "The check has not been performed yet",
-  "@m3e4c852ed2": {
-    "description": "Проверка ещё не выполнялась",
-    "placeholders": {}
-  },
   "m6f4c708fbf": "Package check before installation failed",
   "@m6f4c708fbf": {
     "description": "Проверка пакета перед установкой не пройдена",
@@ -5485,6 +5490,11 @@
   "m1d1347fc69": "Checking the profile...",
   "@m1d1347fc69": {
     "description": "Проверяем профиль…",
+    "placeholders": {}
+  },
+  "m76c043f9bb": "Проверяем установку…",
+  "@m76c043f9bb": {
+    "description": "Проверяем установку…",
     "placeholders": {}
   },
   "m62ed32eb22": "Checking...",
@@ -7316,6 +7326,11 @@
     "description": "Установить компоненты",
     "placeholders": {}
   },
+  "m2f0975e427": "Установка не найдена. Запустите PoB II из меню приложений или скачайте установщик со страницы выпусков. Переносные и тестовые копии обновляются вручную.",
+  "@m2f0975e427": {
+    "description": "Установка не найдена. Запустите PoB II из меню приложений или скачайте установщик со страницы выпусков. Переносные и тестовые копии обновляются вручную.",
+    "placeholders": {}
+  },
   "mfcb7c67f91": "Current version installed",
   "@mfcb7c67f91": {
     "description": "Установлена актуальная версия",
@@ -7709,11 +7724,6 @@
   "mf01a70caff": "Энергощит за убийство врага под шоком",
   "@mf01a70caff": {
     "description": "Энергощит за убийство врага под шоком",
-    "placeholders": {}
-  },
-  "m2b2c6df514": "This copy was launched without an installer or from a non-writable directory. Install the new version from the releases page.",
-  "@m2b2c6df514": {
-    "description": "Эта копия запущена без установщика или из каталога без права записи. Установите новую версию со страницы выпусков.",
     "placeholders": {}
   },
   "m902b19aeea": "This support gem is incompatible with the selected skill",

@@ -2046,6 +2046,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mcb5613d7e6 => 'SHA256SUMS konnte nicht abgerufen werden';
 
   @override
+  String get mf8d23dfa17 =>
+      'Не удалось получить доступ к файлам установки. Проверьте права на запись или установите PoB II в доступную папку.';
+
+  @override
   String get m57c6abe340 => 'Serverantwort konnte nicht abgerufen werden';
 
   @override
@@ -2442,6 +2446,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String m425b17d88a(String p0) {
     return 'Update nicht gestartet: $p0';
   }
+
+  @override
+  String get mdf90069586 =>
+      'Обновления отключены параметром --offline. Для проверки запустите приложение без этого параметра.';
 
   @override
   String get m1eb91e3a52 => 'Anwendungsaktualisierungen';
@@ -3309,9 +3317,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m25ee4bf0ec => 'Überprüfung der Releases abgeschlossen';
 
   @override
-  String get m3e4c852ed2 => 'Die Prüfung wurde noch nicht durchgeführt';
-
-  @override
   String get m6f4c708fbf =>
       'Paketprüfung vor der Installation ist fehlgeschlagen';
 
@@ -3345,6 +3350,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m1d1347fc69 => 'Profil wird überprüft...';
+
+  @override
+  String get m76c043f9bb => 'Проверяем установку…';
 
   @override
   String get m62ed32eb22 => 'Überprüfung...';
@@ -4456,6 +4464,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mfdeaa71380 => 'Komponenten installieren';
 
   @override
+  String get m2f0975e427 =>
+      'Установка не найдена. Запустите PoB II из меню приложений или скачайте установщик со страницы выпусков. Переносные и тестовые копии обновляются вручную.';
+
+  @override
   String get mfcb7c67f91 => 'Aktuelle Version installiert';
 
   @override
@@ -4697,10 +4709,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mf01a70caff => 'Энергощит за убийство врага под шоком';
-
-  @override
-  String get m2b2c6df514 =>
-      'Diese Kopie wurde ohne Installationsprogramm oder aus einem nicht beschreibbaren Verzeichnis gestartet. Installieren Sie die neue Version von der Release-Seite.';
 
   @override
   String get m902b19aeea =>

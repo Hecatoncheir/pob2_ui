@@ -3814,6 +3814,12 @@ abstract class AppLocalizations {
   /// **'Failed to get SHA256SUMS'**
   String get mcb5613d7e6;
 
+  /// Не удалось получить доступ к файлам установки. Проверьте права на запись или установите PoB II в доступную папку.
+  ///
+  /// In en, this message translates to:
+  /// **'Не удалось получить доступ к файлам установки. Проверьте права на запись или установите PoB II в доступную папку.'**
+  String get mf8d23dfa17;
+
   /// Не удалось получить ответ сервера
   ///
   /// In en, this message translates to:
@@ -4527,6 +4533,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Update not started: {p0}'**
   String m425b17d88a(String p0);
+
+  /// Обновления отключены параметром --offline. Для проверки запустите приложение без этого параметра.
+  ///
+  /// In en, this message translates to:
+  /// **'Обновления отключены параметром --offline. Для проверки запустите приложение без этого параметра.'**
+  String get mdf90069586;
 
   /// Обновления приложения
   ///
@@ -6142,12 +6154,6 @@ abstract class AppLocalizations {
   /// **'Verification of releases completed'**
   String get m25ee4bf0ec;
 
-  /// Проверка ещё не выполнялась
-  ///
-  /// In en, this message translates to:
-  /// **'The check has not been performed yet'**
-  String get m3e4c852ed2;
-
   /// Проверка пакета перед установкой не пройдена
   ///
   /// In en, this message translates to:
@@ -6213,6 +6219,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Checking the profile...'**
   String get m1d1347fc69;
+
+  /// Проверяем установку…
+  ///
+  /// In en, this message translates to:
+  /// **'Проверяем установку…'**
+  String get m76c043f9bb;
 
   /// Проверяем…
   ///
@@ -8254,6 +8266,12 @@ abstract class AppLocalizations {
   /// **'Install components'**
   String get mfdeaa71380;
 
+  /// Установка не найдена. Запустите PoB II из меню приложений или скачайте установщик со страницы выпусков. Переносные и тестовые копии обновляются вручную.
+  ///
+  /// In en, this message translates to:
+  /// **'Установка не найдена. Запустите PoB II из меню приложений или скачайте установщик со страницы выпусков. Переносные и тестовые копии обновляются вручную.'**
+  String get m2f0975e427;
+
   /// Установлена актуальная версия
   ///
   /// In en, this message translates to:
@@ -8703,12 +8721,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Энергощит за убийство врага под шоком'**
   String get mf01a70caff;
-
-  /// Эта копия запущена без установщика или из каталога без права записи. Установите новую версию со страницы выпусков.
-  ///
-  /// In en, this message translates to:
-  /// **'This copy was launched without an installer or from a non-writable directory. Install the new version from the releases page.'**
-  String get m2b2c6df514;
 
   /// Эта поддержка не подходит выбранному умению
   ///

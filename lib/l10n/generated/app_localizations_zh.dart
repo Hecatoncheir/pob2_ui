@@ -1990,6 +1990,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mcb5613d7e6 => '無法取得 SHA256SUMS';
 
   @override
+  String get mf8d23dfa17 =>
+      'Не удалось получить доступ к файлам установки. Проверьте права на запись или установите PoB II в доступную папку.';
+
+  @override
   String get m57c6abe340 => '無法取得伺服器回應';
 
   @override
@@ -2377,6 +2381,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String m425b17d88a(String p0) {
     return '更新未開始：$p0';
   }
+
+  @override
+  String get mdf90069586 =>
+      'Обновления отключены параметром --offline. Для проверки запустите приложение без этого параметра.';
 
   @override
   String get m1eb91e3a52 => '應用程式更新';
@@ -3233,9 +3241,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m25ee4bf0ec => '版本驗證已完成';
 
   @override
-  String get m3e4c852ed2 => '尚未執行檢查';
-
-  @override
   String get m6f4c708fbf => '安裝前軟體包檢查失敗';
 
   @override
@@ -3267,6 +3272,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m1d1347fc69 => '正在檢查個人資料...';
+
+  @override
+  String get m76c043f9bb => 'Проверяем установку…';
 
   @override
   String get m62ed32eb22 => '正在檢查中...';
@@ -4345,6 +4353,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mfdeaa71380 => '安裝元件';
 
   @override
+  String get m2f0975e427 =>
+      'Установка не найдена. Запустите PoB II из меню приложений или скачайте установщик со страницы выпусков. Переносные и тестовые копии обновляются вручную.';
+
+  @override
   String get mfcb7c67f91 => '安裝的目前版本';
 
   @override
@@ -4580,9 +4592,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mf01a70caff => 'Энергощит за убийство врага под шоком';
-
-  @override
-  String get m2b2c6df514 => '此副本是在沒有安裝程式的情況下或從不可寫入目錄啟動的。從發布頁面安裝新版本。';
 
   @override
   String get m902b19aeea => '此輔助寶石與所選技能不相容';
@@ -6657,6 +6666,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mcb5613d7e6 => '無法取得 SHA256SUMS';
 
   @override
+  String get mf8d23dfa17 =>
+      'Не удалось получить доступ к файлам установки. Проверьте права на запись или установите PoB II в доступную папку.';
+
+  @override
   String get m57c6abe340 => '無法取得伺服器回應';
 
   @override
@@ -7044,6 +7057,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String m425b17d88a(String p0) {
     return '更新未開始：$p0';
   }
+
+  @override
+  String get mdf90069586 =>
+      'Обновления отключены параметром --offline. Для проверки запустите приложение без этого параметра.';
 
   @override
   String get m1eb91e3a52 => '應用程式更新';
@@ -7900,9 +7917,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m25ee4bf0ec => '版本驗證已完成';
 
   @override
-  String get m3e4c852ed2 => '尚未執行檢查';
-
-  @override
   String get m6f4c708fbf => '安裝前軟體包檢查失敗';
 
   @override
@@ -7934,6 +7948,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m1d1347fc69 => '正在檢查個人資料...';
+
+  @override
+  String get m76c043f9bb => 'Проверяем установку…';
 
   @override
   String get m62ed32eb22 => '正在檢查中...';
@@ -9012,6 +9029,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mfdeaa71380 => '安裝元件';
 
   @override
+  String get m2f0975e427 =>
+      'Установка не найдена. Запустите PoB II из меню приложений или скачайте установщик со страницы выпусков. Переносные и тестовые копии обновляются вручную.';
+
+  @override
   String get mfcb7c67f91 => '安裝的目前版本';
 
   @override
@@ -9247,9 +9268,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mf01a70caff => 'Энергощит за убийство врага под шоком';
-
-  @override
-  String get m2b2c6df514 => '此副本是在沒有安裝程式的情況下或從不可寫入目錄啟動的。從發布頁面安裝新版本。';
 
   @override
   String get m902b19aeea => '此輔助寶石與所選技能不相容';

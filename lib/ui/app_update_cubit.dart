@@ -37,13 +37,41 @@ class AppUpdateCubit extends Cubit<AppUpdateState> {
   void _fail(String message, {UpdatePhase? phase}) =>
       _update(state.copyWith(error: message, phase: phase));
 
-  Future<void> initialize() async {
-    _update(
-      state.copyWith(
-        installation: await installer.detect(),
-        autoDownload: await _readPreference(),
-      ),
-    );
+  Future<void> initialize({bool offline = false}) async {
+    if (offline) {
+      _update(
+        const AppUpdateState(
+          message: 'Обновления отключены параметром --offline. Для проверки запустите приложение без этого параметра.',
+        ),
+      );
+      return;
+    }
+    try {
+      final installation = await installer.detect();
+      if (installation == null) {
+        _update(
+          const AppUpdateState(
+            message: 'Установка не найдена. Запустите PoB II из меню приложений или скачайте установщик со страницы выпусков. Переносные и тестовые копии обновляются вручную.',
+          ),
+        );
+        return;
+      }
+      await installation.checkWritable();
+      _update(
+        AppUpdateState(
+          installation: installation,
+          autoDownload: await _readPreference(),
+        ),
+      );
+    } on FileSystemException catch (failure) {
+      _update(
+        AppUpdateState(
+          message: 'Не удалось получить доступ к файлам установки. Проверьте права на запись или установите PoB II в доступную папку.',
+          error: failure.toString(),
+        ),
+      );
+      return;
+    }
     await check();
   }
 
@@ -83,7 +111,7 @@ class AppUpdateCubit extends Cubit<AppUpdateState> {
   }
 
   Future<void> check() async {
-    if (state.busy || isClosed) return;
+    if (state.installation == null || state.busy || isClosed) return;
     final target = currentAppTarget();
     if (target == null) {
       _update(

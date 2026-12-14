@@ -29,10 +29,7 @@ class ManagedInstallation {
       bundle.uri.resolve('Contents/Resources/pob2-install.json'),
     );
     if (!await validMarker(marker, 'macos-dmg')) return null;
-    final writable = await Process.run('/bin/test', ['-w', bundle.parent.path]);
-    return writable.exitCode == 0
-        ? ManagedInstallation(root: bundle, kind: 'macos-dmg')
-        : null;
+    return ManagedInstallation(root: bundle, kind: 'macos-dmg');
   }
 
   static Future<ManagedInstallation?> _detectVersioned(File path) async {
@@ -43,6 +40,16 @@ class ManagedInstallation {
     final expected = Directory.fromUri(root.uri.resolve('versions/'));
     if (path.parent.parent.uri != expected.uri) return null;
     return ManagedInstallation(root: root, kind: kind);
+  }
+
+  Future<void> checkWritable() async {
+    final directories = kind == 'macos-dmg'
+        ? [root.parent]
+        : [root, Directory.fromUri(root.uri.resolve('versions/'))];
+    for (final directory in directories) {
+      final probe = await directory.createTemp('.pob2-update-');
+      await probe.delete();
+    }
   }
 
   static Future<bool> validMarker(File file, String kind) async {

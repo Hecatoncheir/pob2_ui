@@ -12,7 +12,7 @@ class AppUpdateState {
     this.installation,
     this.package,
     this.phase = UpdatePhase.idle,
-    this.message = 'Проверка ещё не выполнялась',
+    this.message = 'Проверяем установку…',
     this.error,
     this.progress = 0,
     this.autoDownload = false,

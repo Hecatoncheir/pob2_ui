@@ -931,6 +931,8 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Could not open the leveling plan": (l) => l.m58ddf479f1,
   "Не удалось получить SHA256SUMS": (l) => l.mcb5613d7e6,
   "Failed to get SHA256SUMS": (l) => l.mcb5613d7e6,
+  "Не удалось получить доступ к файлам установки. Проверьте права на запись или установите PoB II в доступную папку.":
+      (l) => l.mf8d23dfa17,
   "Не удалось получить ответ сервера": (l) => l.m57c6abe340,
   "Failed to get server response": (l) => l.m57c6abe340,
   "Не удалось применить предмет": (l) => l.m57d96c50f4,
@@ -1127,6 +1129,8 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
       (l) => l.m35dcef33e4,
   "The update will replace the dev version with a pinned release. Check status and specify allowReplaceDev=true.":
       (l) => l.m35dcef33e4,
+  "Обновления отключены параметром --offline. Для проверки запустите приложение без этого параметра.":
+      (l) => l.mdf90069586,
   "Обновления приложения": (l) => l.m1eb91e3a52,
   "Application updates": (l) => l.m1eb91e3a52,
   "Обновляем PoB2Engine…": (l) => l.m2cabe451c6,
@@ -1538,8 +1542,6 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Checking releases": (l) => l.mf0c425d946,
   "Проверка выпусков завершена": (l) => l.m25ee4bf0ec,
   "Verification of releases completed": (l) => l.m25ee4bf0ec,
-  "Проверка ещё не выполнялась": (l) => l.m3e4c852ed2,
-  "The check has not been performed yet": (l) => l.m3e4c852ed2,
   "Проверка пакета перед установкой не пройдена": (l) => l.m6f4c708fbf,
   "Package check before installation failed": (l) => l.m6f4c708fbf,
   "Проверка совместимости Go": (l) => l.m730f344c3c,
@@ -1556,6 +1558,7 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Проверяем пакет…": (l) => l.m44fb23157e,
   "Проверяем профиль…": (l) => l.m1d1347fc69,
   "Checking the profile...": (l) => l.m1d1347fc69,
+  "Проверяем установку…": (l) => l.m76c043f9bb,
   "Проверяем…": (l) => l.m62ed32eb22,
   "Checking...": (l) => l.m62ed32eb22,
   "Программа pob2-engine": (l) => l.mce86d859e2,
@@ -2105,6 +2108,8 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
       l.m4d9acf3506,
   "Установить компоненты": (l) => l.mfdeaa71380,
   "Install components": (l) => l.mfdeaa71380,
+  "Установка не найдена. Запустите PoB II из меню приложений или скачайте установщик со страницы выпусков. Переносные и тестовые копии обновляются вручную.":
+      (l) => l.m2f0975e427,
   "Установлена актуальная версия": (l) => l.mfcb7c67f91,
   "Current version installed": (l) => l.mfcb7c67f91,
   "Установлена актуальная версия движка": (l) => l.m3a77f812b1,
@@ -2218,10 +2223,6 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Энергощит": (l) => l.mf49983ccf6,
   "Energy Shield": (l) => l.mf49983ccf6,
   "Энергощит за убийство врага под шоком": (l) => l.mf01a70caff,
-  "Эта копия запущена без установщика или из каталога без права записи. Установите новую версию со страницы выпусков.":
-      (l) => l.m2b2c6df514,
-  "This copy was launched without an installer or from a non-writable directory. Install the new version from the releases page.":
-      (l) => l.m2b2c6df514,
   "Эта поддержка не подходит выбранному умению": (l) => l.m902b19aeea,
   "This support gem is incompatible with the selected skill": (l) =>
       l.m902b19aeea,

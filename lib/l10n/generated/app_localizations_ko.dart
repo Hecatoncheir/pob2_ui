@@ -1994,6 +1994,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mcb5613d7e6 => 'SHA256SUMS를 가져오지 못했습니다.';
 
   @override
+  String get mf8d23dfa17 =>
+      'Не удалось получить доступ к файлам установки. Проверьте права на запись или установите PoB II в доступную папку.';
+
+  @override
   String get m57c6abe340 => '서버 응답을 가져오지 못했습니다.';
 
   @override
@@ -2382,6 +2386,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String m425b17d88a(String p0) {
     return '업데이트가 시작되지 않았습니다: $p0';
   }
+
+  @override
+  String get mdf90069586 =>
+      'Обновления отключены параметром --offline. Для проверки запустите приложение без этого параметра.';
 
   @override
   String get m1eb91e3a52 => '애플리케이션 업데이트';
@@ -3239,9 +3247,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m25ee4bf0ec => '릴리스 확인 완료';
 
   @override
-  String get m3e4c852ed2 => '아직 확인이 이루어지지 않았습니다';
-
-  @override
   String get m6f4c708fbf => '설치 전 패키지 확인 실패';
 
   @override
@@ -3273,6 +3278,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m1d1347fc69 => '프로필 확인 중...';
+
+  @override
+  String get m76c043f9bb => 'Проверяем установку…';
 
   @override
   String get m62ed32eb22 => '확인 중...';
@@ -4352,6 +4360,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mfdeaa71380 => '구성 요소 설치';
 
   @override
+  String get m2f0975e427 =>
+      'Установка не найдена. Запустите PoB II из меню приложений или скачайте установщик со страницы выпусков. Переносные и тестовые копии обновляются вручную.';
+
+  @override
   String get mfcb7c67f91 => '현재 버전이 설치됨';
 
   @override
@@ -4587,10 +4599,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mf01a70caff => 'Энергощит за убийство врага под шоком';
-
-  @override
-  String get m2b2c6df514 =>
-      '이 복사본은 설치 프로그램 없이 또는 쓰기 불가능한 디렉터리에서 실행되었습니다. 릴리스 페이지에서 새 버전을 설치하십시오.';
 
   @override
   String get m902b19aeea => '이 보조 젬은 선택한 스킬과 호환되지 않습니다';

@@ -85,10 +85,6 @@ class _UpdateContent extends StatelessWidget {
         const _Notice(
           'Обновление загружено и проверено. Перед перезапуском сборка и XML будут сохранены.',
         ),
-      if (state.installation == null)
-        const _Notice(
-          'Эта копия запущена без установщика или из каталога без права записи. Установите новую версию со страницы выпусков.',
-        ),
       if (state.error case final error?)
         Padding(
           padding: const EdgeInsets.only(top: 12),

@@ -2010,6 +2010,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mcb5613d7e6 => 'Не удалось получить SHA256SUMS';
 
   @override
+  String get mf8d23dfa17 =>
+      'Не удалось получить доступ к файлам установки. Проверьте права на запись или установите PoB II в доступную папку.';
+
+  @override
   String get m57c6abe340 => 'Не удалось получить ответ сервера';
 
   @override
@@ -2401,6 +2405,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String m425b17d88a(String p0) {
     return 'Обновление не запущено: $p0';
   }
+
+  @override
+  String get mdf90069586 =>
+      'Обновления отключены параметром --offline. Для проверки запустите приложение без этого параметра.';
 
   @override
   String get m1eb91e3a52 => 'Обновления приложения';
@@ -3262,9 +3270,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m25ee4bf0ec => 'Проверка выпусков завершена';
 
   @override
-  String get m3e4c852ed2 => 'Проверка ещё не выполнялась';
-
-  @override
   String get m6f4c708fbf => 'Проверка пакета перед установкой не пройдена';
 
   @override
@@ -3297,6 +3302,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get m1d1347fc69 => 'Проверяем профиль…';
+
+  @override
+  String get m76c043f9bb => 'Проверяем установку…';
 
   @override
   String get m62ed32eb22 => 'Проверяем…';
@@ -4393,6 +4401,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mfdeaa71380 => 'Установить компоненты';
 
   @override
+  String get m2f0975e427 =>
+      'Установка не найдена. Запустите PoB II из меню приложений или скачайте установщик со страницы выпусков. Переносные и тестовые копии обновляются вручную.';
+
+  @override
   String get mfcb7c67f91 => 'Установлена актуальная версия';
 
   @override
@@ -4632,10 +4644,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mf01a70caff => 'Энергощит за убийство врага под шоком';
-
-  @override
-  String get m2b2c6df514 =>
-      'Эта копия запущена без установщика или из каталога без права записи. Установите новую версию со страницы выпусков.';
 
   @override
   String get m902b19aeea => 'Эта поддержка не подходит выбранному умению';

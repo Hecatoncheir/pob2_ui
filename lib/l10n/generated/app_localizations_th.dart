@@ -2003,6 +2003,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mcb5613d7e6 => 'ไม่สามารถรับ SHA256SUMS';
 
   @override
+  String get mf8d23dfa17 =>
+      'Не удалось получить доступ к файлам установки. Проверьте права на запись или установите PoB II в доступную папку.';
+
+  @override
   String get m57c6abe340 => 'ไม่สามารถรับการตอบสนองของเซิร์ฟเวอร์';
 
   @override
@@ -2394,6 +2398,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String m425b17d88a(String p0) {
     return 'การอัปเดตไม่ได้เริ่มต้น: $p0';
   }
+
+  @override
+  String get mdf90069586 =>
+      'Обновления отключены параметром --offline. Для проверки запустите приложение без этого параметра.';
 
   @override
   String get m1eb91e3a52 => 'การอัปเดตแอปพลิเคชัน';
@@ -3252,9 +3260,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m25ee4bf0ec => 'การยืนยันการเผยแพร่เสร็จสมบูรณ์';
 
   @override
-  String get m3e4c852ed2 => 'ยังไม่ได้ดำเนินการตรวจสอบ';
-
-  @override
   String get m6f4c708fbf => 'การตรวจสอบแพ็คเกจก่อนการติดตั้งล้มเหลว';
 
   @override
@@ -3286,6 +3291,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get m1d1347fc69 => 'กำลังตรวจสอบโปรไฟล์...';
+
+  @override
+  String get m76c043f9bb => 'Проверяем установку…';
 
   @override
   String get m62ed32eb22 => 'กำลังตรวจสอบ...';
@@ -4379,6 +4387,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mfdeaa71380 => 'ติดตั้งส่วนประกอบ';
 
   @override
+  String get m2f0975e427 =>
+      'Установка не найдена. Запустите PoB II из меню приложений или скачайте установщик со страницы выпусков. Переносные и тестовые копии обновляются вручную.';
+
+  @override
   String get mfcb7c67f91 => 'ติดตั้งเวอร์ชันปัจจุบันแล้ว';
 
   @override
@@ -4617,10 +4629,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get mf01a70caff => 'Энергощит за убийство врага под шоком';
-
-  @override
-  String get m2b2c6df514 =>
-      'สำเนานี้เปิดใช้งานโดยไม่มีตัวติดตั้งหรือจากไดเร็กทอรีที่ไม่สามารถเขียนได้ ติดตั้งเวอร์ชันใหม่จากหน้าเผยแพร่';
 
   @override
   String get m902b19aeea => 'เจมเสริมนี้ใช้กับสกิลที่เลือกไม่ได้';

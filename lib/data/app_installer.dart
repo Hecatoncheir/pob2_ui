@@ -4,13 +4,7 @@ import '../domain/app_release.dart';
 import 'managed_installation.dart';
 
 class AppInstaller {
-  Future<ManagedInstallation?> detect() async {
-    try {
-      return await ManagedInstallation.detect();
-    } on FileSystemException {
-      return null;
-    }
-  }
+  Future<ManagedInstallation?> detect() => ManagedInstallation.detect();
 
   Future<void> start(
     File package,
