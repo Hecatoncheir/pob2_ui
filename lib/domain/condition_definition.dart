@@ -122,7 +122,9 @@ class ConditionDefinition {
       'shockChance' ||
       'enemyPhysicalReduction' => (0, 100),
       'critBonus' => (0, 100000),
-      'wallBreakDelay' || 'minionTravelSeconds' => (0, 120),
+      'wallBreakDelay' ||
+      'iceCrystalDelay' ||
+      'minionTravelSeconds' => (0, 120),
       'minionLifetime' => (0.1, 120),
       'wallSegments' => (1, 100),
       'nearbyEnemies' ||

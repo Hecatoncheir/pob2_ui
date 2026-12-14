@@ -34,6 +34,8 @@ class _ConditionsViewState extends State<ConditionsView> {
     'spikeDetonateEvery',
     'wallSegments',
     'wallBreakDelay',
+    'iceCrystalDelay',
+    'iceCrystalSelf',
     'wallSlam',
     'meleeHitsPerSecond',
     'arcticInitialStages',

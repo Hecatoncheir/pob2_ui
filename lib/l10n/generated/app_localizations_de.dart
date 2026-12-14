@@ -254,6 +254,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m8d9b384518 => 'Атака снарядом';
 
   @override
+  String get m2fc29e2bb7 => 'Атаки призванных существ';
+
+  @override
   String get m4b70491e0e => 'Attribut der Passiven';
 
   @override
@@ -563,13 +566,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m7e585ce1af => 'Вершинные';
 
   @override
+  String get mcd4371f959 =>
+      'Взрывов за время боя нет. Проверьте задержку разрушения кристаллов в разделе «Условия».';
+
+  @override
   String get m164e867781 => 'Взрывов по замороженной цели';
 
   @override
   String get m1cdcae4e2a => 'Взрывов по подожжённой цели';
 
   @override
+  String get m5d21722ef5 => 'Взрывы кристаллов';
+
+  @override
   String get md3ea4d0b95 => 'Взято';
+
+  @override
+  String get m9836599dcd => 'Вклад в DPS ротации';
 
   @override
   String get mde6f5a82b5 => 'Вклад дерева';
@@ -676,6 +689,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m39f6ce8f6a => 'Время подхода после призыва, с';
+
+  @override
+  String get m04a11f4e96 => 'Время постепенного урона, с';
 
   @override
   String get m1920b8b544 => 'Время призыва, с';
@@ -1438,6 +1454,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mf1cb1d0eae => 'Die Beendigung der Anwendung ist nicht verfügbar.';
 
   @override
+  String get mbcfebdd706 => 'Завершено применений';
+
+  @override
   String get m0f98334ad1 =>
       'Schließen Sie die Bearbeitung ab, bevor Sie die Anwendung schließen';
 
@@ -2152,6 +2171,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m376e3f05ea => 'Начало боя';
 
   @override
+  String get macedf05fcf => 'Начато без завершения';
+
+  @override
   String get m28997f7565 => 'Nicht ausgewählt';
 
   @override
@@ -2739,6 +2761,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mb5d6941b26 => 'Ожидаемое время боя, с';
 
   @override
+  String get mdb4d480f14 => 'Ожидаемое время поджога, с';
+
+  @override
   String get m83ab6bea4f => 'Ожидаемое число попаданий за бой';
 
   @override
@@ -2904,6 +2929,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get md920190e50 => 'Отменить цель';
 
   @override
+  String get m21247046cf =>
+      'Отсчёт начинается после сотворения Стены льда. Пустое поле исключает взрывы. Ноль означает мгновенное разрушение. В первые 0,5 с действует штраф 80%, если кристаллы разрушил противник.';
+
+  @override
   String get m8fb07b1e93 => 'Der Bericht ist veraltet';
 
   @override
@@ -3022,6 +3051,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get me879d18ef0 => 'Первое возможное добивание, с';
+
+  @override
+  String get mbb3d3a97ce => 'Первый удар, с';
 
   @override
   String get md3c6b76bfd => 'Bewegung';
@@ -3363,6 +3395,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m8441196b72 => 'После ≈';
+
+  @override
+  String get mfbf50c0b53 => 'Последний удар, с';
 
   @override
   String m032a431609(String p0) {
@@ -4251,6 +4286,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mf3f1d96087 => 'Eigene Immobilien';
 
   @override
+  String get md00362a2e4 => 'События ротации';
+
+  @override
   String get m74ebc564da => 'Совпадений нет';
 
   @override
@@ -4639,6 +4677,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m978e457d4a => 'Удаляем резервную копию…';
+
+  @override
+  String get me483aaf342 => 'Ударов до проверки меткости';
 
   @override
   String get m0f37775a71 => 'Ударов за бой до проверки попадания';

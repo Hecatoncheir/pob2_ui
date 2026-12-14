@@ -525,6 +525,12 @@ abstract class AppLocalizations {
   /// **'Атака снарядом'**
   String get m8d9b384518;
 
+  /// Атаки призванных существ
+  ///
+  /// In en, this message translates to:
+  /// **'Summoned attacks'**
+  String get m2fc29e2bb7;
+
   /// Атрибут пассива
   ///
   /// In en, this message translates to:
@@ -1107,6 +1113,12 @@ abstract class AppLocalizations {
   /// **'Вершинные'**
   String get m7e585ce1af;
 
+  /// Взрывов за время боя нет. Проверьте задержку разрушения кристаллов в разделе «Условия».
+  ///
+  /// In en, this message translates to:
+  /// **'No explosions during combat. Check the crystal destruction delay in Configuration.'**
+  String get mcd4371f959;
+
   /// Взрывов по замороженной цели
   ///
   /// In en, this message translates to:
@@ -1119,11 +1131,23 @@ abstract class AppLocalizations {
   /// **'Explosions on ignited target'**
   String get m1cdcae4e2a;
 
+  /// Взрывы кристаллов
+  ///
+  /// In en, this message translates to:
+  /// **'Crystal explosions'**
+  String get m5d21722ef5;
+
   /// Взято
   ///
   /// In en, this message translates to:
   /// **'Взято'**
   String get md3ea4d0b95;
+
+  /// Вклад в DPS ротации
+  ///
+  /// In en, this message translates to:
+  /// **'Rotation DPS contribution'**
+  String get m9836599dcd;
 
   /// Вклад дерева
   ///
@@ -1334,6 +1358,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Travel time after summoning, s'**
   String get m39f6ce8f6a;
+
+  /// Время постепенного урона, с
+  ///
+  /// In en, this message translates to:
+  /// **'Damage over time duration, s'**
+  String get m04a11f4e96;
 
   /// Время призыва, с
   ///
@@ -2709,6 +2739,12 @@ abstract class AppLocalizations {
   /// **'Application termination is not available.'**
   String get mf1cb1d0eae;
 
+  /// Завершено применений
+  ///
+  /// In en, this message translates to:
+  /// **'Completed uses'**
+  String get mbcfebdd706;
+
   /// Завершите редактирование перед закрытием приложения
   ///
   /// In en, this message translates to:
@@ -4071,6 +4107,12 @@ abstract class AppLocalizations {
   /// **'Начало боя'**
   String get m376e3f05ea;
 
+  /// Начато без завершения
+  ///
+  /// In en, this message translates to:
+  /// **'Unfinished uses'**
+  String get macedf05fcf;
+
   /// Не выбраны
   ///
   /// In en, this message translates to:
@@ -5080,6 +5122,12 @@ abstract class AppLocalizations {
   /// **'Estimated time to kill, s'**
   String get mb5d6941b26;
 
+  /// Ожидаемое время поджога, с
+  ///
+  /// In en, this message translates to:
+  /// **'Expected ignite uptime, s'**
+  String get mdb4d480f14;
+
   /// Ожидаемое число попаданий за бой
   ///
   /// In en, this message translates to:
@@ -5404,6 +5452,12 @@ abstract class AppLocalizations {
   /// **'Отменить цель'**
   String get md920190e50;
 
+  /// Отсчёт начинается после сотворения Стены льда. Пустое поле исключает взрывы. Ноль означает мгновенное разрушение. В первые 0,5 с действует штраф 80%, если кристаллы разрушил противник.
+  ///
+  /// In en, this message translates to:
+  /// **'The delay starts after casting Frost Wall. Leave blank for no explosions. Zero means immediate destruction. Crystals destroyed by enemies within the first 0.5 s deal 80% less damage.'**
+  String get m21247046cf;
+
   /// Отчёт устарел
   ///
   /// In en, this message translates to:
@@ -5613,6 +5667,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'First possible culling strike, s'**
   String get me879d18ef0;
+
+  /// Первый удар, с
+  ///
+  /// In en, this message translates to:
+  /// **'First hit, s'**
+  String get mbb3d3a97ce;
 
   /// Передвижение
   ///
@@ -6261,6 +6321,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'После ≈'**
   String get m8441196b72;
+
+  /// Последний удар, с
+  ///
+  /// In en, this message translates to:
+  /// **'Last hit, s'**
+  String get mfbf50c0b53;
 
   /// Последняя: {p0}
   ///
@@ -7894,6 +7960,12 @@ abstract class AppLocalizations {
   /// **'Own properties'**
   String get mf3f1d96087;
 
+  /// События ротации
+  ///
+  /// In en, this message translates to:
+  /// **'Rotation events'**
+  String get md00362a2e4;
+
   /// Совпадений нет
   ///
   /// In en, this message translates to:
@@ -8607,6 +8679,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Удаляем резервную копию…'**
   String get m978e457d4a;
+
+  /// Ударов до проверки меткости
+  ///
+  /// In en, this message translates to:
+  /// **'Hits before accuracy checks'**
+  String get me483aaf342;
 
   /// Ударов за бой до проверки попадания
   ///

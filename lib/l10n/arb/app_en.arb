@@ -424,6 +424,11 @@
     "description": "Атака снарядом",
     "placeholders": {}
   },
+  "m2fc29e2bb7": "Summoned attacks",
+  "@m2fc29e2bb7": {
+    "description": "Атаки призванных существ",
+    "placeholders": {}
+  },
   "m4b70491e0e": "Passive attribute",
   "@m4b70491e0e": {
     "description": "Атрибут пассива",
@@ -924,6 +929,11 @@
     "description": "Вершинные",
     "placeholders": {}
   },
+  "mcd4371f959": "No explosions during combat. Check the crystal destruction delay in Configuration.",
+  "@mcd4371f959": {
+    "description": "Взрывов за время боя нет. Проверьте задержку разрушения кристаллов в разделе «Условия».",
+    "placeholders": {}
+  },
   "m164e867781": "Explosions on frozen target",
   "@m164e867781": {
     "description": "Взрывов по замороженной цели",
@@ -934,9 +944,19 @@
     "description": "Взрывов по подожжённой цели",
     "placeholders": {}
   },
+  "m5d21722ef5": "Crystal explosions",
+  "@m5d21722ef5": {
+    "description": "Взрывы кристаллов",
+    "placeholders": {}
+  },
   "md3ea4d0b95": "Взято",
   "@md3ea4d0b95": {
     "description": "Взято",
+    "placeholders": {}
+  },
+  "m9836599dcd": "Rotation DPS contribution",
+  "@m9836599dcd": {
+    "description": "Вклад в DPS ротации",
     "placeholders": {}
   },
   "mde6f5a82b5": "Вклад дерева",
@@ -1112,6 +1132,11 @@
   "m39f6ce8f6a": "Travel time after summoning, s",
   "@m39f6ce8f6a": {
     "description": "Время подхода после призыва, с",
+    "placeholders": {}
+  },
+  "m04a11f4e96": "Damage over time duration, s",
+  "@m04a11f4e96": {
+    "description": "Время постепенного урона, с",
     "placeholders": {}
   },
   "m1920b8b544": "Время призыва, с",
@@ -2325,6 +2350,11 @@
     "description": "Завершение приложения недоступно.",
     "placeholders": {}
   },
+  "mbcfebdd706": "Completed uses",
+  "@mbcfebdd706": {
+    "description": "Завершено применений",
+    "placeholders": {}
+  },
   "m0f98334ad1": "Complete editing before closing the application",
   "@m0f98334ad1": {
     "description": "Завершите редактирование перед закрытием приложения",
@@ -3495,6 +3525,11 @@
     "description": "Начало боя",
     "placeholders": {}
   },
+  "macedf05fcf": "Unfinished uses",
+  "@macedf05fcf": {
+    "description": "Начато без завершения",
+    "placeholders": {}
+  },
   "m28997f7565": "Not selected",
   "@m28997f7565": {
     "description": "Не выбраны",
@@ -4469,6 +4504,11 @@
     "description": "Ожидаемое время боя, с",
     "placeholders": {}
   },
+  "mdb4d480f14": "Expected ignite uptime, s",
+  "@mdb4d480f14": {
+    "description": "Ожидаемое время поджога, с",
+    "placeholders": {}
+  },
   "m83ab6bea4f": "Expected hits per encounter",
   "@m83ab6bea4f": {
     "description": "Ожидаемое число попаданий за бой",
@@ -4739,6 +4779,11 @@
     "description": "Отменить цель",
     "placeholders": {}
   },
+  "m21247046cf": "The delay starts after casting Frost Wall. Leave blank for no explosions. Zero means immediate destruction. Crystals destroyed by enemies within the first 0.5 s deal 80% less damage.",
+  "@m21247046cf": {
+    "description": "Отсчёт начинается после сотворения Стены льда. Пустое поле исключает взрывы. Ноль означает мгновенное разрушение. В первые 0,5 с действует штраф 80%, если кристаллы разрушил противник.",
+    "placeholders": {}
+  },
   "m8fb07b1e93": "Report is out of date",
   "@m8fb07b1e93": {
     "description": "Отчёт устарел",
@@ -4949,6 +4994,11 @@
   "me879d18ef0": "First possible culling strike, s",
   "@me879d18ef0": {
     "description": "Первое возможное добивание, с",
+    "placeholders": {}
+  },
+  "mbb3d3a97ce": "First hit, s",
+  "@mbb3d3a97ce": {
+    "description": "Первый удар, с",
     "placeholders": {}
   },
   "md3c6b76bfd": "Movement",
@@ -5497,6 +5547,11 @@
   "m8441196b72": "После ≈",
   "@m8441196b72": {
     "description": "После ≈",
+    "placeholders": {}
+  },
+  "mfbf50c0b53": "Last hit, s",
+  "@mfbf50c0b53": {
+    "description": "Последний удар, с",
     "placeholders": {}
   },
   "m032a431609": "Last: {p0}",
@@ -6939,6 +6994,11 @@
     "description": "Собственные свойства",
     "placeholders": {}
   },
+  "md00362a2e4": "Rotation events",
+  "@md00362a2e4": {
+    "description": "События ротации",
+    "placeholders": {}
+  },
   "m74ebc564da": "Совпадений нет",
   "@m74ebc564da": {
     "description": "Совпадений нет",
@@ -7596,6 +7656,11 @@
   "m978e457d4a": "Удаляем резервную копию…",
   "@m978e457d4a": {
     "description": "Удаляем резервную копию…",
+    "placeholders": {}
+  },
+  "me483aaf342": "Hits before accuracy checks",
+  "@me483aaf342": {
+    "description": "Ударов до проверки меткости",
     "placeholders": {}
   },
   "m0f37775a71": "Attack attempts before accuracy",

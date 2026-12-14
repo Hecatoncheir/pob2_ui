@@ -253,6 +253,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m8d9b384518 => 'Атака снарядом';
 
   @override
+  String get m2fc29e2bb7 => 'Summoned attacks';
+
+  @override
   String get m4b70491e0e => 'Passive attribute';
 
   @override
@@ -560,13 +563,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m7e585ce1af => 'Вершинные';
 
   @override
+  String get mcd4371f959 =>
+      'No explosions during combat. Check the crystal destruction delay in Configuration.';
+
+  @override
   String get m164e867781 => 'Explosions on frozen target';
 
   @override
   String get m1cdcae4e2a => 'Explosions on ignited target';
 
   @override
+  String get m5d21722ef5 => 'Crystal explosions';
+
+  @override
   String get md3ea4d0b95 => 'Взято';
+
+  @override
+  String get m9836599dcd => 'Rotation DPS contribution';
 
   @override
   String get mde6f5a82b5 => 'Вклад дерева';
@@ -672,6 +685,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m39f6ce8f6a => 'Travel time after summoning, s';
+
+  @override
+  String get m04a11f4e96 => 'Damage over time duration, s';
 
   @override
   String get m1920b8b544 => 'Время призыва, с';
@@ -1413,6 +1429,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mf1cb1d0eae => 'Application termination is not available.';
 
   @override
+  String get mbcfebdd706 => 'Completed uses';
+
+  @override
   String get m0f98334ad1 => 'Complete editing before closing the application';
 
   @override
@@ -2123,6 +2142,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m376e3f05ea => 'Начало боя';
 
   @override
+  String get macedf05fcf => 'Unfinished uses';
+
+  @override
   String get m28997f7565 => 'Not selected';
 
   @override
@@ -2706,6 +2728,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mb5d6941b26 => 'Estimated time to kill, s';
 
   @override
+  String get mdb4d480f14 => 'Expected ignite uptime, s';
+
+  @override
   String get m83ab6bea4f => 'Expected hits per encounter';
 
   @override
@@ -2870,6 +2895,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get md920190e50 => 'Отменить цель';
 
   @override
+  String get m21247046cf =>
+      'The delay starts after casting Frost Wall. Leave blank for no explosions. Zero means immediate destruction. Crystals destroyed by enemies within the first 0.5 s deal 80% less damage.';
+
+  @override
   String get m8fb07b1e93 => 'Report is out of date';
 
   @override
@@ -2987,6 +3016,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get me879d18ef0 => 'First possible culling strike, s';
+
+  @override
+  String get mbb3d3a97ce => 'First hit, s';
 
   @override
   String get md3c6b76bfd => 'Movement';
@@ -3322,6 +3354,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m8441196b72 => 'После ≈';
+
+  @override
+  String get mfbf50c0b53 => 'Last hit, s';
 
   @override
   String m032a431609(String p0) {
@@ -4199,6 +4234,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mf3f1d96087 => 'Own properties';
 
   @override
+  String get md00362a2e4 => 'Rotation events';
+
+  @override
   String get m74ebc564da => 'Совпадений нет';
 
   @override
@@ -4585,6 +4623,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m978e457d4a => 'Удаляем резервную копию…';
+
+  @override
+  String get me483aaf342 => 'Hits before accuracy checks';
 
   @override
   String get m0f37775a71 => 'Attack attempts before accuracy';
