@@ -1161,6 +1161,12 @@ abstract class AppLocalizations {
   /// **'Взято'**
   String get md3ea4d0b95;
 
+  /// Вклад
+  ///
+  /// In en, this message translates to:
+  /// **'Вклад'**
+  String get m72030d3611;
+
   /// Вклад в DPS ротации
   ///
   /// In en, this message translates to:
@@ -2709,6 +2715,12 @@ abstract class AppLocalizations {
   /// **'There is an update'**
   String get mcefa1c56a5;
 
+  /// Есть ограничения расчёта
+  ///
+  /// In en, this message translates to:
+  /// **'Есть ограничения расчёта'**
+  String get mbe248e7645;
+
   /// Есть щит, % времени
   ///
   /// In en, this message translates to:
@@ -2750,6 +2762,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log and details'**
   String get mf9a38201c0;
+
+  /// За путь
+  ///
+  /// In en, this message translates to:
+  /// **'За путь'**
+  String get m60accf745a;
+
+  /// За путь: {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'За путь: {p0}'**
+  String m91f83f4bd7(String p0);
 
   /// Завершающих ударов с повторами
   ///
@@ -4732,6 +4756,12 @@ abstract class AppLocalizations {
   /// **'No data to clear.'**
   String get m41d413ec96;
 
+  /// Нет данных для сравнения
+  ///
+  /// In en, this message translates to:
+  /// **'Нет данных для сравнения'**
+  String get ma23cb3d23b;
+
   /// Нет дерева текущей сборки.
   ///
   /// In en, this message translates to:
@@ -5277,6 +5307,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Main skill'**
   String get md579b36c2e;
+
+  /// Основные показатели без изменений
+  ///
+  /// In en, this message translates to:
+  /// **'Основные показатели без изменений'**
+  String get macb9c7eb17;
 
   /// Особых атак и команд
   ///
@@ -6580,6 +6616,12 @@ abstract class AppLocalizations {
   /// **'Item is not suitable for this slot'**
   String get m9ce35b77ce;
 
+  /// Предмет не подходит для этой ячейки
+  ///
+  /// In en, this message translates to:
+  /// **'Предмет не подходит для этой ячейки'**
+  String get m36efcb0015;
+
   /// Предметы
   ///
   /// In en, this message translates to:
@@ -6783,6 +6825,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Item preview'**
   String get mae2ea1c701;
+
+  /// Примерка недоступна
+  ///
+  /// In en, this message translates to:
+  /// **'Примерка недоступна'**
+  String get m2602becbf3;
 
   /// Приостановить
   ///
@@ -7468,6 +7516,12 @@ abstract class AppLocalizations {
   /// **'The {p0} site did not respond on time.'**
   String m389de358a7(String p0);
 
+  /// Сам узел: {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Сам узел: {p0}'**
+  String mc4c3f838f0(String p0);
+
   /// Самоцвет
   ///
   /// In en, this message translates to:
@@ -8151,6 +8205,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resistances'**
   String get m62bb423bd3;
+
+  /// Сортировать по эффекту всего пути
+  ///
+  /// In en, this message translates to:
+  /// **'Сортировать по эффекту всего пути'**
+  String get m5f99cc3ce6;
+
+  /// Сортировать по эффекту на очко
+  ///
+  /// In en, this message translates to:
+  /// **'Сортировать по эффекту на очко'**
+  String get m2f2c3ec0e7;
 
   /// Состав группы изменился; повторите перенос
   ///
@@ -9795,12 +9861,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Эфф. здоровье (EHP)'**
   String get m4d99099cc5;
-
-  /// Эффект
-  ///
-  /// In en, this message translates to:
-  /// **'Effect'**
-  String get me39133631f;
 
   /// Эффект мастерства {p0}
   ///

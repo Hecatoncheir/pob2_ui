@@ -587,6 +587,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get md3ea4d0b95 => 'Взято';
 
   @override
+  String get m72030d3611 => 'Вклад';
+
+  @override
   String get m9836599dcd => 'Вклад в DPS ротации';
 
   @override
@@ -1399,6 +1402,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mcefa1c56a5 => '업데이트가 있습니다';
 
   @override
+  String get mbe248e7645 => 'Есть ограничения расчёта';
+
+  @override
   String get me4875671b7 => 'Есть щит, % времени';
 
   @override
@@ -1420,6 +1426,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mf9a38201c0 => '로그 및 세부정보';
+
+  @override
+  String get m60accf745a => 'За путь';
+
+  @override
+  String m91f83f4bd7(String p0) {
+    return 'За путь: $p0';
+  }
 
   @override
   String get m87fb20ac44 => 'Завершающих ударов с повторами';
@@ -2496,6 +2510,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m41d413ec96 => '지울 데이터가 없습니다.';
 
   @override
+  String get ma23cb3d23b => 'Нет данных для сравнения';
+
+  @override
   String get ma04e1706b3 => '현재 빌드 트리가 없습니다.';
 
   @override
@@ -2777,6 +2794,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get md579b36c2e => '주요 스킬';
+
+  @override
+  String get macb9c7eb17 => 'Основные показатели без изменений';
 
   @override
   String get me4ba7f3da5 => 'Особых атак и команд';
@@ -3465,6 +3485,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m9ce35b77ce => '이 슬롯에는 아이템이 적합하지 않습니다';
 
   @override
+  String get m36efcb0015 => 'Предмет не подходит для этой ячейки';
+
+  @override
   String get m10e4fefa12 => '아이템';
 
   @override
@@ -3574,6 +3597,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mae2ea1c701 => '아이템 미리 보기';
+
+  @override
+  String get m2602becbf3 => 'Примерка недоступна';
 
   @override
   String get m6aab9e2cb4 => '일시중지';
@@ -3941,6 +3967,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String mc4c3f838f0(String p0) {
+    return 'Сам узел: $p0';
+  }
+
+  @override
   String get mc3da8e80c2 => '주얼';
 
   @override
@@ -4295,6 +4326,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m62bb423bd3 => '저항';
+
+  @override
+  String get m5f99cc3ce6 => 'Сортировать по эффекту всего пути';
+
+  @override
+  String get m2f2c3ec0e7 => 'Сортировать по эффекту на очко';
 
   @override
   String get mcd4e66880d => '그룹 구성이 변경되었습니다. 전송을 반복하다';
@@ -5169,9 +5206,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m4d99099cc5 => 'Эфф. здоровье (EHP)';
-
-  @override
-  String get me39133631f => '효과';
 
   @override
   String m026f42945f(String p0) {

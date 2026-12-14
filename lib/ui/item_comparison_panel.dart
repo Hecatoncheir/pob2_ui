@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/build_report.dart';
+import '../domain/equipment_item.dart';
 import '../domain/item_comparison.dart';
 import 'core/app_text.dart';
 import 'core/panels.dart';
@@ -7,6 +9,8 @@ import 'core/pob_text.dart';
 
 const _important = {
   'FullDPS',
+  'EffectiveHitPool',
+  'Spirit',
   'TotalDPS',
   'Life',
   'Mana',
@@ -131,4 +135,95 @@ class ItemComparisonPanel extends StatelessWidget {
       ],
     ),
   );
+}
+
+class ItemHoverPreview extends StatelessWidget {
+  const ItemHoverPreview({
+    super.key,
+    required this.inspect,
+    required this.child,
+  });
+  final Future<ItemInspection> Function() inspect;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    waitDuration: const Duration(milliseconds: 350),
+    ignorePointer: true,
+    excludeFromSemantics: true,
+    triggerMode: TooltipTriggerMode.manual,
+    padding: EdgeInsets.zero,
+    decoration: const BoxDecoration(),
+    richMessage: WidgetSpan(child: _HoverCard(inspect)),
+    child: child,
+  );
+}
+
+class _HoverCard extends StatefulWidget {
+  const _HoverCard(this.inspect);
+  final Future<ItemInspection> Function() inspect;
+
+  @override
+  State<_HoverCard> createState() => _HoverCardState();
+}
+
+class _HoverCardState extends State<_HoverCard> {
+  late final result = widget.inspect();
+
+  @override
+  Widget build(BuildContext context) => Card(
+    child: Container(
+      padding: const EdgeInsets.all(14),
+      constraints: const BoxConstraints(maxWidth: 340),
+      child: FutureBuilder<ItemInspection>(
+        future: result,
+        builder: (_, snapshot) {
+          if (snapshot.hasError) return const AppText('Примерка недоступна');
+          final item = snapshot.data;
+          if (item == null) return const LinearProgressIndicator();
+          if (!item.compatible)
+            return const AppText('Предмет не подходит для этой ячейки');
+          return _summary(item.comparison);
+        },
+      ),
+    ),
+  );
+
+  Widget _summary(ItemComparison? comparison) {
+    if (comparison == null) return const AppText('Нет данных для сравнения');
+    if (comparison.reason case final reason?) return AppText(reason);
+    final rows = comparison.rows.where(
+      (r) =>
+          r.actor == 'player' &&
+          _important.contains(r.id) &&
+          r.before != r.after,
+    );
+    if (rows.isEmpty) return const AppText('Основные показатели без изменений');
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final r in rows.take(8))
+          Row(
+            children: [
+              Expanded(
+                child: AppText(
+                  r.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              Flexible(
+                child: AppText(
+                  '${cleanPoB(r.before ?? "—")} → ${cleanPoB(r.after ?? "—")}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+        if (comparison.warnings.isNotEmpty)
+          const AppText('Есть ограничения расчёта'),
+      ],
+    );
+  }
 }

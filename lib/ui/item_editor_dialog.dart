@@ -186,7 +186,14 @@ class _ItemEditorDialogState extends State<_ItemEditorDialog> {
           for (final item in items)
             DropdownMenuItem(
               value: item['id'] as int,
-              child: _itemOption(item),
+              child: ItemHoverPreview(
+                key: ValueKey(item['id']),
+                inspect: () => widget.model.previewEquipmentItem(
+                  widget.slot,
+                  itemId: item['id'] as int,
+                ),
+                child: _itemOption(item),
+              ),
             ),
         ],
         onChanged: state.saving

@@ -587,6 +587,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get md3ea4d0b95 => 'Взято';
 
   @override
+  String get m72030d3611 => 'Вклад';
+
+  @override
   String get m9836599dcd => 'Вклад в DPS ротации';
 
   @override
@@ -1399,6 +1402,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mcefa1c56a5 => 'アップデートがあります';
 
   @override
+  String get mbe248e7645 => 'Есть ограничения расчёта';
+
+  @override
   String get me4875671b7 => 'Есть щит, % времени';
 
   @override
@@ -1420,6 +1426,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mf9a38201c0 => 'ログと詳細';
+
+  @override
+  String get m60accf745a => 'За путь';
+
+  @override
+  String m91f83f4bd7(String p0) {
+    return 'За путь: $p0';
+  }
 
   @override
   String get m87fb20ac44 => 'Завершающих ударов с повторами';
@@ -2497,6 +2511,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m41d413ec96 => 'クリアするデータがありません。';
 
   @override
+  String get ma23cb3d23b => 'Нет данных для сравнения';
+
+  @override
   String get ma04e1706b3 => '現在のビルド ツリーはありません。';
 
   @override
@@ -2778,6 +2795,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get md579b36c2e => 'メインスキル';
+
+  @override
+  String get macb9c7eb17 => 'Основные показатели без изменений';
 
   @override
   String get me4ba7f3da5 => 'Особых атак и команд';
@@ -3466,6 +3486,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m9ce35b77ce => 'アイテムはこのスロットには適していません';
 
   @override
+  String get m36efcb0015 => 'Предмет не подходит для этой ячейки';
+
+  @override
   String get m10e4fefa12 => 'アイテム';
 
   @override
@@ -3575,6 +3598,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mae2ea1c701 => 'アイテムのプレビュー';
+
+  @override
+  String get m2602becbf3 => 'Примерка недоступна';
 
   @override
   String get m6aab9e2cb4 => '一時停止';
@@ -3942,6 +3968,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String mc4c3f838f0(String p0) {
+    return 'Сам узел: $p0';
+  }
+
+  @override
   String get mc3da8e80c2 => 'ジュエル';
 
   @override
@@ -4296,6 +4327,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m62bb423bd3 => '抵抗';
+
+  @override
+  String get m5f99cc3ce6 => 'Сортировать по эффекту всего пути';
+
+  @override
+  String get m2f2c3ec0e7 => 'Сортировать по эффекту на очко';
 
   @override
   String get mcd4e66880d => 'グループの構成が変更されました。転送を繰り返す';
@@ -5169,9 +5206,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m4d99099cc5 => 'Эфф. здоровье (EHP)';
-
-  @override
-  String get me39133631f => '効果';
 
   @override
   String m026f42945f(String p0) {

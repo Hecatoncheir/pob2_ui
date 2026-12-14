@@ -29,6 +29,7 @@ class NodePowerPanel extends StatefulWidget {
 
 class _NodePowerPanelState extends State<NodePowerPanel> {
   bool _expanded = true;
+  bool _total = false;
   NodePowerCubit get model => widget.model;
 
   @override
@@ -89,9 +90,9 @@ class _NodePowerPanelState extends State<NodePowerPanel> {
       Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const SizedBox(height: 8),
+          const SizedBox(height: 6),
           _controls(context, state, narrow),
-          const SizedBox(height: 8),
+          const SizedBox(height: 6),
           if (state.stale)
             const AppText(
               'Предыдущие результаты · пересчёт Go',
@@ -99,7 +100,7 @@ class _NodePowerPanelState extends State<NodePowerPanel> {
             ),
           if (state.progress case final progress?) ...[
             LinearProgressIndicator(value: progress.clamp(0, 1)),
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
             AppText(
               'Расчёт Go · ${(progress * 100).round()}%',
               style: const TextStyle(fontSize: 11),
@@ -136,7 +137,7 @@ class _NodePowerPanelState extends State<NodePowerPanel> {
               distance,
             ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 6),
           Row(
             children: [
               Expanded(child: allocation),
@@ -314,7 +315,7 @@ class _NodePowerPanelState extends State<NodePowerPanel> {
     NodePowerState state, {
     required bool wide,
   }) {
-    final entries = state.report?.entries;
+    final entries = _total ? state.report?.byTotal : state.report?.perPoint;
     if (entries == null)
       return const (
         heading: null,
@@ -343,7 +344,13 @@ class _NodePowerPanelState extends State<NodePowerPanel> {
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: _row(wide, 'Узел', 'Эффект', 'Очки', 'На очко'),
+                  child: _row(
+                    wide,
+                    'Узел',
+                    _total ? 'За путь' : 'На очко',
+                    'Очки',
+                    'Вклад',
+                  ),
                 ),
                 const Divider(height: 8),
               ],
@@ -364,6 +371,14 @@ class _NodePowerPanelState extends State<NodePowerPanel> {
     children: [
       Expanded(child: AppText('Найдено узлов: $count')),
       ArtIconButton.material(
+        _total ? Icons.route : Icons.filter_1_outlined,
+        key: const Key('node-power-order'),
+        label: _total
+            ? 'Сортировать по эффекту на очко'
+            : 'Сортировать по эффекту всего пути',
+        onPressed: () => setState(() => _total = !_total),
+      ),
+      ArtIconButton.material(
         _expanded ? Icons.expand_less : Icons.expand_more,
         key: const Key('node-power-collapse'),
         label: _expanded ? 'Свернуть результаты' : 'Развернуть результаты',
@@ -372,10 +387,17 @@ class _NodePowerPanelState extends State<NodePowerPanel> {
     ],
   );
 
+  String _totalText(JsonMap entry) {
+    final value = pathTotal(entry);
+    return '${value > 0 ? "+" : ""}${double.parse(value.toStringAsPrecision(6))}';
+  }
+
   Widget _entry(BuildContext context, JsonMap entry, bool wide) => AppTooltip(
     game: true,
     message: [
       ...jsonStrings(entry['sd']),
+      'За путь: ${_totalText(entry)}',
+      'Сам узел: ${cleanPoB("${entry['powerStr']}")}',
       'Очки: ${entry['pathDist']}',
       'На очко: ${cleanPoB('${entry['pathPowerStr']}')}',
     ].join('\n'),
@@ -389,9 +411,9 @@ class _NodePowerPanelState extends State<NodePowerPanel> {
           child: _row(
             wide,
             '${entry['name']}',
-            cleanPoB('${entry['powerStr']}'),
+            _total ? _totalText(entry) : cleanPoB('${entry['pathPowerStr']}'),
             '${entry['pathDist']}',
-            cleanPoB('${entry['pathPowerStr']}'),
+            cleanPoB('${entry['powerStr']}'),
           ),
         ),
       ),
@@ -403,7 +425,7 @@ class _NodePowerPanelState extends State<NodePowerPanel> {
     String name,
     String power,
     String points,
-    String perPoint,
+    String own,
   ) => Row(
     children: [
       Expanded(
@@ -416,7 +438,7 @@ class _NodePowerPanelState extends State<NodePowerPanel> {
         ),
       ),
       SizedBox(
-        width: 75,
+        width: wide ? 108 : 85,
         child: AppText(
           power,
           textAlign: TextAlign.right,
@@ -424,7 +446,7 @@ class _NodePowerPanelState extends State<NodePowerPanel> {
         ),
       ),
       SizedBox(
-        width: 45,
+        width: 53,
         child: AppText(
           points,
           textAlign: TextAlign.right,
@@ -433,9 +455,9 @@ class _NodePowerPanelState extends State<NodePowerPanel> {
       ),
       if (wide)
         SizedBox(
-          width: 80,
+          width: 98,
           child: AppText(
-            perPoint,
+            own,
             textAlign: TextAlign.right,
             style: Spark.mono.copyWith(fontSize: 11),
           ),

@@ -162,6 +162,7 @@ class TreePainter extends CustomPainter {
     this.planHovered,
     this.planPath = const [],
     this.comparisonPaths = (const [], const []),
+    this.power = const {},
   }) : super(repaint: transform);
   final TreeScene scene;
   final GggTreeArt? ggg;
@@ -182,6 +183,7 @@ class TreePainter extends CustomPainter {
   final int? planHovered;
   final List<int> planPath;
   final (List<int>, List<int>) comparisonPaths;
+  final Map<int, double> power;
   late double zoom;
   late Rect visible;
   @override
@@ -367,9 +369,20 @@ class TreePainter extends CustomPainter {
     for (final node in scene.tree.nodes) {
       if (!visible.contains(scene.points[node.id]!)) continue;
       paintNode(canvas, node);
+      if (power[node.id] case final value?) _paintPower(canvas, node, value);
       if (node.disconnected) _disconnected(canvas, node);
       if (change != null) _progressionRing(canvas, node, change);
     }
+  }
+
+  void _paintPower(Canvas canvas, TreeNode node, double score) {
+    final color = score > 0 ? const Color(0xff32ebd0) : const Color(0xffcf80ff);
+    final intensity = math.sqrt(score.abs());
+    final ring = Paint()
+      ..style = PaintingStyle.stroke
+      ..color = color.withValues(alpha: .36 + .64 * intensity)
+      ..strokeWidth = (1.5 + 3 * intensity) / zoom;
+    canvas.drawCircle(scene.points[node.id]!, _radius(node) + 7 / zoom, ring);
   }
 
   void _disconnected(Canvas canvas, TreeNode node) {

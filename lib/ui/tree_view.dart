@@ -694,6 +694,9 @@ class _TreeViewState extends State<TreeView>
               size,
               powerArtwork?.artwork.picture ?? artwork?.picture,
               hoverArtwork?.picture,
+              power: powerVisible && !powerModel.state.stale
+                  ? powerModel.state.report?.heat ?? const {}
+                  : const {},
               ggg: _ggg,
               mode: widget.model.state.treeMode.luaValue,
               branchNames: {

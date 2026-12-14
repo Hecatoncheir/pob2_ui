@@ -585,6 +585,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get md3ea4d0b95 => 'Взято';
 
   @override
+  String get m72030d3611 => 'Вклад';
+
+  @override
   String get m9836599dcd => 'Вклад в DPS ротации';
 
   @override
@@ -1396,6 +1399,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mcefa1c56a5 => '有更新';
 
   @override
+  String get mbe248e7645 => 'Есть ограничения расчёта';
+
+  @override
   String get me4875671b7 => 'Есть щит, % времени';
 
   @override
@@ -1417,6 +1423,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mf9a38201c0 => '日誌和詳細信息';
+
+  @override
+  String get m60accf745a => 'За путь';
+
+  @override
+  String m91f83f4bd7(String p0) {
+    return 'За путь: $p0';
+  }
 
   @override
   String get m87fb20ac44 => 'Завершающих ударов с повторами';
@@ -2492,6 +2506,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m41d413ec96 => '沒有要清除的資料。';
 
   @override
+  String get ma23cb3d23b => 'Нет данных для сравнения';
+
+  @override
   String get ma04e1706b3 => '目前沒有建構樹。';
 
   @override
@@ -2772,6 +2789,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get md579b36c2e => '主要技能';
+
+  @override
+  String get macb9c7eb17 => 'Основные показатели без изменений';
 
   @override
   String get me4ba7f3da5 => 'Особых атак и команд';
@@ -3459,6 +3479,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m9ce35b77ce => '物品不適用於此插槽';
 
   @override
+  String get m36efcb0015 => 'Предмет не подходит для этой ячейки';
+
+  @override
   String get m10e4fefa12 => '物品';
 
   @override
@@ -3568,6 +3591,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mae2ea1c701 => '物品預覽';
+
+  @override
+  String get m2602becbf3 => 'Примерка недоступна';
 
   @override
   String get m6aab9e2cb4 => '暫停';
@@ -3935,6 +3961,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String mc4c3f838f0(String p0) {
+    return 'Сам узел: $p0';
+  }
+
+  @override
   String get mc3da8e80c2 => '珠寶';
 
   @override
@@ -4288,6 +4319,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m62bb423bd3 => '抵抗';
+
+  @override
+  String get m5f99cc3ce6 => 'Сортировать по эффекту всего пути';
+
+  @override
+  String get m2f2c3ec0e7 => 'Сортировать по эффекту на очко';
 
   @override
   String get mcd4e66880d => '團體的組成發生了變化；重複傳輸';
@@ -5161,9 +5198,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m4d99099cc5 => 'Эфф. здоровье (EHP)';
-
-  @override
-  String get me39133631f => '效果';
 
   @override
   String m026f42945f(String p0) {
@@ -5809,6 +5843,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get md3ea4d0b95 => 'Взято';
 
   @override
+  String get m72030d3611 => 'Вклад';
+
+  @override
   String get m9836599dcd => 'Вклад в DPS ротации';
 
   @override
@@ -6620,6 +6657,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mcefa1c56a5 => '有更新';
 
   @override
+  String get mbe248e7645 => 'Есть ограничения расчёта';
+
+  @override
   String get me4875671b7 => 'Есть щит, % времени';
 
   @override
@@ -6641,6 +6681,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mf9a38201c0 => '日誌和詳細信息';
+
+  @override
+  String get m60accf745a => 'За путь';
+
+  @override
+  String m91f83f4bd7(String p0) {
+    return 'За путь: $p0';
+  }
 
   @override
   String get m87fb20ac44 => 'Завершающих ударов с повторами';
@@ -7716,6 +7764,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m41d413ec96 => '沒有要清除的資料。';
 
   @override
+  String get ma23cb3d23b => 'Нет данных для сравнения';
+
+  @override
   String get ma04e1706b3 => '目前沒有建構樹。';
 
   @override
@@ -7996,6 +8047,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get md579b36c2e => '主要技能';
+
+  @override
+  String get macb9c7eb17 => 'Основные показатели без изменений';
 
   @override
   String get me4ba7f3da5 => 'Особых атак и команд';
@@ -8683,6 +8737,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m9ce35b77ce => '物品不適用於此插槽';
 
   @override
+  String get m36efcb0015 => 'Предмет не подходит для этой ячейки';
+
+  @override
   String get m10e4fefa12 => '物品';
 
   @override
@@ -8792,6 +8849,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mae2ea1c701 => '物品預覽';
+
+  @override
+  String get m2602becbf3 => 'Примерка недоступна';
 
   @override
   String get m6aab9e2cb4 => '暫停';
@@ -9159,6 +9219,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String mc4c3f838f0(String p0) {
+    return 'Сам узел: $p0';
+  }
+
+  @override
   String get mc3da8e80c2 => '珠寶';
 
   @override
@@ -9512,6 +9577,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m62bb423bd3 => '抵抗';
+
+  @override
+  String get m5f99cc3ce6 => 'Сортировать по эффекту всего пути';
+
+  @override
+  String get m2f2c3ec0e7 => 'Сортировать по эффекту на очко';
 
   @override
   String get mcd4e66880d => '團體的組成發生了變化；重複傳輸';
@@ -10385,9 +10456,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m4d99099cc5 => 'Эфф. здоровье (EHP)';
-
-  @override
-  String get me39133631f => '效果';
 
   @override
   String m026f42945f(String p0) {

@@ -594,6 +594,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get md3ea4d0b95 => 'Взято';
 
   @override
+  String get m72030d3611 => 'Вклад';
+
+  @override
   String get m9836599dcd => 'Вклад в DPS ротации';
 
   @override
@@ -1428,6 +1431,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mcefa1c56a5 => 'Hay una actualización';
 
   @override
+  String get mbe248e7645 => 'Есть ограничения расчёта';
+
+  @override
   String get me4875671b7 => 'Есть щит, % времени';
 
   @override
@@ -1449,6 +1455,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mf9a38201c0 => 'Registro y detalles';
+
+  @override
+  String get m60accf745a => 'За путь';
+
+  @override
+  String m91f83f4bd7(String p0) {
+    return 'За путь: $p0';
+  }
 
   @override
   String get m87fb20ac44 => 'Завершающих ударов с повторами';
@@ -2538,6 +2552,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m41d413ec96 => 'No hay datos para borrar.';
 
   @override
+  String get ma23cb3d23b => 'Нет данных для сравнения';
+
+  @override
   String get ma04e1706b3 => 'No hay ningún árbol de compilación actual.';
 
   @override
@@ -2828,6 +2845,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get md579b36c2e => 'Habilidad principal';
+
+  @override
+  String get macb9c7eb17 => 'Основные показатели без изменений';
 
   @override
   String get me4ba7f3da5 => 'Особых атак и команд';
@@ -3524,6 +3544,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m9ce35b77ce => 'El artículo no es adecuado para este espacio.';
 
   @override
+  String get m36efcb0015 => 'Предмет не подходит для этой ячейки';
+
+  @override
   String get m10e4fefa12 => 'Objetos';
 
   @override
@@ -3633,6 +3656,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mae2ea1c701 => 'Vista previa del objeto';
+
+  @override
+  String get m2602becbf3 => 'Примерка недоступна';
 
   @override
   String get m6aab9e2cb4 => 'Suspender';
@@ -4003,6 +4029,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String m389de358a7(String p0) {
     return 'El sitio $p0 no respondió a tiempo.';
+  }
+
+  @override
+  String mc4c3f838f0(String p0) {
+    return 'Сам узел: $p0';
   }
 
   @override
@@ -4378,6 +4409,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m62bb423bd3 => 'Resistencias';
+
+  @override
+  String get m5f99cc3ce6 => 'Сортировать по эффекту всего пути';
+
+  @override
+  String get m2f2c3ec0e7 => 'Сортировать по эффекту на очко';
 
   @override
   String get mcd4e66880d =>
@@ -5269,9 +5306,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m4d99099cc5 => 'Эфф. здоровье (EHP)';
-
-  @override
-  String get me39133631f => 'Efecto';
 
   @override
   String m026f42945f(String p0) {
