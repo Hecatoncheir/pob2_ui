@@ -184,6 +184,8 @@ class LeagueResult extends StatelessWidget {
         ),
         if (data['progressionSteps'] case final int count)
           Text('Проверено этапов прокачки · $count'),
+        if (data['stages'] case final List<dynamic> stages)
+          _StageList(stages.cast<LeagueJson>()),
         _messages('Перенос остановлен', data['conflicts']),
         _messages('Изменения в сборке', data['affected']),
         if (data['after'] is LeagueJson) _Numbers(data),
@@ -293,6 +295,45 @@ class _Group extends StatelessWidget {
   }
 }
 
+class _StageList extends StatelessWidget {
+  const _StageList(this.stages);
+  final List<LeagueJson> stages;
+
+  @override
+  Widget build(BuildContext context) => ExpansionTile(
+    tilePadding: EdgeInsets.zero,
+    title: const Text('Показатели этапов'),
+    children: [for (final (i, stage) in stages.indexed) _stage(i + 1, stage)],
+  );
+
+  Widget _stage(int index, LeagueJson stage) {
+    final after = stage['after'] as LeagueJson;
+    final before = stage['before'] as LeagueJson?;
+    final stats = after['stats'] as LeagueJson;
+    final dps = stats['FullDPS'];
+    final warnings = after['warnings'] as int;
+    return ExpansionTile(
+      title: Text('Этап $index · уровень ${after["level"]}'),
+      subtitle: Text(
+        [
+          if (dps is num)
+            'DPS ротации · ${formatStat(dps, fractionDigits: 2)}'
+          else
+            'DPS ротации не рассчитан',
+          if (warnings != 0) 'Ограничений · $warnings',
+        ].join('   '),
+      ),
+      children: [
+        _Numbers({
+          'before': before?['stats'],
+          'after': stats,
+          'status': after['status'],
+        }),
+      ],
+    );
+  }
+}
+
 class _Numbers extends StatelessWidget {
   const _Numbers(this.data);
   final LeagueJson data;
@@ -304,6 +345,12 @@ class _Numbers extends StatelessWidget {
     'Evasion',
     'EnergyShield',
     'HitDPS',
+    'FullDPS',
+    'EffectiveHitPool',
+    'ColdResist',
+    'FireResist',
+    'LightningResist',
+    'ChaosResist',
   };
 
   Iterable<String> metrics(LeagueJson? before, LeagueJson after) sync* {

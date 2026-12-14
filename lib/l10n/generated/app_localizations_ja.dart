@@ -95,6 +95,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m99dc44d33c => 'DPS ротации';
 
   @override
+  String ma59791ad09(String p0) {
+    return 'DPS ротации · $p0';
+  }
+
+  @override
+  String get mc537452b1e => 'DPS ротации не рассчитан';
+
+  @override
   String get mb9a289c3e2 => 'DPS состояний умения';
 
   @override
@@ -2458,7 +2466,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m596dfa75c4 => '不明なコマンドです。';
 
   @override
-  String get m7409807a37 => 'Неизвестная редакция данных.';
+  String get mae06f9eac9 => 'Неизвестная редакция данных или правил.';
 
   @override
   String get md86c6427dc => '不明なインターフェイス アクション。';
@@ -2775,6 +2783,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m8cb7d50be2 => '火事';
+
+  @override
+  String mb044a9551c(String p0) {
+    return 'Ограничений · $p0';
+  }
 
   @override
   String get m02b7a03ed5 => 'Ограничения';
@@ -3342,6 +3355,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m53788df38a => '現在のビルド状態のインジケーター';
+
+  @override
+  String get m12c8c56e55 => 'Показатели этапов';
 
   @override
   String get mfdf0487fc4 => 'ステータス';
@@ -5287,6 +5303,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m419a8b5aaf => 'このアセンブリはすでに PoB II ライブラリにあります。コピーに別の名前を選択します。';
+
+  @override
+  String ma8201bb1c9(String p0, String p1) {
+    return 'Этап $p0 · уровень $p1';
+  }
 
   @override
   String get mf6a53b4da2 => 'ステージ完了';

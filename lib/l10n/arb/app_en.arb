@@ -134,6 +134,20 @@
     "description": "DPS ротации",
     "placeholders": {}
   },
+  "ma59791ad09": "DPS ротации · {p0}",
+  "@ma59791ad09": {
+    "description": "DPS ротации · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "mc537452b1e": "DPS ротации не рассчитан",
+  "@mc537452b1e": {
+    "description": "DPS ротации не рассчитан",
+    "placeholders": {}
+  },
   "mb9a289c3e2": "DPS состояний умения",
   "@mb9a289c3e2": {
     "description": "DPS состояний умения",
@@ -4092,9 +4106,9 @@
     "description": "Неизвестная команда.",
     "placeholders": {}
   },
-  "m7409807a37": "Неизвестная редакция данных.",
-  "@m7409807a37": {
-    "description": "Неизвестная редакция данных.",
+  "mae06f9eac9": "Неизвестная редакция данных или правил.",
+  "@mae06f9eac9": {
+    "description": "Неизвестная редакция данных или правил.",
     "placeholders": {}
   },
   "md86c6427dc": "Unknown interface action.",
@@ -4623,6 +4637,15 @@
   "@m8cb7d50be2": {
     "description": "Огонь",
     "placeholders": {}
+  },
+  "mb044a9551c": "Ограничений · {p0}",
+  "@mb044a9551c": {
+    "description": "Ограничений · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "m02b7a03ed5": "Ограничения",
   "@m02b7a03ed5": {
@@ -5570,6 +5593,11 @@
   "m53788df38a": "Indicators of the current build state",
   "@m53788df38a": {
     "description": "Показатели текущего состояния сборки",
+    "placeholders": {}
+  },
+  "m12c8c56e55": "Показатели этапов",
+  "@m12c8c56e55": {
+    "description": "Показатели этапов",
     "placeholders": {}
   },
   "mfdf0487fc4": "Stat",
@@ -8835,6 +8863,18 @@
   "@m419a8b5aaf": {
     "description": "Эта сборка уже есть в библиотеке. Выберите другое имя для копии.",
     "placeholders": {}
+  },
+  "ma8201bb1c9": "Этап {p0} · уровень {p1}",
+  "@ma8201bb1c9": {
+    "description": "Этап {p0} · уровень {p1}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
   },
   "mf6a53b4da2": "Milestone completed",
   "@mf6a53b4da2": {

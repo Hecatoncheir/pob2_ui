@@ -37,6 +37,18 @@ class _Local extends LeagueService {
       else ...{
         'preview': 'ok',
         'progressionSteps': 12,
+        'stages': [
+          {
+            'before': {
+              'stats': {'Life': 60},
+            },
+            'after': {
+              'level': 6,
+              'stats': {'Life': 70},
+              'warnings': 1,
+            },
+          },
+        ],
         'status': 'partial',
         'before': {'Life': 350, 'FireResist': 75, 'SpiritReserved': 30},
         'after': {'Life': 360, 'FireResist': 60},
@@ -70,6 +82,11 @@ void main() {
       expect(find.text('60%'), findsOneWidget);
       expect(find.text('Резерв духа'), findsOneWidget);
       expect(find.textContaining('Часть механик не учтена'), findsOneWidget);
+      await tester.ensureVisible(find.text('Показатели этапов'));
+      await tester.tap(find.text('Показатели этапов'));
+      await tester.pumpAndSettle();
+      expect(find.text('Этап 1 · уровень 6'), findsOneWidget);
+      expect(find.textContaining('DPS ротации не рассчитан'), findsOneWidget);
       await tester.ensureVisible(find.text('Узлы'));
       await tester.tap(find.text('Узлы'));
       await tester.pumpAndSettle();

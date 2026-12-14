@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart';
+
 import '../domain/game_version.dart';
 import 'client_catalog.dart';
 
@@ -19,9 +21,16 @@ class LeagueService {
   // Один снимок на редакцию данных. Пользовательские сборки здесь не читаются.
   Future<void> remember() async {
     final version = await run(['version']);
-    final hash = version['revision'] as String;
-    if (!RegExp(r'^[0-9a-f]{64}$').hasMatch(hash))
-      throw const FormatException('Неизвестная редакция данных.');
+    final revision = version['revision'];
+    final rules = version['rules'];
+    final valid = RegExp(r'^[0-9a-f]{64}$');
+    if (revision is! String ||
+        !valid.hasMatch(revision) ||
+        rules is! String ||
+        !valid.hasMatch(rules)) {
+      throw const FormatException('Неизвестная редакция данных или правил.');
+    }
+    final hash = sha256.convert(utf8.encode('$revision:$rules'));
     await archive.create(recursive: true);
     final file = File.fromUri(
       archive.uri.resolve(

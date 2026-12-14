@@ -272,6 +272,18 @@ abstract class AppLocalizations {
   /// **'DPS ротации'**
   String get m99dc44d33c;
 
+  /// DPS ротации · {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'DPS ротации · {p0}'**
+  String ma59791ad09(String p0);
+
+  /// DPS ротации не рассчитан
+  ///
+  /// In en, this message translates to:
+  /// **'DPS ротации не рассчитан'**
+  String get mc537452b1e;
+
   /// DPS состояний умения
   ///
   /// In en, this message translates to:
@@ -4654,11 +4666,11 @@ abstract class AppLocalizations {
   /// **'Unknown command.'**
   String get m596dfa75c4;
 
-  /// Неизвестная редакция данных.
+  /// Неизвестная редакция данных или правил.
   ///
   /// In en, this message translates to:
-  /// **'Неизвестная редакция данных.'**
-  String get m7409807a37;
+  /// **'Неизвестная редакция данных или правил.'**
+  String get mae06f9eac9;
 
   /// Неизвестное действие интерфейса.
   ///
@@ -5265,6 +5277,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fire'**
   String get m8cb7d50be2;
+
+  /// Ограничений · {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Ограничений · {p0}'**
+  String mb044a9551c(String p0);
 
   /// Ограничения
   ///
@@ -6339,6 +6357,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Indicators of the current build state'**
   String get m53788df38a;
+
+  /// Показатели этапов
+  ///
+  /// In en, this message translates to:
+  /// **'Показатели этапов'**
+  String get m12c8c56e55;
 
   /// Показатель
   ///
@@ -10005,6 +10029,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This build is already in the PoB II library. Choose another name for the copy.'**
   String get m419a8b5aaf;
+
+  /// Этап {p0} · уровень {p1}
+  ///
+  /// In en, this message translates to:
+  /// **'Этап {p0} · уровень {p1}'**
+  String ma8201bb1c9(String p0, String p1);
 
   /// Этап завершён
   ///
