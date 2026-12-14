@@ -103,6 +103,11 @@ def verify_league_mcp(binary, mcp, root, env):
             w = check.Workshop(process)
             version = w.call("league_version")
             require(version == run("version"), "Версии CLI и MCP различаются")
+            coverage = run("coverage")
+            require(coverage == w.call("league_coverage"), "Разное покрытие в CLI и MCP")
+            require(coverage["tree"]["main"]["total"] > 0 and coverage["skills"] > 0 and
+                    coverage["supports"] > 0 and coverage["items"] > 0, "Пустой каталог покрытия")
+            print(json.dumps(coverage, ensure_ascii=False))
             require(w.call("league_snapshot", name="first.json") == version, "Не сохранён снимок MCP")
             run("snapshot", "--out", "@second.json")
             files = w.call("league_list")

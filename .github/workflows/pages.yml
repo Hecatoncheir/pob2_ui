@@ -11,8 +11,6 @@ on:
       - 'tool/update_site_release.cjs'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
-  release:
-    types: [published]
   workflow_run:
     workflows: ['Выпуск PoB II']
     types: [completed]
