@@ -114,7 +114,7 @@ class BuildReport {
       if (match == null || !messages.contains(issue['message'])) continue;
       reported.add((match[1]!, match[2]!));
     }
-    for (final item in items) {
+    for (final item in items.where((value) => value['active'] != false)) {
       for (final line in jsonRows(item['unsupported'])) {
         final key = ('${item['id']}', '${line['source']}');
         if (reported.contains(key)) continue;
@@ -242,6 +242,22 @@ const skillDetails = {
   'MinionCritChance': 'Шанс крита приспешника, %',
   'MinionCritBonus': 'Бонус к урону крита приспешника, %',
   'SummonSeconds': 'Время призыва, с',
+  'LifeOnKill': 'Восстановление здоровья за убийство',
+  'DetonatorAreaPct': 'Увеличение площади детонатора, %',
+  'AilmentChancePct': 'Увеличение шанса наложить состояния, %',
+  'BlindEffectPct': 'Увеличение эффекта ослепления, %',
+  'ChillDurationPct': 'Увеличение длительности охлаждения, %',
+  'ChillMagnitudePct': 'Увеличение силы охлаждения, %',
+  'LinkedLevel': 'Уровень связанного удара',
+  'StoredUses': 'Запас применений',
+  'TrapLimitBonus': 'Дополнительные ловушки на поле',
+  'TrapAreaPct': 'Изменение площади действия ловушки, %',
+  'RearmChance': 'Шанс повторного взведения, %',
+  'SecondaryCount': 'Малых взрывов за срабатывание',
+  'SecondaryHits': 'Попаданий малых взрывов за бой',
+  'FrozenExplosions': 'Взрывов по замороженной цели',
+  'FireExplosions': 'Взрывов по подожжённой цели',
+  'FreezeMultiplier': 'Множитель накопления заморозки',
   'FreezeCount': 'Заморозок за бой',
   'FreezeUptimePct': 'Доля времени в заморозке, %',
   'FreezeBuildupPct': 'Накоплено заморозки к концу боя, %',

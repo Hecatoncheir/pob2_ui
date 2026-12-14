@@ -118,6 +118,8 @@ class ConditionDefinition {
       'shockChance' ||
       'enemyPhysicalReduction' => (0, 100),
       'critBonus' => (0, 100000),
+      'trapSecondaryHits' => (0, 100),
+      'trapRearms' => (0, 10),
       'hitsPerUse' => (1, 100),
       'witheredStacks' => (0, 10),
       'electrocutionThreshold' ||

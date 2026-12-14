@@ -981,6 +981,18 @@ abstract class AppLocalizations {
   /// **'Вершинные'**
   String get m7e585ce1af;
 
+  /// Взрывов по замороженной цели
+  ///
+  /// In en, this message translates to:
+  /// **'Explosions on frozen target'**
+  String get m164e867781;
+
+  /// Взрывов по подожжённой цели
+  ///
+  /// In en, this message translates to:
+  /// **'Explosions on ignited target'**
+  String get m1cdcae4e2a;
+
   /// Взято
   ///
   /// In en, this message translates to:
@@ -1076,6 +1088,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Life regen'**
   String get m0265d6c32b;
+
+  /// Восстановление здоровья за убийство
+  ///
+  /// In en, this message translates to:
+  /// **'Life recovered per kill'**
+  String get m3533f57aba;
 
   /// Восстановление маны
   ///
@@ -2235,6 +2253,12 @@ abstract class AppLocalizations {
   /// **'Доп. урон от шока, %'**
   String get mfb36d9dd85;
 
+  /// Дополнительные ловушки на поле
+  ///
+  /// In en, this message translates to:
+  /// **'Additional traps on the ground'**
+  String get m081f630849;
+
   /// Дополнительные цепи от качества
   ///
   /// In en, this message translates to:
@@ -2547,6 +2571,12 @@ abstract class AppLocalizations {
   /// **'Заморозок за бой'**
   String get m71c256e2c9;
 
+  /// Запас применений
+  ///
+  /// In en, this message translates to:
+  /// **'Stored uses'**
+  String get m6766620610;
+
   /// Запускаем диагностику…
   ///
   /// In en, this message translates to:
@@ -2702,6 +2732,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Spell avoid chance'**
   String get mdcd4c2c384;
+
+  /// Изменение площади действия ловушки, %
+  ///
+  /// In en, this message translates to:
+  /// **'Trap area of effect change, %'**
+  String get m15354f0ea7;
 
   /// Изменения в сборке
   ///
@@ -3243,6 +3279,12 @@ abstract class AppLocalizations {
   /// **'Максимум сопротивления холоду'**
   String get mce50e69121;
 
+  /// Малых взрывов за срабатывание
+  ///
+  /// In en, this message translates to:
+  /// **'Secondary explosions per trigger'**
+  String get mc4b4122dbd;
+
   /// Мана
   ///
   /// In en, this message translates to:
@@ -3392,6 +3434,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Множитель маны'**
   String get ma13790a7fd;
+
+  /// Множитель накопления заморозки
+  ///
+  /// In en, this message translates to:
+  /// **'Freeze buildup multiplier'**
+  String get m479e14061d;
 
   /// Множитель сопротивления хаосу
   ///
@@ -5632,6 +5680,12 @@ abstract class AppLocalizations {
   /// **'Попаданий в секунду'**
   String get m9765179977;
 
+  /// Попаданий малых взрывов за бой
+  ///
+  /// In en, this message translates to:
+  /// **'Secondary explosion hits during combat'**
+  String get mbd5e4d6ffd;
+
   /// Попадания
   ///
   /// In en, this message translates to:
@@ -7786,6 +7840,24 @@ abstract class AppLocalizations {
   /// **'Remove combination'**
   String get mcfa3d536f8;
 
+  /// Увеличение длительности охлаждения, %
+  ///
+  /// In en, this message translates to:
+  /// **'Increased chill duration, %'**
+  String get mf4e217fa73;
+
+  /// Увеличение площади детонатора, %
+  ///
+  /// In en, this message translates to:
+  /// **'Increased detonator area of effect, %'**
+  String get m303b189ef9;
+
+  /// Увеличение силы охлаждения, %
+  ///
+  /// In en, this message translates to:
+  /// **'Increased chill magnitude, %'**
+  String get ma3d54273dd;
+
   /// Увеличение скорости
   ///
   /// In en, this message translates to:
@@ -7797,6 +7869,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Увеличение урона'**
   String get m2991c0be51;
+
+  /// Увеличение шанса наложить состояния, %
+  ///
+  /// In en, this message translates to:
+  /// **'Increased chance to inflict ailments, %'**
+  String get maf666c4f8a;
+
+  /// Увеличение эффекта ослепления, %
+  ///
+  /// In en, this message translates to:
+  /// **'Increased blind effect, %'**
+  String get m0cfbf7fb17;
 
   /// Увеличить интерфейс
   ///
@@ -8097,6 +8181,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Уровень с прибавками'**
   String get m4bc63f6da6;
+
+  /// Уровень связанного удара
+  ///
+  /// In en, this message translates to:
+  /// **'Linked hit level'**
+  String get mbda49f806f;
 
   /// Уровень, запас здоровья и пороги задаются отдельно. У разных форм босса могут быть разные идентификаторы.
   ///
@@ -8601,6 +8691,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Шанс отклонения'**
   String get m17d54d5c80;
+
+  /// Шанс повторного взведения, %
+  ///
+  /// In en, this message translates to:
+  /// **'Chance to rearm, %'**
+  String get mf03b68608a;
 
   /// Шанс поджога
   ///

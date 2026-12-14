@@ -3,9 +3,29 @@ import 'package:pob2_ui/domain/condition_definition.dart';
 import 'package:pob2_ui/domain/build_report.dart';
 
 void main() {
+  test('В сводке нет свойств неактивного оружия и запасных предметов', () {
+    final report = BuildReport.fromJson({
+      'source': 'ggg-native',
+      'items': [
+        for (final active in [true, false])
+          {
+            'active': active,
+            'name': active ? 'Ловушка' : 'Жезл',
+            'unsupported': [
+              {'line': 'Эффект', 'source': 'line.2'},
+            ],
+          },
+      ],
+    });
+    expect(report.warnings, ['Ловушка: Эффект']);
+  });
+
   test('Для DPS различаем шанс 0%, уязвимость и неверные условия', () {
     Object read(String id, String text, {String type = 'float'}) =>
         ConditionDefinition(id: id, name: id, type: type).parse(text, null);
+    expect(read('trapSecondaryHits', '0', type: 'integer'), 0);
+    expect(read('trapRearms', '1,5'), 1.5);
+    expect(statLabel('FrozenExplosions'), 'Взрывов по замороженной цели');
     expect(read('initialMana', '0'), 0);
     expect(read('lifeLeechPct', '0,5'), 0.5);
     expect(read('frenzyChargeRate', '1,5'), 1.5);
@@ -31,6 +51,8 @@ void main() {
       ('enemyLeechResistance', '-1'),
       ('manaLeechPct', '101'),
       ('freezeThreshold', '0'),
+      ('trapSecondaryHits', '101'),
+      ('trapRearms', '-1'),
       ('minionCount', '0'),
       ('initialLife', '0'),
       ('blockRate', '-1'),

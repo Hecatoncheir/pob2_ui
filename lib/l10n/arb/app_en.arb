@@ -815,6 +815,16 @@
     "description": "Вершинные",
     "placeholders": {}
   },
+  "m164e867781": "Explosions on frozen target",
+  "@m164e867781": {
+    "description": "Взрывов по замороженной цели",
+    "placeholders": {}
+  },
+  "m1cdcae4e2a": "Explosions on ignited target",
+  "@m1cdcae4e2a": {
+    "description": "Взрывов по подожжённой цели",
+    "placeholders": {}
+  },
   "md3ea4d0b95": "Взято",
   "@md3ea4d0b95": {
     "description": "Взято",
@@ -893,6 +903,11 @@
   "m0265d6c32b": "Life regen",
   "@m0265d6c32b": {
     "description": "Восстановление здоровья",
+    "placeholders": {}
+  },
+  "m3533f57aba": "Life recovered per kill",
+  "@m3533f57aba": {
+    "description": "Восстановление здоровья за убийство",
     "placeholders": {}
   },
   "ma22a7367c9": "Mana regen",
@@ -1910,6 +1925,11 @@
     "description": "Доп. урон от шока, %",
     "placeholders": {}
   },
+  "m081f630849": "Additional traps on the ground",
+  "@m081f630849": {
+    "description": "Дополнительные ловушки на поле",
+    "placeholders": {}
+  },
   "m5707657096": "Дополнительные цепи от качества",
   "@m5707657096": {
     "description": "Дополнительные цепи от качества",
@@ -2194,6 +2214,11 @@
     "description": "Заморозок за бой",
     "placeholders": {}
   },
+  "m6766620610": "Stored uses",
+  "@m6766620610": {
+    "description": "Запас применений",
+    "placeholders": {}
+  },
   "m5f5979b1b0": "Running diagnostics…",
   "@m5f5979b1b0": {
     "description": "Запускаем диагностику…",
@@ -2322,6 +2347,11 @@
   "mdcd4c2c384": "Spell avoid chance",
   "@mdcd4c2c384": {
     "description": "Избежание чар",
+    "placeholders": {}
+  },
+  "m15354f0ea7": "Trap area of effect change, %",
+  "@m15354f0ea7": {
+    "description": "Изменение площади действия ловушки, %",
     "placeholders": {}
   },
   "m2d715cf8ba": "Изменения в сборке",
@@ -2782,6 +2812,11 @@
     "description": "Максимум сопротивления холоду",
     "placeholders": {}
   },
+  "mc4b4122dbd": "Secondary explosions per trigger",
+  "@mc4b4122dbd": {
+    "description": "Малых взрывов за срабатывание",
+    "placeholders": {}
+  },
   "mc73618fdf4": "Mana",
   "@mc73618fdf4": {
     "description": "Мана",
@@ -2905,6 +2940,11 @@
   "ma13790a7fd": "Множитель маны",
   "@ma13790a7fd": {
     "description": "Множитель маны",
+    "placeholders": {}
+  },
+  "m479e14061d": "Freeze buildup multiplier",
+  "@m479e14061d": {
+    "description": "Множитель накопления заморозки",
     "placeholders": {}
   },
   "mce92b5845a": "Множитель сопротивления хаосу",
@@ -4966,6 +5006,11 @@
     "description": "Попаданий в секунду",
     "placeholders": {}
   },
+  "mbd5e4d6ffd": "Secondary explosion hits during combat",
+  "@mbd5e4d6ffd": {
+    "description": "Попаданий малых взрывов за бой",
+    "placeholders": {}
+  },
   "mc256143f5c": "Попадания",
   "@mc256143f5c": {
     "description": "Попадания",
@@ -6881,6 +6926,21 @@
     "description": "Убрать сочетание",
     "placeholders": {}
   },
+  "mf4e217fa73": "Increased chill duration, %",
+  "@mf4e217fa73": {
+    "description": "Увеличение длительности охлаждения, %",
+    "placeholders": {}
+  },
+  "m303b189ef9": "Increased detonator area of effect, %",
+  "@m303b189ef9": {
+    "description": "Увеличение площади детонатора, %",
+    "placeholders": {}
+  },
+  "ma3d54273dd": "Increased chill magnitude, %",
+  "@ma3d54273dd": {
+    "description": "Увеличение силы охлаждения, %",
+    "placeholders": {}
+  },
   "m9ff4330fee": "Увеличение скорости",
   "@m9ff4330fee": {
     "description": "Увеличение скорости",
@@ -6889,6 +6949,16 @@
   "m2991c0be51": "Увеличение урона",
   "@m2991c0be51": {
     "description": "Увеличение урона",
+    "placeholders": {}
+  },
+  "maf666c4f8a": "Increased chance to inflict ailments, %",
+  "@maf666c4f8a": {
+    "description": "Увеличение шанса наложить состояния, %",
+    "placeholders": {}
+  },
+  "m0cfbf7fb17": "Increased blind effect, %",
+  "@m0cfbf7fb17": {
+    "description": "Увеличение эффекта ослепления, %",
     "placeholders": {}
   },
   "mcacf1f7fd0": "Enlarge interface",
@@ -7184,6 +7254,11 @@
   "m4bc63f6da6": "Уровень с прибавками",
   "@m4bc63f6da6": {
     "description": "Уровень с прибавками",
+    "placeholders": {}
+  },
+  "mbda49f806f": "Linked hit level",
+  "@mbda49f806f": {
+    "description": "Уровень связанного удара",
     "placeholders": {}
   },
   "m2ddbd166ff": "Уровень, запас здоровья и пороги задаются отдельно. У разных форм босса могут быть разные идентификаторы.",
@@ -7624,6 +7699,11 @@
   "m17d54d5c80": "Шанс отклонения",
   "@m17d54d5c80": {
     "description": "Шанс отклонения",
+    "placeholders": {}
+  },
+  "mf03b68608a": "Chance to rearm, %",
+  "@mf03b68608a": {
+    "description": "Шанс повторного взведения, %",
     "placeholders": {}
   },
   "mdd380bd057": "Ignite Chance",

@@ -491,6 +491,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m7e585ce1af => 'Вершинные';
 
   @override
+  String get m164e867781 => 'Explosions on frozen target';
+
+  @override
+  String get m1cdcae4e2a => 'Explosions on ignited target';
+
+  @override
   String get md3ea4d0b95 => 'Взято';
 
   @override
@@ -537,6 +543,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m0265d6c32b => 'Life regen';
+
+  @override
+  String get m3533f57aba => 'Life recovered per kill';
 
   @override
   String get ma22a7367c9 => 'Mana regen';
@@ -1160,6 +1169,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mfb36d9dd85 => 'Доп. урон от шока, %';
 
   @override
+  String get m081f630849 => 'Additional traps on the ground';
+
+  @override
   String get m5707657096 => 'Дополнительные цепи от качества';
 
   @override
@@ -1331,6 +1343,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m71c256e2c9 => 'Заморозок за бой';
 
   @override
+  String get m6766620610 => 'Stored uses';
+
+  @override
   String get m5f5979b1b0 => 'Running diagnostics…';
 
   @override
@@ -1407,6 +1422,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mdcd4c2c384 => 'Spell avoid chance';
+
+  @override
+  String get m15354f0ea7 => 'Trap area of effect change, %';
 
   @override
   String get m2d715cf8ba => 'Изменения в сборке';
@@ -1688,6 +1706,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mce50e69121 => 'Максимум сопротивления холоду';
 
   @override
+  String get mc4b4122dbd => 'Secondary explosions per trigger';
+
+  @override
   String get mc73618fdf4 => 'Mana';
 
   @override
@@ -1763,6 +1784,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ma13790a7fd => 'Множитель маны';
+
+  @override
+  String get m479e14061d => 'Freeze buildup multiplier';
 
   @override
   String get mce92b5845a => 'Множитель сопротивления хаосу';
@@ -2994,6 +3018,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m9765179977 => 'Попаданий в секунду';
 
   @override
+  String get mbd5e4d6ffd => 'Secondary explosion hits during combat';
+
+  @override
   String get mc256143f5c => 'Попадания';
 
   @override
@@ -4148,10 +4175,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mcfa3d536f8 => 'Remove combination';
 
   @override
+  String get mf4e217fa73 => 'Increased chill duration, %';
+
+  @override
+  String get m303b189ef9 => 'Increased detonator area of effect, %';
+
+  @override
+  String get ma3d54273dd => 'Increased chill magnitude, %';
+
+  @override
   String get m9ff4330fee => 'Увеличение скорости';
 
   @override
   String get m2991c0be51 => 'Увеличение урона';
+
+  @override
+  String get maf666c4f8a => 'Increased chance to inflict ailments, %';
+
+  @override
+  String get m0cfbf7fb17 => 'Increased blind effect, %';
 
   @override
   String get mcacf1f7fd0 => 'Enlarge interface';
@@ -4323,6 +4365,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m4bc63f6da6 => 'Уровень с прибавками';
+
+  @override
+  String get mbda49f806f => 'Linked hit level';
 
   @override
   String get m2ddbd166ff =>
@@ -4595,6 +4640,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m17d54d5c80 => 'Шанс отклонения';
+
+  @override
+  String get mf03b68608a => 'Chance to rearm, %';
 
   @override
   String get mdd380bd057 => 'Ignite Chance';
