@@ -17,13 +17,56 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def verify_run(tag, run_id):
+def verify_run(tag, run_id, macos=None):
     run = api(f"actions/runs/{run_id}")
     require(run["path"] == ".github/workflows/v2.yml" and run["event"] == "push",
             "Нужна сборка из сценария v2 по тегу")
     require(run["head_branch"] == tag and run["head_sha"] == api(f"commits/{tag}")["sha"],
             "Тег и исходники сборки не совпали")
-    require(run["conclusion"] == "success", "Проверки на трёх ОС не завершены успешно")
+    if macos is None:
+        require(run["conclusion"] == "success", "Проверки на трёх ОС не завершены успешно")
+        return
+    verify_rebuild(tag, run_id, run["head_sha"], macos)
+    return run["head_sha"]
+
+
+def verify_rebuild(tag, run_id, commit, macos):
+    require(type(macos) is int and macos > 0, "Нужен номер повторной сборки")
+    jobs = api(f"actions/runs/{run_id}/jobs")["jobs"]
+    for platform in ("linux-x64", "windows-x64"):
+        matches = [job for job in jobs if f", {platform}," in job["name"]]
+        require(len(matches) == 1 and matches[0]["conclusion"] == "success",
+                f"Не завершена проверка {platform} по тегу")
+    original = [job for job in jobs if ", macos-arm64," in job["name"]]
+    require(len(original) == 1 and not original[0]["steps"] and
+            (original[0]["status"] == "queued" or original[0]["conclusion"] == "cancelled"),
+            "Замена допустима только если исходная проверка macOS не начиналась")
+    retry = api(f"actions/runs/{macos}")
+    require(retry["path"] == ".github/workflows/macos-rebuild.yml" and
+            retry["event"] == "workflow_dispatch" and retry["head_branch"] == "main" and
+            retry["display_title"] == f"macOS 26 · {tag} · {commit}" and
+            retry["conclusion"] == "success", "Нужна успешная проверка macOS для того же тега и коммита")
+
+
+def download(root, run, tag, macos, commit):
+    repo = os.environ["GITHUB_REPOSITORY"]
+
+    def fetch(number, name=None):
+        output = root / name if name else root
+        options = ["--name", name] if name else []
+        subprocess.run(["gh", "run", "download", str(number), "--repo", repo, "--dir", str(output), *options],
+                       check=True)
+
+    if macos is None:
+        fetch(run)
+        return
+    fetch(run, "pob2-v2-linux-x64")
+    fetch(run, "pob2-v2-windows-x64")
+    fetch(macos, "pob2-v2-macos-arm64")
+    source = (root / "pob2-v2-macos-arm64/source.txt").read_text(encoding="utf-8").splitlines()
+    pin = subprocess.check_output(
+        ["gh", "api", f"repos/Hecatoncheir/pob2_engine/commits/{tag}", "--jq", ".sha"], text=True).strip()
+    require(source == [tag, commit, pin], "Исходники повторной сборки отличаются от тегов")
 
 
 def draft(tag, release_id):
@@ -53,14 +96,14 @@ def sha256(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def stage(tag, run, release):
+def stage(tag, run, release, macos=None):
     require(re.fullmatch(r"v[23]\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-rc\.[1-9]\d*)?", tag), "Нужен тег выпуска или кандидата v2 либо v3")
     require(type(run) is int and type(release) is int, "Нужны номера запуска и черновика")
-    verify_run(tag, run)
+    commit = verify_run(tag, run, macos)
     draft(tag, release)
     repo = os.environ["GITHUB_REPOSITORY"]
     with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run(["gh", "run", "download", str(run), "--repo", repo, "--dir", tmp], check=True)
+        download(Path(tmp), run, tag, macos, commit)
         files = checksums(Path(tmp), tag[1:])
         expected = {p.name: digest for p, digest in files.items()}
         existing = draft(tag, release)
@@ -73,4 +116,6 @@ def stage(tag, run, release):
 
 
 if __name__ == "__main__":
-    stage(os.environ["RELEASE_TAG"], int(os.environ["BUILD_RUN"]), int(os.environ["DRAFT_ID"]))
+    alternate = os.environ.get("MACOS_RUN")
+    stage(os.environ["RELEASE_TAG"], int(os.environ["BUILD_RUN"]), int(os.environ["DRAFT_ID"]),
+          int(alternate) if alternate else None)

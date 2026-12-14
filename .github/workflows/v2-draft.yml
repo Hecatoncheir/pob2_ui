@@ -11,6 +11,10 @@ on:
         description: Номер запуска сборки по тегу
         type: string
         required: true
+      macos:
+        description: Номер проверенного повторного запуска macOS при недоступности основной машины
+        type: string
+        required: false
       release:
         description: Идентификатор черновика выпуска
         type: string
@@ -35,5 +39,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ inputs.tag }}
           BUILD_RUN: ${{ inputs.run }}
+          MACOS_RUN: ${{ inputs.macos }}
           DRAFT_ID: ${{ inputs.release }}
         run: python3 -B tool/v2_draft.py

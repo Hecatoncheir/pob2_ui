@@ -28,3 +28,24 @@ class DraftTest(unittest.TestCase):
             with self.subTest(tag=tag), patch.object(v2_draft, "api") as api:
                 self.assertRaises(ValueError, v2_draft.stage, tag, 1, 2)
                 api.assert_not_called()
+
+    def test_macos_recovery_needs_same_verified_tag(self):
+        jobs = [
+            dict(name="desktop (ubuntu, linux, linux-x64, bin)", conclusion="success"),
+            dict(name="desktop (windows, windows, windows-x64, bin)", conclusion="success"),
+            dict(name="desktop (macos, macos, macos-arm64, bin)", status="queued", steps=[], conclusion=None),
+        ]
+        other = dict(path=".github/workflows/macos-rebuild.yml", event="workflow_dispatch", head_branch="main",
+                     display_title="macOS 26 · v3.1.0 · abc", conclusion="success")
+
+        def verify(tasks, build):
+            with patch.object(v2_draft, "api", side_effect=[dict(jobs=tasks), build]):
+                v2_draft.verify_rebuild("v3.1.0", 1, "abc", 2)
+
+        verify(jobs, other)
+        for key in other:
+            self.assertRaises(ValueError, verify, jobs, {**other, key: "unknown"})
+        for index in (0, 1):
+            self.assertRaises(ValueError, verify, jobs[:index]+jobs[index+1:], other)
+        self.assertRaises(ValueError, verify, jobs[:2]+[dict(jobs[2], steps=[{"conclusion":"failure"}])], other)
+        self.assertRaises(ValueError, verify, jobs[:2]+[dict(jobs[2], status="completed", conclusion="failure")], other)
