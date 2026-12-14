@@ -184,7 +184,9 @@ def verify_supports(w):
     require(abs(preview["after"] - 78.96) < 1e-8, "Расчёт Быстрого сотворения II")
     gem = dict(id="Metadata/Items/Gems/SupportGemControlledDestruction", level=1)
     stats = w.report("add_skill_group", gems=[spell, gem])["stats"]
-    require(stats["CritChance"] == 0 and abs(stats["HitDPS"] - 76.375) < 1e-8,
+    # Морозный шар уровня 10. Диапазон 38–56 усиливается на 30%.
+    expected = (49 + 73) / 2 / 0.8
+    require(stats["CritChance"] == 0 and abs(stats["HitDPS"] - expected) < 1e-8,
             "Запрет критических попаданий")
     considered = dict(id="Metadata/Items/Gem/SupportGemConsideredCasting", level=1)
     costs = w.report("update_skill_group", groupId=1, gems=[spell, considered])["stats"]
