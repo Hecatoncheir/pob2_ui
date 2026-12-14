@@ -74,6 +74,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m1c0d43548c => 'DPS одного попадания · ';
 
   @override
+  String get m7f3cdc2f4c => '투사체 하나의 접촉 DPS';
+
+  @override
   String get md6b99443d2 => 'DPS основного умения';
 
   @override
@@ -90,6 +93,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m986eb99e35 => '꿰뚫기 + 적중 DPS';
+
+  @override
+  String get m9a01241b71 => '직접 명중 DPS';
 
   @override
   String get m99dc44d33c => 'DPS ротации';
@@ -393,6 +399,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mf72e3f5c2c => 'Бонус к урону усиленного зомби, %';
 
   @override
+  String get mb7cc9111e0 => '스킬 퀄리티 보너스, %';
+
+  @override
   String get m18f5fc9c93 => 'Бонус крита, %';
 
   @override
@@ -663,6 +672,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m52bdbd4d74 => 'Войти и проверить';
+
+  @override
+  String get md54c26d160 => '폭탄으로 인한 노출, %';
 
   @override
   String get m7dd401b691 => 'Восприимчивость, % времени';
@@ -4569,13 +4581,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mc4268e6843 => '평균 적중률';
 
   @override
-  String get ma775dcaa51 => '평균 데미지';
-
-  @override
   String get m5abd151f2d => 'Средний урон молнией';
 
   @override
   String get mbae15867c9 => 'Средний урон огнём';
+
+  @override
+  String get m20e2387a1e => '대상 방어 적용 전 평균 명중 피해';
 
   @override
   String get m6104ce6b0d => 'Средний урон приспешника за удар';
@@ -4846,6 +4858,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mdf00fd3d66 => '회피';
 
   @override
+  String get m64e115019c => '적 명중 후 회피';
+
+  @override
   String get mc5a19e17f3 => 'Уклонение противника';
 
   @override
@@ -4974,6 +4989,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m964016ce82 => 'Урон до электризации';
+
+  @override
+  String get ma307fcb6bd => '빗나감 포함 시도당 피해';
 
   @override
   String get m722f51017b => 'Урон извлечённых проколов до защиты цели';

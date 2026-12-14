@@ -74,6 +74,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m1c0d43548c => 'DPS одного попадания · ';
 
   @override
+  String get m7f3cdc2f4c => 'DPS одного снаряда при контакте';
+
+  @override
   String get md6b99443d2 => 'DPS основного умения';
 
   @override
@@ -90,6 +93,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get m986eb99e35 => 'DPS пронзания и ударов';
+
+  @override
+  String get m9a01241b71 => 'DPS прямых попаданий';
 
   @override
   String get m99dc44d33c => 'DPS ротации';
@@ -394,6 +400,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mf72e3f5c2c => 'Бонус к урону усиленного зомби, %';
 
   @override
+  String get mb7cc9111e0 => 'Бонус качества умений, %';
+
+  @override
   String get m18f5fc9c93 => 'Бонус крита, %';
 
   @override
@@ -664,6 +673,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get m52bdbd4d74 => 'Войти и проверить';
+
+  @override
+  String get md54c26d160 => 'Восприимчивость от бомбы, %';
 
   @override
   String get m7dd401b691 => 'Восприимчивость, % времени';
@@ -4605,13 +4617,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mc4268e6843 => 'Средний удар';
 
   @override
-  String get ma775dcaa51 => 'Средний урон';
-
-  @override
   String get m5abd151f2d => 'Средний урон молнией';
 
   @override
   String get mbae15867c9 => 'Средний урон огнём';
+
+  @override
+  String get m20e2387a1e => 'Средний урон попадания до защиты цели';
 
   @override
   String get m6104ce6b0d => 'Средний урон приспешника за удар';
@@ -4885,6 +4897,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mdf00fd3d66 => 'Уклонение';
 
   @override
+  String get m64e115019c => 'Уклонение после попадания по врагу';
+
+  @override
   String get mc5a19e17f3 => 'Уклонение противника';
 
   @override
@@ -5013,6 +5028,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get m964016ce82 => 'Урон до электризации';
+
+  @override
+  String get ma307fcb6bd => 'Урон за попытку с учётом промаха';
 
   @override
   String get m722f51017b => 'Урон извлечённых проколов до защиты цели';

@@ -99,6 +99,11 @@
     "description": "DPS одного попадания · ",
     "placeholders": {}
   },
+  "m7f3cdc2f4c": "Single projectile contact DPS",
+  "@m7f3cdc2f4c": {
+    "description": "DPS одного снаряда при контакте",
+    "placeholders": {}
+  },
   "md6b99443d2": "DPS основного умения",
   "@md6b99443d2": {
     "description": "DPS основного умения",
@@ -127,6 +132,11 @@
   "m986eb99e35": "Impale + Hit DPS",
   "@m986eb99e35": {
     "description": "DPS пронзания и ударов",
+    "placeholders": {}
+  },
+  "m9a01241b71": "Direct hit DPS",
+  "@m9a01241b71": {
+    "description": "DPS прямых попаданий",
     "placeholders": {}
   },
   "m99dc44d33c": "DPS ротации",
@@ -660,6 +670,11 @@
     "description": "Бонус к урону усиленного зомби, %",
     "placeholders": {}
   },
+  "mb7cc9111e0": "Skill quality bonus, %",
+  "@mb7cc9111e0": {
+    "description": "Бонус качества умений, %",
+    "placeholders": {}
+  },
   "m18f5fc9c93": "Бонус крита, %",
   "@m18f5fc9c93": {
     "description": "Бонус крита, %",
@@ -1096,6 +1111,11 @@
   "m52bdbd4d74": "Войти и проверить",
   "@m52bdbd4d74": {
     "description": "Войти и проверить",
+    "placeholders": {}
+  },
+  "md54c26d160": "Bomb exposure, %",
+  "@md54c26d160": {
+    "description": "Восприимчивость от бомбы, %",
     "placeholders": {}
   },
   "m7dd401b691": "Восприимчивость, % времени",
@@ -7621,11 +7641,6 @@
     "description": "Средний удар",
     "placeholders": {}
   },
-  "ma775dcaa51": "Average damage",
-  "@ma775dcaa51": {
-    "description": "Средний урон",
-    "placeholders": {}
-  },
   "m5abd151f2d": "Средний урон молнией",
   "@m5abd151f2d": {
     "description": "Средний урон молнией",
@@ -7634,6 +7649,11 @@
   "mbae15867c9": "Средний урон огнём",
   "@mbae15867c9": {
     "description": "Средний урон огнём",
+    "placeholders": {}
+  },
+  "m20e2387a1e": "Average hit before target defences",
+  "@m20e2387a1e": {
+    "description": "Средний урон попадания до защиты цели",
     "placeholders": {}
   },
   "m6104ce6b0d": "Средний урон приспешника за удар",
@@ -8094,6 +8114,11 @@
     "description": "Уклонение",
     "placeholders": {}
   },
+  "m64e115019c": "Evasion after hitting an enemy",
+  "@m64e115019c": {
+    "description": "Уклонение после попадания по врагу",
+    "placeholders": {}
+  },
   "mc5a19e17f3": "Уклонение противника",
   "@mc5a19e17f3": {
     "description": "Уклонение противника",
@@ -8317,6 +8342,11 @@
   "m964016ce82": "Урон до электризации",
   "@m964016ce82": {
     "description": "Урон до электризации",
+    "placeholders": {}
+  },
+  "ma307fcb6bd": "Damage per attempt including misses",
+  "@ma307fcb6bd": {
+    "description": "Урон за попытку с учётом промаха",
     "placeholders": {}
   },
   "m722f51017b": "Extracted Impale damage before mitigation",

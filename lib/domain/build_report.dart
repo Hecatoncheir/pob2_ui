@@ -212,6 +212,11 @@ const armourEventStats = {
 };
 
 const skillDetails = {
+  'DamagePerAttempt': 'Урон за попытку с учётом промаха',
+  'DirectHitDPS': 'DPS прямых попаданий',
+  'SingleStreamDPS': 'DPS одного снаряда при контакте',
+  'PartExposurePct': 'Восприимчивость от бомбы, %',
+  'SkillQualityBonus': 'Бонус качества умений, %',
   'SkillPartDPS': 'DPS выбранной части',
   'BlinkCooldown': 'Перезарядка Скачка, с',
   'ManaPerRemnant': 'Мана за сгусток',
@@ -414,7 +419,7 @@ const statGroups = <String, Map<String, String>>{
     'CloseCombatPct': 'Больше урона от близости цели, %',
     'MainHandCrit': 'Шанс крита первого кинжала, %',
     'OffHandCrit': 'Шанс крита второго кинжала, %',
-    'AverageDamage': 'Средний урон',
+    'AverageDamage': 'Средний урон попадания до защиты цели',
     'Speed': 'Скорость',
     'CastSeconds': 'Время сотворения, с',
     'AttackSeconds': 'Базовое время атаки, с',
@@ -447,6 +452,7 @@ const statGroups = <String, Map<String, String>>{
   'Защита': {
     'Armour': 'Броня',
     'Evasion': 'Уклонение',
+    'EvasionAfterHit': 'Уклонение после попадания по врагу',
     'EffectiveHitPool': 'Эффективное здоровье',
     'BlockChance': 'Блок',
   },

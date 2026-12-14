@@ -29,6 +29,8 @@ void main() {
           'BaseManaCost': 20,
           'ManaCost': 23,
           'HitDPS': 75.5055,
+          'DamagePerAttempt': 37.5,
+          'DirectHitDPS': 75,
           'DotDPS': 19.7333,
           'AilmentDPS': 17.75,
           'FullDPS': 112.9888,
@@ -52,6 +54,9 @@ void main() {
       expect(find.text('Постепенный DPS до защиты цели'), findsOneWidget);
       expect(find.text('19,73'), findsOneWidget);
       expect(find.text('75,51'), findsOneWidget);
+      expect(find.text('Урон за попытку с учётом промаха'), findsOneWidget);
+      expect(find.text('DPS прямых попаданий'), findsOneWidget);
+      expect(find.text('DPS одного снаряда при контакте'), findsNothing);
       expect(find.text('DPS состояний умения'), findsOneWidget);
       expect(find.text('17,75'), findsOneWidget);
       expect(find.text('Базовый предел зомби'), findsNothing);
@@ -184,7 +189,10 @@ void main() {
           BorderRadius.circular(14),
         );
         expect(tile.clipBehavior, Clip.antiAlias);
-        expect(find.text('Средний урон'), findsOneWidget);
+        expect(
+          find.text('Средний урон попадания до защиты цели'),
+          findsOneWidget,
+        );
         for (final title in ['Сопротивления', 'Характеристики']) {
           final target = await _scrollToGroup(tester, title);
           await tester.tap(target);

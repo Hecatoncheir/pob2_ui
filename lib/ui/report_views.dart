@@ -419,6 +419,15 @@ void statDetails(BuildContext context, BuildReport report, String key) =>
       ),
     );
 
+bool _showStat(BuildReport report, String key, bool showTable) {
+  if (showTable && resourceStats.containsKey(key)) return false;
+  if (key == 'EvasionAfterHit') {
+    return report.stats[key] is num &&
+        report.stats[key] != report.stats['Evasion'];
+  }
+  return !skillDetails.containsKey(key) || report.stats.containsKey(key);
+}
+
 List<Widget> _statRows(BuildReport report, Map<String, String> entries) {
   if (entries.containsKey('FireResist') &&
       report.stats.containsKey('FireResistTotal')) {
@@ -427,6 +436,12 @@ List<Widget> _statRows(BuildReport report, Map<String, String> entries) {
   if (entries.containsKey('Armour') && report.stats.containsKey('ArmourBase')) {
     return [
       DefenceTable(report.stats),
+      if (_showStat(report, 'EvasionAfterHit', false))
+        StatRow(
+          report: report,
+          stat: 'EvasionAfterHit',
+          label: statLabel('EvasionAfterHit'),
+        ),
       if (report.stats['EnemyLevel'] is num) EncounterTable(report.stats),
       if (report.stats['EstimatedHitTaken'] is num)
         IncomingHitTable(report.stats),
@@ -460,9 +475,7 @@ List<Widget> _statRows(BuildReport report, Map<String, String> entries) {
             label: "${group['label']} · вклад в DPS",
           ),
     for (final entry in entries.entries)
-      if ((!showTable || !resourceStats.containsKey(entry.key)) &&
-          (!skillDetails.containsKey(entry.key) ||
-              report.stats.containsKey(entry.key)))
+      if (_showStat(report, entry.key, showTable))
         StatRow(report: report, stat: entry.key, label: entry.value),
   ];
 }

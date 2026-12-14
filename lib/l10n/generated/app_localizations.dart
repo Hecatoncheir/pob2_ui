@@ -230,6 +230,12 @@ abstract class AppLocalizations {
   /// **'DPS одного попадания · '**
   String get m1c0d43548c;
 
+  /// DPS одного снаряда при контакте
+  ///
+  /// In en, this message translates to:
+  /// **'Single projectile contact DPS'**
+  String get m7f3cdc2f4c;
+
   /// DPS основного умения
   ///
   /// In en, this message translates to:
@@ -265,6 +271,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Impale + Hit DPS'**
   String get m986eb99e35;
+
+  /// DPS прямых попаданий
+  ///
+  /// In en, this message translates to:
+  /// **'Direct hit DPS'**
+  String get m9a01241b71;
 
   /// DPS ротации
   ///
@@ -795,6 +807,12 @@ abstract class AppLocalizations {
   /// **'Бонус к урону усиленного зомби, %'**
   String get mf72e3f5c2c;
 
+  /// Бонус качества умений, %
+  ///
+  /// In en, this message translates to:
+  /// **'Skill quality bonus, %'**
+  String get mb7cc9111e0;
+
   /// Бонус крита, %
   ///
   /// In en, this message translates to:
@@ -1310,6 +1328,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Войти и проверить'**
   String get m52bdbd4d74;
+
+  /// Восприимчивость от бомбы, %
+  ///
+  /// In en, this message translates to:
+  /// **'Bomb exposure, %'**
+  String get md54c26d160;
 
   /// Восприимчивость, % времени
   ///
@@ -8650,12 +8674,6 @@ abstract class AppLocalizations {
   /// **'Average Hit'**
   String get mc4268e6843;
 
-  /// Средний урон
-  ///
-  /// In en, this message translates to:
-  /// **'Average damage'**
-  String get ma775dcaa51;
-
   /// Средний урон молнией
   ///
   /// In en, this message translates to:
@@ -8667,6 +8685,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Средний урон огнём'**
   String get mbae15867c9;
+
+  /// Средний урон попадания до защиты цели
+  ///
+  /// In en, this message translates to:
+  /// **'Average hit before target defences'**
+  String get m20e2387a1e;
 
   /// Средний урон приспешника за удар
   ///
@@ -9166,6 +9190,12 @@ abstract class AppLocalizations {
   /// **'Evasion'**
   String get mdf00fd3d66;
 
+  /// Уклонение после попадания по врагу
+  ///
+  /// In en, this message translates to:
+  /// **'Evasion after hitting an enemy'**
+  String get m64e115019c;
+
   /// Уклонение противника
   ///
   /// In en, this message translates to:
@@ -9399,6 +9429,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Урон до электризации'**
   String get m964016ce82;
+
+  /// Урон за попытку с учётом промаха
+  ///
+  /// In en, this message translates to:
+  /// **'Damage per attempt including misses'**
+  String get ma307fcb6bd;
 
   /// Урон извлечённых проколов до защиты цели
   ///

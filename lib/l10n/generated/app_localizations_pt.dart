@@ -74,6 +74,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m1c0d43548c => 'DPS одного попадания · ';
 
   @override
+  String get m7f3cdc2f4c => 'DPS de contato de um projétil';
+
+  @override
   String get md6b99443d2 => 'DPS основного умения';
 
   @override
@@ -90,6 +93,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m986eb99e35 => 'Empalar + Golpe DPS';
+
+  @override
+  String get m9a01241b71 => 'DPS de acertos diretos';
 
   @override
   String get m99dc44d33c => 'DPS ротации';
@@ -395,6 +401,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mf72e3f5c2c => 'Бонус к урону усиленного зомби, %';
 
   @override
+  String get mb7cc9111e0 => 'Bônus de qualidade das habilidades, %';
+
+  @override
   String get m18f5fc9c93 => 'Бонус крита, %';
 
   @override
@@ -666,6 +675,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m52bdbd4d74 => 'Войти и проверить';
+
+  @override
+  String get md54c26d160 => 'Exposição da bomba, %';
 
   @override
   String get m7dd401b691 => 'Восприимчивость, % времени';
@@ -4635,13 +4647,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mc4268e6843 => 'Acerto médio';
 
   @override
-  String get ma775dcaa51 => 'Dano médio';
-
-  @override
   String get m5abd151f2d => 'Средний урон молнией';
 
   @override
   String get mbae15867c9 => 'Средний урон огнём';
+
+  @override
+  String get m20e2387a1e => 'Acerto médio antes das defesas do alvo';
 
   @override
   String get m6104ce6b0d => 'Средний урон приспешника за удар';
@@ -4915,6 +4927,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mdf00fd3d66 => 'Evasão';
 
   @override
+  String get m64e115019c => 'Evasão após acertar um inimigo';
+
+  @override
   String get mc5a19e17f3 => 'Уклонение противника';
 
   @override
@@ -5043,6 +5058,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m964016ce82 => 'Урон до электризации';
+
+  @override
+  String get ma307fcb6bd => 'Dano por tentativa incluindo erros';
 
   @override
   String get m722f51017b => 'Урон извлечённых проколов до защиты цели';
@@ -5548,6 +5566,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m1c0d43548c => 'DPS одного попадания · ';
 
   @override
+  String get m7f3cdc2f4c => 'DPS de contato de um projétil';
+
+  @override
   String get md6b99443d2 => 'DPS основного умения';
 
   @override
@@ -5564,6 +5585,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m986eb99e35 => 'Empalar + Golpe DPS';
+
+  @override
+  String get m9a01241b71 => 'DPS de acertos diretos';
 
   @override
   String get m99dc44d33c => 'DPS ротации';
@@ -5869,6 +5893,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mf72e3f5c2c => 'Бонус к урону усиленного зомби, %';
 
   @override
+  String get mb7cc9111e0 => 'Bônus de qualidade das habilidades, %';
+
+  @override
   String get m18f5fc9c93 => 'Бонус крита, %';
 
   @override
@@ -6140,6 +6167,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m52bdbd4d74 => 'Войти и проверить';
+
+  @override
+  String get md54c26d160 => 'Exposição da bomba, %';
 
   @override
   String get m7dd401b691 => 'Восприимчивость, % времени';
@@ -10109,13 +10139,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mc4268e6843 => 'Acerto médio';
 
   @override
-  String get ma775dcaa51 => 'Dano médio';
-
-  @override
   String get m5abd151f2d => 'Средний урон молнией';
 
   @override
   String get mbae15867c9 => 'Средний урон огнём';
+
+  @override
+  String get m20e2387a1e => 'Acerto médio antes das defesas do alvo';
 
   @override
   String get m6104ce6b0d => 'Средний урон приспешника за удар';
@@ -10389,6 +10419,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mdf00fd3d66 => 'Evasão';
 
   @override
+  String get m64e115019c => 'Evasão após acertar um inimigo';
+
+  @override
   String get mc5a19e17f3 => 'Уклонение противника';
 
   @override
@@ -10517,6 +10550,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m964016ce82 => 'Урон до электризации';
+
+  @override
+  String get ma307fcb6bd => 'Dano por tentativa incluindo erros';
 
   @override
   String get m722f51017b => 'Урон извлечённых проколов до защиты цели';
