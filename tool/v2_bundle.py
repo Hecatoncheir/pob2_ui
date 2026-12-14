@@ -155,12 +155,17 @@ def verify_attack(w):
     r = w.report("add_skill_group", gems=[gem])
     require(r["snapshot"]["buildInfo"]["statSets"]["enabled"], "Заблокирован выбор удара")
     stats = r["stats"]
-    require(stats["BaseManaCost"] == 21 and stats["CritChance"] == 5, "Разлом земли")
-    chance = 4 * 186 / (4 * 186 + 193)
-    require(stats["Accuracy"] == 186 and stats["EnemyEvasion"] == 193, "Рейтинги 24-го уровня")
-    require(abs(stats["HitChance"] - 100 * chance) < 1e-8, "Вероятность попадания")
-    guaranteed = 8 * 0.86 * 1.05 / 0.79
-    require(abs(stats["HitDPS"] - guaranteed * chance) < 1e-8, "Удар с учётом меткости")
+    require(stats["BaseManaCost"] == 21 and stats["BaseAttackCritChance"] == 5, "Разлом земли")
+    require(stats["Accuracy"] == 180 and stats["EnemyEvasion"] == 193, "Рейтинги 24-го уровня")
+    require(stats["HitChance"] == 95 and stats["CritChance"] == 4.75, "Подтверждение крита меткостью")
+    # 6–10 при 86% дают 5–9. Обычный удар на 7 и крит на 14 проходят броню отдельно.
+    guaranteed = 7 * 1.05 / 0.79
+    expected = 7 * 1.0475 * 0.95 / 0.79
+    require(abs(stats["HitDPS"] - expected) < 1e-8, "Удар с учётом меткости")
+    regular, critical = 7 * 70 / (126 + 70), 14 * 140 / (126 + 140)
+    part = (regular * 0.9525 + critical * 0.0475) * 0.95 / 0.79
+    require(stats["EnemyArmour"] == 126 and abs(stats["SkillPartDPS"] - part) < 1e-8,
+            "Урон выбранного удара после брони")
     fixed = w.report("set_config", values={"hitChance": 100})["stats"]
     require(abs(fixed["HitDPS"] - guaranteed) < 1e-8, "Гарантированное попадание")
     swapped = w.report("select_weapon_set", index=2)
