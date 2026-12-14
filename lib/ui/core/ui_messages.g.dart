@@ -2748,6 +2748,10 @@ final uiPatternTranslations = <UiRule>[
     (l, args) => l.md7dfb40adb(args[0]),
   ),
   UiRule(
+    "Проверено этапов прокачки · {p0}",
+    (l, args) => l.ma20b920db8(args[0]),
+  ),
+  UiRule(
     "Одна цель · среднее за {p0} боёв",
     (l, args) => l.m5238d5dfff(args[0]),
   ),

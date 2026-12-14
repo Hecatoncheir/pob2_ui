@@ -36,6 +36,7 @@ class _Local extends LeagueService {
         'conflicts': ['Нужна проверка узла']
       else ...{
         'preview': 'ok',
+        'progressionSteps': 12,
         'status': 'partial',
         'before': {'Life': 350, 'FireResist': 75, 'SpiritReserved': 30},
         'after': {'Life': 360, 'FireResist': 60},
@@ -65,6 +66,7 @@ void main() {
       expect(find.text('Сохранить копию XML'), findsOneWidget);
       expect(find.text('540  /  111  /  1248'), findsOneWidget);
       expect(find.text('До и после переноса'), findsOneWidget);
+      expect(find.text('Проверено этапов прокачки · 12'), findsOneWidget);
       expect(find.text('60%'), findsOneWidget);
       expect(find.text('Резерв духа'), findsOneWidget);
       expect(find.textContaining('Часть механик не учтена'), findsOneWidget);

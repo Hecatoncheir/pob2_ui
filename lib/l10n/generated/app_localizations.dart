@@ -6586,6 +6586,12 @@ abstract class AppLocalizations {
   /// **'Приспешников в группе'**
   String get m80fc22e2a6;
 
+  /// Проверено этапов прокачки · {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Проверено этапов прокачки · {p0}'**
+  String ma20b920db8(String p0);
+
   /// Проверить
   ///
   /// In en, this message translates to:

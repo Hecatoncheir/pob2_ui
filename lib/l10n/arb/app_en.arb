@@ -5797,6 +5797,15 @@
     "description": "Приспешников в группе",
     "placeholders": {}
   },
+  "ma20b920db8": "Проверено этапов прокачки · {p0}",
+  "@ma20b920db8": {
+    "description": "Проверено этапов прокачки · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "me4424a6df6": "Check",
   "@me4424a6df6": {
     "description": "Проверить",

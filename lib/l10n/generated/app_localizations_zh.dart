@@ -3467,6 +3467,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m80fc22e2a6 => 'Приспешников в группе';
 
   @override
+  String ma20b920db8(String p0) {
+    return 'Проверено этапов прокачки · $p0';
+  }
+
+  @override
   String get me4424a6df6 => '檢查';
 
   @override
@@ -8516,6 +8521,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m80fc22e2a6 => 'Приспешников в группе';
+
+  @override
+  String ma20b920db8(String p0) {
+    return 'Проверено этапов прокачки · $p0';
+  }
 
   @override
   String get me4424a6df6 => '檢查';

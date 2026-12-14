@@ -182,6 +182,8 @@ class LeagueResult extends StatelessWidget {
           '${from["league"]} · ${from["tree"]}  →  ${GameVersion.league} · ${GameVersion.tree}',
           style: Theme.of(context).textTheme.titleMedium,
         ),
+        if (data['progressionSteps'] case final int count)
+          Text('Проверено этапов прокачки · $count'),
         _messages('Перенос остановлен', data['conflicts']),
         _messages('Изменения в сборке', data['affected']),
         if (data['after'] is LeagueJson) _Numbers(data),

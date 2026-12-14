@@ -1,5 +1,6 @@
 """Сборка комплекта v2 из локальных исходников и проверка его автономной работы."""
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -93,6 +94,27 @@ def verify_league(binary, root, env):
     require("gems" not in history["changes"], "В архиве отсутствуют таблицы камней")
 
 
+def verify_league_plan(w, run, root):
+    plan = {"schema": 1, "tree": pinned("tree"), "class": "Sorceress",
+            "steps": [{"level": 1, "nodes": [54447], "keyNodes": [54447], "completed": True}]}
+    payload = base64.b64encode(json.dumps(plan).encode()).decode()
+    xml = (f'<PathOfBuilding2><Build className="Sorceress" level="1"/>'
+           f'<Tree><Spec classId="7" nodes="54447" treeVersion="{pinned("tree")}"/></Tree>'
+           f'<Skills><SkillSet id="1"/></Skills></PathOfBuilding2>\n<!-- PoB II progression: {payload} -->')
+    path = Path(root) / "league-plan.xml"
+    path.write_text(xml, encoding="utf-8")
+    args = ["compare", "--from", "@first.json", "--file", str(path), "--summary"]
+    report = run(*args)
+    require(report.get("progressionSteps") == 1 and report.get("preview"), "Не проверен этап плана")
+    require(w.call("league_review", **{"from": "first.json", "xml": xml}) == report,
+            "Различается проверка плана в CLI и MCP")
+    copy = Path(root) / "league-copy.xml"
+    run(*args, "--out", str(copy), "--expect", report["preview"])
+    encoded = copy.read_text(encoding="utf-8").split("PoB II progression: ")[1].split(" -->")[0]
+    require(json.loads(base64.b64decode(encoded)) == plan, "Потерян этап прокачки")
+    require(path.read_text(encoding="utf-8") == xml, "Изменился исходный план")
+
+
 def verify_league_mcp(binary, mcp, root, env):
     def run(*args):
         return json.loads(subprocess.check_output([binary, "league", *args], cwd=root, env=env))
@@ -109,6 +131,7 @@ def verify_league_mcp(binary, mcp, root, env):
                     coverage["supports"] > 0 and coverage["items"] > 0, "Пустой каталог покрытия")
             print(json.dumps(coverage, ensure_ascii=False))
             require(w.call("league_snapshot", name="first.json") == version, "Не сохранён снимок MCP")
+            verify_league_plan(w, run, root)
             run("snapshot", "--out", "@second.json")
             files = w.call("league_list")
             require(files == run("list") and len(files["files"]) == 2, "Архивы CLI и MCP различаются")
