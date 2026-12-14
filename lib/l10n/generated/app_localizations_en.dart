@@ -530,6 +530,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mb087f895b2 => 'Unallocating this node will give you:';
 
   @override
+  String get m4f0ae053a2 => 'Trap uses recovered on kill';
+
+  @override
+  String get m896de3903a => 'Available dart triggers excluded from total DPS';
+
+  @override
   String get m7dd401b691 => 'Восприимчивость, % времени';
 
   @override
@@ -560,6 +566,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m064c355563 => 'Восстановлено здоровья';
 
   @override
+  String get mb09784af50 => 'Life recovered on kill';
+
+  @override
   String get mbd6f3e0183 => 'Восстановлено маны';
 
   @override
@@ -570,6 +579,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m57eaf0eb03 => 'Время восприимчивости, %';
+
+  @override
+  String get m7051ce25dc => 'Maim uptime, %';
 
   @override
   String get m83053a4c26 => 'Время под шоком в ротации, %';
@@ -970,6 +982,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m527028c7a1 => 'Действует';
 
   @override
+  String get m073f7d7bb2 => 'Heart of Ice active';
+
+  @override
+  String get m2c98119eef => 'Stolen Sight active';
+
+  @override
   String get me1daa9e250 => 'Tree';
 
   @override
@@ -1178,6 +1196,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mf0216281b8 => 'Additional slots';
 
   @override
+  String get m39aae66532 => 'Increased damage over time taken from Withered, %';
+
+  @override
   String get m18becb1cb2 => 'Дополнительных ударов';
 
   @override
@@ -1215,6 +1236,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m0983ea89cf => 'Update available';
+
+  @override
+  String get m7728e52ad6 => 'Uses per Freeze';
+
+  @override
+  String get m005c6b8a8d => 'Uses per Electrocute';
 
   @override
   String get me7ee3529d4 => 'Доступных совпадений нет';
@@ -1322,6 +1349,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ma7a4033657 => 'Close';
 
   @override
+  String get m9932b73358 => 'Maim slow, %';
+
+  @override
   String get m6ea0e6ef03 => 'Replace the open build with the session snapshot';
 
   @override
@@ -1347,6 +1377,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m5f5979b1b0 => 'Running diagnostics…';
+
+  @override
+  String get m79ee7667bc => 'Dart triggers';
 
   @override
   String get m44d5f03bb0 => 'Run doctor';
@@ -1424,7 +1457,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mdcd4c2c384 => 'Spell avoid chance';
 
   @override
+  String get me7cf0fa38c => 'Impales extracted';
+
+  @override
   String get m15354f0ea7 => 'Trap area of effect change, %';
+
+  @override
+  String get m79728eef7d => 'Freeze threshold change in Presence, %';
+
+  @override
+  String get m83b2de1045 => 'Blinded enemy critical hit chance change, %';
 
   @override
   String get m2d715cf8ba => 'Изменения в сборке';
@@ -1650,6 +1692,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m609fc60c74 => 'Dexterity';
+
+  @override
+  String get m8f73b6459c => 'Traps detonated by Fire skills';
 
   @override
   String get m78692a3041 => 'Local diagnostics passed';
@@ -1916,6 +1961,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m6dc5b85c45 => 'Накоплено заморозки к концу боя, %';
+
+  @override
+  String get m4e96976606 => 'Impales inflicted';
 
   @override
   String get m9a92ce1cef => 'Set up PoB bridge';
@@ -2756,6 +2804,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m3e11e6ffe0 => 'First build';
 
   @override
+  String get me879d18ef0 => 'First possible culling strike, s';
+
+  @override
   String get md3c6b76bfd => 'Movement';
 
   @override
@@ -2792,6 +2843,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get m24ad4cc4a3 =>
       'Drag a gem here or select its icon to configure it';
+
+  @override
+  String get ma2284a035e => 'Damage taken per second after Withered';
 
   @override
   String get m98aa5e2776 => 'Gloves';
@@ -2859,6 +2913,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mc62ebe1747 => 'Повторы Высвобождения';
+
+  @override
+  String get md76d0ef44c => 'Electrocutes consumed';
 
   @override
   String get mbcc0fdbe14 => 'Spell Suppression Chance';
@@ -3025,6 +3082,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m95ad7878b6 => 'Попадания за цикл, урон/с';
+
+  @override
+  String get mf4c20de7c4 => 'Culling threshold, % life';
+
+  @override
+  String get mfbeffbcdb1 => 'Effective freeze threshold';
 
   @override
   String get m49d958d282 => 'Порог оглушения';
@@ -3416,6 +3479,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m9aaa2d503d => 'Light Radius';
+
+  @override
+  String get m644930bde1 => 'Presence radius, m';
 
   @override
   String get mdd644df5f1 => 'Radius, m';
@@ -4187,6 +4253,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m9ff4330fee => 'Увеличение скорости';
 
   @override
+  String get mf8a014d0a9 => 'Increased life recovery rate, %';
+
+  @override
   String get m2991c0be51 => 'Увеличение урона';
 
   @override
@@ -4226,6 +4295,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m978e457d4a => 'Удаляем резервную копию…';
+
+  @override
+  String get m538ebfe5bf => 'Ice Fragment hits';
 
   @override
   String get me77a383ee5 => 'Node';
@@ -4336,6 +4408,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get m46e9bf8d18 => 'Heart of Ice level';
+
+  @override
   String get m2ef9d59a72 => 'Level and passive tree';
 
   @override
@@ -4404,6 +4479,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m964016ce82 => 'Урон до электризации';
 
   @override
+  String get m722f51017b => 'Extracted Impale damage before mitigation';
+
+  @override
   String get m367d438a26 => 'Урон молнией';
 
   @override
@@ -4411,6 +4489,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m1298355a2c => 'Урон огнём';
+
+  @override
+  String get m8110b2fdc8 => 'Poison eruption damage before mitigation';
 
   @override
   String get m7ac2b6f712 => 'Урон поддержек входит в DPS своей группы.';
@@ -4556,6 +4637,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Цели добавляются по порядку. Для каждой выбирается ближайший путь от уже взятых узлов.';
 
   @override
+  String get m8a578b4bc6 => 'Target chilled';
+
+  @override
   String get m863c9850e8 => 'Цепей молний с насыщением';
 
   @override
@@ -4621,6 +4705,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m7b138318fe => 'Spell Block Chance';
 
   @override
+  String get mb2f11420e4 => 'Chance to recover a trap use on kill, %';
+
+  @override
   String get m9c10fb432b => 'Freeze Chance';
 
   @override
@@ -4631,6 +4718,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mdf8f3ab9d3 => 'Critical hit chance';
+
+  @override
+  String get mb1d600b840 => 'Critical hit chance before Blind, %';
+
+  @override
+  String get m52dca831cd => 'Enemy critical hit chance, %';
 
   @override
   String get ma4cc07bfa1 => 'Шанс критического удара, %';
@@ -4649,6 +4742,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m75198457b7 => 'Chance to hit';
+
+  @override
+  String get mc726fe1361 => 'Hit chance before Blind, %';
+
+  @override
+  String get mb226c161ed => 'Hit chance against maimed target, %';
 
   @override
   String get m7752a03a40 => 'Шанс попадания, %';

@@ -31,6 +31,13 @@ class _ConditionsViewState extends State<ConditionsView> {
     'fullEnergyShield',
     'initialShield',
     'incomingInterval',
+    'trapKillsPerSecond',
+    'trapAilmentsPerKill',
+    'electrocuteConsumeRate',
+    'selfWitheredStacks',
+    'incomingDot',
+    'stealthBrokenRecently',
+    'inStealth',
     'trapDetonate',
     'trapStealth',
     'trapSecondaryHits',
@@ -58,6 +65,7 @@ class _ConditionsViewState extends State<ConditionsView> {
     'target' =>
       id.startsWith('enemy') ||
           const {
+            'presenceDistance',
             'thresholdMode',
             'shockChance',
             'electrocutionThreshold',

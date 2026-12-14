@@ -880,6 +880,16 @@
     "description": "Возврат узла изменит показатели:",
     "placeholders": {}
   },
+  "m4f0ae053a2": "Trap uses recovered on kill",
+  "@m4f0ae053a2": {
+    "description": "Возвращено применений ловушек за убийства",
+    "placeholders": {}
+  },
+  "m896de3903a": "Available dart triggers excluded from total DPS",
+  "@m896de3903a": {
+    "description": "Возможных запусков дротиков вне итогового DPS",
+    "placeholders": {}
+  },
   "m7dd401b691": "Восприимчивость, % времени",
   "@m7dd401b691": {
     "description": "Восприимчивость, % времени",
@@ -930,6 +940,11 @@
     "description": "Восстановлено здоровья",
     "placeholders": {}
   },
+  "mb09784af50": "Life recovered on kill",
+  "@mb09784af50": {
+    "description": "Восстановлено здоровья за убийства",
+    "placeholders": {}
+  },
   "mbd6f3e0183": "Восстановлено маны",
   "@mbd6f3e0183": {
     "description": "Восстановлено маны",
@@ -948,6 +963,11 @@
   "m57eaf0eb03": "Время восприимчивости, %",
   "@m57eaf0eb03": {
     "description": "Время восприимчивости, %",
+    "placeholders": {}
+  },
+  "m7051ce25dc": "Maim uptime, %",
+  "@m7051ce25dc": {
+    "description": "Время действия увечья, %",
     "placeholders": {}
   },
   "m83053a4c26": "Время под шоком в ротации, %",
@@ -1608,6 +1628,16 @@
     "description": "Действует",
     "placeholders": {}
   },
+  "m073f7d7bb2": "Heart of Ice active",
+  "@m073f7d7bb2": {
+    "description": "Действует «Ледяное сердце»",
+    "placeholders": {}
+  },
+  "m2c98119eef": "Stolen Sight active",
+  "@m2c98119eef": {
+    "description": "Действует «Похищенное зрение»",
+    "placeholders": {}
+  },
   "me1daa9e250": "Tree",
   "@me1daa9e250": {
     "description": "Дерево",
@@ -1940,6 +1970,11 @@
     "description": "Дополнительные ячейки",
     "placeholders": {}
   },
+  "m39aae66532": "Increased damage over time taken from Withered, %",
+  "@m39aae66532": {
+    "description": "Дополнительный периодический урон по герою от Истощения, %",
+    "placeholders": {}
+  },
   "m18becb1cb2": "Дополнительных ударов",
   "@m18becb1cb2": {
     "description": "Дополнительных ударов",
@@ -2005,6 +2040,16 @@
   "m0983ea89cf": "Update available",
   "@m0983ea89cf": {
     "description": "Доступно обновление",
+    "placeholders": {}
+  },
+  "m7728e52ad6": "Uses per Freeze",
+  "@m7728e52ad6": {
+    "description": "Доступно поглощений одной заморозки",
+    "placeholders": {}
+  },
+  "m005c6b8a8d": "Uses per Electrocute",
+  "@m005c6b8a8d": {
+    "description": "Доступно поглощений одной электризации",
     "placeholders": {}
   },
   "me7ee3529d4": "Доступных совпадений нет",
@@ -2179,6 +2224,11 @@
     "description": "Закрыть",
     "placeholders": {}
   },
+  "m9932b73358": "Maim slow, %",
+  "@m9932b73358": {
+    "description": "Замедление от увечья, %",
+    "placeholders": {}
+  },
   "m6ea0e6ef03": "Replace the open build with the session snapshot",
   "@m6ea0e6ef03": {
     "description": "Заменить открытую сборку снимком сессии",
@@ -2222,6 +2272,11 @@
   "m5f5979b1b0": "Running diagnostics…",
   "@m5f5979b1b0": {
     "description": "Запускаем диагностику…",
+    "placeholders": {}
+  },
+  "m79ee7667bc": "Dart triggers",
+  "@m79ee7667bc": {
+    "description": "Запусков дротиков",
     "placeholders": {}
   },
   "m44d5f03bb0": "Run doctor",
@@ -2349,9 +2404,24 @@
     "description": "Избежание чар",
     "placeholders": {}
   },
+  "me7cf0fa38c": "Impales extracted",
+  "@me7cf0fa38c": {
+    "description": "Извлечено проколов",
+    "placeholders": {}
+  },
   "m15354f0ea7": "Trap area of effect change, %",
   "@m15354f0ea7": {
     "description": "Изменение площади действия ловушки, %",
+    "placeholders": {}
+  },
+  "m79728eef7d": "Freeze threshold change in Presence, %",
+  "@m79728eef7d": {
+    "description": "Изменение порога заморозки в присутствии, %",
+    "placeholders": {}
+  },
+  "m83b2de1045": "Blinded enemy critical hit chance change, %",
+  "@m83b2de1045": {
+    "description": "Изменение шанса критического удара ослеплённой цели, %",
     "placeholders": {}
   },
   "m2d715cf8ba": "Изменения в сборке",
@@ -2720,6 +2790,11 @@
   "m609fc60c74": "Dexterity",
   "@m609fc60c74": {
     "description": "Ловкость",
+    "placeholders": {}
+  },
+  "m8f73b6459c": "Traps detonated by Fire skills",
+  "@m8f73b6459c": {
+    "description": "Ловушек активировано огненным умением",
     "placeholders": {}
   },
   "m78692a3041": "Local diagnostics passed",
@@ -3160,6 +3235,11 @@
   "m6dc5b85c45": "Накоплено заморозки к концу боя, %",
   "@m6dc5b85c45": {
     "description": "Накоплено заморозки к концу боя, %",
+    "placeholders": {}
+  },
+  "m4e96976606": "Impales inflicted",
+  "@m4e96976606": {
+    "description": "Наложено проколов",
     "placeholders": {}
   },
   "m9a92ce1cef": "Set up PoB bridge",
@@ -4573,6 +4653,11 @@
     "description": "Первая сборка",
     "placeholders": {}
   },
+  "me879d18ef0": "First possible culling strike, s",
+  "@me879d18ef0": {
+    "description": "Первое возможное добивание, с",
+    "placeholders": {}
+  },
   "md3c6b76bfd": "Movement",
   "@md3c6b76bfd": {
     "description": "Передвижение",
@@ -4631,6 +4716,11 @@
   "m24ad4cc4a3": "Drag a gem here or select its icon to configure it",
   "@m24ad4cc4a3": {
     "description": "Перетащите камень сюда или нажмите на иконку для настройки",
+    "placeholders": {}
+  },
+  "ma2284a035e": "Damage taken per second after Withered",
+  "@ma2284a035e": {
+    "description": "Периодический урон по герою с Истощением в секунду",
     "placeholders": {}
   },
   "m98aa5e2776": "Gloves",
@@ -4744,6 +4834,11 @@
   "mc62ebe1747": "Повторы Высвобождения",
   "@mc62ebe1747": {
     "description": "Повторы Высвобождения",
+    "placeholders": {}
+  },
+  "md76d0ef44c": "Electrocutes consumed",
+  "@md76d0ef44c": {
+    "description": "Поглощений электризации",
     "placeholders": {}
   },
   "mbcc0fdbe14": "Spell Suppression Chance",
@@ -5019,6 +5114,16 @@
   "m95ad7878b6": "Попадания за цикл, урон/с",
   "@m95ad7878b6": {
     "description": "Попадания за цикл, урон/с",
+    "placeholders": {}
+  },
+  "mf4c20de7c4": "Culling threshold, % life",
+  "@mf4c20de7c4": {
+    "description": "Порог добивания, % здоровья",
+    "placeholders": {}
+  },
+  "mfbeffbcdb1": "Effective freeze threshold",
+  "@mfbeffbcdb1": {
+    "description": "Порог заморозки с учётом эффектов",
     "placeholders": {}
   },
   "m49d958d282": "Порог оглушения",
@@ -5667,6 +5772,11 @@
   "m9aaa2d503d": "Light Radius",
   "@m9aaa2d503d": {
     "description": "Радиус освещения",
+    "placeholders": {}
+  },
+  "m644930bde1": "Presence radius, m",
+  "@m644930bde1": {
+    "description": "Радиус присутствия, м",
     "placeholders": {}
   },
   "mdd644df5f1": "Radius, m",
@@ -6946,6 +7056,11 @@
     "description": "Увеличение скорости",
     "placeholders": {}
   },
+  "mf8a014d0a9": "Increased life recovery rate, %",
+  "@mf8a014d0a9": {
+    "description": "Увеличение скорости восстановления здоровья, %",
+    "placeholders": {}
+  },
   "m2991c0be51": "Увеличение урона",
   "@m2991c0be51": {
     "description": "Увеличение урона",
@@ -7013,6 +7128,11 @@
   "m978e457d4a": "Удаляем резервную копию…",
   "@m978e457d4a": {
     "description": "Удаляем резервную копию…",
+    "placeholders": {}
+  },
+  "m538ebfe5bf": "Ice Fragment hits",
+  "@m538ebfe5bf": {
+    "description": "Ударов ледяными осколками",
     "placeholders": {}
   },
   "me77a383ee5": "Node",
@@ -7203,6 +7323,11 @@
       }
     }
   },
+  "m46e9bf8d18": "Heart of Ice level",
+  "@m46e9bf8d18": {
+    "description": "Уровень «Ледяного сердца»",
+    "placeholders": {}
+  },
   "m2ef9d59a72": "Level and passive tree",
   "@m2ef9d59a72": {
     "description": "Уровень и дерево",
@@ -7316,6 +7441,11 @@
     "description": "Урон до электризации",
     "placeholders": {}
   },
+  "m722f51017b": "Extracted Impale damage before mitigation",
+  "@m722f51017b": {
+    "description": "Урон извлечённых проколов до защиты цели",
+    "placeholders": {}
+  },
   "m367d438a26": "Урон молнией",
   "@m367d438a26": {
     "description": "Урон молнией",
@@ -7329,6 +7459,11 @@
   "m1298355a2c": "Урон огнём",
   "@m1298355a2c": {
     "description": "Урон огнём",
+    "placeholders": {}
+  },
+  "m8110b2fdc8": "Poison eruption damage before mitigation",
+  "@m8110b2fdc8": {
+    "description": "Урон от выбросов яда до защиты цели",
     "placeholders": {}
   },
   "m7ac2b6f712": "Урон поддержек входит в DPS своей группы.",
@@ -7558,6 +7693,11 @@
     "description": "Цели добавляются по порядку. Для каждой выбирается ближайший путь от уже взятых узлов.",
     "placeholders": {}
   },
+  "m8a578b4bc6": "Target chilled",
+  "@m8a578b4bc6": {
+    "description": "Цель охлаждена",
+    "placeholders": {}
+  },
   "m863c9850e8": "Цепей молний с насыщением",
   "@m863c9850e8": {
     "description": "Цепей молний с насыщением",
@@ -7666,6 +7806,11 @@
     "description": "Шанс блока чар",
     "placeholders": {}
   },
+  "mb2f11420e4": "Chance to recover a trap use on kill, %",
+  "@mb2f11420e4": {
+    "description": "Шанс вернуть применение за убийство, %",
+    "placeholders": {}
+  },
   "m9c10fb432b": "Freeze Chance",
   "@m9c10fb432b": {
     "description": "Шанс заморозки",
@@ -7684,6 +7829,16 @@
   "mdf8f3ab9d3": "Critical hit chance",
   "@mdf8f3ab9d3": {
     "description": "Шанс критического удара",
+    "placeholders": {}
+  },
+  "mb1d600b840": "Critical hit chance before Blind, %",
+  "@mb1d600b840": {
+    "description": "Шанс критического удара до ослепления, %",
+    "placeholders": {}
+  },
+  "m52dca831cd": "Enemy critical hit chance, %",
+  "@m52dca831cd": {
+    "description": "Шанс критического удара противника, %",
     "placeholders": {}
   },
   "ma4cc07bfa1": "Шанс критического удара, %",
@@ -7714,6 +7869,16 @@
   "m75198457b7": "Chance to hit",
   "@m75198457b7": {
     "description": "Шанс попадания",
+    "placeholders": {}
+  },
+  "mc726fe1361": "Hit chance before Blind, %",
+  "@mc726fe1361": {
+    "description": "Шанс попадания до ослепления, %",
+    "placeholders": {}
+  },
+  "mb226c161ed": "Hit chance against maimed target, %",
+  "@mb226c161ed": {
+    "description": "Шанс попадания по изувеченной цели, %",
     "placeholders": {}
   },
   "m7752a03a40": "Шанс попадания, %",

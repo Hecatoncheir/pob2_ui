@@ -529,6 +529,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mb087f895b2 => '이 노드를 할당 해제하면 다음이 제공됩니다.';
 
   @override
+  String get m4f0ae053a2 => 'Возвращено применений ловушек за убийства';
+
+  @override
+  String get m896de3903a => 'Возможных запусков дротиков вне итогового DPS';
+
+  @override
   String get m7dd401b691 => 'Восприимчивость, % времени';
 
   @override
@@ -559,6 +565,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m064c355563 => 'Восстановлено здоровья';
 
   @override
+  String get mb09784af50 => 'Восстановлено здоровья за убийства';
+
+  @override
   String get mbd6f3e0183 => 'Восстановлено маны';
 
   @override
@@ -569,6 +578,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m57eaf0eb03 => 'Время восприимчивости, %';
+
+  @override
+  String get m7051ce25dc => 'Время действия увечья, %';
 
   @override
   String get m83053a4c26 => 'Время под шоком в ротации, %';
@@ -962,6 +974,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m527028c7a1 => 'Действует';
 
   @override
+  String get m073f7d7bb2 => 'Действует «Ледяное сердце»';
+
+  @override
+  String get m2c98119eef => 'Действует «Похищенное зрение»';
+
+  @override
   String get me1daa9e250 => '트리';
 
   @override
@@ -1165,6 +1183,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mf0216281b8 => '추가 셀';
 
   @override
+  String get m39aae66532 =>
+      'Дополнительный периодический урон по герою от Истощения, %';
+
+  @override
   String get m18becb1cb2 => 'Дополнительных ударов';
 
   @override
@@ -1202,6 +1224,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m0983ea89cf => '업데이트 가능';
+
+  @override
+  String get m7728e52ad6 => 'Доступно поглощений одной заморозки';
+
+  @override
+  String get m005c6b8a8d => 'Доступно поглощений одной электризации';
 
   @override
   String get me7ee3529d4 => 'Доступных совпадений нет';
@@ -1306,6 +1334,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ma7a4033657 => '닫기';
 
   @override
+  String get m9932b73358 => 'Замедление от увечья, %';
+
+  @override
   String get m6ea0e6ef03 => '열린 빌드를 세션 스냅샷으로 교체';
 
   @override
@@ -1331,6 +1362,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m5f5979b1b0 => '진단 실행 중…';
+
+  @override
+  String get m79ee7667bc => 'Запусков дротиков';
 
   @override
   String get m44d5f03bb0 => '달려라 의사';
@@ -1408,7 +1442,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mdcd4c2c384 => '주문 회피 확률';
 
   @override
+  String get me7cf0fa38c => 'Извлечено проколов';
+
+  @override
   String get m15354f0ea7 => 'Изменение площади действия ловушки, %';
+
+  @override
+  String get m79728eef7d => 'Изменение порога заморозки в присутствии, %';
+
+  @override
+  String get m83b2de1045 =>
+      'Изменение шанса критического удара ослеплённой цели, %';
 
   @override
   String get m2d715cf8ba => 'Изменения в сборке';
@@ -1632,6 +1676,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m609fc60c74 => '민첩';
+
+  @override
+  String get m8f73b6459c => 'Ловушек активировано огненным умением';
 
   @override
   String get m78692a3041 => '로컬 진단이 통과되었습니다.';
@@ -1895,6 +1942,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m6dc5b85c45 => 'Накоплено заморозки к концу боя, %';
+
+  @override
+  String get m4e96976606 => 'Наложено проколов';
 
   @override
   String get m9a92ce1cef => 'PoB 브리지 설정';
@@ -2727,6 +2777,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m3e11e6ffe0 => '첫 번째 빌드';
 
   @override
+  String get me879d18ef0 => 'Первое возможное добивание, с';
+
+  @override
   String get md3c6b76bfd => '이동';
 
   @override
@@ -2761,6 +2814,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m24ad4cc4a3 => '여기에 돌을 드래그하거나 아이콘을 클릭하여 구성하세요.';
+
+  @override
+  String get ma2284a035e =>
+      'Периодический урон по герою с Истощением в секунду';
 
   @override
   String get m98aa5e2776 => '장갑';
@@ -2828,6 +2885,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mc62ebe1747 => 'Повторы Высвобождения';
+
+  @override
+  String get md76d0ef44c => 'Поглощений электризации';
 
   @override
   String get mbcc0fdbe14 => '주문 억제 확률';
@@ -2994,6 +3054,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m95ad7878b6 => 'Попадания за цикл, урон/с';
+
+  @override
+  String get mf4c20de7c4 => 'Порог добивания, % здоровья';
+
+  @override
+  String get mfbeffbcdb1 => 'Порог заморозки с учётом эффектов';
 
   @override
   String get m49d958d282 => 'Порог оглушения';
@@ -3383,6 +3449,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m9aaa2d503d => '빛의 반경';
+
+  @override
+  String get m644930bde1 => 'Радиус присутствия, м';
 
   @override
   String get mdd644df5f1 => '반경, m';
@@ -4139,6 +4208,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m9ff4330fee => 'Увеличение скорости';
 
   @override
+  String get mf8a014d0a9 => 'Увеличение скорости восстановления здоровья, %';
+
+  @override
   String get m2991c0be51 => 'Увеличение урона';
 
   @override
@@ -4178,6 +4250,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m978e457d4a => 'Удаляем резервную копию…';
+
+  @override
+  String get m538ebfe5bf => 'Ударов ледяными осколками';
 
   @override
   String get me77a383ee5 => '노드';
@@ -4286,6 +4361,9 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get m46e9bf8d18 => 'Уровень «Ледяного сердца»';
+
+  @override
   String get m2ef9d59a72 => '레벨 및 패시브 트리';
 
   @override
@@ -4354,6 +4432,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m964016ce82 => 'Урон до электризации';
 
   @override
+  String get m722f51017b => 'Урон извлечённых проколов до защиты цели';
+
+  @override
   String get m367d438a26 => 'Урон молнией';
 
   @override
@@ -4361,6 +4442,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m1298355a2c => 'Урон огнём';
+
+  @override
+  String get m8110b2fdc8 => 'Урон от выбросов яда до защиты цели';
 
   @override
   String get m7ac2b6f712 => 'Урон поддержек входит в DPS своей группы.';
@@ -4500,6 +4584,9 @@ class AppLocalizationsKo extends AppLocalizations {
       'Цели добавляются по порядку. Для каждой выбирается ближайший путь от уже взятых узлов.';
 
   @override
+  String get m8a578b4bc6 => 'Цель охлаждена';
+
+  @override
   String get m863c9850e8 => 'Цепей молний с насыщением';
 
   @override
@@ -4565,6 +4652,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m7b138318fe => '주문 막기 확률';
 
   @override
+  String get mb2f11420e4 => 'Шанс вернуть применение за убийство, %';
+
+  @override
   String get m9c10fb432b => '동결 확률';
 
   @override
@@ -4575,6 +4665,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mdf8f3ab9d3 => '치명타 확률';
+
+  @override
+  String get mb1d600b840 => 'Шанс критического удара до ослепления, %';
+
+  @override
+  String get m52dca831cd => 'Шанс критического удара противника, %';
 
   @override
   String get ma4cc07bfa1 => 'Шанс критического удара, %';
@@ -4593,6 +4689,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m75198457b7 => '적중 확률';
+
+  @override
+  String get mc726fe1361 => 'Шанс попадания до ослепления, %';
+
+  @override
+  String get mb226c161ed => 'Шанс попадания по изувеченной цели, %';
 
   @override
   String get m7752a03a40 => 'Шанс попадания, %';

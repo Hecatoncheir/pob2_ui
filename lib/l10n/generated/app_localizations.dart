@@ -1059,6 +1059,18 @@ abstract class AppLocalizations {
   /// **'Unallocating this node will give you:'**
   String get mb087f895b2;
 
+  /// Возвращено применений ловушек за убийства
+  ///
+  /// In en, this message translates to:
+  /// **'Trap uses recovered on kill'**
+  String get m4f0ae053a2;
+
+  /// Возможных запусков дротиков вне итогового DPS
+  ///
+  /// In en, this message translates to:
+  /// **'Available dart triggers excluded from total DPS'**
+  String get m896de3903a;
+
   /// Восприимчивость, % времени
   ///
   /// In en, this message translates to:
@@ -1119,6 +1131,12 @@ abstract class AppLocalizations {
   /// **'Восстановлено здоровья'**
   String get m064c355563;
 
+  /// Восстановлено здоровья за убийства
+  ///
+  /// In en, this message translates to:
+  /// **'Life recovered on kill'**
+  String get mb09784af50;
+
   /// Восстановлено маны
   ///
   /// In en, this message translates to:
@@ -1142,6 +1160,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Время восприимчивости, %'**
   String get m57eaf0eb03;
+
+  /// Время действия увечья, %
+  ///
+  /// In en, this message translates to:
+  /// **'Maim uptime, %'**
+  String get m7051ce25dc;
 
   /// Время под шоком в ротации, %
   ///
@@ -1887,6 +1911,18 @@ abstract class AppLocalizations {
   /// **'Действует'**
   String get m527028c7a1;
 
+  /// Действует «Ледяное сердце»
+  ///
+  /// In en, this message translates to:
+  /// **'Heart of Ice active'**
+  String get m073f7d7bb2;
+
+  /// Действует «Похищенное зрение»
+  ///
+  /// In en, this message translates to:
+  /// **'Stolen Sight active'**
+  String get m2c98119eef;
+
   /// Дерево
   ///
   /// In en, this message translates to:
@@ -2271,6 +2307,12 @@ abstract class AppLocalizations {
   /// **'Additional slots'**
   String get mf0216281b8;
 
+  /// Дополнительный периодический урон по герою от Истощения, %
+  ///
+  /// In en, this message translates to:
+  /// **'Increased damage over time taken from Withered, %'**
+  String get m39aae66532;
+
   /// Дополнительных ударов
   ///
   /// In en, this message translates to:
@@ -2336,6 +2378,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Update available'**
   String get m0983ea89cf;
+
+  /// Доступно поглощений одной заморозки
+  ///
+  /// In en, this message translates to:
+  /// **'Uses per Freeze'**
+  String get m7728e52ad6;
+
+  /// Доступно поглощений одной электризации
+  ///
+  /// In en, this message translates to:
+  /// **'Uses per Electrocute'**
+  String get m005c6b8a8d;
 
   /// Доступных совпадений нет
   ///
@@ -2529,6 +2583,12 @@ abstract class AppLocalizations {
   /// **'Close'**
   String get ma7a4033657;
 
+  /// Замедление от увечья, %
+  ///
+  /// In en, this message translates to:
+  /// **'Maim slow, %'**
+  String get m9932b73358;
+
   /// Заменить открытую сборку снимком сессии
   ///
   /// In en, this message translates to:
@@ -2582,6 +2642,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Running diagnostics…'**
   String get m5f5979b1b0;
+
+  /// Запусков дротиков
+  ///
+  /// In en, this message translates to:
+  /// **'Dart triggers'**
+  String get m79ee7667bc;
 
   /// Запустить doctor
   ///
@@ -2733,11 +2799,29 @@ abstract class AppLocalizations {
   /// **'Spell avoid chance'**
   String get mdcd4c2c384;
 
+  /// Извлечено проколов
+  ///
+  /// In en, this message translates to:
+  /// **'Impales extracted'**
+  String get me7cf0fa38c;
+
   /// Изменение площади действия ловушки, %
   ///
   /// In en, this message translates to:
   /// **'Trap area of effect change, %'**
   String get m15354f0ea7;
+
+  /// Изменение порога заморозки в присутствии, %
+  ///
+  /// In en, this message translates to:
+  /// **'Freeze threshold change in Presence, %'**
+  String get m79728eef7d;
+
+  /// Изменение шанса критического удара ослеплённой цели, %
+  ///
+  /// In en, this message translates to:
+  /// **'Blinded enemy critical hit chance change, %'**
+  String get m83b2de1045;
 
   /// Изменения в сборке
   ///
@@ -3170,6 +3254,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dexterity'**
   String get m609fc60c74;
+
+  /// Ловушек активировано огненным умением
+  ///
+  /// In en, this message translates to:
+  /// **'Traps detonated by Fire skills'**
+  String get m8f73b6459c;
 
   /// Локальная проверка пройдена
   ///
@@ -3680,6 +3770,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Накоплено заморозки к концу боя, %'**
   String get m6dc5b85c45;
+
+  /// Наложено проколов
+  ///
+  /// In en, this message translates to:
+  /// **'Impales inflicted'**
+  String get m4e96976606;
 
   /// Настроить мост PoB
   ///
@@ -5170,6 +5266,12 @@ abstract class AppLocalizations {
   /// **'First build'**
   String get m3e11e6ffe0;
 
+  /// Первое возможное добивание, с
+  ///
+  /// In en, this message translates to:
+  /// **'First possible culling strike, s'**
+  String get me879d18ef0;
+
   /// Передвижение
   ///
   /// In en, this message translates to:
@@ -5241,6 +5343,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Drag a gem here or select its icon to configure it'**
   String get m24ad4cc4a3;
+
+  /// Периодический урон по герою с Истощением в секунду
+  ///
+  /// In en, this message translates to:
+  /// **'Damage taken per second after Withered'**
+  String get ma2284a035e;
 
   /// Перчатки
   ///
@@ -5367,6 +5475,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Повторы Высвобождения'**
   String get mc62ebe1747;
+
+  /// Поглощений электризации
+  ///
+  /// In en, this message translates to:
+  /// **'Electrocutes consumed'**
+  String get md76d0ef44c;
 
   /// Подавление урона чар
   ///
@@ -5697,6 +5811,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Попадания за цикл, урон/с'**
   String get m95ad7878b6;
+
+  /// Порог добивания, % здоровья
+  ///
+  /// In en, this message translates to:
+  /// **'Culling threshold, % life'**
+  String get mf4c20de7c4;
+
+  /// Порог заморозки с учётом эффектов
+  ///
+  /// In en, this message translates to:
+  /// **'Effective freeze threshold'**
+  String get mfbeffbcdb1;
 
   /// Порог оглушения
   ///
@@ -6417,6 +6543,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Light Radius'**
   String get m9aaa2d503d;
+
+  /// Радиус присутствия, м
+  ///
+  /// In en, this message translates to:
+  /// **'Presence radius, m'**
+  String get m644930bde1;
 
   /// Радиус, м
   ///
@@ -7864,6 +7996,12 @@ abstract class AppLocalizations {
   /// **'Увеличение скорости'**
   String get m9ff4330fee;
 
+  /// Увеличение скорости восстановления здоровья, %
+  ///
+  /// In en, this message translates to:
+  /// **'Increased life recovery rate, %'**
+  String get mf8a014d0a9;
+
   /// Увеличение урона
   ///
   /// In en, this message translates to:
@@ -7941,6 +8079,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Удаляем резервную копию…'**
   String get m978e457d4a;
+
+  /// Ударов ледяными осколками
+  ///
+  /// In en, this message translates to:
+  /// **'Ice Fragment hits'**
+  String get m538ebfe5bf;
 
   /// Узел
   ///
@@ -8128,6 +8272,12 @@ abstract class AppLocalizations {
   /// **'Level {p0} · quality {p1} %'**
   String m88f6fabbe9(String p0, String p1);
 
+  /// Уровень «Ледяного сердца»
+  ///
+  /// In en, this message translates to:
+  /// **'Heart of Ice level'**
+  String get m46e9bf8d18;
+
   /// Уровень и дерево
   ///
   /// In en, this message translates to:
@@ -8254,6 +8404,12 @@ abstract class AppLocalizations {
   /// **'Урон до электризации'**
   String get m964016ce82;
 
+  /// Урон извлечённых проколов до защиты цели
+  ///
+  /// In en, this message translates to:
+  /// **'Extracted Impale damage before mitigation'**
+  String get m722f51017b;
+
   /// Урон молнией
   ///
   /// In en, this message translates to:
@@ -8271,6 +8427,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Урон огнём'**
   String get m1298355a2c;
+
+  /// Урон от выбросов яда до защиты цели
+  ///
+  /// In en, this message translates to:
+  /// **'Poison eruption damage before mitigation'**
+  String get m8110b2fdc8;
 
   /// Урон поддержек входит в DPS своей группы.
   ///
@@ -8530,6 +8692,12 @@ abstract class AppLocalizations {
   /// **'Цели добавляются по порядку. Для каждой выбирается ближайший путь от уже взятых узлов.'**
   String get mb446bde3b7;
 
+  /// Цель охлаждена
+  ///
+  /// In en, this message translates to:
+  /// **'Target chilled'**
+  String get m8a578b4bc6;
+
   /// Цепей молний с насыщением
   ///
   /// In en, this message translates to:
@@ -8650,6 +8818,12 @@ abstract class AppLocalizations {
   /// **'Spell Block Chance'**
   String get m7b138318fe;
 
+  /// Шанс вернуть применение за убийство, %
+  ///
+  /// In en, this message translates to:
+  /// **'Chance to recover a trap use on kill, %'**
+  String get mb2f11420e4;
+
   /// Шанс заморозки
   ///
   /// In en, this message translates to:
@@ -8673,6 +8847,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Critical hit chance'**
   String get mdf8f3ab9d3;
+
+  /// Шанс критического удара до ослепления, %
+  ///
+  /// In en, this message translates to:
+  /// **'Critical hit chance before Blind, %'**
+  String get mb1d600b840;
+
+  /// Шанс критического удара противника, %
+  ///
+  /// In en, this message translates to:
+  /// **'Enemy critical hit chance, %'**
+  String get m52dca831cd;
 
   /// Шанс критического удара, %
   ///
@@ -8709,6 +8895,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Chance to hit'**
   String get m75198457b7;
+
+  /// Шанс попадания до ослепления, %
+  ///
+  /// In en, this message translates to:
+  /// **'Hit chance before Blind, %'**
+  String get mc726fe1361;
+
+  /// Шанс попадания по изувеченной цели, %
+  ///
+  /// In en, this message translates to:
+  /// **'Hit chance against maimed target, %'**
+  String get mb226c161ed;
 
   /// Шанс попадания, %
   ///

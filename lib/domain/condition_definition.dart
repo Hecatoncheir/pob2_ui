@@ -118,6 +118,13 @@ class ConditionDefinition {
       'shockChance' ||
       'enemyPhysicalReduction' => (0, 100),
       'critBonus' => (0, 100000),
+      'presenceDistance' => (0, 1000),
+      'incomingDot' => (0, 1000000000000),
+      'selfWitheredStacks' || 'trapAilmentsPerKill' => (0, 10),
+      'enemyBaseCrit' ||
+      'enemyLifePct' ||
+      'electrocuteConsumeRate' ||
+      'trapKillsPerSecond' ||
       'trapSecondaryHits' => (0, 100),
       'trapRearms' => (0, 10),
       'hitsPerUse' => (1, 100),

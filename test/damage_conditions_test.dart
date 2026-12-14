@@ -23,6 +23,12 @@ void main() {
   test('Для DPS различаем шанс 0%, уязвимость и неверные условия', () {
     Object read(String id, String text, {String type = 'float'}) =>
         ConditionDefinition(id: id, name: id, type: type).parse(text, null);
+    expect(read('presenceDistance', '4,5'), 4.5);
+    expect(read('trapAilmentsPerKill', '10', type: 'integer'), 10);
+    expect(read('enemyLifePct', '12'), 12);
+    expect(read('selfWitheredStacks', '0', type: 'integer'), 0);
+    expect(statLabel('DartTriggers'), 'Запусков дротиков');
+    expect(statLabel('ImpalesExtracted'), 'Извлечено проколов');
     expect(read('trapSecondaryHits', '0', type: 'integer'), 0);
     expect(read('trapRearms', '1,5'), 1.5);
     expect(statLabel('FrozenExplosions'), 'Взрывов по замороженной цели');
@@ -41,6 +47,12 @@ void main() {
     expect(read('hitsPerUse', '1,25'), 1.25);
     expect(read('witheredStacks', '10', type: 'integer'), 10);
     for (final (id, value) in [
+      ('presenceDistance', '-0,1'),
+      ('trapAilmentsPerKill', '11'),
+      ('enemyLifePct', '101'),
+      ('enemyBaseCrit', '101'),
+      ('electrocuteConsumeRate', '101'),
+      ('incomingDot', '-1'),
       ('enemyAilmentThreshold', '0'),
       ('shockChance', '101'),
       ('channelUptime', '101'),
