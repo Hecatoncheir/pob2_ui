@@ -334,6 +334,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mcfc5b8cfb6 => '함성';
 
   @override
+  String get m74e4c7eb29 => 'Больше урона от близости цели, %';
+
+  @override
   String get m1a94c8cbf9 => 'Бонус духа';
 
   @override
@@ -605,6 +608,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m67d96c277a => 'Восстановить копию';
 
   @override
+  String get m01a3d741c8 => 'Восстановление барьера в секунду';
+
+  @override
   String get m0265d6c32b => '생명력 재생';
 
   @override
@@ -645,6 +651,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m573bbcebdf => 'Время жизни после призыва, с';
+
+  @override
+  String get md737214434 => 'Время жизни тени, с';
 
   @override
   String get m5ce0fb2eb5 => 'Время накопления стадии, с';
@@ -1004,7 +1013,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mffdb911366 => 'Движок не смог применить этот этап';
 
   @override
-  String get m61f92fb847 => '엔진이 연결 매개변수를 보고하지 않았습니다.';
+  String get m8da5af5ca8 =>
+      'Движок не сообщил параметры подключения. После обновления закройте остальные окна PoB II и повторите запуск.';
 
   @override
   String get md3339c001c => '엔진을 사용할 수 없음';
@@ -1373,6 +1383,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mf9a38201c0 => '로그 및 세부정보';
 
   @override
+  String get m87fb20ac44 => 'Завершающих ударов с повторами';
+
+  @override
   String get mf1cb1d0eae => '애플리케이션 종료가 불가능합니다.';
 
   @override
@@ -1492,6 +1505,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m194b0e923a => 'Здоровье за применение';
 
   @override
+  String get md651e77c5b => 'Здоровье от возмещения урона теней';
+
+  @override
+  String get m9b9e759653 => 'Здоровье тени';
+
+  @override
   String m68b9a33c81(String p0) {
     return 'Здоровье$p0';
   }
@@ -1525,6 +1544,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m9f785cfd29 => 'Из них особые атаки приспешников, урон/с';
+
+  @override
+  String get m052b25f5e4 => 'Из них повторов';
 
   @override
   String get m87c0a76311 => 'Из них приспешники, урон/с';
@@ -1839,6 +1861,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mce50e69121 => 'Максимум сопротивления холоду';
+
+  @override
+  String get md1069dc957 => 'Максимум теней за бой';
 
   @override
   String get mc4b4122dbd => 'Малых взрывов за срабатывание';
@@ -3036,6 +3061,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get md76d0ef44c => 'Поглощений электризации';
 
   @override
+  String get m70e44d2e5e => 'Поглощено руническим барьером';
+
+  @override
   String get mbcc0fdbe14 => '주문 억제 확률';
 
   @override
@@ -3337,6 +3365,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mf5085acd52 => 'Предел сфер';
+
+  @override
+  String get mc5a37d5ddb => 'Предел теней';
+
+  @override
+  String get mbea827ca32 => 'Предел тьмы';
 
   @override
   String get m7ba6aa7f66 => '빌드의 아이템';
@@ -3792,10 +3826,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ma735c975e0 => '룬문자 와드';
 
   @override
+  String get m9c3e64d0a6 => 'Рунический барьер';
+
+  @override
   String get m9c7a204d54 => '룬';
 
   @override
   String get mf9b6da90d6 => 'Ручная настройка';
+
+  @override
+  String get m7ba0fcde01 => 'Рывки теней, урон/с';
+
+  @override
+  String get m92821efd32 => 'Рывков теней за бой';
 
   @override
   String get maa7d8fe68c => '어느 단계와 비교할까요?';
@@ -4367,6 +4410,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m682f961a07 => '테마';
 
   @override
+  String get md137294f05 => 'Теней от «Козла отпущения»';
+
+  @override
   String get m7242065c34 => '적 유형';
 
   @override
@@ -4473,6 +4519,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m538ebfe5bf => 'Ударов ледяными осколками';
+
+  @override
+  String get m9f6f9e3f2d => 'Удары героя, урон/с';
 
   @override
   String get me77a383ee5 => '노드';
@@ -4695,6 +4744,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mef0ddd07af => 'Урон, +%';
 
   @override
+  String get m13ca782ceb => 'Урон, принятый тенью';
+
+  @override
   String get mbce9bfd11f => 'Усиление инфекции при переносе, %';
 
   @override
@@ -4886,6 +4938,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m9c10fb432b => '동결 확률';
+
+  @override
+  String get mdf08dacc3d => 'Шанс крита второго кинжала, %';
+
+  @override
+  String get mfb730ec509 => 'Шанс крита первого кинжала, %';
 
   @override
   String get me46cb6c7aa => 'Шанс крита приспешника, %';

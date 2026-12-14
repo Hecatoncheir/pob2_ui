@@ -263,6 +263,7 @@ class EngineSessionClient
     this._errors,
     this._channel,
     this._rpc,
+    this.serverVersion,
     this.supportsAddSupport,
     this.supportsEquipmentPreview,
     this._supportsExistingEquipment,
@@ -277,6 +278,7 @@ class EngineSessionClient
     this._workshopCapabilities,
     this.workbenchTools,
   );
+  final String serverVersion;
   final Process _helper;
   final StreamSubscription<String> _output;
   final StreamSubscription<List<int>> _errors;
@@ -324,6 +326,8 @@ class EngineSessionClient
         'connect',
         '--kind',
         'ui',
+        '--timeout',
+        '11s',
         '--connection-json',
         '--start-server',
         '--profile',
@@ -353,7 +357,9 @@ class EngineSessionClient
           onDone: () {
             if (!first.isCompleted)
               first.completeError(
-                StateError('Движок не сообщил параметры подключения'),
+                StateError(
+                  'Движок не сообщил параметры подключения. После обновления закройте остальные окна PoB II и повторите запуск.',
+                ),
               );
           },
         );
@@ -391,6 +397,7 @@ class EngineSessionClient
         errors,
         channel,
         rpc,
+        info.version,
         info.capabilities.contains('build.add_support'),
         info.capabilities.contains('build.equipment_preview'),
         info.capabilities.contains('build.equipment_existing'),

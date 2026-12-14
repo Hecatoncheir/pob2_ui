@@ -60,6 +60,12 @@ class EngineSessionCubit extends Cubit<EngineSessionState> {
   final void Function()? onConnectionLost;
   EngineConnection? _connection;
 
+  String? get serverVersion => switch (_connection) {
+    final EngineSessionClient client when state.connected =>
+      client.serverVersion,
+    _ => null,
+  };
+
   EngineWorkshopReader? get workshopReader => switch (_connection) {
     final EngineWorkshopReader reader when state.connected => reader,
     _ => null,

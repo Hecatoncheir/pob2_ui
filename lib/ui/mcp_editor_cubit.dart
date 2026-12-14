@@ -478,6 +478,7 @@ class McpEditorCubit extends Cubit<McpEditorState> {
 
   JsonMap _status() => {
     'appVersion': appVersion,
+    'engineVersion': model.engineSession.serverVersion,
     'appBuild': appBuild,
     'processId': pid,
     'enabled': enabled,

@@ -562,6 +562,11 @@
     "description": "Боевые кличи",
     "placeholders": {}
   },
+  "m74e4c7eb29": "Больше урона от близости цели, %",
+  "@m74e4c7eb29": {
+    "description": "Больше урона от близости цели, %",
+    "placeholders": {}
+  },
   "m1a94c8cbf9": "Бонус духа",
   "@m1a94c8cbf9": {
     "description": "Бонус духа",
@@ -1000,6 +1005,11 @@
     "description": "Восстановить копию",
     "placeholders": {}
   },
+  "m01a3d741c8": "Восстановление барьера в секунду",
+  "@m01a3d741c8": {
+    "description": "Восстановление барьера в секунду",
+    "placeholders": {}
+  },
   "m0265d6c32b": "Life regen",
   "@m0265d6c32b": {
     "description": "Восстановление здоровья",
@@ -1068,6 +1078,11 @@
   "m573bbcebdf": "Lifetime after summoning, s",
   "@m573bbcebdf": {
     "description": "Время жизни после призыва, с",
+    "placeholders": {}
+  },
+  "md737214434": "Время жизни тени, с",
+  "@md737214434": {
+    "description": "Время жизни тени, с",
     "placeholders": {}
   },
   "m5ce0fb2eb5": "Time per stage, s",
@@ -1670,9 +1685,9 @@
     "description": "Движок не смог применить этот этап",
     "placeholders": {}
   },
-  "m61f92fb847": "The engine did not report connection parameters",
-  "@m61f92fb847": {
-    "description": "Движок не сообщил параметры подключения",
+  "m8da5af5ca8": "Движок не сообщил параметры подключения. После обновления закройте остальные окна PoB II и повторите запуск.",
+  "@m8da5af5ca8": {
+    "description": "Движок не сообщил параметры подключения. После обновления закройте остальные окна PoB II и повторите запуск.",
     "placeholders": {}
   },
   "md3339c001c": "Engine unavailable",
@@ -2281,6 +2296,11 @@
     "description": "Журнал и подробности",
     "placeholders": {}
   },
+  "m87fb20ac44": "Завершающих ударов с повторами",
+  "@m87fb20ac44": {
+    "description": "Завершающих ударов с повторами",
+    "placeholders": {}
+  },
   "mf1cb1d0eae": "Application termination is not available.",
   "@mf1cb1d0eae": {
     "description": "Завершение приложения недоступно.",
@@ -2479,6 +2499,16 @@
     "description": "Здоровье за применение",
     "placeholders": {}
   },
+  "md651e77c5b": "Здоровье от возмещения урона теней",
+  "@md651e77c5b": {
+    "description": "Здоровье от возмещения урона теней",
+    "placeholders": {}
+  },
+  "m9b9e759653": "Здоровье тени",
+  "@m9b9e759653": {
+    "description": "Здоровье тени",
+    "placeholders": {}
+  },
   "m68b9a33c81": "Здоровье{p0}",
   "@m68b9a33c81": {
     "description": "Здоровье{p0}",
@@ -2536,6 +2566,11 @@
   "m9f785cfd29": "Из них особые атаки приспешников, урон/с",
   "@m9f785cfd29": {
     "description": "Из них особые атаки приспешников, урон/с",
+    "placeholders": {}
+  },
+  "m052b25f5e4": "Из них повторов",
+  "@m052b25f5e4": {
+    "description": "Из них повторов",
     "placeholders": {}
   },
   "m87c0a76311": "Из них приспешники, урон/с",
@@ -3054,6 +3089,11 @@
   "mce50e69121": "Максимум сопротивления холоду",
   "@mce50e69121": {
     "description": "Максимум сопротивления холоду",
+    "placeholders": {}
+  },
+  "md1069dc957": "Максимум теней за бой",
+  "@md1069dc957": {
+    "description": "Максимум теней за бой",
     "placeholders": {}
   },
   "mc4b4122dbd": "Secondary explosions per trigger",
@@ -5075,6 +5115,11 @@
     "description": "Поглощений электризации",
     "placeholders": {}
   },
+  "m70e44d2e5e": "Поглощено руническим барьером",
+  "@m70e44d2e5e": {
+    "description": "Поглощено руническим барьером",
+    "placeholders": {}
+  },
   "mbcc0fdbe14": "Spell Suppression Chance",
   "@mbcc0fdbe14": {
     "description": "Подавление урона чар",
@@ -5574,6 +5619,16 @@
   "mf5085acd52": "Предел сфер",
   "@mf5085acd52": {
     "description": "Предел сфер",
+    "placeholders": {}
+  },
+  "mc5a37d5ddb": "Предел теней",
+  "@mc5a37d5ddb": {
+    "description": "Предел теней",
+    "placeholders": {}
+  },
+  "mbea827ca32": "Предел тьмы",
+  "@mbea827ca32": {
+    "description": "Предел тьмы",
     "placeholders": {}
   },
   "m7ba6aa7f66": "Item from build",
@@ -6333,6 +6388,11 @@
     "description": "Руническая защита",
     "placeholders": {}
   },
+  "m9c3e64d0a6": "Рунический барьер",
+  "@m9c3e64d0a6": {
+    "description": "Рунический барьер",
+    "placeholders": {}
+  },
   "m9c7a204d54": "Runes",
   "@m9c7a204d54": {
     "description": "Руны",
@@ -6341,6 +6401,16 @@
   "mf9b6da90d6": "Ручная настройка",
   "@mf9b6da90d6": {
     "description": "Ручная настройка",
+    "placeholders": {}
+  },
+  "m7ba0fcde01": "Рывки теней, урон/с",
+  "@m7ba0fcde01": {
+    "description": "Рывки теней, урон/с",
+    "placeholders": {}
+  },
+  "m92821efd32": "Рывков теней за бой",
+  "@m92821efd32": {
+    "description": "Рывков теней за бой",
     "placeholders": {}
   },
   "maa7d8fe68c": "Which milestone should be compared?",
@@ -7298,6 +7368,11 @@
     "description": "Тема",
     "placeholders": {}
   },
+  "md137294f05": "Теней от «Козла отпущения»",
+  "@md137294f05": {
+    "description": "Теней от «Козла отпущения»",
+    "placeholders": {}
+  },
   "m7242065c34": "Enemy type",
   "@m7242065c34": {
     "description": "Тип противника",
@@ -7487,6 +7562,11 @@
   "m538ebfe5bf": "Ice Fragment hits",
   "@m538ebfe5bf": {
     "description": "Ударов ледяными осколками",
+    "placeholders": {}
+  },
+  "m9f6f9e3f2d": "Удары героя, урон/с",
+  "@m9f6f9e3f2d": {
+    "description": "Удары героя, урон/с",
     "placeholders": {}
   },
   "me77a383ee5": "Node",
@@ -7865,6 +7945,11 @@
     "description": "Урон, +%",
     "placeholders": {}
   },
+  "m13ca782ceb": "Урон, принятый тенью",
+  "@m13ca782ceb": {
+    "description": "Урон, принятый тенью",
+    "placeholders": {}
+  },
   "mbce9bfd11f": "Contagion spread bonus, %",
   "@mbce9bfd11f": {
     "description": "Усиление инфекции при переносе, %",
@@ -8183,6 +8268,16 @@
   "m9c10fb432b": "Freeze Chance",
   "@m9c10fb432b": {
     "description": "Шанс заморозки",
+    "placeholders": {}
+  },
+  "mdf08dacc3d": "Шанс крита второго кинжала, %",
+  "@mdf08dacc3d": {
+    "description": "Шанс крита второго кинжала, %",
+    "placeholders": {}
+  },
+  "mfb730ec509": "Шанс крита первого кинжала, %",
+  "@mfb730ec509": {
+    "description": "Шанс крита первого кинжала, %",
     "placeholders": {}
   },
   "me46cb6c7aa": "Шанс крита приспешника, %",

@@ -687,6 +687,12 @@ abstract class AppLocalizations {
   /// **'Warcries'**
   String get mcfc5b8cfb6;
 
+  /// Больше урона от близости цели, %
+  ///
+  /// In en, this message translates to:
+  /// **'Больше урона от близости цели, %'**
+  String get m74e4c7eb29;
+
   /// Бонус духа
   ///
   /// In en, this message translates to:
@@ -1203,6 +1209,12 @@ abstract class AppLocalizations {
   /// **'Восстановить копию'**
   String get m67d96c277a;
 
+  /// Восстановление барьера в секунду
+  ///
+  /// In en, this message translates to:
+  /// **'Восстановление барьера в секунду'**
+  String get m01a3d741c8;
+
   /// Восстановление здоровья
   ///
   /// In en, this message translates to:
@@ -1286,6 +1298,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lifetime after summoning, s'**
   String get m573bbcebdf;
+
+  /// Время жизни тени, с
+  ///
+  /// In en, this message translates to:
+  /// **'Время жизни тени, с'**
+  String get md737214434;
 
   /// Время накопления стадии, с
   ///
@@ -1971,11 +1989,11 @@ abstract class AppLocalizations {
   /// **'Движок не смог применить этот этап'**
   String get mffdb911366;
 
-  /// Движок не сообщил параметры подключения
+  /// Движок не сообщил параметры подключения. После обновления закройте остальные окна PoB II и повторите запуск.
   ///
   /// In en, this message translates to:
-  /// **'The engine did not report connection parameters'**
-  String get m61f92fb847;
+  /// **'Движок не сообщил параметры подключения. После обновления закройте остальные окна PoB II и повторите запуск.'**
+  String get m8da5af5ca8;
 
   /// Движок недоступен
   ///
@@ -2661,6 +2679,12 @@ abstract class AppLocalizations {
   /// **'Log and details'**
   String get mf9a38201c0;
 
+  /// Завершающих ударов с повторами
+  ///
+  /// In en, this message translates to:
+  /// **'Завершающих ударов с повторами'**
+  String get m87fb20ac44;
+
   /// Завершение приложения недоступно.
   ///
   /// In en, this message translates to:
@@ -2889,6 +2913,18 @@ abstract class AppLocalizations {
   /// **'Здоровье за применение'**
   String get m194b0e923a;
 
+  /// Здоровье от возмещения урона теней
+  ///
+  /// In en, this message translates to:
+  /// **'Здоровье от возмещения урона теней'**
+  String get md651e77c5b;
+
+  /// Здоровье тени
+  ///
+  /// In en, this message translates to:
+  /// **'Здоровье тени'**
+  String get m9b9e759653;
+
   /// Здоровье{p0}
   ///
   /// In en, this message translates to:
@@ -2954,6 +2990,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Из них особые атаки приспешников, урон/с'**
   String get m9f785cfd29;
+
+  /// Из них повторов
+  ///
+  /// In en, this message translates to:
+  /// **'Из них повторов'**
+  String get m052b25f5e4;
 
   /// Из них приспешники, урон/с
   ///
@@ -3566,6 +3608,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Максимум сопротивления холоду'**
   String get mce50e69121;
+
+  /// Максимум теней за бой
+  ///
+  /// In en, this message translates to:
+  /// **'Максимум теней за бой'**
+  String get md1069dc957;
 
   /// Малых взрывов за срабатывание
   ///
@@ -5758,6 +5806,12 @@ abstract class AppLocalizations {
   /// **'Electrocutes consumed'**
   String get md76d0ef44c;
 
+  /// Поглощено руническим барьером
+  ///
+  /// In en, this message translates to:
+  /// **'Поглощено руническим барьером'**
+  String get m70e44d2e5e;
+
   /// Подавление урона чар
   ///
   /// In en, this message translates to:
@@ -6339,6 +6393,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Предел сфер'**
   String get mf5085acd52;
+
+  /// Предел теней
+  ///
+  /// In en, this message translates to:
+  /// **'Предел теней'**
+  String get mc5a37d5ddb;
+
+  /// Предел тьмы
+  ///
+  /// In en, this message translates to:
+  /// **'Предел тьмы'**
+  String get mbea827ca32;
 
   /// Предмет из сборки
   ///
@@ -7186,6 +7252,12 @@ abstract class AppLocalizations {
   /// **'Runic Ward'**
   String get ma735c975e0;
 
+  /// Рунический барьер
+  ///
+  /// In en, this message translates to:
+  /// **'Рунический барьер'**
+  String get m9c3e64d0a6;
+
   /// Руны
   ///
   /// In en, this message translates to:
@@ -7197,6 +7269,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ручная настройка'**
   String get mf9b6da90d6;
+
+  /// Рывки теней, урон/с
+  ///
+  /// In en, this message translates to:
+  /// **'Рывки теней, урон/с'**
+  String get m7ba0fcde01;
+
+  /// Рывков теней за бой
+  ///
+  /// In en, this message translates to:
+  /// **'Рывков теней за бой'**
+  String get m92821efd32;
 
   /// С каким этапом сравнить?
   ///
@@ -8278,6 +8362,12 @@ abstract class AppLocalizations {
   /// **'Theme'**
   String get m682f961a07;
 
+  /// Теней от «Козла отпущения»
+  ///
+  /// In en, this message translates to:
+  /// **'Теней от «Козла отпущения»'**
+  String get md137294f05;
+
   /// Тип противника
   ///
   /// In en, this message translates to:
@@ -8481,6 +8571,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ice Fragment hits'**
   String get m538ebfe5bf;
+
+  /// Удары героя, урон/с
+  ///
+  /// In en, this message translates to:
+  /// **'Удары героя, урон/с'**
+  String get m9f6f9e3f2d;
 
   /// Узел
   ///
@@ -8884,6 +8980,12 @@ abstract class AppLocalizations {
   /// **'Урон, +%'**
   String get mef0ddd07af;
 
+  /// Урон, принятый тенью
+  ///
+  /// In en, this message translates to:
+  /// **'Урон, принятый тенью'**
+  String get m13ca782ceb;
+
   /// Усиление инфекции при переносе, %
   ///
   /// In en, this message translates to:
@@ -9243,6 +9345,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Freeze Chance'**
   String get m9c10fb432b;
+
+  /// Шанс крита второго кинжала, %
+  ///
+  /// In en, this message translates to:
+  /// **'Шанс крита второго кинжала, %'**
+  String get mdf08dacc3d;
+
+  /// Шанс крита первого кинжала, %
+  ///
+  /// In en, this message translates to:
+  /// **'Шанс крита первого кинжала, %'**
+  String get mfb730ec509;
 
   /// Шанс крита приспешника, %
   ///

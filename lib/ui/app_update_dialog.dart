@@ -67,6 +67,9 @@ class _UpdateContent extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       const AppText('Установлена версия $appVersion'),
+      if (context.read<WorkshopCubit>().engineSession.serverVersion
+          case final version?)
+        Text('PoB2Engine · $version'),
       const SizedBox(height: 12),
       AppText(state.message),
       if (state.release case final release?) ...[
