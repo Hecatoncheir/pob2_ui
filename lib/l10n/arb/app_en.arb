@@ -69,6 +69,16 @@
     "description": "CLI, MCP и приложение видят одну сессию. После подключения можно открыть общий XML и изменить уровень персонажа.",
     "placeholders": {}
   },
+  "md2a401604c": "Selected part DPS",
+  "@md2a401604c": {
+    "description": "DPS выбранной части",
+    "placeholders": {}
+  },
+  "mafc2188f33": "Selected part DPS assumes sustained use with sufficient resources. Rotation DPS accounts for all included groups, delays and resource costs over the selected time.",
+  "@mafc2188f33": {
+    "description": "DPS выбранной части показывает урон при длительном применении без пауз из-за нехватки ресурсов. DPS ротации учитывает все включённые группы, задержки и расход ресурсов за выбранное время.",
+    "placeholders": {}
+  },
   "m8c9a654b8c": "DPS before",
   "@m8c9a654b8c": {
     "description": "DPS до",
@@ -329,9 +339,9 @@
       }
     }
   },
-  "mb97241f045": "Automatic based on target or skill",
-  "@mb97241f045": {
-    "description": "Авто по цели или умению",
+  "m65606b8f10": "Auto by target level",
+  "@m65606b8f10": {
+    "description": "Авто по уровню цели",
     "placeholders": {}
   },
   "mf175ce8f5e": "Автоматическая оценка использует заданное здоровье или ориентир по уровню и типу цели. Значения для конкретных монстров не подтверждены. Введённые вручную пороги имеют приоритет.",
@@ -437,11 +447,6 @@
   "m0ec805f186": "Базовая броня",
   "@m0ec805f186": {
     "description": "Базовая броня",
-    "placeholders": {}
-  },
-  "mf61bf2c40d": "Selecting an enemy or using Armour Breaker enables level-based armour. A manual value, including zero, takes precedence. Damage reduction is estimated per hit.",
-  "@mf61bf2c40d": {
-    "description": "Базовая броня определяется по уровню при выборе противника или использовании «Разрушителя брони». Введённое количество имеет приоритет, в том числе ноль. Снижение урона оценивается отдельно для каждого попадания.",
     "placeholders": {}
   },
   "maf593c1213": "Base armour is shown for reference. Select an enemy or enable armour calculation in the conditions to apply it.",
@@ -5069,6 +5074,11 @@
       }
     }
   },
+  "m5e51984a88": "Default armour depends on target level. Automatic level is capped at 85. Manual armour takes precedence, including zero. Armour reduces physical damage by up to 75% per hit.",
+  "@m5e51984a88": {
+    "description": "По умолчанию броня зависит от уровня цели. Автоматический уровень ограничен 85-м. Введённое количество брони имеет приоритет, в том числе ноль. Броня снижает физический урон каждого попадания максимум на 75%.",
+    "placeholders": {}
+  },
   "m7e9e86c61f": "По условиям сборки",
   "@m7e9e86c61f": {
     "description": "По условиям сборки",
@@ -5262,6 +5272,11 @@
   "m6287090984": "Confirm cleaning",
   "@m6287090984": {
     "description": "Подтвердить очистку",
+    "placeholders": {}
+  },
+  "m037bc9bf2f": "Confirmed critical hit chance, %",
+  "@m037bc9bf2f": {
+    "description": "Подтверждённый шанс крита, %",
     "placeholders": {}
   },
   "m7996f71149": "Later",
@@ -6282,6 +6297,11 @@
   "m30a07ea432": "Calculating comparison…",
   "@m30a07ea432": {
     "description": "Расчёт сравнения…",
+    "placeholders": {}
+  },
+  "m94217e825e": "Estimated hit chance, %",
+  "@m94217e825e": {
+    "description": "Расчётный шанс попадания, %",
     "placeholders": {}
   },
   "m9b9370223c": "Calculations",

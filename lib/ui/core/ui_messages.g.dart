@@ -18,6 +18,12 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
       (l) => l.mf070207e99,
   "CLI, MCP and the app share a session. Connect to open the shared XML and change the character level.":
       (l) => l.mf070207e99,
+  "DPS выбранной части": (l) => l.md2a401604c,
+  "Selected part DPS": (l) => l.md2a401604c,
+  "DPS выбранной части показывает урон при длительном применении без пауз из-за нехватки ресурсов. DPS ротации учитывает все включённые группы, задержки и расход ресурсов за выбранное время.":
+      (l) => l.mafc2188f33,
+  "Selected part DPS assumes sustained use with sufficient resources. Rotation DPS accounts for all included groups, delays and resource costs over the selected time.":
+      (l) => l.mafc2188f33,
   "DPS до": (l) => l.m8c9a654b8c,
   "DPS before": (l) => l.m8c9a654b8c,
   "DPS до защиты цели, одно попадание": (l) => l.m70825cd403,
@@ -71,8 +77,8 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
       (l) => l.m48b85b75c4,
   "pob2mcp can edit builds and manage the library, files, components and application. Switching builds manually disables access.":
       (l) => l.m48b85b75c4,
-  "Авто по цели или умению": (l) => l.mb97241f045,
-  "Automatic based on target or skill": (l) => l.mb97241f045,
+  "Авто по уровню цели": (l) => l.m65606b8f10,
+  "Auto by target level": (l) => l.m65606b8f10,
   "Автоматическая оценка использует заданное здоровье или ориентир по уровню и типу цели. Значения для конкретных монстров не подтверждены. Введённые вручную пороги имеют приоритет.":
       (l) => l.mf175ce8f5e,
   "Автоматически": (l) => l.m353cf589e9,
@@ -95,10 +101,6 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "База предмета": (l) => l.mc11be494c0,
   "Item base": (l) => l.mc11be494c0,
   "Базовая броня": (l) => l.m0ec805f186,
-  "Базовая броня определяется по уровню при выборе противника или использовании «Разрушителя брони». Введённое количество имеет приоритет, в том числе ноль. Снижение урона оценивается отдельно для каждого попадания.":
-      (l) => l.mf61bf2c40d,
-  "Selecting an enemy or using Armour Breaker enables level-based armour. A manual value, including zero, takes precedence. Damage reduction is estimated per hit.":
-      (l) => l.mf61bf2c40d,
   "Базовая броня показана для справки. Для её учёта выберите противника или включите расчёт брони в условиях.":
       (l) => l.maf593c1213,
   "Base armour is shown for reference. Select an enemy or enable armour calculation in the conditions to apply it.":
@@ -1478,6 +1480,10 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Plans, items, development options...": (l) => l.m1474fac529,
   "По умолчанию": (l) => l.mfd0560ebbf,
   "Default": (l) => l.mfd0560ebbf,
+  "По умолчанию броня зависит от уровня цели. Автоматический уровень ограничен 85-м. Введённое количество брони имеет приоритет, в том числе ноль. Броня снижает физический урон каждого попадания максимум на 75%.":
+      (l) => l.m5e51984a88,
+  "Default armour depends on target level. Automatic level is capped at 85. Manual armour takes precedence, including zero. Armour reduces physical damage by up to 75% per hit.":
+      (l) => l.m5e51984a88,
   "По условиям сборки": (l) => l.m7e9e86c61f,
   "Победы, %": (l) => l.m9b4c9ae587,
   "Повреждена привязка сборки к движку": (l) => l.m9fd15a00ec,
@@ -1539,6 +1545,8 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "PoB2Engine connected": (l) => l.mda6427ff8a,
   "Подтвердить очистку": (l) => l.m6287090984,
   "Confirm cleaning": (l) => l.m6287090984,
+  "Подтверждённый шанс крита, %": (l) => l.m037bc9bf2f,
+  "Confirmed critical hit chance, %": (l) => l.m037bc9bf2f,
   "Позже": (l) => l.m7996f71149,
   "Later": (l) => l.m7996f71149,
   "Поиск": (l) => l.m180f58ab97,
@@ -1831,6 +1839,8 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Calculation saved": (l) => l.mf59bc90ee5,
   "Расчёт сравнения…": (l) => l.m30a07ea432,
   "Calculating comparison…": (l) => l.m30a07ea432,
+  "Расчётный шанс попадания, %": (l) => l.m94217e825e,
+  "Estimated hit chance, %": (l) => l.m94217e825e,
   "Расчёты": (l) => l.m9b9370223c,
   "Calculations": (l) => l.m9b9370223c,
   "Расчёт…": (l) => l.m1e135b51f1,

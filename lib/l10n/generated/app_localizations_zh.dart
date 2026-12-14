@@ -54,6 +54,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mf070207e99 => 'CLI、MCP 和應用程式共用同一個工作階段。連線後即可開啟共用 XML 並變更角色等級。';
 
   @override
+  String get md2a401604c => 'DPS выбранной части';
+
+  @override
+  String get mafc2188f33 =>
+      'DPS выбранной части показывает урон при длительном применении без пауз из-за нехватки ресурсов. DPS ротации учитывает все включённые группы, задержки и расход ресурсов за выбранное время.';
+
+  @override
   String get m8c9a654b8c => '加入前 DPS';
 
   @override
@@ -194,7 +201,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get mb97241f045 => 'Авто по цели или умению';
+  String get m65606b8f10 => 'Авто по уровню цели';
 
   @override
   String get mf175ce8f5e =>
@@ -256,10 +263,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m0ec805f186 => 'Базовая броня';
-
-  @override
-  String get mf61bf2c40d =>
-      'Базовая броня определяется по уровню при выборе противника или использовании «Разрушителя брони». Введённое количество имеет приоритет, в том числе ноль. Снижение урона оценивается отдельно для каждого попадания.';
 
   @override
   String get maf593c1213 =>
@@ -3027,6 +3030,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get m5e51984a88 =>
+      'По умолчанию броня зависит от уровня цели. Автоматический уровень ограничен 85-м. Введённое количество брони имеет приоритет, в том числе ноль. Броня снижает физический урон каждого попадания максимум на 75%.';
+
+  @override
   String get m7e9e86c61f => 'По условиям сборки';
 
   @override
@@ -3143,6 +3150,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m6287090984 => '確認清潔';
+
+  @override
+  String get m037bc9bf2f => 'Подтверждённый шанс крита, %';
 
   @override
   String get m7996f71149 => '稍後';
@@ -3756,6 +3766,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m30a07ea432 => '正在計算比較…';
+
+  @override
+  String get m94217e825e => 'Расчётный шанс попадания, %';
 
   @override
   String get m9b9370223c => '計算';
@@ -5185,6 +5198,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mf070207e99 => 'CLI、MCP 和應用程式共用同一個工作階段。連線後即可開啟共用 XML 並變更角色等級。';
 
   @override
+  String get md2a401604c => 'DPS выбранной части';
+
+  @override
+  String get mafc2188f33 =>
+      'DPS выбранной части показывает урон при длительном применении без пауз из-за нехватки ресурсов. DPS ротации учитывает все включённые группы, задержки и расход ресурсов за выбранное время.';
+
+  @override
   String get m8c9a654b8c => '加入前 DPS';
 
   @override
@@ -5325,7 +5345,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get mb97241f045 => 'Авто по цели или умению';
+  String get m65606b8f10 => 'Авто по уровню цели';
 
   @override
   String get mf175ce8f5e =>
@@ -5387,10 +5407,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m0ec805f186 => 'Базовая броня';
-
-  @override
-  String get mf61bf2c40d =>
-      'Базовая броня определяется по уровню при выборе противника или использовании «Разрушителя брони». Введённое количество имеет приоритет, в том числе ноль. Снижение урона оценивается отдельно для каждого попадания.';
 
   @override
   String get maf593c1213 =>
@@ -8158,6 +8174,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get m5e51984a88 =>
+      'По умолчанию броня зависит от уровня цели. Автоматический уровень ограничен 85-м. Введённое количество брони имеет приоритет, в том числе ноль. Броня снижает физический урон каждого попадания максимум на 75%.';
+
+  @override
   String get m7e9e86c61f => 'По условиям сборки';
 
   @override
@@ -8274,6 +8294,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m6287090984 => '確認清潔';
+
+  @override
+  String get m037bc9bf2f => 'Подтверждённый шанс крита, %';
 
   @override
   String get m7996f71149 => '稍後';
@@ -8887,6 +8910,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m30a07ea432 => '正在計算比較…';
+
+  @override
+  String get m94217e825e => 'Расчётный шанс попадания, %';
 
   @override
   String get m9b9370223c => '計算';

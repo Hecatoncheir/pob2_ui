@@ -58,6 +58,8 @@ class _Formula extends StatelessWidget {
     return switch (stat) {
       'EstimatedKillSeconds' => 'Ожидаемое время боя, с',
       'EffectiveAccuracy' => 'Меткость на дистанции',
+      'EstimatedHitChance' => 'Расчётный шанс попадания, %',
+      'CritChance' => 'Подтверждённый шанс крита, %',
       _ => resistanceStats[stat] ?? resourceStats[stat] ?? statLabel(stat),
     };
   }

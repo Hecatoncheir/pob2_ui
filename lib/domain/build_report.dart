@@ -194,6 +194,7 @@ const armourEventStats = {
 };
 
 const skillDetails = {
+  'SkillPartDPS': 'DPS выбранной части',
   'BlinkCooldown': 'Перезарядка Скачка, с',
   'ManaPerRemnant': 'Мана за сгусток',
   'EffectiveGemLevel': 'Уровень с прибавками',

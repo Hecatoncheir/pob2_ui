@@ -55,6 +55,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'CLI, MCP und die App teilen eine Sitzung. Nach dem Verbinden kannst du die gemeinsame XML öffnen und die Charakterstufe ändern.';
 
   @override
+  String get md2a401604c => 'DPS выбранной части';
+
+  @override
+  String get mafc2188f33 =>
+      'DPS выбранной части показывает урон при длительном применении без пауз из-за нехватки ресурсов. DPS ротации учитывает все включённые группы, задержки и расход ресурсов за выбранное время.';
+
+  @override
   String get m8c9a654b8c => 'DPS vorher';
 
   @override
@@ -198,7 +205,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get mb97241f045 => 'Авто по цели или умению';
+  String get m65606b8f10 => 'Авто по уровню цели';
 
   @override
   String get mf175ce8f5e =>
@@ -260,10 +267,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m0ec805f186 => 'Базовая броня';
-
-  @override
-  String get mf61bf2c40d =>
-      'Базовая броня определяется по уровню при выборе противника или использовании «Разрушителя брони». Введённое количество имеет приоритет, в том числе ноль. Снижение урона оценивается отдельно для каждого попадания.';
 
   @override
   String get maf593c1213 =>
@@ -3098,6 +3101,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get m5e51984a88 =>
+      'По умолчанию броня зависит от уровня цели. Автоматический уровень ограничен 85-м. Введённое количество брони имеет приоритет, в том числе ноль. Броня снижает физический урон каждого попадания максимум на 75%.';
+
+  @override
   String get m7e9e86c61f => 'По условиям сборки';
 
   @override
@@ -3217,6 +3224,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m6287090984 => 'Bestätigen Sie die Reinigung';
+
+  @override
+  String get m037bc9bf2f => 'Подтверждённый шанс крита, %';
 
   @override
   String get m7996f71149 => 'Später';
@@ -3836,6 +3846,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m30a07ea432 => 'Vergleich wird berechnet…';
+
+  @override
+  String get m94217e825e => 'Расчётный шанс попадания, %';
 
   @override
   String get m9b9370223c => 'Berechnungen';

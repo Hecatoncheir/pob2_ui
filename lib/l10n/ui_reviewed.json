@@ -1,7 +1,12 @@
 {
   "locales": ["en", "fr", "de", "es", "pt_BR", "ja", "ko", "th", "zh_Hant"],
   "english": {
-    "Авто по цели или умению": "Automatic based on target or skill",
+    "DPS выбранной части": "Selected part DPS",
+    "Подтверждённый шанс крита, %": "Confirmed critical hit chance, %",
+    "Расчётный шанс попадания, %": "Estimated hit chance, %",
+    "Авто по уровню цели": "Auto by target level",
+    "По умолчанию броня зависит от уровня цели. Автоматический уровень ограничен 85-м. Введённое количество брони имеет приоритет, в том числе ноль. Броня снижает физический урон каждого попадания максимум на 75%.": "Default armour depends on target level. Automatic level is capped at 85. Manual armour takes precedence, including zero. Armour reduces physical damage by up to 75% per hit.",
+    "DPS выбранной части показывает урон при длительном применении без пауз из-за нехватки ресурсов. DPS ротации учитывает все включённые группы, задержки и расход ресурсов за выбранное время.": "Selected part DPS assumes sustained use with sufficient resources. Rotation DPS accounts for all included groups, delays and resource costs over the selected time.",
     "Броня полностью разрушена. Бонус действует на попадания и не усиливает постепенный урон.": "Armour is fully broken. The bonus applies to hits and has no effect on damage over time.",
     "Дополнительный DPS от разрушения брони": "Extra DPS from broken armour",
     "Дополнительный физический урон от попаданий, %": "Increased physical damage taken from hits, %",
@@ -10,7 +15,6 @@
     "Оценка по базовой броне для уровня противника": "Estimated from base armour at the target’s level",
     "Оценка по заданной броне противника": "Estimated from the specified enemy armour",
     "Полное разрушение брони увеличивает физический урон от попаданий на 25%. Расколотая броня добавляет ещё 25% и требует полного разрушения.": "Fully Broken Armour increases physical damage taken from hits by 25%. Sundered Armour adds another 25% and requires Fully Broken Armour.",
-    "Базовая броня определяется по уровню при выборе противника или использовании «Разрушителя брони». Введённое количество имеет приоритет, в том числе ноль. Снижение урона оценивается отдельно для каждого попадания.": "Selecting an enemy or using Armour Breaker enables level-based armour. A manual value, including zero, takes precedence. Damage reduction is estimated per hit.",
     "Разрушено брони цели": "Armour broken on target",
     "Снижение физического урона вручную, %": "Manual physical damage reduction, %",
     "Снижение физического урона задано вручную. Броня не применяется повторно.": "Physical damage reduction is set manually. Armour does not apply a second time.",

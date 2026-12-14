@@ -194,6 +194,18 @@ abstract class AppLocalizations {
   /// **'CLI, MCP and the app share a session. Connect to open the shared XML and change the character level.'**
   String get mf070207e99;
 
+  /// DPS выбранной части
+  ///
+  /// In en, this message translates to:
+  /// **'Selected part DPS'**
+  String get md2a401604c;
+
+  /// DPS выбранной части показывает урон при длительном применении без пауз из-за нехватки ресурсов. DPS ротации учитывает все включённые группы, задержки и расход ресурсов за выбранное время.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected part DPS assumes sustained use with sufficient resources. Rotation DPS accounts for all included groups, delays and resource costs over the selected time.'**
+  String get mafc2188f33;
+
   /// DPS до
   ///
   /// In en, this message translates to:
@@ -429,11 +441,11 @@ abstract class AppLocalizations {
   /// **'Авто · {p0}'**
   String m1e2d243fd8(String p0);
 
-  /// Авто по цели или умению
+  /// Авто по уровню цели
   ///
   /// In en, this message translates to:
-  /// **'Automatic based on target or skill'**
-  String get mb97241f045;
+  /// **'Auto by target level'**
+  String get m65606b8f10;
 
   /// Автоматическая оценка использует заданное здоровье или ориентир по уровню и типу цели. Значения для конкретных монстров не подтверждены. Введённые вручную пороги имеют приоритет.
   ///
@@ -542,12 +554,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Базовая броня'**
   String get m0ec805f186;
-
-  /// Базовая броня определяется по уровню при выборе противника или использовании «Разрушителя брони». Введённое количество имеет приоритет, в том числе ноль. Снижение урона оценивается отдельно для каждого попадания.
-  ///
-  /// In en, this message translates to:
-  /// **'Selecting an enemy or using Armour Breaker enables level-based armour. A manual value, including zero, takes precedence. Damage reduction is estimated per hit.'**
-  String get mf61bf2c40d;
 
   /// Базовая броня показана для справки. Для её учёта выберите противника или включите расчёт брони в условиях.
   ///
@@ -5746,6 +5752,12 @@ abstract class AppLocalizations {
   /// **'По умолчанию · {p0}%'**
   String m2ea7e62902(String p0);
 
+  /// По умолчанию броня зависит от уровня цели. Автоматический уровень ограничен 85-м. Введённое количество брони имеет приоритет, в том числе ноль. Броня снижает физический урон каждого попадания максимум на 75%.
+  ///
+  /// In en, this message translates to:
+  /// **'Default armour depends on target level. Automatic level is capped at 85. Manual armour takes precedence, including zero. Armour reduces physical damage by up to 75% per hit.'**
+  String get m5e51984a88;
+
   /// По условиям сборки
   ///
   /// In en, this message translates to:
@@ -5979,6 +5991,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirm cleaning'**
   String get m6287090984;
+
+  /// Подтверждённый шанс крита, %
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed critical hit chance, %'**
+  String get m037bc9bf2f;
 
   /// Позже
   ///
@@ -7131,6 +7149,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calculating comparison…'**
   String get m30a07ea432;
+
+  /// Расчётный шанс попадания, %
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated hit chance, %'**
+  String get m94217e825e;
 
   /// Расчёты
   ///

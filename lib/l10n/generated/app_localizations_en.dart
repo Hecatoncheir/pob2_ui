@@ -55,6 +55,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'CLI, MCP and the app share a session. Connect to open the shared XML and change the character level.';
 
   @override
+  String get md2a401604c => 'Selected part DPS';
+
+  @override
+  String get mafc2188f33 =>
+      'Selected part DPS assumes sustained use with sufficient resources. Rotation DPS accounts for all included groups, delays and resource costs over the selected time.';
+
+  @override
   String get m8c9a654b8c => 'DPS before';
 
   @override
@@ -197,7 +204,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get mb97241f045 => 'Automatic based on target or skill';
+  String get m65606b8f10 => 'Auto by target level';
 
   @override
   String get mf175ce8f5e =>
@@ -259,10 +266,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m0ec805f186 => 'Базовая броня';
-
-  @override
-  String get mf61bf2c40d =>
-      'Selecting an enemy or using Armour Breaker enables level-based armour. A manual value, including zero, takes precedence. Damage reduction is estimated per hit.';
 
   @override
   String get maf593c1213 =>
@@ -3061,6 +3064,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get m5e51984a88 =>
+      'Default armour depends on target level. Automatic level is capped at 85. Manual armour takes precedence, including zero. Armour reduces physical damage by up to 75% per hit.';
+
+  @override
   String get m7e9e86c61f => 'По условиям сборки';
 
   @override
@@ -3177,6 +3184,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m6287090984 => 'Confirm cleaning';
+
+  @override
+  String get m037bc9bf2f => 'Confirmed critical hit chance, %';
 
   @override
   String get m7996f71149 => 'Later';
@@ -3792,6 +3802,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m30a07ea432 => 'Calculating comparison…';
+
+  @override
+  String get m94217e825e => 'Estimated hit chance, %';
 
   @override
   String get m9b9370223c => 'Calculations';

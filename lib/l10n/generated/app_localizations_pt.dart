@@ -55,6 +55,13 @@ class AppLocalizationsPt extends AppLocalizations {
       'A CLI, o MCP e o aplicativo compartilham uma sessão. Conecte-se para abrir o XML compartilhado e mudar o nível do personagem.';
 
   @override
+  String get md2a401604c => 'DPS выбранной части';
+
+  @override
+  String get mafc2188f33 =>
+      'DPS выбранной части показывает урон при длительном применении без пауз из-за нехватки ресурсов. DPS ротации учитывает все включённые группы, задержки и расход ресурсов за выбранное время.';
+
+  @override
   String get m8c9a654b8c => 'DPS antes';
 
   @override
@@ -198,7 +205,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get mb97241f045 => 'Авто по цели или умению';
+  String get m65606b8f10 => 'Авто по уровню цели';
 
   @override
   String get mf175ce8f5e =>
@@ -260,10 +267,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m0ec805f186 => 'Базовая броня';
-
-  @override
-  String get mf61bf2c40d =>
-      'Базовая броня определяется по уровню при выборе противника или использовании «Разрушителя брони». Введённое количество имеет приоритет, в том числе ноль. Снижение урона оценивается отдельно для каждого попадания.';
 
   @override
   String get maf593c1213 =>
@@ -3076,6 +3079,10 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get m5e51984a88 =>
+      'По умолчанию броня зависит от уровня цели. Автоматический уровень ограничен 85-м. Введённое количество брони имеет приоритет, в том числе ноль. Броня снижает физический урон каждого попадания максимум на 75%.';
+
+  @override
   String get m7e9e86c61f => 'По условиям сборки';
 
   @override
@@ -3193,6 +3200,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m6287090984 => 'Confirme a limpeza';
+
+  @override
+  String get m037bc9bf2f => 'Подтверждённый шанс крита, %';
 
   @override
   String get m7996f71149 => 'Mais tarde';
@@ -3810,6 +3820,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m30a07ea432 => 'Calculando a comparação…';
+
+  @override
+  String get m94217e825e => 'Расчётный шанс попадания, %';
 
   @override
   String get m9b9370223c => 'Cálculos';
@@ -5273,6 +5286,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'A CLI, o MCP e o aplicativo compartilham uma sessão. Conecte-se para abrir o XML compartilhado e mudar o nível do personagem.';
 
   @override
+  String get md2a401604c => 'DPS выбранной части';
+
+  @override
+  String get mafc2188f33 =>
+      'DPS выбранной части показывает урон при длительном применении без пауз из-за нехватки ресурсов. DPS ротации учитывает все включённые группы, задержки и расход ресурсов за выбранное время.';
+
+  @override
   String get m8c9a654b8c => 'DPS antes';
 
   @override
@@ -5416,7 +5436,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
-  String get mb97241f045 => 'Авто по цели или умению';
+  String get m65606b8f10 => 'Авто по уровню цели';
 
   @override
   String get mf175ce8f5e =>
@@ -5478,10 +5498,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m0ec805f186 => 'Базовая броня';
-
-  @override
-  String get mf61bf2c40d =>
-      'Базовая броня определяется по уровню при выборе противника или использовании «Разрушителя брони». Введённое количество имеет приоритет, в том числе ноль. Снижение урона оценивается отдельно для каждого попадания.';
 
   @override
   String get maf593c1213 =>
@@ -8294,6 +8310,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
+  String get m5e51984a88 =>
+      'По умолчанию броня зависит от уровня цели. Автоматический уровень ограничен 85-м. Введённое количество брони имеет приоритет, в том числе ноль. Броня снижает физический урон каждого попадания максимум на 75%.';
+
+  @override
   String get m7e9e86c61f => 'По условиям сборки';
 
   @override
@@ -8411,6 +8431,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m6287090984 => 'Confirme a limpeza';
+
+  @override
+  String get m037bc9bf2f => 'Подтверждённый шанс крита, %';
 
   @override
   String get m7996f71149 => 'Mais tarde';
@@ -9028,6 +9051,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m30a07ea432 => 'Calculando a comparação…';
+
+  @override
+  String get m94217e825e => 'Расчётный шанс попадания, %';
 
   @override
   String get m9b9370223c => 'Cálculos';

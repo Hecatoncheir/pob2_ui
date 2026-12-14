@@ -430,6 +430,13 @@ List<Widget> _statRows(BuildReport report, Map<String, String> entries) {
   return [
     if (showTable) ResourceTable(report.stats),
     if (entries.containsKey('FullDPS')) ...[
+      if (report.stats['SkillPartDPS'] is num)
+        const Padding(
+          padding: EdgeInsets.only(bottom: 8),
+          child: AppText(
+            'DPS выбранной части показывает урон при длительном применении без пауз из-за нехватки ресурсов. DPS ротации учитывает все включённые группы, задержки и расход ресурсов за выбранное время.',
+          ),
+        ),
       ChargeTable(report.stats),
       if (report.stats['EnemyLeechResistance'] is num) LeechTable(report.stats),
     ],

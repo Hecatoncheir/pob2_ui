@@ -347,7 +347,7 @@ class _ConditionsViewState extends State<ConditionsView> {
       'Авто · ${widget.model.state.report!.combatLabel ?? 'Начало боя'}',
     'thresholdMode' => 'Оценивать незаданные пороги',
     'electrocutionThreshold' => 'Не задано',
-    'useEnemyArmour' => 'Авто по цели или умению',
+    'useEnemyArmour' => 'Авто по уровню цели',
     'enemyProfile' => 'По условиям сборки',
     'stormOrder' => 'Гроза → сферы → прямые чары',
     'enemyResistanceVariant' => 'Вариант 1',
