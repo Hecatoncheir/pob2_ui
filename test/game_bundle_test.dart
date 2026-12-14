@@ -72,6 +72,22 @@ void main() {
     );
   });
 
+  late final warrior = GggTreeArt.load(
+    'Warrior',
+    pack: GamePack(root, GameFile.tree),
+  );
+  test('Дуги и прямые соответствуют связям дерева GGG', () async {
+    final art = await warrior;
+    final orbits = art!.orbits;
+    // Развилка у узла характеристик и соседнее кольцо из экспорта GGG.
+    expect(orbits.sweep(56045, 24647), closeTo(-1.234, .01));
+    expect(orbits.sweep(24647, 56045), -orbits.sweep(56045, 24647));
+    expect(orbits.sweep(58182, 7344).abs(), closeTo(1.5708, .001));
+    expect(orbits.sweep(56045, 11604), 0);
+    // Явная прямая на общем кольце.
+    expect(orbits.sweep(10267, 8456), 0);
+  });
+
   test(
     'Вестник войны в обзоре и вблизи получает свой портрет из клиента',
     () async {
@@ -80,16 +96,13 @@ void main() {
         await fileSha256(File(asset)),
         '6ff2b700cbccd8d72fb6ce91d4df2d95ed80ef6418ecddfa63c68dd9a4d179b0',
       );
-      final art = await GggTreeArt.load(
-        'Warrior',
-        pack: GamePack(root, GameFile.tree),
-      );
+      final art = (await warrior)!;
       for (final overview in [true, false]) {
         final recorder = ui.PictureRecorder();
         final canvas = ui.Canvas(recorder);
         for (final index in [0, 2]) {
           final bounds = ui.Rect.fromLTWH(index * 50.0, 0, 100, 100);
-          art!.branch(
+          art.branch(
             canvas,
             bounds,
             'classWarrior:Class$index',

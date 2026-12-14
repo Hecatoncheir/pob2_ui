@@ -3,17 +3,20 @@ import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../data/tree_orbits.dart';
 import '../domain/tree_geometry.dart';
 import '../domain/tree_progression.dart';
 import 'core/spark_theme.dart';
 import 'ggg_tree_art.dart';
+import 'tree_link.dart';
 
 const treeCanvasExtent = 1800.0;
 const firstTreePathColor = Color(0xFFFFB454);
 const secondTreePathColor = Color(0xFF51D9D1);
 
 class TreeScene {
-  TreeScene(this.tree) {
+  TreeScene(this.tree, {TreeOrbits? orbits})
+    : orbits = orbits ?? const TreeOrbits.empty() {
     final xs = tree.nodes.map((node) => node.x);
     final ys = tree.nodes.map((node) => node.y);
     final left = xs.reduce(math.min), top = ys.reduce(math.min);
@@ -54,6 +57,22 @@ class TreeScene {
     }
   }
   final TreeGeometry tree;
+  final TreeOrbits orbits;
+
+  // Геометрию строим один раз, независимо от масштаба и направления обхода.
+  late final _links = {
+    for (final (a, b) in tree.edges)
+      if (nodes.containsKey(a) && nodes.containsKey(b) && drawsEdge(a, b))
+        _key(a, b): TreeLink(
+          points[a]!,
+          points[b]!,
+          orbits.sweep(nodes[a]!.sourceId ?? a, nodes[b]!.sourceId ?? b),
+        ),
+  };
+
+  static (int, int) _key(int a, int b) => a < b ? (a, b) : (b, a);
+  TreeLink? link(int a, int b) => _links[_key(a, b)];
+
   Offset center = Offset.zero;
   late final start =
       points[tree.nodes
@@ -205,12 +224,8 @@ class TreePainter extends CustomPainter {
           for (var index = 1; index < ids.length; index++)
             (ids[index - 1], ids[index]),
         ];
-    for (final (a, b) in edges.where(
-      (edge) => scene.drawsEdge(edge.$1, edge.$2),
-    )) {
-      final start = scene.points[a];
-      final end = scene.points[b];
-      if (start != null && end != null) canvas.drawLine(start, end, paint);
+    for (final (a, b) in edges) {
+      scene.link(a, b)?.draw(canvas, paint);
     }
     for (final id in ids) {
       if (scene.nodes[id] case final node?) {
@@ -278,14 +293,12 @@ class TreePainter extends CustomPainter {
   void _route(Canvas canvas) {
     if (hoverPath.length < 2) return;
     final pen = Paint()
+      ..style = PaintingStyle.stroke
       ..color = const Color(0xff76ffad)
       ..strokeWidth = 2.3 / zoom
       ..strokeCap = StrokeCap.round;
     for (var i = 1; i < hoverPath.length; i++) {
-      final a = hoverPath[i - 1], b = hoverPath[i];
-      final start = scene.points[a], end = scene.points[b];
-      if (start != null && end != null && scene.drawsEdge(a, b))
-        canvas.drawLine(start, end, pen);
+      scene.link(hoverPath[i - 1], hoverPath[i])?.draw(canvas, pen);
     }
   }
 
@@ -416,52 +429,55 @@ class TreePainter extends CustomPainter {
 
   void _connections(Canvas canvas) {
     final line = Paint()
+      ..style = PaintingStyle.stroke
       ..color = const Color(0xFF494F44)
       ..strokeWidth = 1.2 / zoom;
     final active = Paint()
+      ..style = PaintingStyle.stroke
       ..color = Spark.sage
       ..strokeWidth = 2.2 / zoom;
-    for (final (a, b) in scene.tree.edges) {
-      _connection(canvas, a, b, line, active);
+    final clip = visible.inflate(2);
+    for (final MapEntry(key: (a, b), value: link) in scene._links.entries) {
+      if (!clip.overlaps(link.bounds)) continue;
+      _connection(canvas, link, scene.nodes[a]!, scene.nodes[b]!, line, active);
     }
   }
 
-  bool _setLine(Canvas canvas, TreeNode a, TreeNode b) {
+  Paint? _setLine(TreeNode a, TreeNode b) {
     final one = a.allocationMode, two = b.allocationMode;
-    if (one == 0 && two == 0) return false;
+    if (one == 0 && two == 0) return null;
     final connected = one == 0 || two == 0 || one == two;
-    final color = connected
-        ? _setColor(math.max(one, two))
-        : const Color(0xff403a31);
-    canvas.drawLine(
-      scene.points[a.id]!,
-      scene.points[b.id]!,
-      Paint()
-        ..color = color
-        ..strokeWidth = (connected ? 2.4 : 1.0) / zoom,
-    );
-    return true;
+    return Paint()
+      ..style = PaintingStyle.stroke
+      ..color = connected
+          ? _setColor(math.max(one, two))
+          : const Color(0xff403a31)
+      ..strokeWidth = (connected ? 2.4 : 1.0) / zoom;
   }
 
-  void _connection(Canvas canvas, int a, int b, Paint line, Paint active) {
-    final start = scene.points[a], end = scene.points[b];
-    if (start == null || end == null) return;
-    if (!scene.drawsEdge(a, b)) return;
-    if (!visible.overlaps(Rect.fromPoints(start, end).inflate(2))) return;
-    final allocated = scene.nodes[a]!.allocated && scene.nodes[b]!.allocated;
-    if (allocated && _setLine(canvas, scene.nodes[a]!, scene.nodes[b]!)) return;
-    if (ggg != null && scene.scale * zoom >= .044) {
+  void _connection(
+    Canvas canvas,
+    TreeLink link,
+    TreeNode a,
+    TreeNode b,
+    Paint line,
+    Paint active,
+  ) {
+    final allocated = a.allocated && b.allocated;
+    final setLine = allocated ? _setLine(a, b) : null;
+    if (setLine != null) {
+      link.draw(canvas, setLine);
+    } else if (ggg != null && scene.scale * zoom >= .044) {
       ggg!.line(
         canvas,
-        start,
-        end,
+        link,
         scene.scale,
         allocated,
-        branch: scene.nodes[a]!.portrait != null,
+        branch: a.portrait != null,
       );
-      return;
+    } else {
+      link.draw(canvas, allocated ? active : line);
     }
-    canvas.drawLine(start, end, allocated ? active : line);
   }
 
   bool _matches(TreeNode node) =>

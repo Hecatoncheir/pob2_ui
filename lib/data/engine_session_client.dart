@@ -804,6 +804,7 @@ class EngineSessionClient
 
   static TreeNode _geometryNode(builds.TreeGeometryNode value) => TreeNode(
     id: value.id,
+    sourceId: value.sourceId == 0 ? null : value.sourceId,
     x: value.x,
     y: value.y,
     name: value.name,

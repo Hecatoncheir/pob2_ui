@@ -1,18 +1,20 @@
-import '../domain/game_version.dart';
-
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:archive/archive.dart';
+import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/client_catalog.dart';
 import '../data/game_pack.dart';
+import '../data/tree_orbits.dart';
+import '../domain/game_version.dart';
 import '../domain/tree_geometry.dart';
 import 'loaded_tree_artwork.dart';
+import 'tree_link.dart';
 
 class _Sheet {
   _Sheet(this.image, this.frames);
@@ -51,14 +53,15 @@ class _Atlas {
     this.active,
     this.inactive,
     this.frames,
-    this.lines,
     this.start,
     this.effects,
     this.dimEffects,
     this.portraits,
+    this.orbits,
   );
-  final _Sheet active, inactive, frames, lines, start, effects, dimEffects;
+  final _Sheet active, inactive, frames, start, effects, dimEffects;
   final Map<String, _Sheet> portraits;
+  final TreeOrbits orbits;
   static final shared = load(GamePack(ClientCatalog.profile(), GameFile.tree));
 
   // В атласе GGG 1.0.0 для Вестника войны повторяется портрет Воина.
@@ -88,6 +91,8 @@ class _Atlas {
     final file = await pack.verified();
     if (file == null) return null;
     final zip = ZipDecoder().decodeBytes(await file.readAsBytes());
+    const data = 'poe2-skilltree-export-${GameVersion.tree}/data.json';
+    final orbits = compute(TreeOrbits.decode, zip.find(data)!.content);
     final names = zip.files
         .map((file) => file.name.split('/').last)
         .where(
@@ -98,7 +103,6 @@ class _Atlas {
       _Sheet.load(zip, 'skills'),
       _Sheet.load(zip, 'skills-disabled'),
       _Sheet.load(zip, 'frame'),
-      _Sheet.load(zip, 'line'),
       _Sheet.load(zip, 'group-background', width: 2048),
       _Sheet.load(zip, 'mastery-effect-active'),
       _Sheet.load(zip, 'mastery-effect-disabled'),
@@ -106,7 +110,7 @@ class _Atlas {
         _Sheet.load(zip, name, width: name == 'background-witch' ? 1920 : 1280),
     ], cleanUp: (sheet) => sheet.image.dispose());
     final portraits = {
-      for (final sheet in sheets.skip(7))
+      for (final sheet in sheets.skip(6))
         for (final key in sheet.frames.keys) key: sheet,
     };
     await _loadWarbringer(portraits);
@@ -117,8 +121,8 @@ class _Atlas {
       sheets[3],
       sheets[4],
       sheets[5],
-      sheets[6],
       portraits,
+      await orbits,
     );
   }
 }
@@ -126,6 +130,7 @@ class _Atlas {
 class GggTreeArt {
   GggTreeArt._(this._atlas, this._portrait, this._className);
   final _Atlas _atlas;
+  TreeOrbits get orbits => _atlas.orbits;
   final _Sheet _portrait;
   final String _className;
   final _paint = Paint()..filterQuality = FilterQuality.medium;
@@ -222,36 +227,38 @@ class GggTreeArt {
     );
   }
 
+  // Золотая подсветка и тёмная окантовка повторяют профиль соединителя GGG.
+  static const _lit = [
+    (34.0, Color(0x2466502e)),
+    (25.0, Color(0x56776131)),
+    (17.0, Color(0x989b7333)),
+    (11.0, Color(0xffcca464)),
+    (7.0, Color(0xffb79e69)),
+    (4.0, Color(0xffdec598)),
+    (2.0, Color(0xfffffcdc)),
+  ];
+  static const _dim = [(11.0, Color(0xff4a4337)), (7.0, Color(0xff1a150c))];
+  final _stroke = Paint()..style = PaintingStyle.stroke;
+
   void line(
     Canvas canvas,
-    Offset a,
-    Offset b,
+    TreeLink link,
     double scale,
     bool active, {
     bool branch = false,
   }) {
-    final sheet = _atlas.lines;
-    final rect =
-        sheet.frames[active
-            ? 'line:LineConnectorActive'
-            : 'line:LineConnectorNormal']!;
-    final delta = b - a;
-    final height = rect.height * scale * 2;
-    canvas.save();
-    canvas.translate(a.dx, a.dy);
-    canvas.rotate(delta.direction);
-    canvas.drawImageRect(
-      sheet.image,
-      rect,
-      Rect.fromLTWH(0, -height / 2, delta.distance, height),
-      _paint,
-    );
-    canvas.restore();
+    for (final (width, color) in active ? _lit : _dim) {
+      link.draw(
+        canvas,
+        _stroke
+          ..strokeWidth = width * scale
+          ..color = color,
+      );
+    }
     if (branch && !active) {
-      canvas.drawLine(
-        a,
-        b,
-        Paint()
+      link.draw(
+        canvas,
+        _stroke
           ..strokeWidth = scale * 10
           ..color = const Color(0x9eb39870),
       );

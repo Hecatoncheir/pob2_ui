@@ -91,12 +91,11 @@ class _MinimapGeometry {
   final links = Path(), allocatedLinks = Path();
 
   void _addLink(TreeScene scene, int a, int b) {
-    final start = scene.points[a], end = scene.points[b];
-    if (start == null || end == null || !scene.drawsEdge(a, b)) return;
+    final link = scene.link(a, b);
+    if (link == null) return;
     final path = scene.nodes[a]!.allocated && scene.nodes[b]!.allocated
         ? allocatedLinks
         : links;
-    path.moveTo(start.dx, start.dy);
-    path.lineTo(end.dx, end.dy);
+    link.appendTo(path);
   }
 }

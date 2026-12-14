@@ -108,7 +108,11 @@ class _TreeViewState extends State<TreeView>
       if (!mounted || name != _gggClass) {
         return;
       }
-      if (next != null) setState(() => _ggg = next);
+      if (next == null) return;
+      setState(() {
+        _ggg = next;
+        scene = TreeScene(widget.tree, orbits: next.orbits);
+      });
     } on Exception catch (error) {
       if (mounted)
         setState(() => decodeError = 'Не удалось открыть атлас GGG. $error');
@@ -161,7 +165,7 @@ class _TreeViewState extends State<TreeView>
     _planPath = const [];
     WidgetsBinding.instance.addPostFrameCallback((_) => _refreshPower());
     final previous = scene;
-    final next = scene = TreeScene(widget.tree);
+    final next = scene = TreeScene(widget.tree, orbits: _ggg?.orbits);
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => _refreshScene(previous, next),
     );

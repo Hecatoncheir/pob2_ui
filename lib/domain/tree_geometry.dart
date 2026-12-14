@@ -8,6 +8,7 @@ typedef TreeMastery = ({Map<int, List<String>> effects, int? activeEffect});
 class TreeNode {
   const TreeNode({
     required this.id,
+    this.sourceId,
     required this.x,
     required this.y,
     required this.name,
@@ -34,6 +35,7 @@ class TreeNode {
         when x.isFinite && y.isFinite =>
       TreeNode(
         id: id,
+        sourceId: json['sourceId'] as int?,
         x: x.toDouble(),
         y: y.toDouble(),
         name: name,
@@ -51,6 +53,7 @@ class TreeNode {
     _ => throw const FormatException('Некорректный узел дерева Go'),
   };
   final int id;
+  final int? sourceId;
   final double x, y;
   final String name, kind;
   final bool allocated;
