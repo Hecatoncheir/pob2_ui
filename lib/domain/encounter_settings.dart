@@ -1,6 +1,17 @@
 import 'build_report.dart';
 
 extension EncounterSettings on BuildReport {
+  JsonMap get opponentSources => jsonMap(jsonMap(raw['opponent'])['sources']);
+
+  String targetSource(String key) => switch (opponentSources[key]) {
+    'template' => ' · шаблон GGG',
+    'manual' => ' · вручную',
+    'manualFinal' => ' · итог задан вручную',
+    'manualScaled' => ' · с поправками карты',
+    'default' => ' · по умолчанию',
+    _ => '',
+  };
+
   String? get combatMode => jsonMap(raw['opponent'])['combatMode'] as String?;
 
   String? get combatLabel => switch (combatMode) {

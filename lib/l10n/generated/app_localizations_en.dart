@@ -13,6 +13,21 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get m3e3021cc1b => ' · вручную';
+
+  @override
+  String get m153e5501c4 => ' · итог задан вручную';
+
+  @override
+  String get mf806c3dc73 => ' · по умолчанию';
+
+  @override
+  String get mcf26eb8617 => ' · с поправками карты';
+
+  @override
+  String get med561ecfbc => ' · шаблон GGG';
+
+  @override
   String get m49de42d331 => '+ Дух';
 
   @override
@@ -1490,6 +1505,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m194b0e923a => 'Здоровье за применение';
+
+  @override
+  String m68b9a33c81(String p0) {
+    return 'Здоровье$p0';
+  }
 
   @override
   String get ma4bb19e143 => 'Green';
@@ -3575,6 +3595,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m359497aff5 => 'Profile';
 
   @override
+  String get mb87e41d1b3 =>
+      'Профиль определяет тип цели. Индивидуальные свойства босса и фазы боя могут отличаться.';
+
+  @override
   String get me881a16f50 => 'Server profile';
 
   @override
@@ -4134,10 +4158,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m503c6108e7 => 'Сопротивление молнии';
 
   @override
-  String get m9080724c66 => 'Сопротивление молнии, %';
+  String m6a7bf28b87(String p0) {
+    return 'Сопротивление молнии, %$p0';
+  }
 
   @override
   String get m506204b87d => 'Сопротивление огню';
+
+  @override
+  String m93b5aedcc4(String p0) {
+    return 'Сопротивление огню, %$p0';
+  }
 
   @override
   String get m3d0f76fe55 => 'Сопротивление похищению, %';
@@ -4146,7 +4177,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m5dba6fefc4 => 'Сопротивление хаосу';
 
   @override
+  String m0db4bb09fe(String p0) {
+    return 'Сопротивление хаосу, %$p0';
+  }
+
+  @override
   String get m93ec231a50 => 'Сопротивление холоду';
+
+  @override
+  String m195c71d118(String p0) {
+    return 'Сопротивление холоду, %$p0';
+  }
 
   @override
   String get m62bb423bd3 => 'Resistances';
@@ -4878,8 +4919,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m2b7ec4a283 => 'What should this milestone apply?';
 
   @override
-  String m67737b0d5c(String p0) {
-    return 'Шаблон и базовые значения · $p0%';
+  String md051717784(String p0) {
+    return 'Шаблон GGG · $p0%';
   }
 
   @override

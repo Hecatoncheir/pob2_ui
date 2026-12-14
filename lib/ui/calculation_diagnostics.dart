@@ -112,6 +112,13 @@ class EncounterSummary extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 6),
                 child: AppText('Состояние персонажа · $mode'),
               ),
+            if (report.opponentSources['profile'] == 'client')
+              const Padding(
+                padding: EdgeInsets.only(top: 6),
+                child: AppText(
+                  'Профиль определяет тип цели. Индивидуальные свойства босса и фазы боя могут отличаться.',
+                ),
+              ),
             if (report.armourLabel case final armour?)
               Padding(
                 padding: const EdgeInsets.only(top: 6),
@@ -132,7 +139,7 @@ class EncounterSummary extends StatelessWidget {
               runSpacing: 7,
               children: [
                 for (final e in {
-                  'EnemyLife': 'Здоровье',
+                  'EnemyLife': 'Здоровье${report.targetSource('enemyLife')}',
                   'EnemyEnergyShield': 'Щит',
                   if (!s.containsKey('FinalEnemyArmour')) ...{
                     if (s.containsKey('EnemyArmourBeforeBreak'))
@@ -152,7 +159,14 @@ class EncounterSummary extends StatelessWidget {
                       'Снижение физического урона вручную, %',
                   'EnemyAccuracy': 'Меткость',
                   'EnemyEvasion': 'Уклонение',
-                  'EnemyLightningResist': 'Сопротивление молнии, %',
+                  'EnemyFireResist':
+                      'Сопротивление огню, %${report.targetSource('enemyFireResist')}',
+                  'EnemyColdResist':
+                      'Сопротивление холоду, %${report.targetSource('enemyColdResist')}',
+                  'EnemyLightningResist':
+                      'Сопротивление молнии, %${report.targetSource('enemyLightningResist')}',
+                  'EnemyChaosResist':
+                      'Сопротивление хаосу, %${report.targetSource('enemyChaosResist')}',
                   'TargetKillPct': 'Победы, %',
                   'TargetKillSeconds': 'До убийства при победе, с',
                   'EstimatedKillSeconds': 'До убийства, с',

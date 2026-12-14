@@ -10,6 +10,26 @@ import 'package:pob2_ui/ui/opponent_picker.dart';
 import 'package:pob2_ui/ui/window_frame.dart';
 
 void main() {
+  test('Явный ноль сопротивления отличается от шаблона и допущения', () {
+    final report = BuildReport.fromJson({
+      'source': 'ggg-native',
+      'stats': {'EnemyColdResist': 0, 'EnemyLightningResist': 45},
+      'opponent': {
+        'sources': {
+          'enemyColdResist': 'manual',
+          'enemyLightningResist': 'template',
+          'enemyChaosResist': 'default',
+          'enemyLife': 'manualFinal',
+        },
+      },
+    });
+    expect(report.targetSource('enemyColdResist'), contains('вручную'));
+    expect(report.targetSource('enemyLightningResist'), contains('GGG'));
+    expect(report.targetSource('enemyChaosResist'), contains('по умолчанию'));
+    expect(report.targetSource('enemyLife'), contains('итог'));
+    expect(report.targetSource('enemyFireResist'), isEmpty);
+  });
+
   testWidgets('В отчёте различимы ручные значения и оценки порогов', (
     tester,
   ) async {

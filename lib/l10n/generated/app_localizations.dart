@@ -116,6 +116,36 @@ abstract class AppLocalizations {
     Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
   ];
 
+  ///  · вручную
+  ///
+  /// In en, this message translates to:
+  /// **' · вручную'**
+  String get m3e3021cc1b;
+
+  ///  · итог задан вручную
+  ///
+  /// In en, this message translates to:
+  /// **' · итог задан вручную'**
+  String get m153e5501c4;
+
+  ///  · по умолчанию
+  ///
+  /// In en, this message translates to:
+  /// **' · по умолчанию'**
+  String get mf806c3dc73;
+
+  ///  · с поправками карты
+  ///
+  /// In en, this message translates to:
+  /// **' · с поправками карты'**
+  String get mcf26eb8617;
+
+  ///  · шаблон GGG
+  ///
+  /// In en, this message translates to:
+  /// **' · шаблон GGG'**
+  String get med561ecfbc;
+
   /// + Дух
   ///
   /// In en, this message translates to:
@@ -2858,6 +2888,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Здоровье за применение'**
   String get m194b0e923a;
+
+  /// Здоровье{p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Здоровье{p0}'**
+  String m68b9a33c81(String p0);
 
   /// Зелёный
   ///
@@ -6730,6 +6766,12 @@ abstract class AppLocalizations {
   /// **'Profile'**
   String get m359497aff5;
 
+  /// Профиль определяет тип цели. Индивидуальные свойства босса и фазы боя могут отличаться.
+  ///
+  /// In en, this message translates to:
+  /// **'Профиль определяет тип цели. Индивидуальные свойства босса и фазы боя могут отличаться.'**
+  String get mb87e41d1b3;
+
   /// Профиль сервера
   ///
   /// In en, this message translates to:
@@ -7780,17 +7822,23 @@ abstract class AppLocalizations {
   /// **'Сопротивление молнии'**
   String get m503c6108e7;
 
-  /// Сопротивление молнии, %
+  /// Сопротивление молнии, %{p0}
   ///
   /// In en, this message translates to:
-  /// **'Сопротивление молнии, %'**
-  String get m9080724c66;
+  /// **'Сопротивление молнии, %{p0}'**
+  String m6a7bf28b87(String p0);
 
   /// Сопротивление огню
   ///
   /// In en, this message translates to:
   /// **'Сопротивление огню'**
   String get m506204b87d;
+
+  /// Сопротивление огню, %{p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Сопротивление огню, %{p0}'**
+  String m93b5aedcc4(String p0);
 
   /// Сопротивление похищению, %
   ///
@@ -7804,11 +7852,23 @@ abstract class AppLocalizations {
   /// **'Сопротивление хаосу'**
   String get m5dba6fefc4;
 
+  /// Сопротивление хаосу, %{p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Сопротивление хаосу, %{p0}'**
+  String m0db4bb09fe(String p0);
+
   /// Сопротивление холоду
   ///
   /// In en, this message translates to:
   /// **'Сопротивление холоду'**
   String get m93ec231a50;
+
+  /// Сопротивление холоду, %{p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Сопротивление холоду, %{p0}'**
+  String m195c71d118(String p0);
 
   /// Сопротивления
   ///
@@ -9148,11 +9208,11 @@ abstract class AppLocalizations {
   /// **'What should this milestone apply?'**
   String get m2b7ec4a283;
 
-  /// Шаблон и базовые значения · {p0}%
+  /// Шаблон GGG · {p0}%
   ///
   /// In en, this message translates to:
-  /// **'Шаблон и базовые значения · {p0}%'**
-  String m67737b0d5c(String p0);
+  /// **'Шаблон GGG · {p0}%'**
+  String md051717784(String p0);
 
   /// Шанс блока
   ///

@@ -3,6 +3,11 @@ import '../../l10n/generated/app_localizations.dart';
 import 'ui_rule.dart';
 
 final uiExactTranslations = <String, String Function(AppLocalizations)>{
+  " · вручную": (l) => l.m3e3021cc1b,
+  " · итог задан вручную": (l) => l.m153e5501c4,
+  " · по умолчанию": (l) => l.mf806c3dc73,
+  " · с поправками карты": (l) => l.mcf26eb8617,
+  " · шаблон GGG": (l) => l.med561ecfbc,
   "+ Дух": (l) => l.m49de42d331,
   "+ Здоровье": (l) => l.ma747ca0a9e,
   "+ Интеллект": (l) => l.m4dac97c3b3,
@@ -1733,6 +1738,8 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Противники не найдены": (l) => l.m838df0f66a,
   "Профиль": (l) => l.m359497aff5,
   "Profile": (l) => l.m359497aff5,
+  "Профиль определяет тип цели. Индивидуальные свойства босса и фазы боя могут отличаться.":
+      (l) => l.mb87e41d1b3,
   "Профиль сервера": (l) => l.me881a16f50,
   "Server profile": (l) => l.me881a16f50,
   "Профиль уже используется.": (l) => l.m006f803f7b,
@@ -2047,7 +2054,6 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Создать сборку": (l) => l.md79906423b,
   "Create build": (l) => l.md79906423b,
   "Сопротивление молнии": (l) => l.m503c6108e7,
-  "Сопротивление молнии, %": (l) => l.m9080724c66,
   "Сопротивление огню": (l) => l.m506204b87d,
   "Сопротивление похищению, %": (l) => l.m3d0f76fe55,
   "Сопротивление хаосу": (l) => l.m5dba6fefc4,
@@ -2722,10 +2728,6 @@ final uiPatternTranslations = <UiRule>[
     (l, args) => l.m5477f7cae5(args[0]),
   ),
   UiRule(
-    "Шаблон и базовые значения · {p0}%",
-    (l, args) => l.m67737b0d5c(args[0]),
-  ),
-  UiRule(
     "Постепенный урон в секунду · {p0}",
     (l, args) => l.m424d846e22(args[0]),
   ),
@@ -2819,6 +2821,8 @@ final uiPatternTranslations = <UiRule>[
   UiRule("The engine has stopped. {p0}", (l, args) => l.m1e48341f0d(args[0])),
   UiRule("Failed to show heatmap: {p0}", (l, args) => l.ma9bd749aa5(args[0])),
   UiRule("Failed to open browser: {p0}", (l, args) => l.m725605a944(args[0])),
+  UiRule("Сопротивление холоду, %{p0}", (l, args) => l.m195c71d118(args[0])),
+  UiRule("Сопротивление молнии, %{p0}", (l, args) => l.m6a7bf28b87(args[0])),
   UiRule("Проверка выпуска: HTTP {p0}", (l, args) => l.mfeb5830ec9(args[0])),
   UiRule("Загрузка не завершена: {p0}", (l, args) => l.m912da5cc75(args[0])),
   UiRule("Failed to read images: {p0}", (l, args) => l.mfdddf71553(args[0])),
@@ -2827,6 +2831,7 @@ final uiPatternTranslations = <UiRule>[
     (l, args) => l.m88f6fabbe9(args[0], args[1]),
   ),
   UiRule("Состояние персонажа · {p0}", (l, args) => l.m8d8b263c51(args[0])),
+  UiRule("Сопротивление хаосу, %{p0}", (l, args) => l.m0db4bb09fe(args[0])),
   UiRule(
     "{p0}: потрачено {p1} из {p2} очков",
     (l, args) => l.mb7b217c429(args[0], args[1], args[2]),
@@ -2839,6 +2844,7 @@ final uiPatternTranslations = <UiRule>[
     "Требуется пакет {p0} для {p1}",
     (l, args) => l.m2e8bb2bd9b(args[0], args[1]),
   ),
+  UiRule("Сопротивление огню, %{p0}", (l, args) => l.m93b5aedcc4(args[0])),
   UiRule("Failed to read node: {p0}", (l, args) => l.mbefc941808(args[0])),
   UiRule("Спецификация дерева {p0}", (l, args) => l.mf534a9d6b4(args[0])),
   UiRule("Update not started: {p0}", (l, args) => l.m425b17d88a(args[0])),
@@ -2890,6 +2896,7 @@ final uiPatternTranslations = <UiRule>[
   UiRule("{p0} points to node", (l, args) => l.m8997ad5a89(args[0])),
   UiRule("Removed: {p0} bytes", (l, args) => l.mab4e553a75(args[0])),
   UiRule("Mastery effect {p0}", (l, args) => l.m026f42945f(args[0])),
+  UiRule("Шаблон GGG · {p0}%", (l, args) => l.md051717784(args[0])),
   UiRule("Удалено: {p0} байт", (l, args) => l.mab4e553a75(args[0])),
   UiRule("Расход маны · {p0}", (l, args) => l.me69b18a454(args[0])),
   UiRule("Исходный DPS: {p0}", (l, args) => l.md979a7de14(args[0])),
@@ -2931,6 +2938,7 @@ final uiPatternTranslations = <UiRule>[
   UiRule("Стало · {p0}", (l, args) => l.mf5b0d94011(args[0])),
   UiRule("Ревизия {p0}", (l, args) => l.md6e28957de(args[0])),
   UiRule("Ошибка: {p0}", (l, args) => l.mefe256475e(args[0])),
+  UiRule("Здоровье{p0}", (l, args) => l.m68b9a33c81(args[0])),
   UiRule("{p0} · копия", (l, args) => l.m613198439d(args[0])),
   UiRule("Points: {p0}", (l, args) => l.m07817efe16(args[0])),
   UiRule("Lv. {p0} · {p1}%", (l, args) => l.m39a93dd212(args[0], args[1])),

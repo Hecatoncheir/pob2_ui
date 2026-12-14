@@ -368,8 +368,8 @@ class _ConditionsViewState extends State<ConditionsView> {
     final value = r.stats[key];
     if (value is! num) return 'Не задано';
     if (entry.id.endsWith('Resist')) {
-      return r.config.containsKey('enemyResistanceSet')
-          ? 'Шаблон и базовые значения · ${formatStat(value)}%'
+      return r.opponentSources[entry.id] == 'template'
+          ? 'Шаблон GGG · ${formatStat(value)}%'
           : 'По умолчанию · ${formatStat(value)}%';
     }
     return 'Авто · ${formatStat(value)}';

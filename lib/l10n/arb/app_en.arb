@@ -1,5 +1,30 @@
 {
   "@@locale": "en",
+  "m3e3021cc1b": " · вручную",
+  "@m3e3021cc1b": {
+    "description": " · вручную",
+    "placeholders": {}
+  },
+  "m153e5501c4": " · итог задан вручную",
+  "@m153e5501c4": {
+    "description": " · итог задан вручную",
+    "placeholders": {}
+  },
+  "mf806c3dc73": " · по умолчанию",
+  "@mf806c3dc73": {
+    "description": " · по умолчанию",
+    "placeholders": {}
+  },
+  "mcf26eb8617": " · с поправками карты",
+  "@mcf26eb8617": {
+    "description": " · с поправками карты",
+    "placeholders": {}
+  },
+  "med561ecfbc": " · шаблон GGG",
+  "@med561ecfbc": {
+    "description": " · шаблон GGG",
+    "placeholders": {}
+  },
   "m49de42d331": "+ Дух",
   "@m49de42d331": {
     "description": "+ Дух",
@@ -2453,6 +2478,15 @@
   "@m194b0e923a": {
     "description": "Здоровье за применение",
     "placeholders": {}
+  },
+  "m68b9a33c81": "Здоровье{p0}",
+  "@m68b9a33c81": {
+    "description": "Здоровье{p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "ma4bb19e143": "Green",
   "@ma4bb19e143": {
@@ -5921,6 +5955,11 @@
     "description": "Профиль",
     "placeholders": {}
   },
+  "mb87e41d1b3": "Профиль определяет тип цели. Индивидуальные свойства босса и фазы боя могут отличаться.",
+  "@mb87e41d1b3": {
+    "description": "Профиль определяет тип цели. Индивидуальные свойства босса и фазы боя могут отличаться.",
+    "placeholders": {}
+  },
   "me881a16f50": "Server profile",
   "@me881a16f50": {
     "description": "Профиль сервера",
@@ -6832,15 +6871,28 @@
     "description": "Сопротивление молнии",
     "placeholders": {}
   },
-  "m9080724c66": "Сопротивление молнии, %",
-  "@m9080724c66": {
-    "description": "Сопротивление молнии, %",
-    "placeholders": {}
+  "m6a7bf28b87": "Сопротивление молнии, %{p0}",
+  "@m6a7bf28b87": {
+    "description": "Сопротивление молнии, %{p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "m506204b87d": "Сопротивление огню",
   "@m506204b87d": {
     "description": "Сопротивление огню",
     "placeholders": {}
+  },
+  "m93b5aedcc4": "Сопротивление огню, %{p0}",
+  "@m93b5aedcc4": {
+    "description": "Сопротивление огню, %{p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "m3d0f76fe55": "Сопротивление похищению, %",
   "@m3d0f76fe55": {
@@ -6852,10 +6904,28 @@
     "description": "Сопротивление хаосу",
     "placeholders": {}
   },
+  "m0db4bb09fe": "Сопротивление хаосу, %{p0}",
+  "@m0db4bb09fe": {
+    "description": "Сопротивление хаосу, %{p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "m93ec231a50": "Сопротивление холоду",
   "@m93ec231a50": {
     "description": "Сопротивление холоду",
     "placeholders": {}
+  },
+  "m195c71d118": "Сопротивление холоду, %{p0}",
+  "@m195c71d118": {
+    "description": "Сопротивление холоду, %{p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "m62bb423bd3": "Resistances",
   "@m62bb423bd3": {
@@ -8077,9 +8147,9 @@
     "description": "Что применить из этапа?",
     "placeholders": {}
   },
-  "m67737b0d5c": "Шаблон и базовые значения · {p0}%",
-  "@m67737b0d5c": {
-    "description": "Шаблон и базовые значения · {p0}%",
+  "md051717784": "Шаблон GGG · {p0}%",
+  "@md051717784": {
+    "description": "Шаблон GGG · {p0}%",
     "placeholders": {
       "p0": {
         "type": "String"
