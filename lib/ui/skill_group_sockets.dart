@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/skill_gem.dart';
 import 'core/app_text.dart';
 import 'core/spark_theme.dart';
 import 'gem_drag.dart';
@@ -11,10 +12,12 @@ class SkillGroupSockets extends StatelessWidget {
     super.key,
     required this.editor,
     required this.state,
+    this.compact = false,
     this.supportsOnly = false,
   });
   final SkillGroupCubit editor;
   final SkillGroupState state;
+  final bool compact;
   final bool supportsOnly;
 
   @override
@@ -44,28 +47,49 @@ class SkillGroupSockets extends StatelessWidget {
         ),
       );
     }
-    return SingleChildScrollView(
-      key: const Key('gem-socket-strip'),
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (final (index, draft) in state.gems.indexed)
-            if (!supportsOnly || draft.gem.support) _socket(index),
-          _target(
-            state.gems.length,
-            (hovered) => Padding(
-              key: const Key('append-gem-socket'),
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: GemMedallion(empty: true, highlighted: hovered),
+    final indices = [
+      for (final (index, draft) in state.gems.indexed)
+        if (!supportsOnly || draft.gem.support) index,
+    ];
+    return LayoutBuilder(
+      builder: (_, constraints) {
+        final width = _socketWidth(constraints.maxWidth, indices.length + 1);
+        return Wrap(
+          key: const Key('gem-socket-strip'),
+          runSpacing: compact ? 6 : 12,
+          children: [
+            for (final index in indices) _socket(index, width),
+            _target(
+              state.gems.length,
+              (hovered) => SizedBox(
+                key: const Key('append-gem-socket'),
+                width: width,
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  child: GemMedallion(
+                    size: compact ? 40 : 50,
+                    empty: true,
+                    highlighted: hovered,
+                  ),
+                ),
+              ),
             ),
-          ),
-        ],
-      ),
+          ],
+        );
+      },
     );
   }
 
-  Widget _socket(int index) {
+  double _socketWidth(double available, int count) {
+    // Для пяти поддержек и места добавления формируем две равные строки.
+
+    final capacity = (available / (compact ? 124 : 80)).floor().clamp(1, count);
+    final rows = (count / capacity).ceil();
+    final columns = (count / rows).ceil();
+    return (available / columns).clamp(0.0, compact ? 190.0 : 112.0);
+  }
+
+  Widget _socket(int index, double width) {
     final draft = state.gems[index];
     return _target(
       index,
@@ -80,35 +104,48 @@ class SkillGroupSockets extends StatelessWidget {
         repository: editor.repository,
         child: SizedBox(
           key: ValueKey('gem-socket-${draft.key}'),
-          width: 88,
-          child: Column(
-            children: [
-              InkWell(
-                onTap: () => editor.selectGem(draft.key),
-                borderRadius: BorderRadius.circular(40),
-                child: GemMedallion(
-                  size: index == 0 ? 70 : 54,
-                  highlighted: hovered || state.selectedKey == draft.key,
-                  enabled: draft.enabled,
-                  id: draft.gem.id,
-                  repository: editor.repository,
-                  level: int.tryParse(draft.level) ?? 1,
-                  quality: int.tryParse(draft.quality) ?? 0,
-                ),
-              ),
-              const SizedBox(height: 7),
-              AppText(
-                draft.gem.name,
-                game: true,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 11),
-              ),
-            ],
+          width: width,
+          child: InkWell(
+            onTap: () => editor.selectGem(draft.key),
+            borderRadius: BorderRadius.circular(12),
+            child: _content(index, draft, hovered),
           ),
         ),
       ),
+    );
+  }
+
+  Widget _content(int index, GemDraft draft, bool hovered) {
+    final icon = GemMedallion(
+      size: compact ? 40 : (index == 0 ? 70 : 50),
+      highlighted: hovered || state.selectedKey == draft.key,
+      enabled: draft.enabled,
+      id: draft.gem.id,
+      repository: editor.repository,
+      level: int.tryParse(draft.level) ?? 1,
+      quality: int.tryParse(draft.quality) ?? 0,
+    );
+    final name = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: AppText(
+        draft.gem.name,
+        game: true,
+        maxLines: compact ? 3 : 2,
+        overflow: TextOverflow.ellipsis,
+        textAlign: compact ? TextAlign.start : TextAlign.center,
+        style: const TextStyle(fontSize: 11),
+      ),
+    );
+    if (compact)
+      return Row(
+        children: [
+          icon,
+          Expanded(child: name),
+        ],
+      );
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [icon, const SizedBox(height: 7), name],
     );
   }
 

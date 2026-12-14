@@ -42,7 +42,11 @@ class SkillGroupComposer extends StatelessWidget {
                 builder: (context, constraints) {
                   final active = _primary(primary);
                   if (editor.supportScope == 'none') return active;
-                  final supports = _supports();
+                  final compact =
+                      MediaQuery.sizeOf(context).height < 600 &&
+                      constraints.maxWidth >= 372 &&
+                      constraints.maxWidth < 620;
+                  final supports = _supports(compact);
                   if (constraints.maxWidth >= 620)
                     return Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,7 +57,11 @@ class SkillGroupComposer extends StatelessWidget {
                       ],
                     );
                   return Column(
-                    children: [active, const SizedBox(height: 18), supports],
+                    children: [
+                      active,
+                      SizedBox(height: compact ? 8 : 18),
+                      supports,
+                    ],
                   );
                 },
               ),
@@ -135,12 +143,17 @@ class SkillGroupComposer extends StatelessWidget {
     );
   }
 
-  Widget _supports() => Column(
+  Widget _supports(bool compact) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       const AppText('Камни поддержки', style: TextStyle(fontSize: 12)),
-      const SizedBox(height: 10),
-      SkillGroupSockets(editor: editor, state: state, supportsOnly: true),
+      SizedBox(height: compact ? 4 : 10),
+      SkillGroupSockets(
+        editor: editor,
+        state: state,
+        supportsOnly: true,
+        compact: compact,
+      ),
       const SizedBox(height: 8),
       const AppText(
         'Перетащите камень сюда или нажмите на иконку для настройки',

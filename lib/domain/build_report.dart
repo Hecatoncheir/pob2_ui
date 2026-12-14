@@ -75,7 +75,16 @@ class BuildReport {
     });
   }
 
-  List<String> get warnings =>
+  late final Set<String> missingConditions = {
+    for (final issue in jsonRows(raw['issues']))
+      if (issue['code'] == 'missing' && issue['path'] is String)
+        (issue['path'] as String).replaceFirst('config.', ''),
+  };
+
+  bool get estimated =>
+      jsonMap(raw['coverage'])['status'] == 'estimated' && warnings.isEmpty;
+
+  late final List<String> warnings =
       [
             ...jsonStrings(raw['warnings']),
             ..._gemWarnings(),
@@ -97,8 +106,18 @@ class BuildReport {
   }
 
   Iterable<String> _itemWarnings() sync* {
+    final messages = jsonStrings(raw['warnings']).toSet();
+    final reported = <(String, String)>{};
+    final pattern = RegExp(r'^item\.(\d+)\..+\.(line\.\d+)$');
+    for (final issue in jsonRows(raw['issues'])) {
+      final match = pattern.firstMatch('${issue['path']}');
+      if (match == null || !messages.contains(issue['message'])) continue;
+      reported.add((match[1]!, match[2]!));
+    }
     for (final item in items) {
       for (final line in jsonRows(item['unsupported'])) {
+        final key = ('${item['id']}', '${line['source']}');
+        if (reported.contains(key)) continue;
         yield '${item['name']}: ${line['line']}';
       }
     }
@@ -161,6 +180,30 @@ final resistanceLabels = {
 };
 
 const skillDetails = {
+  'BlinkCooldown': 'Перезарядка Скачка, с',
+  'ManaPerRemnant': 'Мана за сгусток',
+  'EffectiveGemLevel': 'Уровень с прибавками',
+  'ExtraLightningPct': 'Доп. урон молнией, %',
+  'LightningAsColdPct': 'Урон молнией в виде холода, %',
+  'ElectrocutionDamage': 'Урон для накопления электризации',
+  'Electrocutions': 'Электризаций за бой',
+  'ManaCostEfficiency': 'Эффективность затрат маны, %',
+  'ESPerShockedKill': 'Энергощит за убийство врага под шоком',
+  'OrbLimit': 'Предел сфер',
+  'OrbsCreated': 'Сфер создано за бой',
+  'UnleashRepeats': 'Повторы Высвобождения',
+  'OrbDischarges': 'Разряды всех сфер',
+  'InfusedArcs': 'Цепей молний с насыщением',
+  'RemnantEchoes': 'Повторно собрано сгустков',
+  'RemnantManaRestored': 'Мана от сгустков',
+  'LivingLightningDPS': 'Из них Живая молния, урон/с',
+  'StaticShocksDPS': 'Из них Статический шок, урон/с',
+  'ChoirBoltDPS': 'Хор бури, урон/с',
+  'ChoirBoltUses': 'Срабатывания Хора бури',
+  'LightningExposurePct': 'Снижение сопротивления молнии, %',
+  'ExposureUptimePct': 'Время восприимчивости, %',
+  'RotationShockUptimePct': 'Время под шоком в ротации, %',
+  'PeakShockPct': 'Максимальный эффект шока, %',
   'FullMinionDPS': 'Из них приспешники, урон/с',
   'TriggeredDPS': 'Из них срабатывания, урон/с',
   'MinionSpecialDPS': 'Из них особые атаки приспешников, урон/с',

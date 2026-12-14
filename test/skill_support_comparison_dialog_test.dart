@@ -12,6 +12,7 @@ import 'package:pob2_ui/domain/skill_gem.dart';
 import 'package:pob2_ui/l10n/generated/app_localizations.dart';
 import 'package:pob2_ui/ui/core/spark_theme.dart';
 import 'package:pob2_ui/ui/skill_group_cubit.dart';
+import 'package:pob2_ui/ui/skill_group_sockets.dart';
 import 'package:pob2_ui/ui/skill_group_dialog.dart';
 import 'package:pob2_ui/ui/skill_socket_summary.dart';
 import 'package:pob2_ui/ui/skill_support_comparison_dialog.dart';
@@ -44,6 +45,83 @@ const _gems = [
 ];
 
 void main() {
+  for (final (width, height, compact) in [
+    (288.0, 235.0, false),
+    (434.0, 100.0, true),
+  ]) {
+    testWidgets('Пять поддержек в два ряда без прокрутки при ширине $width', (
+      tester,
+    ) async {
+      final gems = <JsonMap>[
+        fireball,
+        for (var i = 1; i <= 5; i++)
+          {
+            'name': 'Камень $i',
+            'id': 'support-$i',
+            'support': true,
+            'enabled': true,
+            'level': 1,
+            'quality': 0,
+          },
+      ];
+      final engine = EditorCatalogEngine(gemEntries: gems);
+      final model = EditorWorkshop(engine, report: workspaceReport());
+      addTearDown(model.close);
+      final group = {...model.state.report!.skillGroups.first, 'gems': gems};
+      final editor = SkillGroupCubit(
+        GameCatalogRepository(engine),
+        model.skillGroupEditor(1),
+        groupId: 1,
+        group: group,
+        initial: groupGemDrafts(group),
+      );
+      addTearDown(editor.close);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: Spark.theme(),
+          home: Scaffold(
+            body: Align(
+              alignment: Alignment.topLeft,
+              child: SizedBox(
+                width: width,
+                child: SkillGroupSockets(
+                  editor: editor,
+                  state: editor.state,
+                  supportsOnly: true,
+                  compact: compact,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final grid = find.byKey(const Key('gem-socket-strip'));
+      expect(
+        find.descendant(of: grid, matching: find.byType(Scrollable)),
+        findsNothing,
+      );
+      final cells = [
+        for (int i = 1; i <= 5; i++) find.byKey(ValueKey('gem-socket-$i')),
+      ];
+      final rects = cells.map(tester.getRect).toList();
+      expect(rects.map((r) => r.top).toSet().length, 2);
+      for (final cell in rects) {
+        expect(cell.left, greaterThanOrEqualTo(0));
+        expect(cell.right, lessThanOrEqualTo(width));
+        expect(cell.bottom, lessThanOrEqualTo(height));
+      }
+      await tester.tap(cells.last);
+      await tester.pump();
+      expect(editor.state.selectedKey, 5);
+      await tester.dragFrom(
+        tester.getCenter(cells.last),
+        tester.getCenter(cells.first) - tester.getCenter(cells.last),
+      );
+      await tester.pumpAndSettle();
+      expect(editor.state.gems[1].key, 5);
+    });
+  }
   testWidgets('В каталоге поддержек есть отступы перед поиском и камнями', (
     tester,
   ) async {

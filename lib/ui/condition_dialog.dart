@@ -4,10 +4,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../domain/condition_definition.dart';
+import '../domain/encounter_settings.dart';
 import 'condition_editor_cubit.dart';
 import 'core/app_text.dart';
 import 'core/motion.dart';
 import 'core/spark_theme.dart';
+import 'opponent_picker.dart';
 import 'workshop_cubit.dart';
 
 Future<void> showConditionEditor(
@@ -32,7 +34,8 @@ class _ConditionDialogState extends State<_ConditionDialog> {
   late final AppLifecycleListener exitListener;
   late final editor = ConditionEditorCubit(
     widget.definition,
-    widget.model.state.report!.config[widget.definition.id],
+    widget.model.state.report!.config[widget.definition.id] ??
+        widget.model.state.report!.modeSelection(widget.definition.id),
     widget.model.conditionEditorCommit(),
   );
   late final text = TextEditingController(text: editor.state.text);
@@ -67,6 +70,11 @@ class _ConditionDialogState extends State<_ConditionDialog> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
+                    if (_help(widget.definition.id) case final help?)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 14),
+                        child: AppText(help),
+                      ),
                     _field(state),
                     if (state.error != null)
                       Padding(
@@ -81,6 +89,14 @@ class _ConditionDialogState extends State<_ConditionDialog> {
               ),
             ),
             actions: [
+              if (widget.model.state.report!.config.containsKey(
+                widget.definition.id,
+              ))
+                TextButton(
+                  key: const Key('condition-reset'),
+                  onPressed: state.saving ? null : () => _save(reset: true),
+                  child: const AppText('Сбросить'),
+                ),
               TextButton(
                 onPressed: state.saving ? null : () => Navigator.pop(context),
                 child: const AppText('Отмена'),
@@ -98,13 +114,43 @@ class _ConditionDialogState extends State<_ConditionDialog> {
           ),
         ),
       );
+  String? _help(String id) => switch (id) {
+    'combatMode' => 'В начале боя имеющийся щит полон, недавних ударов нет. В процессе боя укажите начальный щит, интервал и урон входящих попаданий. Динамика щита доступна для ротации чар молнии. В ручном режиме состояние задаётся отдельно. Смена режима сохраняет введённые значения.',
+    'thresholdMode' => 'Автоматическая оценка использует заданное здоровье или ориентир по уровню и типу цели. Значения для конкретных монстров не подтверждены. Введённые вручную пороги имеют приоритет.',
+    'enemyAilmentThreshold' ||
+    'electrocutionThreshold' => widget.model.state.report!.thresholdLabel(id),
+    _ => null,
+  };
+
   Widget _field(ConditionEditorState state) => switch (widget.definition.type) {
+    'check'
+        when const {
+          'hitRecently',
+          'fullEnergyShield',
+          'hasEnergyShield',
+        }.contains(widget.definition.id) =>
+      SegmentedButton<bool>(
+        segments: const [
+          ButtonSegment(value: true, label: AppText('Да')),
+          ButtonSegment(value: false, label: AppText('Нет')),
+        ],
+        emptySelectionAllowed: true,
+        selected: {if (state.selection case final bool v) v},
+        onSelectionChanged: state.saving
+            ? null
+            : (values) => editor.select(values.firstOrNull),
+      ),
     'check' => SwitchListTile(
       key: const Key('condition-toggle'),
       title: const AppText('Включено'),
       contentPadding: EdgeInsets.zero,
       value: state.selection == true,
       onChanged: state.saving ? null : editor.select,
+    ),
+    'list' when widget.definition.id == 'enemyProfile' => OpponentPicker(
+      choices: widget.definition.choices,
+      value: state.selection,
+      onSelect: state.saving ? null : editor.select,
     ),
     'list' => DropdownButtonFormField<Object>(
       key: const Key('condition-choice'),
@@ -140,8 +186,8 @@ class _ConditionDialogState extends State<_ConditionDialog> {
         : const TextInputType.numberWithOptions(decimal: true, signed: true),
     decoration: const InputDecoration(label: AppText('Значение')),
   );
-  Future<void> _save() async {
+  Future<void> _save({bool reset = false}) async {
     FocusScope.of(context).unfocus();
-    if (await editor.save() && mounted) Navigator.pop(context);
+    if (await editor.save(reset: reset) && mounted) Navigator.pop(context);
   }
 }

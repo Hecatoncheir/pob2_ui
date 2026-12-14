@@ -18,6 +18,7 @@ import 'appearance_picker.dart';
 import '../data/language_preferences.dart';
 import '../data/game_dictionary_repository.dart';
 import '../l10n/generated/app_localizations.dart';
+import 'window_frame.dart';
 import 'language_bloc.dart';
 import 'language_picker.dart';
 import 'core/language_scope.dart';
@@ -243,16 +244,18 @@ class _MaterialAppState extends State<_MaterialApp> {
         AppTheme.light => ThemeMode.light,
         AppTheme.dark => ThemeMode.dark,
       },
-      builder: (context, child) => _KeyboardActions(
-        model: widget.model,
-        shell: context.read<ShellBloc>(),
-        navigator: navigator,
-        child: RepaintBoundary(
-          key: _uiDriver.surface,
-          child: McpInteractionOverlay(
-            pointer: _uiDriver.pointer,
-            activity: widget.model.mcpEditor.activity,
-            child: InterfaceViewport(child: child!, motion: state.motion),
+      builder: (context, child) => WindowFrame(
+        child: _KeyboardActions(
+          model: widget.model,
+          shell: context.read<ShellBloc>(),
+          navigator: navigator,
+          child: RepaintBoundary(
+            key: _uiDriver.surface,
+            child: McpInteractionOverlay(
+              pointer: _uiDriver.pointer,
+              activity: widget.model.mcpEditor.activity,
+              child: InterfaceViewport(child: child!, motion: state.motion),
+            ),
           ),
         ),
       ),

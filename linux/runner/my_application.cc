@@ -50,6 +50,51 @@ static gboolean request_close_cb(GtkWidget* window, GdkEvent*, FlView* view) {
   return TRUE;
 }
 
+// Меняем только оформление этого окна. Системную яркость читает Flutter.
+static void set_frame_cb(FlMethodChannel*, FlMethodCall* call, gpointer data) {
+  FlValue* args = fl_method_call_get_args(call);
+  if (g_strcmp0(fl_method_call_get_name(call), "setFrame") != 0 ||
+      !args || fl_value_get_type(args) != FL_VALUE_TYPE_INT) {
+    fl_method_call_respond_not_implemented(call, nullptr);
+    return;
+  }
+  FlView* view = FL_VIEW(data);
+  GtkWidget* window = gtk_widget_get_toplevel(GTK_WIDGET(view));
+  const guint value = static_cast<guint>(fl_value_get_int(args));
+  const gboolean dark = (value & 0x1000000) != 0;
+  g_autofree gchar* background = g_strdup_printf("#%06x", value & 0xffffff);
+  GdkRGBA color;
+  gdk_rgba_parse(&color, background);
+  fl_view_set_background_color(view, &color);
+  const char* text = dark ? "#ebdbb2" : "#242722";
+  g_autofree gchar* css = g_strdup_printf(
+      "window.pob, window.pob decoration, window.pob headerbar, "
+      "window.pob headerbar:backdrop { background-image: none; "
+      "background-color: %s; border-color: %s; color: %s; } "
+      "window.pob headerbar button.titlebutton { color: %s; "
+      "text-shadow: none; -gtk-icon-shadow: none; } "
+      "window.pob headerbar button.titlebutton:hover { "
+      "background: alpha(%s,0.15); }", background, background, text, text, text);
+  auto* provider = GTK_CSS_PROVIDER(g_object_get_data(G_OBJECT(window), "pob-css"));
+  gtk_css_provider_load_from_data(provider, css, -1, nullptr);
+  fl_method_call_respond_success(call, nullptr, nullptr);
+}
+
+static void install_frame_channel(GtkWindow* window, FlView* view) {
+  GtkCssProvider* provider = gtk_css_provider_new();
+  gtk_style_context_add_class(gtk_widget_get_style_context(GTK_WIDGET(window)), "pob");
+  gtk_style_context_add_provider_for_screen(
+      gtk_widget_get_screen(GTK_WIDGET(window)), GTK_STYLE_PROVIDER(provider),
+      GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+  g_object_set_data_full(G_OBJECT(window), "pob-css", provider, g_object_unref);
+  g_autoptr(FlStandardMethodCodec) codec = fl_standard_method_codec_new();
+  FlMethodChannel* channel = fl_method_channel_new(
+      fl_engine_get_binary_messenger(fl_view_get_engine(view)), "pob2_ui/window",
+      FL_METHOD_CODEC(codec));
+  fl_method_channel_set_method_call_handler(channel, set_frame_cb, view, nullptr);
+  g_object_set_data_full(G_OBJECT(view), "pob-frame", channel, g_object_unref);
+}
+
 // Implements GApplication::activate.
 static void my_application_activate(GApplication* application) {
   MyApplication* self = MY_APPLICATION(application);
@@ -95,6 +140,7 @@ static void my_application_activate(GApplication* application) {
   // for transparent.
   gdk_rgba_parse(&background_color, "#000000");
   fl_view_set_background_color(view, &background_color);
+  install_frame_channel(window, view);
   gtk_widget_show(GTK_WIDGET(view));
   gtk_container_add(GTK_CONTAINER(window), GTK_WIDGET(view));
 

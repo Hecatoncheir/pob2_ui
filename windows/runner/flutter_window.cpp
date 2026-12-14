@@ -1,5 +1,6 @@
 #include "flutter_window.h"
 
+#include <dwmapi.h>
 #include <optional>
 #include <flutter/method_result_functions.h>
 #include <flutter/standard_method_codec.h>
@@ -32,6 +33,27 @@ bool FlutterWindow::OnCreate() {
       std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
           flutter_controller_->engine()->messenger(), "pob2_ui/window",
           &flutter::StandardMethodCodec::GetInstance());
+
+  close_channel_->SetMethodCallHandler(
+      [this](const auto& call, auto result) {
+        const auto* value = call.arguments()
+            ? std::get_if<int32_t>(call.arguments()) : nullptr;
+        if (call.method_name() != "setFrame" || !value) {
+          result->NotImplemented();
+          return;
+        }
+        const BOOL dark = (*value & 0x1000000) != 0;
+        const COLORREF color = RGB((*value >> 16) & 255, (*value >> 8) & 255,
+                                   *value & 255);
+        const COLORREF text = dark ? RGB(235, 219, 178) : RGB(36, 39, 34);
+        // Старые версии DWM поддерживают только светлый и тёмный режим.
+        HWND window = GetHandle();
+        DwmSetWindowAttribute(window, 20, &dark, sizeof(dark));
+        DwmSetWindowAttribute(window, 34, &color, sizeof(color));
+        DwmSetWindowAttribute(window, 35, &color, sizeof(color));
+        DwmSetWindowAttribute(window, 36, &text, sizeof(text));
+        result->Success();
+      });
 
   flutter_controller_->engine()->SetNextFrameCallback([&]() {
     this->Show();

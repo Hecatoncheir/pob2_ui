@@ -14,6 +14,8 @@ import 'core/spark_theme.dart';
 import 'shell_bloc.dart';
 import 'resistance_table.dart';
 import 'resource_table.dart';
+import 'calculation_diagnostics.dart';
+import 'storm_rotation.dart';
 import 'character_tables.dart';
 import 'modifier_sources.dart';
 import 'workshop_cubit.dart';
@@ -344,7 +346,9 @@ class _PrimaryStat extends StatelessWidget {
             ),
           ),
           AppText(
-            'Урон в секунду · одна цель · частичный расчёт',
+            report.estimated
+                ? 'Урон в секунду · оценка по одной цели'
+                : 'Урон в секунду · одна цель · частичный расчёт',
             style: TextStyle(color: Spark.of(context).muted, fontSize: 10),
           ),
         ],
@@ -522,7 +526,9 @@ class WarningButton extends StatelessWidget {
           : Spark.of(context).danger,
     ),
     label: AppText(
-      'Предупреждения · ${report.warnings.length}',
+      report.estimated
+          ? 'Полнота расчёта · оценка'
+          : 'Предупреждения · ${report.warnings.length}',
       style: const TextStyle(fontSize: 11),
     ),
   );
@@ -532,29 +538,10 @@ void showWarnings(BuildContext context, BuildReport report) =>
     sparkDialog<void>(
       context,
       AlertDialog(
-        title: const AppText('Предупреждения Go'),
+        title: const AppText('Полнота расчёта'),
         content: SizedBox(
           width: 500,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: report.warnings.isEmpty
-                  ? [
-                      const AppText(
-                        'Движок не вернул предупреждений для этого расчёта.',
-                      ),
-                    ]
-                  : report.warnings
-                        .map(
-                          (line) => Padding(
-                            padding: const EdgeInsets.only(bottom: 14),
-                            child: AppText(line),
-                          ),
-                        )
-                        .toList(),
-            ),
-          ),
+          child: SingleChildScrollView(child: CalculationDiagnostics(report)),
         ),
         actions: [const DialogCloseButton(label: 'Закрыть')],
       ),
@@ -587,6 +574,12 @@ class CalculationsView extends StatelessWidget {
               'Данные расчёта · $league · Steam $build',
               style: Theme.of(context).textTheme.bodySmall,
             ),
+          ),
+        EncounterSummary(report),
+        if (report.stats['StormTrials'] is num)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 20),
+            child: StormRotation(report),
           ),
         if (report.skillPartSelector.isNotEmpty)
           _skillOption('parts', 'Часть умения', report.skillPartSelector),

@@ -110,6 +110,14 @@ class EncounterTable extends StatelessWidget {
   final Map<String, Object?> stats;
 
   static const _names = {
+    'StunThreshold': 'Порог оглушения',
+    'AilmentThreshold': 'Порог состояний',
+    'ReceivedShockPct': 'Базовый шок на вас, %',
+    'CharmSlots': 'Ячеек оберегов',
+    'LifeFlaskUses': 'Применений полного флакона жизни',
+    'LifeFlaskAmount': 'Жизнь за применение',
+    'ManaFlaskUses': 'Применений полного флакона маны',
+    'ManaFlaskAmount': 'Мана за применение',
     'EnemyLevel': 'Уровень противника',
     'EnemyAccuracy': 'Меткость противника',
     'EnemyEvasion': 'Уклонение противника',
@@ -156,6 +164,9 @@ class EncounterTable extends StatelessWidget {
   Widget build(BuildContext context) => _Values(
     headers: const ['В бою'],
     rows: [
+      if (stats['FreezeCharm'] == 1) ('Оберег от заморозки', ['Есть']),
+      if (stats['BleedCharm'] == 1) ('Оберег от кровотечения', ['Есть']),
+      if (stats['StunCharm'] == 1) ('Оберег от оглушения', ['Есть']),
       for (final entry in _names.entries)
         if (stats[entry.key] case final num value when _visible(entry.key))
           (entry.value, [_value(entry.key, value)]),

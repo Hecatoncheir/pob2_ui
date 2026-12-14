@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../domain/build_report.dart';
 import '../domain/condition_definition.dart';
+import '../domain/encounter_settings.dart';
 import 'catalog_cubit.dart';
 import 'condition_dialog.dart';
 import 'core/app_text.dart';
@@ -22,6 +23,56 @@ class ConditionsView extends StatefulWidget {
 }
 
 class _ConditionsViewState extends State<ConditionsView> {
+  String section = '';
+  static const rotationKeys = {
+    'combatMode',
+    'hitRecently',
+    'hasEnergyShield',
+    'fullEnergyShield',
+    'initialShield',
+    'incomingInterval',
+    'stormOrder',
+    'rotationSeconds',
+    'skipRemnants',
+    'pickupDelay',
+    'singleOrbCast',
+    'outsideOrbs',
+    'rainCoverage',
+    'initialMana',
+    'initialLife',
+    'physicalHit',
+    'lightningHit',
+    'coldHit',
+    'fireHit',
+    'chaosHit',
+  };
+
+  Set<String> get missing => widget.model.state.report?.missingConditions ?? {};
+  bool _visible(String id) => switch (section) {
+    'missing' => missing.contains(id),
+    'target' =>
+      id.startsWith('enemy') ||
+          const {
+            'thresholdMode',
+            'shockChance',
+            'electrocutionThreshold',
+            'freezeThreshold',
+          }.contains(id),
+    'rotation' => rotationKeys.contains(id),
+    _ => true,
+  };
+
+  void _filter(String value) {
+    setState(() => section = value);
+    catalog.configured(value == 'configured');
+  }
+
+  Widget _chip(String title, String value) => ChoiceChip(
+    label: AppText(title),
+    selected: section == value,
+    onSelected: (_) => _filter(section == value ? '' : value),
+  );
+
   late final catalog = CatalogCubit(_readConditions);
 
   Future<List<ConditionDefinition>> _readConditions() async {
@@ -62,14 +113,15 @@ class _ConditionsViewState extends State<ConditionsView> {
             >(
               bloc: catalog,
               builder: (context, state) => Padding(
-                padding: const EdgeInsets.all(22),
+                padding: EdgeInsets.all(_short(context) ? 12 : 22),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const SectionHeading(
-                      'Условия расчёта',
-                      subtitle: 'Эти настройки влияют на показатели сборки',
-                    ),
+                    if (!_short(context))
+                      const SectionHeading(
+                        'Условия расчёта',
+                        subtitle: 'Эти настройки влияют на показатели сборки',
+                      ),
                     _search(context),
                     const SizedBox(height: 10),
                     Wrap(
@@ -77,16 +129,14 @@ class _ConditionsViewState extends State<ConditionsView> {
                       runSpacing: 4,
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        ChoiceChip(
-                          label: const AppText('Все'),
-                          selected: !state.configuredOnly,
-                          onSelected: (_) => catalog.configured(false),
-                        ),
-                        ChoiceChip(
-                          label: const AppText('Заданные'),
-                          selected: state.configuredOnly,
-                          onSelected: (_) => catalog.configured(true),
-                        ),
+                        _chip('Все', ''),
+                        _chip('Заданные', 'configured'),
+                        if (_hasEngineConditions(widget.model.state)) ...[
+                          _chip('Противник', 'target'),
+                          _chip('Ротация', 'rotation'),
+                          if (missing.isNotEmpty || section == 'missing')
+                            _chip('Уточнить · ${missing.length}', 'missing'),
+                        ],
                         if (!_compact(context))
                           _partyButton(context, compact: false),
                       ],
@@ -99,7 +149,10 @@ class _ConditionsViewState extends State<ConditionsView> {
             ),
       );
 
-  bool _compact(BuildContext context) => MediaQuery.sizeOf(context).width < 620;
+  bool _short(BuildContext context) => MediaQuery.sizeOf(context).height < 550;
+
+  bool _compact(BuildContext context) =>
+      MediaQuery.sizeOf(context).width < 620 || _short(context);
 
   Widget _search(BuildContext context) => Row(
     children: [
@@ -175,6 +228,7 @@ class _ConditionsViewState extends State<ConditionsView> {
     final query = state.query.trim().toLowerCase();
     final configured = widget.model.state.report!.config;
     final entries = state.entries.where((entry) {
+      if (!_visible(entry.id)) return false;
       if (state.configuredOnly && !configured.containsKey(entry.id))
         return false;
       return '${entry.id} ${entry.name} ${translateGame(context, entry.label)}'
@@ -185,12 +239,46 @@ class _ConditionsViewState extends State<ConditionsView> {
     return entries;
   }
 
-  String _order(ConditionDefinition entry) =>
-      '${const {'areaLevel', 'enemyIsBoss', 'resistancePenalty', 'enemySizePreset', 'enemyLevel'}.contains(entry.id) ? '0' : '1'}${entry.name.toLowerCase()}';
+  String _order(ConditionDefinition entry) {
+    const priority = [
+      'combatMode',
+      'enemyProfile',
+      'thresholdMode',
+      'enemyAilmentThreshold',
+      'electrocutionThreshold',
+      'initialShield',
+      'incomingInterval',
+      'hitRecently',
+      'hasEnergyShield',
+      'fullEnergyShield',
+      'enemyLevel',
+      'areaLevel',
+      'enemyLife',
+      'stormOrder',
+      'rotationSeconds',
+    ];
+    final index = priority.indexOf(entry.id);
+    return index >= 0
+        ? index.toString().padLeft(2, '0')
+        : '99${entry.name.toLowerCase()}';
+  }
+
+  String _subtitle(ConditionDefinition entry) {
+    final report = widget.model.state.report!;
+    final id = entry.id;
+    if (missing.contains(id)) return 'Требуются данные';
+    final hint = report.inactiveCondition(id) ?? report.thresholdLabel(id);
+    if (hint != null) return hint;
+    if (report.config.containsKey(id)) return _value(entry, report.config[id]);
+    return _automatic(entry);
+  }
 
   Widget _entry(BuildContext context, ConditionDefinition entry) {
-    final config = widget.model.state.report!.config;
+    final report = widget.model.state.report!;
+    final config = report.config;
+    final inactive = report.inactiveCondition(entry.id) != null;
     return ListTile(
+      enabled: !inactive,
       key: ValueKey('condition-${entry.id}'),
       contentPadding: const EdgeInsets.symmetric(horizontal: 4),
       title: AppText(
@@ -199,24 +287,49 @@ class _ConditionsViewState extends State<ConditionsView> {
         style: const TextStyle(fontSize: 13),
       ),
       subtitle: AppText(
-        config.containsKey(entry.id)
-            ? _value(entry, config[entry.id])
-            : 'По умолчанию',
+        _subtitle(entry),
         game: true,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
           fontSize: 12,
-          color: config.containsKey(entry.id)
+          color: missing.contains(entry.id)
+              ? Spark.of(context).warning
+              : config.containsKey(entry.id)
               ? Spark.of(context).green
               : Spark.of(context).muted,
         ),
       ),
       trailing: const Icon(Icons.chevron_right, size: 18),
-      onTap: widget.model.state.busy || !entry.editable
+      onTap: widget.model.state.busy || !entry.editable || inactive
           ? null
           : () => showConditionEditor(context, widget.model, entry),
     );
+  }
+
+  String _automatic(ConditionDefinition entry) => switch (entry.id) {
+    'combatMode' =>
+      'Авто · ${widget.model.state.report!.combatLabel ?? 'Начало боя'}',
+    'thresholdMode' => 'Оценивать незаданные пороги',
+    'electrocutionThreshold' => 'Не задано',
+    'enemyProfile' => 'По условиям сборки',
+    'stormOrder' => 'Гроза → сферы → прямые чары',
+    'enemyResistanceVariant' => 'Вариант 1',
+    _ => _automaticTarget(entry),
+  };
+
+  String _automaticTarget(ConditionDefinition entry) {
+    final r = widget.model.state.report!;
+    if (!entry.id.startsWith('enemy')) return 'По умолчанию';
+    final key = 'E${entry.id.substring(1)}';
+    final value = r.stats[key];
+    if (value is! num) return 'Не задано';
+    if (entry.id.endsWith('Resist')) {
+      return r.config.containsKey('enemyResistanceSet')
+          ? 'Шаблон и базовые значения · ${formatStat(value)}%'
+          : 'По умолчанию · ${formatStat(value)}%';
+    }
+    return 'Авто · ${formatStat(value)}';
   }
 
   String _value(ConditionDefinition entry, dynamic value) {

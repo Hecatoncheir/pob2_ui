@@ -97,23 +97,14 @@ class _SkillGroupDialogState extends State<_SkillGroupDialog> {
           canPop: !state.saving,
           child: AlertDialog(
             insetPadding: const EdgeInsets.all(18),
-            title: AppText(_title),
+            title: _heading(context, state),
             content: SizedBox(
               width: 1100,
               height: (MediaQuery.sizeOf(context).height * .65).clamp(250, 570),
               child: Column(
                 children: [
-                  if (!editor.locksPrimary) ...[
-                    TextFormField(
-                      key: const Key('skill-group-label'),
-                      initialValue: state.label,
-                      enabled: !state.saving,
-                      onChanged: editor.label,
-                      decoration: const InputDecoration(
-                        label: AppText('Название группы'),
-                        hint: AppText('Необязательно'),
-                      ),
-                    ),
+                  if (!editor.locksPrimary && !_inlineLabel(context)) ...[
+                    _groupLabel(state),
                     const SizedBox(height: 16),
                   ],
                   Expanded(
@@ -156,6 +147,34 @@ class _SkillGroupDialogState extends State<_SkillGroupDialog> {
           ),
         ),
       );
+
+  bool _inlineLabel(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    return !editor.locksPrimary && size.width >= 700 && size.height < 600;
+  }
+
+  Widget _heading(BuildContext context, SkillGroupState state) {
+    if (!_inlineLabel(context)) return AppText(_title);
+    return Row(
+      children: [
+        Flexible(child: AppText(_title)),
+        const SizedBox(width: 20),
+        Expanded(child: _groupLabel(state)),
+      ],
+    );
+  }
+
+  Widget _groupLabel(SkillGroupState state) => TextFormField(
+    key: const Key('skill-group-label'),
+    initialValue: state.label,
+    enabled: !state.saving,
+    onChanged: editor.label,
+    decoration: const InputDecoration(
+      label: AppText('Название группы'),
+      hint: AppText('Необязательно'),
+    ),
+  );
+
   Future<void> _save() async {
     FocusScope.of(context).unfocus();
     if (await editor.save() && mounted) Navigator.pop(context);

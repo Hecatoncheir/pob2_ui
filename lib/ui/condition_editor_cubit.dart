@@ -21,7 +21,7 @@ class ConditionEditorCubit extends Cubit<ConditionEditorState> {
     _original = (selection: state.selection, text: state.text);
   }
   final ConditionDefinition definition;
-  final Future<BuildEditResult> Function(String id, Object value) commit;
+  final Future<BuildEditResult> Function(String id, Object? value) commit;
   late final ({Object? selection, String text}) _original;
 
   bool mayExit() {
@@ -57,7 +57,7 @@ class ConditionEditorCubit extends Cubit<ConditionEditorState> {
     ));
   }
 
-  Future<bool> save() async {
+  Future<bool> save({bool reset = false}) async {
     if (state.saving) return false;
     emit((
       selection: state.selection,
@@ -66,7 +66,9 @@ class ConditionEditorCubit extends Cubit<ConditionEditorState> {
       error: null,
     ));
     try {
-      final value = definition.parse(state.text, state.selection);
+      final value = reset
+          ? null
+          : definition.parse(state.text, state.selection);
       final result = await commit(definition.id, value);
       if (!isClosed)
         emit((

@@ -8,6 +8,27 @@ class MainFlutterWindow: NSWindow {
     UInt16(kVK_ANSI_O): "o",
     UInt16(kVK_ANSI_S): "s",
   ]
+  private var frameChannel: FlutterMethodChannel?
+
+  private func configureFrame(_ messenger: FlutterBinaryMessenger) {
+    let channel = FlutterMethodChannel(name: "pob2_ui/window", binaryMessenger: messenger)
+    channel.setMethodCallHandler { [weak self] call, result in
+      guard call.method == "setFrame", let value = call.arguments as? Int else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      let dark = (value & 0x1000000) != 0
+      self?.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
+      self?.titlebarAppearsTransparent = true
+      self?.backgroundColor = NSColor(
+        srgbRed: CGFloat((value >> 16) & 255) / 255,
+        green: CGFloat((value >> 8) & 255) / 255,
+        blue: CGFloat(value & 255) / 255, alpha: 1)
+      result(nil)
+    }
+    frameChannel = channel
+  }
+
   private var xmlShortcuts: Set<String> = []
   private var xmlShortcutChannel: FlutterMethodChannel?
 
@@ -21,6 +42,7 @@ class MainFlutterWindow: NSWindow {
     self.setFrameUsingName("pob2_ui.mainWindow", force: true)
 
     RegisterGeneratedPlugins(registry: flutterViewController)
+    configureFrame(flutterViewController.engine.binaryMessenger)
     configureXmlShortcutChannel(flutterViewController.engine.binaryMessenger)
 
     super.awakeFromNib()

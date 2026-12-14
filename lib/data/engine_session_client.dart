@@ -971,7 +971,15 @@ class EngineSessionClient
         },
         life: value.stats['Life'],
         dps: value.stats['TotalDPS'],
-        warnings: List.unmodifiable(value.issues.map((issue) => issue.message)),
+        warnings: List.unmodifiable(
+          value.issues
+              .where(
+                (i) =>
+                    !const {'info', 'estimate', 'calculated'}.contains(i.code),
+              )
+              .map((issue) => issue.message)
+              .toSet(),
+        ),
       );
   CallOptions get _timeout => CallOptions(timeout: const Duration(seconds: 5));
 

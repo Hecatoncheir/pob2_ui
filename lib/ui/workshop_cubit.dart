@@ -3874,7 +3874,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     );
   }
 
-  Future<BuildEditResult> Function(String, Object) conditionEditorCommit() {
+  Future<BuildEditResult> Function(String, Object?) conditionEditorCommit() {
     final binding = _engineXmlBinding;
     if (binding == null) return setCondition;
     final epoch = _engineBindingEpoch;

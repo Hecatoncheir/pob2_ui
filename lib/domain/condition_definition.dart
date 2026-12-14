@@ -36,6 +36,7 @@ class ConditionDefinition {
 
   String get label =>
       const {
+        'thresholdMode': 'Способ расчёта порогов',
         'enemyIsBoss': 'Тип противника',
         'resistancePenalty': 'Штраф сопротивлений',
         'enemySizePreset': 'Размер противника',
@@ -45,7 +46,7 @@ class ConditionDefinition {
       (name.isEmpty ? id : cleanPoB(name));
 
   Object? selection(Object? current) {
-    if (type == 'check') return current == true;
+    if (type == 'check') return current is bool ? current : null;
     return choices.any((choice) => choice['value'] == current) ? current : null;
   }
 
@@ -81,6 +82,13 @@ class ConditionDefinition {
       'enemyColdResist' ||
       'enemyLightningResist' ||
       'enemyChaosResist' => (-100, 100),
+      'enemyResistanceVariant' => (1, 4),
+      'incomingInterval' => (0.1, 120),
+      'pickupDelay' => (0, 120),
+      'enemyLifeMore' => (-99, 10000),
+      'enemyLife' => (1, 1000000000000),
+      'enemyEnergyShield' => (0, 1000000000000),
+      'initialShield' => (0, 1000000000),
       'rotationSeconds' => (1, 120),
       'initialMana' || 'minionBaseHit' => (0, 1000000000),
       'initialLife' => (1, 1000000000),
@@ -106,12 +114,15 @@ class ConditionDefinition {
       'igniteChance' ||
       'poisonChance' ||
       'bleedChance' ||
+      'rainCoverage' ||
       'shockChance' ||
       'enemyPhysicalReduction' => (0, 100),
       'critBonus' => (0, 100000),
       'hitsPerUse' => (1, 100),
       'witheredStacks' => (0, 10),
-      'freezeThreshold' || 'enemyAilmentThreshold' => (1, 1000000000000),
+      'electrocutionThreshold' ||
+      'freezeThreshold' ||
+      'enemyAilmentThreshold' => (1, 1000000000000),
       _ => null,
     };
     if (range != null && (value < range.$1 || value > range.$2)) {
