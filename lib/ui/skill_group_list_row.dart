@@ -63,7 +63,6 @@ class SkillGroupListRow extends StatelessWidget {
                 child: Wrap(
                   spacing: 12,
                   runSpacing: 14,
-                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: _ordered()
                       .map((gem) => _gem(context, gem))
                       .toList(),
