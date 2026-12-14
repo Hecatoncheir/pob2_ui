@@ -1506,6 +1506,66 @@ Future<void> _checkWorkshopSkillChoice(String executable) async {
   await model.selectMain('statSets', base);
   expect(model.state.error, isNull);
   expect(model.state.report!.skillStatSetSelector['selected'], base);
+  await _checkSummonOptions(opened, executable);
+}
+
+Future<void> _checkSummonOptions(
+  _SharedWorkshop opened,
+  String executable,
+) async {
+  final model = opened.model;
+  final changed = await model.addSkillGroup('Зомби', [
+    {
+      'id': 'Metadata/Items/Gems/SkillGemRaiseZombie',
+      'level': 10,
+      'quality': 0,
+    },
+  ]);
+  expect(changed.committed, isTrue, reason: changed.error);
+  await model.selectMain(
+    'groups',
+    model.state.report!.groups.last['id'] as int,
+  );
+  await model.selectMain('minion_count', 2);
+  await model.selectMain('minion_level', 32);
+  expect(model.state.error, isNull);
+  final report = model.state.report!;
+  expect(report.groupSettingSelector('minionCount')['selected'], 2);
+  expect(report.groupSettingSelector('minionLevel')['selected'], 32);
+  expect(report.stats['MinionCount'], 2);
+  expect(report.stats['MinionLevel'], 32);
+  expect(
+    await opened.file.readAsString(),
+    await _cliBuildXml(executable, opened.flags),
+  );
+  await model.selectMain('minion_count', 0);
+  expect(model.state.error, isNull);
+  expect(model.state.report!.stats['MinionCount'], 1);
+  await model.selectMain('groups', 1);
+  expect(model.state.report!.groupSettingSelector('minionCount'), isEmpty);
+  await _checkRotationPriority(opened);
+}
+
+Future<void> _checkRotationPriority(_SharedWorkshop opened) async {
+  final model = opened.model;
+  final changed = await model.addSkillGroup('Ледяной снаряд', [
+    {'id': 'Metadata/Items/Gems/SkillGemFrostbolt', 'level': 10, 'quality': 0},
+  ]);
+  expect(changed.committed, isTrue, reason: changed.error);
+  final id = model.state.report!.groups.last['id'] as int;
+  await model.selectMain('groups', id);
+  await model.selectMain('rotation_priority', 7);
+  expect(model.state.error, isNull);
+  final report = model.state.report!;
+  expect(report.groupSettingSelector('rotationPriority')['selected'], 7);
+  expect(report.stats['Group${id}RotationPosition'], 1);
+  expect(await opened.file.readAsString(), contains('rotationPriority="7"'));
+  await model.selectMain('rotation_priority', 0);
+  expect(model.state.error, isNull);
+  expect(
+    model.state.report!.stats['Group${id}RotationPosition'],
+    greaterThan(1),
+  );
 }
 
 Future<void> _checkEditorBridge(String executable) async {

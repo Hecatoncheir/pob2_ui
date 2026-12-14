@@ -68,6 +68,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m70825cd403 => 'DPS до защиты цели, одно попадание';
 
   @override
+  String get mf38399a957 => 'DPS de l’explosion secondaire';
+
+  @override
   String get m4577961ef0 => 'Saignement DPS';
 
   @override
@@ -78,6 +81,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get md6b99443d2 => 'DPS основного умения';
+
+  @override
+  String get me51a2e36d9 => 'DPS de Puissance impie';
 
   @override
   String get m702f584eba => 'Poison DPS';
@@ -171,6 +177,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get me097dcd9f8 => 'XML enregistrés';
+
+  @override
+  String get m81c7bcfbf3 => '^\\s*(rune sockets|гнёзда рун|руна|rune)\\s*:';
 
   @override
   String get m48b85b75c4 =>
@@ -300,6 +309,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get m5f1da9518f => 'База';
+
+  @override
+  String get mae5443e35f =>
+      'Base introuvable. Choisissez une autre base pour cet emplacement.';
 
   @override
   String get mc11be494c0 => 'Base d\'articles';
@@ -485,6 +498,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mfd96d5c7e6 => 'Le groupe ne contient aucune compétence active';
 
   @override
+  String get m7380859f31 =>
+      'Un soutien de cette famille est déjà dans le groupe';
+
+  @override
   String get ma2cc77b91d =>
       'В данных умения нет числа открытых ячеек поддержки';
 
@@ -528,6 +545,15 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get mf9e7ac9701 =>
       'В ротации броня меняется после попаданий. Отдельное умение показано для начала боя.';
+
+  @override
+  String get m19c78e42e9 => 'В среднем выстрелов за зарядку';
+
+  @override
+  String get m7b0e697bf5 => 'В среднем применений флакона жизни';
+
+  @override
+  String get m6e5f8a941a => 'В среднем применений флакона маны';
 
   @override
   String get mf3194a3cde =>
@@ -613,6 +639,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m7e585ce1af => 'Вершинные';
 
   @override
+  String get m5ab14f6032 => 'Explosions de grenades';
+
+  @override
   String get mcd4371f959 =>
       'Взрывов за время боя нет. Проверьте задержку разрушения кристаллов в разделе «Условия».';
 
@@ -669,10 +698,37 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m124a642051 => 'Внешний движок не требуется';
 
   @override
+  String get m45579c6fb5 => 'Возврат стихийного урона в виде здоровья, %';
+
+  @override
+  String get ma565d1904d => 'Возврат стихийного урона в виде энергощита, %';
+
+  @override
   String get mb087f895b2 => 'La désallocation de ce nœud vous donnera :';
 
   @override
+  String get me189f1a15f => 'Возврат урона в виде здоровья, %';
+
+  @override
+  String get m4b8c1dd367 => 'Возврат урона в виде маны, %';
+
+  @override
+  String get mddc45f9738 => 'Возврат урона в виде энергощита, %';
+
+  @override
+  String get mdcb72382e9 => 'Возврат физического урона в виде здоровья, %';
+
+  @override
+  String get m5b2aecaba5 => 'Возвращено здоровья за бой';
+
+  @override
+  String get mb2d1bf1b37 => 'Возвращено маны за бой';
+
+  @override
   String get m4f0ae053a2 => 'Возвращено применений ловушек за убийства';
+
+  @override
+  String get m799fd24f68 => 'Возвращено энергощита за бой';
 
   @override
   String get m896de3903a => 'Возможных запусков дротиков вне итогового DPS';
@@ -733,6 +789,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get m7051ce25dc => 'Время действия увечья, %';
+
+  @override
+  String get mc87cab8a9c => 'Délai avant explosion, s';
 
   @override
   String get mb7dd65d933 => 'Время до гибели в серии, с';
@@ -969,6 +1028,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mbf2efaa1d8 => 'Гибель персонажа, %';
 
   @override
+  String get m4165603851 => 'Гнёзда для рун';
+
+  @override
   String get m5d9138c53f => 'Горючесть за попытку попадания, п. п.';
 
   @override
@@ -1013,6 +1075,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get m93e6073f90 => 'Да';
+
+  @override
+  String get m78d2a14b24 => 'Дальность ближнего боя сверх базовой';
 
   @override
   String get m101ae77ad5 =>
@@ -1218,7 +1283,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mc5ab49e318 => 'Длительность боя, с';
 
   @override
+  String get m5a4c2017c5 => 'Длительность возврата, с';
+
+  @override
   String get m70235b684d => 'Длительность разрушения, с';
+
+  @override
+  String get m59ca2c6fde => 'Длительность флакона жизни, с';
+
+  @override
+  String get m6813700e03 => 'Длительность флакона маны, с';
 
   @override
   String get m64ecf082bb => 'Длительность цикла, с';
@@ -1400,6 +1474,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m081f630849 => 'Дополнительные ловушки на поле';
 
   @override
+  String get m34a0f9b865 => 'Дополнительные снаряды';
+
+  @override
   String get m551ffac312 => 'Дополнительные цели, урон/с';
 
   @override
@@ -1419,10 +1496,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mb086acee47 => 'Дополнительный урон от разбитой стойки до защиты';
 
   @override
+  String get mfe66cf170f => 'Дополнительный урон хаосом от Нечестивой мощи, %';
+
+  @override
   String get md2f08a24ab => 'Дополнительный физический урон от попаданий, %';
 
   @override
   String get m18becb1cb2 => 'Дополнительных ударов';
+
+  @override
+  String get mc592702a28 => 'Détonations anticipées';
 
   @override
   String m9719fefc91(String p0) {
@@ -1649,10 +1732,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get me492fac0db => 'Зарезервировано';
 
   @override
+  String get m9c313b8101 => 'Заряды флакона жизни в секунду';
+
+  @override
+  String get m9aa78230c7 => 'Заряды флакона маны в секунду';
+
+  @override
   String get m1107806954 => 'Enchantements';
 
   @override
   String get m792acb40e4 => 'Protection';
+
+  @override
+  String get mfe65f31cbf => 'Защита с учётом локальных свойств';
 
   @override
   String get mfac4030099 => 'Your builds will go here';
@@ -1664,7 +1756,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m49bdbde392 => 'Здоровье в конце боя';
 
   @override
+  String get m6076a8c0b8 => 'Здоровье в секунду от флакона';
+
+  @override
   String get m194b0e923a => 'Здоровье за применение';
+
+  @override
+  String get maaa6ef1e53 => 'Здоровье за убийство';
 
   @override
   String get md651e77c5b => 'Здоровье от возмещения урона теней';
@@ -1732,6 +1830,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get me7cf0fa38c => 'Извлечено проколов';
 
   @override
+  String get mad242ad928 => 'Изменение бонуса вражеского критического удара, %';
+
+  @override
+  String get mda9648ce4d => 'Изменение накопления обездвиживания, %';
+
+  @override
   String get m15354f0ea7 => 'Изменение площади действия ловушки, %';
 
   @override
@@ -1740,6 +1844,12 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get m83b2de1045 =>
       'Изменение шанса критического удара ослеплённой цели, %';
+
+  @override
+  String get m70104c5a08 => 'Изменение шанса отскока стрел, %';
+
+  @override
+  String get m43e6cb6377 => 'Изменение штрафа при движении, %';
 
   @override
   String get m2d715cf8ba => 'Изменения в сборке';
@@ -2053,10 +2163,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m25a9838e0a => 'Мана в конце боя';
 
   @override
+  String get m9cf0992b68 => 'Мана в секунду от флакона';
+
+  @override
   String get m20925ad98d => 'Мана за применение';
 
   @override
   String get m07dce059e1 => 'Мана за сгусток';
+
+  @override
+  String get m632e38b82d => 'Мана за убийство';
 
   @override
   String get mdd03abb306 => 'Мана на команды';
@@ -2227,6 +2343,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mbe6156b8e4 => 'Rechercher';
+
+  @override
+  String get ma58fb1178a => 'Chercher une base d’objet';
 
   @override
   String get m7d4ff2d217 => 'Rechercher des gemmes';
@@ -2512,6 +2631,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m0dc255f974 => 'Échec de la suppression de la compétence';
 
   @override
+  String get m135b214e4f => 'Non explosées en fin de combat';
+
+  @override
   String get m3f10b35ebc => 'Не хватает для резерва';
 
   @override
@@ -2639,6 +2761,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m41d413ec96 => 'Aucune donnée à effacer.';
 
   @override
+  String get m4b16b9eaa9 => 'Données de compatibilité indisponibles';
+
+  @override
   String get ma23cb3d23b => 'Нет данных для сравнения';
 
   @override
@@ -2669,10 +2794,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Нет пропущенных условий или свойств, известных движку. Сверка с игрой пока не выполнена.';
 
   @override
+  String get mf6aad715a9 => 'Aucune châsse de soutien libre';
+
+  @override
   String get m8a210e3e2e => 'Aucune connexion à la session partagée';
 
   @override
   String get m543e0d02c3 => 'Неучтённые свойства';
+
+  @override
+  String get m04b00ca0da => 'Puissance impie sur les alliés, s';
 
   @override
   String get m443c49da2a => 'Descendre';
@@ -2949,6 +3080,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m750b8fab71 => 'Arme II';
 
   @override
+  String get m031758f4a1 => 'Arme avec modificateurs locaux';
+
+  @override
   String get md579b36c2e => 'Compétence principale';
 
   @override
@@ -2966,6 +3100,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get m0246a2516c => 'Осталось';
+
+  @override
+  String get me2a958abd6 => 'Utilisations restantes';
 
   @override
   String get m93c53d4855 => 'Остаток';
@@ -3358,6 +3495,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m826651aea2 => 'Поддерживаются только свойства ауры союзника.';
 
   @override
+  String get m44f5e9aa43 => 'Soutien déjà enchâssé';
+
+  @override
   String get m8ba2618d75 => 'Aucune gemme de soutien trouvée';
 
   @override
@@ -3543,6 +3683,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mc5a6c17d22 => 'Порог состояний';
 
   @override
+  String get m8b11132546 => 'Порог стихийных состояний';
+
+  @override
+  String get m15ead8703a => 'Ordre de rotation';
+
+  @override
   String get mce98e63b90 => 'Ordre des nœuds clés';
 
   @override
@@ -3586,6 +3732,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String m424d846e22(String p0) {
     return 'Постепенный урон в секунду · $p0';
   }
+
+  @override
+  String get mc1a0f16a22 => 'Mana perdu';
 
   @override
   String get me5e5204ccf => 'Sujet de modification fermé';
@@ -3790,6 +3939,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m2602becbf3 => 'Примерка недоступна';
 
   @override
+  String get m729ae1b0de => 'Priorité de rotation (1 en premier)';
+
+  @override
   String get m6aab9e2cb4 => 'Suspendre';
 
   @override
@@ -3804,7 +3956,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get m80fc22e2a6 => 'Приспешников в группе';
+  String get m80fc22e2a6 => 'Créatures du groupe';
 
   @override
   String ma20b920db8(String p0) {
@@ -3927,6 +4079,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mc04a15498a => 'Публичный client_id';
 
   @override
+  String get m6edf8859dc => 'Пустое гнездо';
+
+  @override
   String get mee97fbe2f9 => 'Chemin A';
 
   @override
@@ -4016,6 +4171,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get m6fa4aff83a => 'Calculer les chemins';
+
+  @override
+  String get me8a9f317b6 => 'Расход зарядов флакона жизни';
+
+  @override
+  String get mecc52485ed => 'Расход зарядов флакона маны';
 
   @override
   String get m66bb5973e4 => 'Расход здоровья в секунду';
@@ -4579,6 +4740,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m2fe8f2fd72 => 'Enregistré';
 
   @override
+  String get m7751f21ddf => 'Сохранено боеприпасов';
+
+  @override
   String md8e9fffaa0(String p0) {
     return 'Сохранено в новом файле $p0';
   }
@@ -4622,6 +4786,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get m2c0acb668e => 'Способ расчёта порогов';
+
+  @override
+  String get md17bf107c9 => 'Catalogue indisponible';
 
   @override
   String get m4ee866b04f => 'Срабатываний ловушек';
@@ -5042,7 +5209,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get mf5f32c759b => 'Уровень приспешников';
+  String get mf5f32c759b => 'Niveau des créatures';
 
   @override
   String get mecb350422f => 'Niveau ennemi';
@@ -5366,6 +5533,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m17d54d5c80 => 'Шанс отклонения';
 
   @override
+  String get mc84f32c1d6 => 'Шанс отскока от окружения, %';
+
+  @override
   String get mf03b68608a => 'Шанс повторного взведения, %';
 
   @override
@@ -5382,6 +5552,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get m7752a03a40 => 'Шанс попадания, %';
+
+  @override
+  String get m4424686387 => 'Шанс пронзить противника, %';
+
+  @override
+  String get m2813a03e72 => 'Шанс сохранить боеприпас, %';
+
+  @override
+  String get m07d309d955 => 'Шанс сохранить заряды флакона, %';
 
   @override
   String get m766af0b70f => 'Шанс уклонения';

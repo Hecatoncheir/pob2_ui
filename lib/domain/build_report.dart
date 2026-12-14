@@ -60,6 +60,19 @@ class BuildReport {
   ];
   JsonMap get groupSelector => jsonMap(character['groups']);
   JsonMap get skillSelector => jsonMap(character['skills']);
+  JsonMap groupSettingSelector(String key) {
+    final value = character[key];
+    if (value is! int || value < 0 || value > 100) return const {};
+    return {
+      'enabled': true,
+      'selected': value,
+      'entries': [
+        {'id': 0, 'label': 'По умолчанию'},
+        for (var i = 1; i <= 100; i++) {'id': i, 'label': '$i'},
+      ],
+    };
+  }
+
   JsonMap get skillPartSelector => jsonMap(character['parts']);
   JsonMap get skillStatSetSelector => jsonMap(character['statSets']);
   String get mainSkill {

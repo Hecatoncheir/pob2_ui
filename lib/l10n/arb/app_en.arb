@@ -89,6 +89,11 @@
     "description": "DPS до защиты цели, одно попадание",
     "placeholders": {}
   },
+  "mf38399a957": "Secondary explosion DPS",
+  "@mf38399a957": {
+    "description": "DPS дополнительного взрыва",
+    "placeholders": {}
+  },
   "m4577961ef0": "Bleed DPS",
   "@m4577961ef0": {
     "description": "DPS кровотечения",
@@ -107,6 +112,11 @@
   "md6b99443d2": "DPS основного умения",
   "@md6b99443d2": {
     "description": "DPS основного умения",
+    "placeholders": {}
+  },
+  "me51a2e36d9": "DPS from Unholy Might",
+  "@me51a2e36d9": {
+    "description": "DPS от Нечестивой мощи",
     "placeholders": {}
   },
   "m702f584eba": "Poison DPS",
@@ -256,6 +266,11 @@
   "me097dcd9f8": "XML saved",
   "@me097dcd9f8": {
     "description": "XML сохранён",
+    "placeholders": {}
+  },
+  "m81c7bcfbf3": "^\\s*(rune sockets|гнёзда рун|руна|rune)\\s*:",
+  "@m81c7bcfbf3": {
+    "description": "^\\s*(rune sockets|гнёзда рун|руна|rune)\\s*:",
     "placeholders": {}
   },
   "m48b85b75c4": "pob2mcp can edit builds and manage the library, files, components and application. Switching builds manually disables access.",
@@ -501,6 +516,11 @@
   "m5f1da9518f": "База",
   "@m5f1da9518f": {
     "description": "База",
+    "placeholders": {}
+  },
+  "mae5443e35f": "Base type not found. Choose a replacement for this slot.",
+  "@mae5443e35f": {
+    "description": "База не найдена. Выберите замену для этого слота.",
     "placeholders": {}
   },
   "mc11be494c0": "Item base",
@@ -808,6 +828,11 @@
     "description": "В группе нет активных умений",
     "placeholders": {}
   },
+  "m7380859f31": "A support from this family is already in the group",
+  "@m7380859f31": {
+    "description": "В группе уже есть поддержка этого семейства",
+    "placeholders": {}
+  },
   "ma2cc77b91d": "В данных умения нет числа открытых ячеек поддержки",
   "@ma2cc77b91d": {
     "description": "В данных умения нет числа открытых ячеек поддержки",
@@ -871,6 +896,21 @@
   "mf9e7ac9701": "In the rotation, armour changes after hits. Individual skill damage is shown for the start of combat.",
   "@mf9e7ac9701": {
     "description": "В ротации броня меняется после попаданий. Отдельное умение показано для начала боя.",
+    "placeholders": {}
+  },
+  "m19c78e42e9": "В среднем выстрелов за зарядку",
+  "@m19c78e42e9": {
+    "description": "В среднем выстрелов за зарядку",
+    "placeholders": {}
+  },
+  "m7b0e697bf5": "В среднем применений флакона жизни",
+  "@m7b0e697bf5": {
+    "description": "В среднем применений флакона жизни",
+    "placeholders": {}
+  },
+  "m6e5f8a941a": "В среднем применений флакона маны",
+  "@m6e5f8a941a": {
+    "description": "В среднем применений флакона маны",
     "placeholders": {}
   },
   "mf3194a3cde": "В этом сценарии средний урон равен нулю. EHP не определено.",
@@ -1003,6 +1043,11 @@
     "description": "Вершинные",
     "placeholders": {}
   },
+  "m5ab14f6032": "Grenade explosions",
+  "@m5ab14f6032": {
+    "description": "Взрывов гранат",
+    "placeholders": {}
+  },
   "mcd4371f959": "No explosions during combat. Check the crystal destruction delay in Configuration.",
   "@mcd4371f959": {
     "description": "Взрывов за время боя нет. Проверьте задержку разрушения кристаллов в разделе «Условия».",
@@ -1093,14 +1138,59 @@
     "description": "Внешний движок не требуется",
     "placeholders": {}
   },
+  "m45579c6fb5": "Возврат стихийного урона в виде здоровья, %",
+  "@m45579c6fb5": {
+    "description": "Возврат стихийного урона в виде здоровья, %",
+    "placeholders": {}
+  },
+  "ma565d1904d": "Возврат стихийного урона в виде энергощита, %",
+  "@ma565d1904d": {
+    "description": "Возврат стихийного урона в виде энергощита, %",
+    "placeholders": {}
+  },
   "mb087f895b2": "Unallocating this node will give you:",
   "@mb087f895b2": {
     "description": "Возврат узла изменит показатели:",
     "placeholders": {}
   },
+  "me189f1a15f": "Возврат урона в виде здоровья, %",
+  "@me189f1a15f": {
+    "description": "Возврат урона в виде здоровья, %",
+    "placeholders": {}
+  },
+  "m4b8c1dd367": "Возврат урона в виде маны, %",
+  "@m4b8c1dd367": {
+    "description": "Возврат урона в виде маны, %",
+    "placeholders": {}
+  },
+  "mddc45f9738": "Возврат урона в виде энергощита, %",
+  "@mddc45f9738": {
+    "description": "Возврат урона в виде энергощита, %",
+    "placeholders": {}
+  },
+  "mdcb72382e9": "Возврат физического урона в виде здоровья, %",
+  "@mdcb72382e9": {
+    "description": "Возврат физического урона в виде здоровья, %",
+    "placeholders": {}
+  },
+  "m5b2aecaba5": "Возвращено здоровья за бой",
+  "@m5b2aecaba5": {
+    "description": "Возвращено здоровья за бой",
+    "placeholders": {}
+  },
+  "mb2d1bf1b37": "Возвращено маны за бой",
+  "@mb2d1bf1b37": {
+    "description": "Возвращено маны за бой",
+    "placeholders": {}
+  },
   "m4f0ae053a2": "Trap uses recovered on kill",
   "@m4f0ae053a2": {
     "description": "Возвращено применений ловушек за убийства",
+    "placeholders": {}
+  },
+  "m799fd24f68": "Возвращено энергощита за бой",
+  "@m799fd24f68": {
+    "description": "Возвращено энергощита за бой",
     "placeholders": {}
   },
   "m896de3903a": "Available dart triggers excluded from total DPS",
@@ -1201,6 +1291,11 @@
   "m7051ce25dc": "Maim uptime, %",
   "@m7051ce25dc": {
     "description": "Время действия увечья, %",
+    "placeholders": {}
+  },
+  "mc87cab8a9c": "Fuse time, s",
+  "@mc87cab8a9c": {
+    "description": "Время до взрыва, с",
     "placeholders": {}
   },
   "mb7dd65d933": "Время до гибели в серии, с",
@@ -1584,6 +1679,11 @@
     "description": "Гибель персонажа, %",
     "placeholders": {}
   },
+  "m4165603851": "Гнёзда для рун",
+  "@m4165603851": {
+    "description": "Гнёзда для рун",
+    "placeholders": {}
+  },
   "m5d9138c53f": "Горючесть за попытку попадания, п. п.",
   "@m5d9138c53f": {
     "description": "Горючесть за попытку попадания, п. п.",
@@ -1660,6 +1760,11 @@
   "m93e6073f90": "Да",
   "@m93e6073f90": {
     "description": "Да",
+    "placeholders": {}
+  },
+  "m78d2a14b24": "Дальность ближнего боя сверх базовой",
+  "@m78d2a14b24": {
+    "description": "Дальность ближнего боя сверх базовой",
     "placeholders": {}
   },
   "m101ae77ad5": "Данные дерева © Grinding Gear Games. GGG не связана с приложением и не выступает в его поддержку.",
@@ -1985,9 +2090,24 @@
     "description": "Длительность боя, с",
     "placeholders": {}
   },
+  "m5a4c2017c5": "Длительность возврата, с",
+  "@m5a4c2017c5": {
+    "description": "Длительность возврата, с",
+    "placeholders": {}
+  },
   "m70235b684d": "Break duration, s",
   "@m70235b684d": {
     "description": "Длительность разрушения, с",
+    "placeholders": {}
+  },
+  "m59ca2c6fde": "Длительность флакона жизни, с",
+  "@m59ca2c6fde": {
+    "description": "Длительность флакона жизни, с",
+    "placeholders": {}
+  },
+  "m6813700e03": "Длительность флакона маны, с",
+  "@m6813700e03": {
+    "description": "Длительность флакона маны, с",
     "placeholders": {}
   },
   "m64ecf082bb": "Длительность цикла, с",
@@ -2263,6 +2383,11 @@
     "description": "Дополнительные ловушки на поле",
     "placeholders": {}
   },
+  "m34a0f9b865": "Дополнительные снаряды",
+  "@m34a0f9b865": {
+    "description": "Дополнительные снаряды",
+    "placeholders": {}
+  },
   "m551ffac312": "Secondary targets, damage/s",
   "@m551ffac312": {
     "description": "Дополнительные цели, урон/с",
@@ -2293,6 +2418,11 @@
     "description": "Дополнительный урон от разбитой стойки до защиты",
     "placeholders": {}
   },
+  "mfe66cf170f": "Дополнительный урон хаосом от Нечестивой мощи, %",
+  "@mfe66cf170f": {
+    "description": "Дополнительный урон хаосом от Нечестивой мощи, %",
+    "placeholders": {}
+  },
   "md2f08a24ab": "Increased physical damage taken from hits, %",
   "@md2f08a24ab": {
     "description": "Дополнительный физический урон от попаданий, %",
@@ -2301,6 +2431,11 @@
   "m18becb1cb2": "Дополнительных ударов",
   "@m18becb1cb2": {
     "description": "Дополнительных ударов",
+    "placeholders": {}
+  },
+  "mc592702a28": "Early detonations",
+  "@mc592702a28": {
+    "description": "Досрочных подрывов",
     "placeholders": {}
   },
   "m9719fefc91": "Reach level {p0}",
@@ -2671,6 +2806,16 @@
     "description": "Зарезервировано",
     "placeholders": {}
   },
+  "m9c313b8101": "Заряды флакона жизни в секунду",
+  "@m9c313b8101": {
+    "description": "Заряды флакона жизни в секунду",
+    "placeholders": {}
+  },
+  "m9aa78230c7": "Заряды флакона маны в секунду",
+  "@m9aa78230c7": {
+    "description": "Заряды флакона маны в секунду",
+    "placeholders": {}
+  },
   "m1107806954": "Enchantments",
   "@m1107806954": {
     "description": "Зачарования",
@@ -2679,6 +2824,11 @@
   "m792acb40e4": "Protection",
   "@m792acb40e4": {
     "description": "Защита",
+    "placeholders": {}
+  },
+  "mfe65f31cbf": "Защита с учётом локальных свойств",
+  "@mfe65f31cbf": {
+    "description": "Защита с учётом локальных свойств",
     "placeholders": {}
   },
   "mfac4030099": "Your builds will go here",
@@ -2696,9 +2846,19 @@
     "description": "Здоровье в конце боя",
     "placeholders": {}
   },
+  "m6076a8c0b8": "Здоровье в секунду от флакона",
+  "@m6076a8c0b8": {
+    "description": "Здоровье в секунду от флакона",
+    "placeholders": {}
+  },
   "m194b0e923a": "Здоровье за применение",
   "@m194b0e923a": {
     "description": "Здоровье за применение",
+    "placeholders": {}
+  },
+  "maaa6ef1e53": "Здоровье за убийство",
+  "@maaa6ef1e53": {
+    "description": "Здоровье за убийство",
     "placeholders": {}
   },
   "md651e77c5b": "Здоровье от возмещения урона теней",
@@ -2810,6 +2970,16 @@
     "description": "Извлечено проколов",
     "placeholders": {}
   },
+  "mad242ad928": "Изменение бонуса вражеского критического удара, %",
+  "@mad242ad928": {
+    "description": "Изменение бонуса вражеского критического удара, %",
+    "placeholders": {}
+  },
+  "mda9648ce4d": "Изменение накопления обездвиживания, %",
+  "@mda9648ce4d": {
+    "description": "Изменение накопления обездвиживания, %",
+    "placeholders": {}
+  },
   "m15354f0ea7": "Trap area of effect change, %",
   "@m15354f0ea7": {
     "description": "Изменение площади действия ловушки, %",
@@ -2823,6 +2993,16 @@
   "m83b2de1045": "Blinded enemy critical hit chance change, %",
   "@m83b2de1045": {
     "description": "Изменение шанса критического удара ослеплённой цели, %",
+    "placeholders": {}
+  },
+  "m70104c5a08": "Изменение шанса отскока стрел, %",
+  "@m70104c5a08": {
+    "description": "Изменение шанса отскока стрел, %",
+    "placeholders": {}
+  },
+  "m43e6cb6377": "Изменение штрафа при движении, %",
+  "@m43e6cb6377": {
+    "description": "Изменение штрафа при движении, %",
     "placeholders": {}
   },
   "m2d715cf8ba": "Изменения в сборке",
@@ -3333,6 +3513,11 @@
     "description": "Мана в конце боя",
     "placeholders": {}
   },
+  "m9cf0992b68": "Мана в секунду от флакона",
+  "@m9cf0992b68": {
+    "description": "Мана в секунду от флакона",
+    "placeholders": {}
+  },
   "m20925ad98d": "Мана за применение",
   "@m20925ad98d": {
     "description": "Мана за применение",
@@ -3341,6 +3526,11 @@
   "m07dce059e1": "Мана за сгусток",
   "@m07dce059e1": {
     "description": "Мана за сгусток",
+    "placeholders": {}
+  },
+  "m632e38b82d": "Мана за убийство",
+  "@m632e38b82d": {
+    "description": "Мана за убийство",
     "placeholders": {}
   },
   "mdd03abb306": "Мана на команды",
@@ -3621,6 +3811,11 @@
   "mbe6156b8e4": "Find",
   "@mbe6156b8e4": {
     "description": "Найти",
+    "placeholders": {}
+  },
+  "ma58fb1178a": "Find an item base",
+  "@ma58fb1178a": {
+    "description": "Найти базу предмета",
     "placeholders": {}
   },
   "m7d4ff2d217": "Search gems",
@@ -4101,6 +4296,11 @@
     "description": "Не удалось удалить умение",
     "placeholders": {}
   },
+  "m135b214e4f": "Unexploded at combat end",
+  "@m135b214e4f": {
+    "description": "Не успели взорваться",
+    "placeholders": {}
+  },
   "m3f10b35ebc": "Не хватает для резерва",
   "@m3f10b35ebc": {
     "description": "Не хватает для резерва",
@@ -4314,6 +4514,11 @@
     "description": "Нет данных для очистки.",
     "placeholders": {}
   },
+  "m4b16b9eaa9": "Compatibility data unavailable",
+  "@m4b16b9eaa9": {
+    "description": "Нет данных для проверки совместимости",
+    "placeholders": {}
+  },
   "ma23cb3d23b": "Нет данных для сравнения",
   "@ma23cb3d23b": {
     "description": "Нет данных для сравнения",
@@ -4359,6 +4564,11 @@
     "description": "Нет пропущенных условий или свойств, известных движку. Сверка с игрой пока не выполнена.",
     "placeholders": {}
   },
+  "mf6aad715a9": "No free support sockets",
+  "@mf6aad715a9": {
+    "description": "Нет свободных ячеек поддержки",
+    "placeholders": {}
+  },
   "m8a210e3e2e": "No connection to shared session",
   "@m8a210e3e2e": {
     "description": "Нет соединения с общей сессией",
@@ -4367,6 +4577,11 @@
   "m543e0d02c3": "Неучтённые свойства",
   "@m543e0d02c3": {
     "description": "Неучтённые свойства",
+    "placeholders": {}
+  },
+  "m04b00ca0da": "Unholy Might on allies, s",
+  "@m04b00ca0da": {
+    "description": "Нечестивая мощь у союзников, с",
     "placeholders": {}
   },
   "m443c49da2a": "Move down",
@@ -4811,6 +5026,11 @@
     "description": "Оружие II",
     "placeholders": {}
   },
+  "m031758f4a1": "Weapon with local modifiers",
+  "@m031758f4a1": {
+    "description": "Оружие с учётом локальных свойств",
+    "placeholders": {}
+  },
   "md579b36c2e": "Main skill",
   "@md579b36c2e": {
     "description": "Основное умение",
@@ -4839,6 +5059,11 @@
   "m0246a2516c": "Осталось",
   "@m0246a2516c": {
     "description": "Осталось",
+    "placeholders": {}
+  },
+  "me2a958abd6": "Uses remaining",
+  "@me2a958abd6": {
+    "description": "Осталось применений",
     "placeholders": {}
   },
   "m93c53d4855": "Остаток",
@@ -5485,6 +5710,11 @@
     "description": "Поддерживаются только свойства ауры союзника.",
     "placeholders": {}
   },
+  "m44f5e9aa43": "Support already socketed",
+  "@m44f5e9aa43": {
+    "description": "Поддержка уже установлена",
+    "placeholders": {}
+  },
   "m8ba2618d75": "No support gems found",
   "@m8ba2618d75": {
     "description": "Поддержки не найдены",
@@ -5790,6 +6020,16 @@
     "description": "Порог состояний",
     "placeholders": {}
   },
+  "m8b11132546": "Порог стихийных состояний",
+  "@m8b11132546": {
+    "description": "Порог стихийных состояний",
+    "placeholders": {}
+  },
+  "m15ead8703a": "Rotation order",
+  "@m15ead8703a": {
+    "description": "Порядок в ротации",
+    "placeholders": {}
+  },
   "mce98e63b90": "Key node order",
   "@mce98e63b90": {
     "description": "Порядок ключевых узлов",
@@ -5862,6 +6102,11 @@
         "type": "String"
       }
     }
+  },
+  "mc1a0f16a22": "Mana lost",
+  "@mc1a0f16a22": {
+    "description": "Потеряно маны",
+    "placeholders": {}
   },
   "me5e5204ccf": "Change thread closed",
   "@me5e5204ccf": {
@@ -6198,6 +6443,11 @@
     "description": "Примерка недоступна",
     "placeholders": {}
   },
+  "m729ae1b0de": "Rotation priority (1 goes first)",
+  "@m729ae1b0de": {
+    "description": "Приоритет в ротации (1 — первый)",
+    "placeholders": {}
+  },
   "m6aab9e2cb4": "Suspend",
   "@m6aab9e2cb4": {
     "description": "Приостановить",
@@ -6222,7 +6472,7 @@
       }
     }
   },
-  "m80fc22e2a6": "Приспешников в группе",
+  "m80fc22e2a6": "Minions in group",
   "@m80fc22e2a6": {
     "description": "Приспешников в группе",
     "placeholders": {}
@@ -6424,6 +6674,11 @@
     "description": "Публичный client_id",
     "placeholders": {}
   },
+  "m6edf8859dc": "Пустое гнездо",
+  "@m6edf8859dc": {
+    "description": "Пустое гнездо",
+    "placeholders": {}
+  },
   "mee97fbe2f9": "Path A",
   "@mee97fbe2f9": {
     "description": "Путь A",
@@ -6570,6 +6825,16 @@
   "m6fa4aff83a": "Calculate paths",
   "@m6fa4aff83a": {
     "description": "Рассчитать пути",
+    "placeholders": {}
+  },
+  "me8a9f317b6": "Расход зарядов флакона жизни",
+  "@me8a9f317b6": {
+    "description": "Расход зарядов флакона жизни",
+    "placeholders": {}
+  },
+  "mecc52485ed": "Расход зарядов флакона маны",
+  "@mecc52485ed": {
+    "description": "Расход зарядов флакона маны",
     "placeholders": {}
   },
   "m66bb5973e4": "Расход здоровья в секунду",
@@ -7479,6 +7744,11 @@
     "description": "Сохранено",
     "placeholders": {}
   },
+  "m7751f21ddf": "Сохранено боеприпасов",
+  "@m7751f21ddf": {
+    "description": "Сохранено боеприпасов",
+    "placeholders": {}
+  },
   "md8e9fffaa0": "Сохранено в новом файле {p0}",
   "@md8e9fffaa0": {
     "description": "Сохранено в новом файле {p0}",
@@ -7554,6 +7824,11 @@
   "m2c0acb668e": "Способ расчёта порогов",
   "@m2c0acb668e": {
     "description": "Способ расчёта порогов",
+    "placeholders": {}
+  },
+  "md17bf107c9": "Catalog unavailable",
+  "@md17bf107c9": {
+    "description": "Справочник недоступен",
     "placeholders": {}
   },
   "m4ee866b04f": "Срабатываний ловушек",
@@ -8264,7 +8539,7 @@
       }
     }
   },
-  "mf5f32c759b": "Уровень приспешников",
+  "mf5f32c759b": "Minion level",
   "@mf5f32c759b": {
     "description": "Уровень приспешников",
     "placeholders": {}
@@ -8789,6 +9064,11 @@
     "description": "Шанс отклонения",
     "placeholders": {}
   },
+  "mc84f32c1d6": "Шанс отскока от окружения, %",
+  "@mc84f32c1d6": {
+    "description": "Шанс отскока от окружения, %",
+    "placeholders": {}
+  },
   "mf03b68608a": "Chance to rearm, %",
   "@mf03b68608a": {
     "description": "Шанс повторного взведения, %",
@@ -8817,6 +9097,21 @@
   "m7752a03a40": "Шанс попадания, %",
   "@m7752a03a40": {
     "description": "Шанс попадания, %",
+    "placeholders": {}
+  },
+  "m4424686387": "Шанс пронзить противника, %",
+  "@m4424686387": {
+    "description": "Шанс пронзить противника, %",
+    "placeholders": {}
+  },
+  "m2813a03e72": "Шанс сохранить боеприпас, %",
+  "@m2813a03e72": {
+    "description": "Шанс сохранить боеприпас, %",
+    "placeholders": {}
+  },
+  "m07d309d955": "Шанс сохранить заряды флакона, %",
+  "@m07d309d955": {
+    "description": "Шанс сохранить заряды флакона, %",
     "placeholders": {}
   },
   "m766af0b70f": "Шанс уклонения",

@@ -46,9 +46,13 @@ class ItemArtCatalog {
     return path == null ? null : _archive?.find(path)?.content;
   }
 
-  String? imageFor(EquipmentItem item) => _image(item.name, item.base);
-  String? imageForReport(JsonMap item) =>
-      _image(item['name'] as String? ?? '', item['base'] as String? ?? '');
+  String? imageFor(EquipmentItem item) =>
+      _image(item.name, item.base, item.rarity);
+  String? imageForReport(JsonMap item) => _image(
+    item['name'] as String? ?? '',
+    item['base'] as String? ?? '',
+    item['rarity'] as String?,
+  );
 
   late final _bases = {
     for (final key in _index.keys)
@@ -68,11 +72,27 @@ class ItemArtCatalog {
     return null;
   }
 
-  String? _image(String name, String base) {
+  late final _uniques = {
+    for (final key in _index.keys)
+      if (key.startsWith('unique/')) key.substring(7).toLowerCase(): key,
+  };
+
+  String? _unique(String name, String base, String? rarity) {
     final title = base.isNotEmpty && name.endsWith(', $base')
         ? name.substring(0, name.length - base.length - 2)
         : name;
-    for (final key in ['unique/$title', 'item/$base', 'item/$name']) {
+    final kind = rarity?.toUpperCase() ?? '';
+    if (kind.isNotEmpty &&
+        kind != 'UNIQUE' &&
+        !RegExp(r'^УНИКАЛЬН').hasMatch(kind))
+      return null;
+    return _uniques[title.trim().toLowerCase()];
+  }
+
+  String? _image(String name, String base, String? rarity) {
+    final unique = _unique(name, base, rarity);
+    if (unique != null) return 'client:$unique';
+    for (final key in ['item/$base', 'item/$name']) {
       if (_index.containsKey(key)) return 'client:$key';
     }
     final key = _matchingBase(base.isEmpty ? name : base);

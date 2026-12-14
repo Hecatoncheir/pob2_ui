@@ -6,6 +6,8 @@ class SkillGem {
     required this.name,
     this.naturalMaxLevel,
     this.support = false,
+    this.supportRuleKnown,
+    this.supportFamily,
     this.supportSocketCount,
   });
   factory SkillGem.fromJson(JsonMap json) => switch (json) {
@@ -13,6 +15,8 @@ class SkillGem {
       id: id,
       name: name,
       support: json['support'] == true,
+      supportRuleKnown: json['supportRuleKnown'] as bool?,
+      supportFamily: json['supportFamily'] as String?,
       naturalMaxLevel: (json['naturalMaxLevel'] as num?)?.toInt(),
       supportSocketCount: switch (json['supportSocketCount']) {
         final int count when count >= 0 => count,
@@ -23,6 +27,8 @@ class SkillGem {
   };
   final String id, name;
   final bool support;
+  final bool? supportRuleKnown;
+  final String? supportFamily;
   final int? supportSocketCount;
   final int? naturalMaxLevel;
 }

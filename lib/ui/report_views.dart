@@ -614,6 +614,24 @@ class CalculationsView extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 20),
             child: StormRotation(report),
           ),
+        if (report.character['rotationPriority'] is int)
+          _skillOption(
+            'rotation_priority',
+            'Приоритет в ротации (1 — первый)',
+            report.groupSettingSelector('rotationPriority'),
+          ),
+        if (report.character['minionCount'] is int) ...[
+          _skillOption(
+            'minion_count',
+            'Приспешников в группе',
+            report.groupSettingSelector('minionCount'),
+          ),
+          _skillOption(
+            'minion_level',
+            'Уровень приспешников',
+            report.groupSettingSelector('minionLevel'),
+          ),
+        ],
         if (report.skillPartSelector.isNotEmpty)
           _skillOption('parts', 'Часть умения', report.skillPartSelector),
         if (report.skillStatSetSelector.isNotEmpty)

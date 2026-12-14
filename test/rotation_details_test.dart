@@ -43,6 +43,15 @@ void main() {
         'Group1BoltReloads': 5,
         'Group1BoltReloadSeconds': 0.8,
         'Group1BoltFiringRate': 1.6,
+        'Group2GrenadeExplosions': 4,
+        'Group2GrenadeDetonations': 2,
+        'Group2GrenadesPending': 0,
+        'Group2GrenadeFuseSeconds': 3,
+        'Group2UsesRemaining': 1,
+        'RotationManaLost': 60,
+        'ConduitPresenceSeconds': 2.75,
+        'Group1ConduitDPS': 140,
+        'IgnitedExplosionDPS': 28,
         'Group2Uses': 1,
         'FullDPS': 21,
       },
@@ -59,6 +68,11 @@ void main() {
     await tester.tap(find.text('События ротации'));
     await tester.pumpAndSettle();
     expect(find.text('Завершено перезарядок'), findsOneWidget);
+    expect(find.text('Взрывов гранат'), findsOneWidget);
+    expect(find.text('Досрочных подрывов'), findsOneWidget);
+    expect(find.text('Не успели взорваться'), findsOneWidget);
+    expect(find.text('2,75'), findsOneWidget);
+    expect(find.text('DPS дополнительного взрыва'), findsOneWidget);
     expect(find.text('0,80'), findsOneWidget);
     expect(find.text('5'), findsOneWidget);
     expect(tester.takeException(), isNull);

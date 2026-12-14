@@ -86,6 +86,7 @@ class _ChoiceDialog extends StatelessWidget {
 
   bool _matches(BuildContext context, TradePickerChoice row, String query) =>
       row.id.toLowerCase().contains(query) ||
+      (row.detail?.toLowerCase().contains(query) ?? false) ||
       row.label.toLowerCase().contains(query) ||
       translateGame(context, row.label).toLowerCase().contains(query);
 }

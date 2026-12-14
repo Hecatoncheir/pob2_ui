@@ -83,10 +83,37 @@ class SkillGroupState {
       (locksPrimary && draft.sourceIndex != null) ||
       support.ids.contains(draft.gem.id);
 
+  bool get freeSocket {
+    final open = supportTarget?.gem.supportSocketCount;
+    return open == null || supportGems.length < open;
+  }
+
   bool isAvailableSupport(SkillGem gem) =>
       gem.support &&
+      freeSocket &&
       support.ids.contains(gem.id) &&
       gems.every((draft) => draft.gem.id != gem.id);
+
+  String? supportRestriction(SkillGem gem) {
+    if (!gem.support || support.loading || support.error != null) return null;
+    if (supportGems.any((v) => v.gem.id == gem.id))
+      return 'Поддержка уже установлена';
+    if (!freeSocket) return 'Нет свободных ячеек поддержки';
+    if (support.ids.contains(gem.id)) return null;
+    if (gem.supportRuleKnown != true)
+      return 'Нет данных для проверки совместимости';
+    if (_usesFamily(gem.supportFamily))
+      return 'В группе уже есть поддержка этого семейства';
+    return 'Эта поддержка не подходит выбранному умению';
+  }
+
+  bool _usesFamily(String? family) {
+    if (family == null || family.isEmpty) return false;
+    final installed = supportGems.map((v) => v.gem.id).toSet();
+    return catalog.any(
+      (g) => g.supportFamily == family && installed.contains(g.id),
+    );
+  }
 
   SkillGroupState copyWith({
     List<SkillGem>? catalog,

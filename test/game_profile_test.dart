@@ -6,14 +6,39 @@ import 'package:pob2_ui/data/game_pack.dart';
 import 'package:pob2_ui/domain/app_release.dart';
 
 class _LocalPack extends GamePack {
-  _LocalPack(Directory root) : super(root, GameFile.tree);
+  _LocalPack(Directory root, [GameFile kind = GameFile.tree])
+    : super(root, kind);
   @override
   File? get overrideFile => null;
   @override
-  File get packaged => File('assets/ggg/ggg-tree.zip');
+  File get packaged => File('assets/ggg/${kind.name}');
 }
 
 void main() {
+  test('Пакеты из другой категории не заменяют установленные данные и резервную копию', () async {
+    final dir = await Directory.systemTemp.createTemp('ggg-rollback-');
+    addTearDown(() => dir.delete(recursive: true));
+    final catalog = _LocalPack(dir, GameFile.catalog);
+    final tree = _LocalPack(dir, GameFile.tree);
+    await catalog.install(catalog.packaged);
+    await catalog.install(catalog.packaged);
+    for (final kind in GameFile.values) {
+      final pack = _LocalPack(dir, kind);
+      await expectLater(
+        pack.install(
+          kind == GameFile.catalog ? tree.packaged : catalog.packaged,
+        ),
+        throwsFormatException,
+      );
+    }
+    expect(await fileSha256(catalog.installed), GameFile.catalog.sha256);
+    expect(await fileSha256(catalog.backup), GameFile.catalog.sha256);
+    await catalog.installed.writeAsString('повреждено');
+    expect((await catalog.verified())?.path, catalog.packaged.path);
+    await catalog.restore();
+    expect((await catalog.verified())?.path, catalog.installed.path);
+  });
+
   test(
     'Профиль восстанавливает проверенную копию и пропускает повреждённую',
     () async {

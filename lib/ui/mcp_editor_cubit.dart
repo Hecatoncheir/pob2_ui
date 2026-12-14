@@ -634,7 +634,10 @@ class McpEditorCubit extends Cubit<McpEditorState> {
 
   WorkshopTab? _editorTab(String tool, Object? control) =>
       switch ((tool, control)) {
-        ('pob_select_main_skill', 'parts' || 'statSets') =>
+        (
+          'pob_select_main_skill',
+          'parts' || 'statSets' || 'minion_count' || 'minion_level',
+        ) =>
           WorkshopTab.calculations,
         _ => _edits[tool],
       };

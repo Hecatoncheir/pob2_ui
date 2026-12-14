@@ -6,13 +6,14 @@ class TradeStat {
   TradeStat.fromJson(JsonMap json)
     : id = json['id'] as String,
       label = json['label'] as String,
+      english = json['en'] as String? ?? '',
       type = json['type'] as String,
       numeric = json['numeric'] == true,
       options = List.unmodifiable(
         jsonRows(json['options'])
             .map((row) => (id: '${row['id']}', label: row['text'] as String)),
       );
-  final String id, label, type;
+  final String id, label, type, english;
   final bool numeric;
   final List<TradeChoice> options;
 }

@@ -218,6 +218,12 @@ abstract class AppLocalizations {
   /// **'DPS до защиты цели, одно попадание'**
   String get m70825cd403;
 
+  /// DPS дополнительного взрыва
+  ///
+  /// In en, this message translates to:
+  /// **'Secondary explosion DPS'**
+  String get mf38399a957;
+
   /// DPS кровотечения
   ///
   /// In en, this message translates to:
@@ -241,6 +247,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'DPS основного умения'**
   String get md6b99443d2;
+
+  /// DPS от Нечестивой мощи
+  ///
+  /// In en, this message translates to:
+  /// **'DPS from Unholy Might'**
+  String get me51a2e36d9;
 
   /// DPS отравления
   ///
@@ -415,6 +427,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'XML saved'**
   String get me097dcd9f8;
+
+  /// ^\s*(rune sockets|гнёзда рун|руна|rune)\s*:
+  ///
+  /// In en, this message translates to:
+  /// **'^\\s*(rune sockets|гнёзда рун|руна|rune)\\s*:'**
+  String get m81c7bcfbf3;
 
   /// pob2mcp может править сборки, управлять библиотекой, файлами, компонентами и приложением. Если вы смените сборку вручную, доступ отключится.
   ///
@@ -614,6 +632,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'База'**
   String get m5f1da9518f;
+
+  /// База не найдена. Выберите замену для этого слота.
+  ///
+  /// In en, this message translates to:
+  /// **'Base type not found. Choose a replacement for this slot.'**
+  String get mae5443e35f;
 
   /// База предмета
   ///
@@ -963,6 +987,12 @@ abstract class AppLocalizations {
   /// **'The group has no active skills'**
   String get mfd96d5c7e6;
 
+  /// В группе уже есть поддержка этого семейства
+  ///
+  /// In en, this message translates to:
+  /// **'A support from this family is already in the group'**
+  String get m7380859f31;
+
   /// В данных умения нет числа открытых ячеек поддержки
   ///
   /// In en, this message translates to:
@@ -1040,6 +1070,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In the rotation, armour changes after hits. Individual skill damage is shown for the start of combat.'**
   String get mf9e7ac9701;
+
+  /// В среднем выстрелов за зарядку
+  ///
+  /// In en, this message translates to:
+  /// **'В среднем выстрелов за зарядку'**
+  String get m19c78e42e9;
+
+  /// В среднем применений флакона жизни
+  ///
+  /// In en, this message translates to:
+  /// **'В среднем применений флакона жизни'**
+  String get m7b0e697bf5;
+
+  /// В среднем применений флакона маны
+  ///
+  /// In en, this message translates to:
+  /// **'В среднем применений флакона маны'**
+  String get m6e5f8a941a;
 
   /// В этом сценарии средний урон равен нулю. EHP не определено.
   ///
@@ -1197,6 +1245,12 @@ abstract class AppLocalizations {
   /// **'Вершинные'**
   String get m7e585ce1af;
 
+  /// Взрывов гранат
+  ///
+  /// In en, this message translates to:
+  /// **'Grenade explosions'**
+  String get m5ab14f6032;
+
   /// Взрывов за время боя нет. Проверьте задержку разрушения кристаллов в разделе «Условия».
   ///
   /// In en, this message translates to:
@@ -1305,17 +1359,71 @@ abstract class AppLocalizations {
   /// **'Внешний движок не требуется'**
   String get m124a642051;
 
+  /// Возврат стихийного урона в виде здоровья, %
+  ///
+  /// In en, this message translates to:
+  /// **'Возврат стихийного урона в виде здоровья, %'**
+  String get m45579c6fb5;
+
+  /// Возврат стихийного урона в виде энергощита, %
+  ///
+  /// In en, this message translates to:
+  /// **'Возврат стихийного урона в виде энергощита, %'**
+  String get ma565d1904d;
+
   /// Возврат узла изменит показатели:
   ///
   /// In en, this message translates to:
   /// **'Unallocating this node will give you:'**
   String get mb087f895b2;
 
+  /// Возврат урона в виде здоровья, %
+  ///
+  /// In en, this message translates to:
+  /// **'Возврат урона в виде здоровья, %'**
+  String get me189f1a15f;
+
+  /// Возврат урона в виде маны, %
+  ///
+  /// In en, this message translates to:
+  /// **'Возврат урона в виде маны, %'**
+  String get m4b8c1dd367;
+
+  /// Возврат урона в виде энергощита, %
+  ///
+  /// In en, this message translates to:
+  /// **'Возврат урона в виде энергощита, %'**
+  String get mddc45f9738;
+
+  /// Возврат физического урона в виде здоровья, %
+  ///
+  /// In en, this message translates to:
+  /// **'Возврат физического урона в виде здоровья, %'**
+  String get mdcb72382e9;
+
+  /// Возвращено здоровья за бой
+  ///
+  /// In en, this message translates to:
+  /// **'Возвращено здоровья за бой'**
+  String get m5b2aecaba5;
+
+  /// Возвращено маны за бой
+  ///
+  /// In en, this message translates to:
+  /// **'Возвращено маны за бой'**
+  String get mb2d1bf1b37;
+
   /// Возвращено применений ловушек за убийства
   ///
   /// In en, this message translates to:
   /// **'Trap uses recovered on kill'**
   String get m4f0ae053a2;
+
+  /// Возвращено энергощита за бой
+  ///
+  /// In en, this message translates to:
+  /// **'Возвращено энергощита за бой'**
+  String get m799fd24f68;
 
   /// Возможных запусков дротиков вне итогового DPS
   ///
@@ -1436,6 +1544,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Maim uptime, %'**
   String get m7051ce25dc;
+
+  /// Время до взрыва, с
+  ///
+  /// In en, this message translates to:
+  /// **'Fuse time, s'**
+  String get mc87cab8a9c;
 
   /// Время до гибели в серии, с
   ///
@@ -1881,6 +1995,12 @@ abstract class AppLocalizations {
   /// **'Гибель персонажа, %'**
   String get mbf2efaa1d8;
 
+  /// Гнёзда для рун
+  ///
+  /// In en, this message translates to:
+  /// **'Гнёзда для рун'**
+  String get m4165603851;
+
   /// Горючесть за попытку попадания, п. п.
   ///
   /// In en, this message translates to:
@@ -1964,6 +2084,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Да'**
   String get m93e6073f90;
+
+  /// Дальность ближнего боя сверх базовой
+  ///
+  /// In en, this message translates to:
+  /// **'Дальность ближнего боя сверх базовой'**
+  String get m78d2a14b24;
 
   /// Данные дерева © Grinding Gear Games. GGG не связана с приложением и не выступает в его поддержку.
   ///
@@ -2325,11 +2451,29 @@ abstract class AppLocalizations {
   /// **'Длительность боя, с'**
   String get mc5ab49e318;
 
+  /// Длительность возврата, с
+  ///
+  /// In en, this message translates to:
+  /// **'Длительность возврата, с'**
+  String get m5a4c2017c5;
+
   /// Длительность разрушения, с
   ///
   /// In en, this message translates to:
   /// **'Break duration, s'**
   String get m70235b684d;
+
+  /// Длительность флакона жизни, с
+  ///
+  /// In en, this message translates to:
+  /// **'Длительность флакона жизни, с'**
+  String get m59ca2c6fde;
+
+  /// Длительность флакона маны, с
+  ///
+  /// In en, this message translates to:
+  /// **'Длительность флакона маны, с'**
+  String get m6813700e03;
 
   /// Длительность цикла, с
   ///
@@ -2649,6 +2793,12 @@ abstract class AppLocalizations {
   /// **'Additional traps on the ground'**
   String get m081f630849;
 
+  /// Дополнительные снаряды
+  ///
+  /// In en, this message translates to:
+  /// **'Дополнительные снаряды'**
+  String get m34a0f9b865;
+
   /// Дополнительные цели, урон/с
   ///
   /// In en, this message translates to:
@@ -2685,6 +2835,12 @@ abstract class AppLocalizations {
   /// **'Broken Stance damage before mitigation'**
   String get mb086acee47;
 
+  /// Дополнительный урон хаосом от Нечестивой мощи, %
+  ///
+  /// In en, this message translates to:
+  /// **'Дополнительный урон хаосом от Нечестивой мощи, %'**
+  String get mfe66cf170f;
+
   /// Дополнительный физический урон от попаданий, %
   ///
   /// In en, this message translates to:
@@ -2696,6 +2852,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Дополнительных ударов'**
   String get m18becb1cb2;
+
+  /// Досрочных подрывов
+  ///
+  /// In en, this message translates to:
+  /// **'Early detonations'**
+  String get mc592702a28;
 
   /// Достичь уровня {p0}
   ///
@@ -3105,6 +3267,18 @@ abstract class AppLocalizations {
   /// **'Зарезервировано'**
   String get me492fac0db;
 
+  /// Заряды флакона жизни в секунду
+  ///
+  /// In en, this message translates to:
+  /// **'Заряды флакона жизни в секунду'**
+  String get m9c313b8101;
+
+  /// Заряды флакона маны в секунду
+  ///
+  /// In en, this message translates to:
+  /// **'Заряды флакона маны в секунду'**
+  String get m9aa78230c7;
+
   /// Зачарования
   ///
   /// In en, this message translates to:
@@ -3116,6 +3290,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Protection'**
   String get m792acb40e4;
+
+  /// Защита с учётом локальных свойств
+  ///
+  /// In en, this message translates to:
+  /// **'Защита с учётом локальных свойств'**
+  String get mfe65f31cbf;
 
   /// Здесь будут ваши сборки
   ///
@@ -3135,11 +3315,23 @@ abstract class AppLocalizations {
   /// **'Здоровье в конце боя'**
   String get m49bdbde392;
 
+  /// Здоровье в секунду от флакона
+  ///
+  /// In en, this message translates to:
+  /// **'Здоровье в секунду от флакона'**
+  String get m6076a8c0b8;
+
   /// Здоровье за применение
   ///
   /// In en, this message translates to:
   /// **'Здоровье за применение'**
   String get m194b0e923a;
+
+  /// Здоровье за убийство
+  ///
+  /// In en, this message translates to:
+  /// **'Здоровье за убийство'**
+  String get maaa6ef1e53;
 
   /// Здоровье от возмещения урона теней
   ///
@@ -3267,6 +3459,18 @@ abstract class AppLocalizations {
   /// **'Impales extracted'**
   String get me7cf0fa38c;
 
+  /// Изменение бонуса вражеского критического удара, %
+  ///
+  /// In en, this message translates to:
+  /// **'Изменение бонуса вражеского критического удара, %'**
+  String get mad242ad928;
+
+  /// Изменение накопления обездвиживания, %
+  ///
+  /// In en, this message translates to:
+  /// **'Изменение накопления обездвиживания, %'**
+  String get mda9648ce4d;
+
   /// Изменение площади действия ловушки, %
   ///
   /// In en, this message translates to:
@@ -3284,6 +3488,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Blinded enemy critical hit chance change, %'**
   String get m83b2de1045;
+
+  /// Изменение шанса отскока стрел, %
+  ///
+  /// In en, this message translates to:
+  /// **'Изменение шанса отскока стрел, %'**
+  String get m70104c5a08;
+
+  /// Изменение штрафа при движении, %
+  ///
+  /// In en, this message translates to:
+  /// **'Изменение штрафа при движении, %'**
+  String get m43e6cb6377;
 
   /// Изменения в сборке
   ///
@@ -3885,6 +4101,12 @@ abstract class AppLocalizations {
   /// **'Мана в конце боя'**
   String get m25a9838e0a;
 
+  /// Мана в секунду от флакона
+  ///
+  /// In en, this message translates to:
+  /// **'Мана в секунду от флакона'**
+  String get m9cf0992b68;
+
   /// Мана за применение
   ///
   /// In en, this message translates to:
@@ -3896,6 +4118,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Мана за сгусток'**
   String get m07dce059e1;
+
+  /// Мана за убийство
+  ///
+  /// In en, this message translates to:
+  /// **'Мана за убийство'**
+  String get m632e38b82d;
 
   /// Мана на команды
   ///
@@ -4214,6 +4442,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Find'**
   String get mbe6156b8e4;
+
+  /// Найти базу предмета
+  ///
+  /// In en, this message translates to:
+  /// **'Find an item base'**
+  String get ma58fb1178a;
 
   /// Найти камень
   ///
@@ -4660,6 +4894,12 @@ abstract class AppLocalizations {
   /// **'Failed to remove skill'**
   String get m0dc255f974;
 
+  /// Не успели взорваться
+  ///
+  /// In en, this message translates to:
+  /// **'Unexploded at combat end'**
+  String get m135b214e4f;
+
   /// Не хватает для резерва
   ///
   /// In en, this message translates to:
@@ -4906,6 +5146,12 @@ abstract class AppLocalizations {
   /// **'No data to clear.'**
   String get m41d413ec96;
 
+  /// Нет данных для проверки совместимости
+  ///
+  /// In en, this message translates to:
+  /// **'Compatibility data unavailable'**
+  String get m4b16b9eaa9;
+
   /// Нет данных для сравнения
   ///
   /// In en, this message translates to:
@@ -4960,6 +5206,12 @@ abstract class AppLocalizations {
   /// **'Нет пропущенных условий или свойств, известных движку. Сверка с игрой пока не выполнена.'**
   String get mfafb594eec;
 
+  /// Нет свободных ячеек поддержки
+  ///
+  /// In en, this message translates to:
+  /// **'No free support sockets'**
+  String get mf6aad715a9;
+
   /// Нет соединения с общей сессией
   ///
   /// In en, this message translates to:
@@ -4971,6 +5223,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Неучтённые свойства'**
   String get m543e0d02c3;
+
+  /// Нечестивая мощь у союзников, с
+  ///
+  /// In en, this message translates to:
+  /// **'Unholy Might on allies, s'**
+  String get m04b00ca0da;
 
   /// Ниже
   ///
@@ -5476,6 +5734,12 @@ abstract class AppLocalizations {
   /// **'Weapon II'**
   String get m750b8fab71;
 
+  /// Оружие с учётом локальных свойств
+  ///
+  /// In en, this message translates to:
+  /// **'Weapon with local modifiers'**
+  String get m031758f4a1;
+
   /// Основное умение
   ///
   /// In en, this message translates to:
@@ -5511,6 +5775,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Осталось'**
   String get m0246a2516c;
+
+  /// Осталось применений
+  ///
+  /// In en, this message translates to:
+  /// **'Uses remaining'**
+  String get me2a958abd6;
 
   /// Остаток
   ///
@@ -6226,6 +6496,12 @@ abstract class AppLocalizations {
   /// **'Поддерживаются только свойства ауры союзника.'**
   String get m826651aea2;
 
+  /// Поддержка уже установлена
+  ///
+  /// In en, this message translates to:
+  /// **'Support already socketed'**
+  String get m44f5e9aa43;
+
   /// Поддержки не найдены
   ///
   /// In en, this message translates to:
@@ -6592,6 +6868,18 @@ abstract class AppLocalizations {
   /// **'Порог состояний'**
   String get mc5a6c17d22;
 
+  /// Порог стихийных состояний
+  ///
+  /// In en, this message translates to:
+  /// **'Порог стихийных состояний'**
+  String get m8b11132546;
+
+  /// Порядок в ротации
+  ///
+  /// In en, this message translates to:
+  /// **'Rotation order'**
+  String get m15ead8703a;
+
   /// Порядок ключевых узлов
   ///
   /// In en, this message translates to:
@@ -6669,6 +6957,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Постепенный урон в секунду · {p0}'**
   String m424d846e22(String p0);
+
+  /// Потеряно маны
+  ///
+  /// In en, this message translates to:
+  /// **'Mana lost'**
+  String get mc1a0f16a22;
 
   /// Поток изменений закрыт
   ///
@@ -7048,6 +7342,12 @@ abstract class AppLocalizations {
   /// **'Примерка недоступна'**
   String get m2602becbf3;
 
+  /// Приоритет в ротации (1 — первый)
+  ///
+  /// In en, this message translates to:
+  /// **'Rotation priority (1 goes first)'**
+  String get m729ae1b0de;
+
   /// Приостановить
   ///
   /// In en, this message translates to:
@@ -7075,7 +7375,7 @@ abstract class AppLocalizations {
   /// Приспешников в группе
   ///
   /// In en, this message translates to:
-  /// **'Приспешников в группе'**
+  /// **'Minions in group'**
   String get m80fc22e2a6;
 
   /// Проверено этапов прокачки · {p0}
@@ -7300,6 +7600,12 @@ abstract class AppLocalizations {
   /// **'Публичный client_id'**
   String get mc04a15498a;
 
+  /// Пустое гнездо
+  ///
+  /// In en, this message translates to:
+  /// **'Пустое гнездо'**
+  String get m6edf8859dc;
+
   /// Путь A
   ///
   /// In en, this message translates to:
@@ -7467,6 +7773,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calculate paths'**
   String get m6fa4aff83a;
+
+  /// Расход зарядов флакона жизни
+  ///
+  /// In en, this message translates to:
+  /// **'Расход зарядов флакона жизни'**
+  String get me8a9f317b6;
+
+  /// Расход зарядов флакона маны
+  ///
+  /// In en, this message translates to:
+  /// **'Расход зарядов флакона маны'**
+  String get mecc52485ed;
 
   /// Расход здоровья в секунду
   ///
@@ -8494,6 +8812,12 @@ abstract class AppLocalizations {
   /// **'Saved'**
   String get m2fe8f2fd72;
 
+  /// Сохранено боеприпасов
+  ///
+  /// In en, this message translates to:
+  /// **'Сохранено боеприпасов'**
+  String get m7751f21ddf;
+
   /// Сохранено в новом файле {p0}
   ///
   /// In en, this message translates to:
@@ -8571,6 +8895,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Способ расчёта порогов'**
   String get m2c0acb668e;
+
+  /// Справочник недоступен
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog unavailable'**
+  String get md17bf107c9;
 
   /// Срабатываний ловушек
   ///
@@ -9337,7 +9667,7 @@ abstract class AppLocalizations {
   /// Уровень приспешников
   ///
   /// In en, this message translates to:
-  /// **'Уровень приспешников'**
+  /// **'Minion level'**
   String get mf5f32c759b;
 
   /// Уровень противника
@@ -9940,6 +10270,12 @@ abstract class AppLocalizations {
   /// **'Шанс отклонения'**
   String get m17d54d5c80;
 
+  /// Шанс отскока от окружения, %
+  ///
+  /// In en, this message translates to:
+  /// **'Шанс отскока от окружения, %'**
+  String get mc84f32c1d6;
+
   /// Шанс повторного взведения, %
   ///
   /// In en, this message translates to:
@@ -9975,6 +10311,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Шанс попадания, %'**
   String get m7752a03a40;
+
+  /// Шанс пронзить противника, %
+  ///
+  /// In en, this message translates to:
+  /// **'Шанс пронзить противника, %'**
+  String get m4424686387;
+
+  /// Шанс сохранить боеприпас, %
+  ///
+  /// In en, this message translates to:
+  /// **'Шанс сохранить боеприпас, %'**
+  String get m2813a03e72;
+
+  /// Шанс сохранить заряды флакона, %
+  ///
+  /// In en, this message translates to:
+  /// **'Шанс сохранить заряды флакона, %'**
+  String get m07d309d955;
 
   /// Шанс уклонения
   ///

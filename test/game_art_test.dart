@@ -36,6 +36,22 @@ void main() {
     );
     expect(catalog.bytes('unique/Звезда'), [2]);
     expect(
+      catalog.imageForReport({
+        'name': 'Звезда',
+        'base': 'Кольцо',
+        'rarity': 'РЕДКОЕ',
+      }),
+      'client:item/Кольцо',
+    );
+    expect(
+      catalog.imageForReport({
+        'name': 'звезда',
+        'base': 'Кольцо',
+        'rarity': 'УНИКАЛЬНОЕ',
+      }),
+      'client:unique/Звезда',
+    );
+    expect(
       catalog.imageForReport({'base': 'Heavy Iron Ring of Light'}),
       'client:item/Iron Ring',
     );

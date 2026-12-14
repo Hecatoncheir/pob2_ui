@@ -296,11 +296,9 @@ class SkillGemCatalog extends StatelessWidget {
         child: AppText('Для этого умения нельзя добавить поддержки'),
       );
     }
-    final query = state.query.trim().toLowerCase();
-    final entries = state.catalog.where(_visible).where((gem) {
-      final names = '${gem.id} ${gem.name} ${translateGame(context, gem.name)}';
-      return names.toLowerCase().contains(query);
-    }).toList();
+    final matches = _matches(context);
+    final entries = matches.where(_visible).toList();
+    final unavailable = _unavailable(matches);
     return CustomScrollView(
       key: const Key('gem-catalog'),
       slivers: [
@@ -369,9 +367,36 @@ class SkillGemCatalog extends StatelessWidget {
             ],
           ),
         ),
-        _results(entries),
+        if (entries.isNotEmpty || unavailable.isEmpty) _results(entries),
+        if (unavailable.isNotEmpty)
+          SliverList.builder(
+            itemCount: unavailable.length,
+            itemBuilder: (context, index) {
+              final gem = unavailable[index];
+              return ListTile(
+                enabled: false,
+                title: AppText(gem.name, game: true),
+                subtitle: AppText(state.supportRestriction(gem)!),
+              );
+            },
+          ),
       ],
     );
+  }
+
+  List<SkillGem> _matches(BuildContext context) {
+    final query = state.query.trim().toLowerCase();
+    return state.catalog.where((gem) {
+      final names = '${gem.id} ${gem.name} ${translateGame(context, gem.name)}';
+      return names.toLowerCase().contains(query);
+    }).toList();
+  }
+
+  List<SkillGem> _unavailable(List<SkillGem> matches) {
+    if (!supportMode || state.query.trim().isEmpty) return const [];
+    return matches
+        .where((gem) => state.supportRestriction(gem) != null)
+        .toList();
   }
 
   bool get _canCompare =>
@@ -380,6 +405,7 @@ class SkillGemCatalog extends StatelessWidget {
       !state.support.loading &&
       state.support.error == null &&
       state.hasRoomForGem &&
+      state.freeSocket &&
       state.supportTarget?.enabled == true;
 
   bool _visible(SkillGem gem) =>

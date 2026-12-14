@@ -110,7 +110,8 @@ def strings(text):
             end = text.find('*/', index + 2)
             index = len(text) if end < 0 else end + 2
         elif text[index] in "'\"":
-            index = quoted(text, index, found)
+            pattern = text[max(0,index-8):index].endswith(('RegExp(r', 'RegExp('))
+            index = quoted(text, index, [] if pattern else found)
         else:
             index += 1
     return found

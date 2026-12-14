@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/item_art_catalog.dart';
+import '../domain/build_report.dart';
 import '../domain/equipment_item.dart';
 import 'core/app_text.dart';
 import 'core/frosted_surface.dart';
@@ -74,6 +75,19 @@ class ItemDescription extends StatelessWidget {
     ),
   );
 
+  Widget _weaponStats(JsonMap weapon) => Column(
+    children: [
+      const SizedBox(height: 12),
+      const AppText('Оружие с учётом локальных свойств'),
+      Text(
+        '${formatStat(weapon["physicalMin"])}–${formatStat(weapon["physicalMax"])}',
+      ),
+      AppText(
+        'Атак в секунду ${(weapon["attacksPerSecond"] as num).toStringAsFixed(2)} · Крит. шанс ${weapon["critChance"]}%',
+      ),
+    ],
+  );
+
   Widget _details(BuildContext context) => Column(
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -93,6 +107,14 @@ class ItemDescription extends StatelessWidget {
           ),
       if (inspection.item.definition.isNotEmpty)
         _baseStats(inspection.item.definition),
+      if (inspection.item.defenceValues.isNotEmpty) ...[
+        const SizedBox(height: 12),
+        const AppText('Защита с учётом локальных свойств'),
+        for (final stat in inspection.item.defenceValues.entries)
+          AppText('${statLabel(stat.key)} · ${formatStat(stat.value)}'),
+      ],
+      if (inspection.item.weapon.isNotEmpty)
+        _weaponStats(inspection.item.weapon),
       if (inspection.item.unsupported.isNotEmpty) ...[
         const SizedBox(height: 16),
         const AppText(

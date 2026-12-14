@@ -87,7 +87,7 @@ class ConditionDefinition {
       'pickupDelay' => (0, 120),
       'enemyLifeMore' => (-99, 10000),
       'enemyLife' => (1, 1000000000000),
-      'enemyEnergyShield' => (0, 1000000000000),
+      'enemyIgniteDPS' || 'enemyEnergyShield' => (0, 1000000000000),
       'initialShield' => (0, 1000000000),
       'rotationSeconds' => (1, 120),
       'enemyArmourBreakRemaining' => (0.01, 120),

@@ -13,9 +13,27 @@ class TradeSearchRepository {
   Future<TradeCatalog> catalog(String slot) async {
     if (!available)
       throw const FormatException('Обновите MCP для поиска на рынке');
-    return TradeCatalog.fromJson(
-      await _preview('pob_trade_catalog', {'slot': slot}),
-    );
+    final first = await _preview('pob_trade_catalog', {
+      'slot': slot,
+      'limit': 1000,
+    });
+    final stats = [...jsonRows(first['stats'])];
+    final total = first['total'] as int? ?? stats.length;
+    while (stats.length < total) {
+      final page = await _preview('pob_trade_catalog', {
+        'slot': slot,
+        'offset': stats.length,
+        'limit': 1000,
+      });
+      final next = jsonRows(page['stats']);
+      if (page['offset'] != stats.length ||
+          page['total'] != total ||
+          next.isEmpty) {
+        throw const FormatException('Ожидался торговый каталог');
+      }
+      stats.addAll(next);
+    }
+    return TradeCatalog.fromJson({...first, 'stats': stats});
   }
 
   Future<Uri> prepare(JsonMap arguments) async {

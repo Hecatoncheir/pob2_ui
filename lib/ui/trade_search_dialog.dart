@@ -281,7 +281,14 @@ class _TradeSearchDialogState extends State<TradeSearchDialog> {
         .toList();
     final id = await showTradeChoice(context, 'Характеристика', [
       for (final stat in choices)
-        (id: stat.id, label: stat.label, detail: _typeLabel(stat.type)),
+        (
+          id: stat.id,
+          label: stat.label,
+          detail: [
+            _typeLabel(stat.type),
+            if (stat.english.isNotEmpty) stat.english,
+          ].join(' · '),
+        ),
     ]);
     if (id != null) editor.add(choices.firstWhere((stat) => stat.id == id));
   }

@@ -6,6 +6,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../data/item_art_catalog.dart';
 import '../domain/build_report.dart';
+import '../domain/equipment_item.dart';
+import 'item_base_search.dart';
 import '../domain/item_name.dart';
 import 'core/app_text.dart';
 import 'core/motion.dart';
@@ -15,6 +17,7 @@ import 'item_artwork_image.dart';
 import 'item_description.dart';
 import 'item_comparison_panel.dart';
 import 'item_editor_cubit.dart';
+import 'item_rune_editor.dart';
 import 'workshop_cubit.dart';
 
 Future<void> showItemEditor(
@@ -244,7 +247,16 @@ class _ItemEditorDialogState extends State<_ItemEditorDialog> {
         ),
       if (state.preview case final preview?) ...[
         if (preview.item.candidates.isNotEmpty)
-          _chooseBase(preview.item.candidates, preview.item.raw),
+          _chooseBase(preview.item)
+        else if (preview.item.baseLine != null)
+          ItemBaseSearch(
+            key: ValueKey(preview.item.raw),
+            slot: widget.slot,
+            bases: widget.model.catalogs.itemBases(),
+            onSelect: (base) => _selectBase(preview.item, base),
+          ),
+        if (preview.item.runes.isNotEmpty)
+          ItemRuneEditor(preview.item, _updateDraft),
         if (preview.comparison case final comparison?) ...[
           ItemComparisonPanel(comparison),
           const SizedBox(height: 14),
@@ -265,19 +277,25 @@ class _ItemEditorDialogState extends State<_ItemEditorDialog> {
     ],
   );
 
-  Widget _chooseBase(List<JsonMap> choices, String raw) => Column(
+  void _selectBase(EquipmentItem item, JsonMap base) {
+    _updateDraft(item.selectBase(base));
+  }
+
+  void _updateDraft(String value) {
+    text.text = value;
+    editor.text(text.text);
+    editor.preview();
+  }
+
+  Widget _chooseBase(EquipmentItem item) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       const AppText(
         'В каталоге несколько баз с этим названием. Выберите подходящую.',
       ),
-      for (final base in choices)
+      for (final base in item.candidates)
         OutlinedButton(
-          onPressed: () {
-            text.text = '$raw\nBase ID: ${base["id"]}';
-            editor.text(text.text);
-            editor.preview();
-          },
+          onPressed: () => _selectBase(item, base),
           child: Text(
             '${base["ru"]} · ${base["id"].toString().split("/").last}\nБроня ${base["armour"]} · Уклонение ${base["evasion"]} · Щит ${base["energyShield"]}',
           ),
