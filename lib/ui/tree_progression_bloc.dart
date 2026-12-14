@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../data/tree_progression_repository.dart';
@@ -24,6 +27,12 @@ sealed class TreeProgressionEvent {
 
 final class TreeProgressionOpened extends TreeProgressionEvent {
   const TreeProgressionOpened();
+}
+
+final class TreeProgressionSynced extends TreeProgressionEvent {
+  const TreeProgressionSynced(this.repository, this.steps);
+  final TreeProgressionRepository repository;
+  final List<TreeProgressionStep> steps;
 }
 
 final class TreeProgressionVisibilityChanged extends TreeProgressionEvent {
@@ -77,26 +86,36 @@ final class TreeProgressionRemoved extends TreeProgressionEvent {
 
 class TreeProgressionBloc
     extends Bloc<TreeProgressionEvent, TreeProgressionState> {
-  TreeProgressionBloc(this.repository)
-    : super((
-        steps: const [],
-        selected: null,
-        ready: false,
-        error: null,
-        view: (
-          visible: false,
-          following: false,
-          focus: null,
-          hoveredNode: null,
-        ),
-      )) {
+  TreeProgressionBloc(
+    this._repository, {
+    Stream<TreeProgressionSynced>? updates,
+  }) : super((
+         steps: const [],
+         selected: null,
+         ready: false,
+         error: null,
+         view: (
+           visible: false,
+           following: false,
+           focus: null,
+           hoveredNode: null,
+         ),
+       )) {
     on<TreeProgressionEvent>(
       _apply,
       transformer: (events, mapper) => events.asyncExpand(mapper),
     );
+    _updates = updates?.listen(add);
   }
 
-  final TreeProgressionRepository repository;
+  TreeProgressionRepository _repository;
+  StreamSubscription<TreeProgressionSynced>? _updates;
+
+  @override
+  Future<void> close() async {
+    await _updates?.cancel();
+    await super.close();
+  }
 
   Future<void> _apply(
     TreeProgressionEvent event,
@@ -105,6 +124,9 @@ class TreeProgressionBloc
     switch (event) {
       case TreeProgressionOpened():
         await _open(emit);
+      case TreeProgressionSynced(:final repository, :final steps):
+        _repository = repository;
+        _sync(emit, steps);
       case TreeProgressionVisibilityChanged(:final visible):
         _setView(emit, (
           visible: visible,
@@ -214,7 +236,7 @@ class TreeProgressionBloc
 
   Future<void> _open(Emitter<TreeProgressionState> emit) async {
     try {
-      _emit(emit, await repository.load(), null);
+      _emit(emit, await _repository.load(), null);
     } catch (_) {
       emit((
         steps: const [],
@@ -224,6 +246,31 @@ class TreeProgressionBloc
         view: state.view,
       ));
     }
+  }
+
+  void _sync(
+    Emitter<TreeProgressionState> emit,
+    List<TreeProgressionStep> steps,
+  ) {
+    final current = state.steps;
+    // Повторная запись того же плана не должна сбрасывать выбор и подсветку.
+    if (state.ready && _samePlan(current, steps)) return;
+    final selected = state.selected;
+    final index = selected == null
+        ? -1
+        : _findSelected(current[selected], steps, selected);
+    _emit(emit, steps, index < 0 ? null : index);
+  }
+
+  int _findSelected(
+    TreeProgressionStep selected,
+    List<TreeProgressionStep> steps,
+    int index,
+  ) {
+    if (steps.length == state.steps.length &&
+        _sameSnapshot(selected, steps[index]))
+      return index;
+    return steps.indexWhere((step) => _sameStep(selected, step));
   }
 
   void _setView(Emitter<TreeProgressionState> emit, TreeProgressionView view) =>
@@ -263,7 +310,7 @@ class TreeProgressionBloc
     int? index,
   ) async {
     try {
-      await repository.save(steps);
+      await _repository.save(steps);
       _emit(emit, steps, index);
     } catch (_) {
       emit((
@@ -276,3 +323,22 @@ class TreeProgressionBloc
     }
   }
 }
+
+bool _samePlan(List<TreeProgressionStep> a, List<TreeProgressionStep> b) =>
+    a.length == b.length &&
+    a.indexed.every((entry) => _sameStep(entry.$2, b[entry.$1]));
+
+bool _sameStep(TreeProgressionStep a, TreeProgressionStep b) =>
+    identical(a, b) ||
+    (a.details == b.details &&
+        a.completed == b.completed &&
+        listEquals(a.tasks, b.tasks) &&
+        listEquals(a.keyNodes, b.keyNodes) &&
+        _sameSnapshot(a, b));
+
+bool _sameSnapshot(TreeProgressionStep a, TreeProgressionStep b) =>
+    a.level == b.level &&
+    a.allocation == b.allocation &&
+    a.skills == b.skills &&
+    a.equipment == b.equipment &&
+    setEquals(a.nodes, b.nodes);

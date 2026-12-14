@@ -54,9 +54,7 @@ class WorkspaceView extends StatelessWidget {
     if (key == null) return child;
     return BlocProvider(
       key: ValueKey(key),
-      create: (_) =>
-          TreeProgressionBloc(model.progressionRepository(key))
-            ..add(const TreeProgressionOpened()),
+      create: (_) => model.openProgression(key),
       child: child,
     );
   }

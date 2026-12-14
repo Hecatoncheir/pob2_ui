@@ -311,6 +311,42 @@ void main() {
     ]);
   });
 
+  testWidgets('Открытый план обновляется без переключения вкладок', (
+    tester,
+  ) async {
+    final updates = StreamController<TreeProgressionSynced>();
+    final initial = _MemoryRepository()..steps = [];
+    final bloc = TreeProgressionBloc(initial, updates: updates.stream)
+      ..add(const TreeProgressionOpened())
+      ..add(const TreeProgressionVisibilityChanged(true));
+    addTearDown(updates.close);
+    addTearDown(bloc.close);
+    await _mountPlan(tester, bloc);
+    final empty = find.text('Выберите узлы и сохраните первый этап.');
+    expect(empty, findsOneWidget);
+
+    final saved = _MemoryRepository();
+    final step = TreeProgressionStep(15, [2], title: 'Первые ловушки');
+    updates.add(TreeProgressionSynced(saved, [step]));
+    await tester.pumpAndSettle();
+    expect(empty, findsNothing);
+    await tester.tap(find.text('Первые ловушки'));
+    await tester.pumpAndSettle();
+    final renamed = step.withDetails((
+      level: 15,
+      title: 'Капкан',
+      note: 'Акт I',
+    ));
+    updates.add(TreeProgressionSynced(saved, [renamed]));
+    await tester.pumpAndSettle();
+    expect(find.text('Капкан'), findsOneWidget);
+    expect(find.text('Акт I'), findsOneWidget);
+    await tester.tap(find.byTooltip('Удалить этап'));
+    await tester.pumpAndSettle();
+    expect(empty, findsOneWidget);
+    expect(saved.steps, isEmpty);
+  });
+
   testWidgets('Порядок ключевых узлов меняется и сохраняется из панели', (
     tester,
   ) async {

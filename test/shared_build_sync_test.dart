@@ -19,6 +19,8 @@ import 'package:pob2_ui/domain/component.dart';
 import 'package:pob2_ui/domain/library_entry.dart';
 import 'package:pob2_ui/domain/tree_allocation_mode.dart';
 import 'package:pob2_ui/domain/tree_progression.dart';
+import 'package:pob2_ui/ui/mcp_editor_commands.dart';
+import 'package:pob2_ui/ui/tree_progression_bloc.dart';
 import 'package:pob2_ui/ui/tree_class_dialog.dart';
 import 'package:pob2_ui/ui/workshop_cubit.dart';
 import 'package:xml/xml.dart';
@@ -422,6 +424,56 @@ void main() {
     tasks: const [(text: 'Заменить посох', done: false)],
     keyNodes: const [3, 2],
   );
+
+  test('Открытая панель принимает изменения MCP только своей сборки', () async {
+    engine.activeTreeSpec = 1;
+    final key = model.progressionKey!;
+    final plan = model.openProgression(key);
+    addTearDown(plan.close);
+    await plan.stream.firstWhere((s) => s.ready);
+    plan.add(const TreeProgressionVisibilityChanged(true));
+    await plan.stream.firstWhere((s) => s.view.visible);
+    final commands = McpEditorCommands(model);
+
+    final captured = plan.stream.firstWhere((s) => s.steps.isNotEmpty);
+    await commands.call('pob_editor_progression', {
+      'action': 'capture',
+      'title': 'Ловушки',
+    });
+    final first = (await captured).steps.single;
+    expect(first.title, 'Ловушки');
+    plan.add(TreeProgressionSelected(first));
+    await plan.stream.firstWhere((s) => s.selected == 0);
+
+    final other = (
+      folder: key.folder,
+      build: 'Другая.xml',
+      version: key.version,
+      characterClass: key.characterClass,
+    );
+    final edited = plan.stream.first;
+    await model.progressionRepository(other).save([step]);
+    await commands.call('pob_editor_progression', {
+      'action': 'update',
+      'index': 0,
+      'title': 'Взрыв по заморозке',
+      'completed': true,
+    });
+    final current = await edited;
+    expect(current.steps.single.title, 'Взрыв по заморозке');
+    expect(current.steps.single.completed, isTrue);
+    expect(current.selected, 0);
+    expect(current.view.visible, isTrue);
+
+    final empty = plan.stream.first;
+    await commands.call('pob_editor_progression', {
+      'action': 'delete',
+      'index': 0,
+    });
+    expect((await empty).steps, isEmpty);
+    expect(plan.state.selected, isNull);
+    expect(plan.state.view.visible, isTrue);
+  });
 
   test(
     'Сравнение XML использует общие условия и сохраняет рабочую сборку',

@@ -24,6 +24,8 @@ import 'package:pob2_ui/ui/condition_editor_cubit.dart';
 import 'package:pob2_ui/ui/ggg_tree_art.dart';
 import 'package:pob2_ui/data/game_pack.dart';
 import 'package:pob2_ui/ui/node_power_cubit.dart';
+import 'package:pob2_ui/ui/mcp_editor_commands.dart';
+import 'package:pob2_ui/ui/tree_progression_bloc.dart';
 import 'package:pob2_ui/ui/workshop_cubit.dart';
 import 'package:xml/xml.dart';
 
@@ -162,6 +164,12 @@ void main() {
   final workshopSkip = canUseWorkshop
       ? false
       : 'Нужен отдельный профиль PoB II с MCP и бинарник движка';
+  test(
+    'Открытый план остаётся доступен при правках через MCP и отмене',
+    () => _checkLiveProgression(executable!),
+    skip: workshopSkip,
+    timeout: const Timeout(Duration(minutes: 2)),
+  );
   test(
     'Штатное условие в общей сборке сохраняется в XML и переживает перезапуск',
     () => _checkSharedCondition(executable!),
@@ -1150,6 +1158,62 @@ Future<void> _checkSharedNotesHistory(
   await model.redo();
   expect(await opened.file.readAsString(), withNotes);
   expect(await _cliBuildXml(executable, opened.flags), withNotes);
+}
+
+Future<void> _checkLiveProgression(String executable) async {
+  final opened = await _startWorkshop(executable, 'witch_fireball');
+  final key = opened.model.progressionKey!;
+  final planned = File.fromUri(opened.file.parent.uri.resolve('Plan.xml'));
+  await planned.writeAsString(
+    attachTreeProgression(await opened.file.readAsString(), (
+      version: key.version,
+      characterClass: key.characterClass,
+      steps: [TreeProgressionStep(5, {}, title: 'Первый этап')],
+    )),
+  );
+  final model = _primaryWorkshop(
+    opened.file.parent.parent,
+    executable,
+    primary: opened.options,
+    deferTree: true,
+  );
+  await _initializePrimary(model);
+  await model.openBuild('Plan.xml');
+  expect(model.state.error, isNull);
+  final active = model.progressionKey!;
+  final panel = model.openProgression(active);
+  addTearDown(panel.close);
+  expect((await panel.stream.firstWhere((s) => s.ready)).steps, hasLength(1));
+
+  final captured = panel.stream.firstWhere((s) => s.steps.length == 2);
+  await McpEditorCommands(model)
+      .call('pob_editor_progression', {'action': 'capture', 'title': 'Из MCP'});
+  expect(model.progressionKey, active);
+  final step = (await captured).steps.last;
+  final edited = panel.stream.firstWhere(
+    (s) => s.error != null || s.selected != null,
+  );
+  panel.add(
+    TreeProgressionEdited(step, (
+      level: step.level,
+      title: 'Из панели',
+      note: '',
+    )),
+  );
+  expect((await edited).error, isNull);
+  expect(
+    splitTreeProgression(await planned.readAsString())
+        .progression!
+        .steps
+        .last
+        .title,
+    'Из панели',
+  );
+
+  final undone = panel.stream.firstWhere((s) => s.steps.last.title == 'Из MCP');
+  await model.undo();
+  expect((await undone).steps.length, 2);
+  expect(model.progressionKey, active);
 }
 
 Future<void> _checkSharedProgression(

@@ -42,6 +42,7 @@ import '../domain/node_preview.dart';
 import '../domain/build_card_appearance.dart';
 import '../domain/library_entry.dart';
 import '../domain/component.dart';
+import 'tree_progression_bloc.dart';
 import 'workshop_state.dart';
 import 'mcp_editor_cubit.dart';
 import '../domain/tree_allocation_mode.dart';
@@ -771,11 +772,30 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     characterClass: characterClass,
   );
 
+  final _progressionChanges =
+      StreamController<
+        ({TreeProgressionKey key, List<TreeProgressionStep> steps})
+      >.broadcast(sync: true);
+
+  TreeProgressionBloc openProgression(TreeProgressionKey key) {
+    final updates = _progressionChanges.stream
+        .where((change) => change.key == key)
+        .map(
+          (change) =>
+              TreeProgressionSynced(progressionRepository(key), change.steps),
+        );
+    return TreeProgressionBloc(progressionRepository(key), updates: updates)
+      ..add(const TreeProgressionOpened());
+  }
+
   TreeProgressionRepository progressionRepository(TreeProgressionKey key) =>
       TreeProgressionRepository(
         components.store.root,
         key,
         saveShared: _sharedProgressionEditor(key),
+        onSaved: (steps) {
+          if (!_closing) _progressionChanges.add((key: key, steps: steps));
+        },
       );
 
   Future<void> Function(List<TreeProgressionStep>)? _sharedProgressionEditor(
@@ -2321,6 +2341,8 @@ class WorkshopCubit extends Cubit<WorkshopState> {
             : 'Сборка рассчитана на Go · частичный результат',
       ),
     );
+    // Проверка встроенного плана тоже загружает дерево, минуя requestTree().
+    if (geometry.tree != null) _requestedTreeBuild = _currentEngineBinding;
     addLog(state.status);
     if (pending != null) unawaited(requestTree());
   }
@@ -4561,6 +4583,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     await _buildChanges?.cancel();
     await _buildSync?.future;
     await _componentChange;
+    await _progressionChanges.close();
     await _mcpEditor?.close();
     await _flushText();
     await engine.close();

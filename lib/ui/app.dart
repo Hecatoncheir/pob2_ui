@@ -58,7 +58,6 @@ import 'core/tree_glass.dart';
 import 'engine_session_view.dart';
 import 'engine_session_dialog.dart';
 import 'tree_view.dart';
-import 'tree_progression_bloc.dart';
 import 'proxy_cubit.dart';
 import 'proxy_settings_dialog.dart';
 
@@ -369,9 +368,7 @@ class _Shell extends StatelessWidget {
     if (key == null) return content;
     return BlocProvider(
       key: ValueKey(key),
-      create: (_) =>
-          TreeProgressionBloc(model.progressionRepository(key))
-            ..add(const TreeProgressionOpened()),
+      create: (_) => model.openProgression(key),
       child: content,
     );
   }

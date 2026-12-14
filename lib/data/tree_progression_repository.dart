@@ -12,12 +12,14 @@ class TreeProgressionRepository {
     Directory profile,
     TreeProgressionKey key, {
     this.saveShared,
+    this.onSaved,
   }) : _file = File.fromUri(
          profile.uri.resolve('tree-progression/${_id(key)}.json'),
        );
 
   final File _file;
   final Future<void> Function(List<TreeProgressionStep>)? saveShared;
+  final void Function(List<TreeProgressionStep>)? onSaved;
   final _files = AtomicTextFile();
   static Future<void>? _writes;
 
@@ -49,8 +51,13 @@ class TreeProgressionRepository {
   Future<void> restoreFromSnapshot(List<TreeProgressionStep> steps) =>
       _write(() => _save(steps));
 
-  Future<void> _save(List<TreeProgressionStep> steps) =>
-      _files.write(_file, jsonEncode({'steps': encodeProgressionSteps(steps)}));
+  Future<void> _save(List<TreeProgressionStep> steps) async {
+    await _files.write(
+      _file,
+      jsonEncode({'steps': encodeProgressionSteps(steps)}),
+    );
+    onSaved?.call(List.unmodifiable(steps));
+  }
 
   Future<T> transferTo<T>(
     TreeProgressionRepository destination,
