@@ -227,6 +227,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mfdee5c1897 => 'Adresse und Port';
 
   @override
+  String get md82f3ee405 => 'Активаций огненным умением';
+
+  @override
   String m607c57804e(String p0) {
     return 'Aktive Waffe · $p0';
   }
@@ -579,6 +582,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m5d21722ef5 => 'Взрывы кристаллов';
 
   @override
+  String get m4f22bef65a => 'Взрывы по замороженной цели';
+
+  @override
+  String get m93e4c50b9f => 'Взрывы по подожжённой цели';
+
+  @override
   String get md3ea4d0b95 => 'Взято';
 
   @override
@@ -677,6 +686,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m573bbcebdf => 'Время жизни после призыва, с';
+
+  @override
+  String get ma74b084ce4 => 'Время жизни приспешников в бою, с';
 
   @override
   String get md737214434 => 'Время жизни тени, с';
@@ -1883,6 +1895,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m8f73b6459c => 'Ловушек активировано огненным умением';
 
   @override
+  String get mf3c4f541ca => 'Ловушек в ожидании';
+
+  @override
+  String get mf96b033f6b => 'Ловушек с истёкшим сроком';
+
+  @override
   String get m78692a3041 => 'Lokale Diagnose erfolgreich';
 
   @override
@@ -1917,6 +1935,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m176002ff6d => 'Максимум духа';
+
+  @override
+  String get m659404ec63 => 'Максимум живых теней';
 
   @override
   String get mfab8a8a01c => 'Максимум здоровья';
@@ -3981,6 +4002,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m7ba0fcde01 => 'Рывки теней, урон/с';
 
   @override
+  String get m3266a3e0e7 => 'Рывков теней';
+
+  @override
   String get m92821efd32 => 'Рывков теней за бой';
 
   @override
@@ -4438,6 +4462,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m2c0acb668e => 'Способ расчёта порогов';
 
   @override
+  String get m4ee866b04f => 'Срабатываний ловушек';
+
+  @override
   String get mbc5f459d18 => 'Срабатываний метакамней';
 
   @override
@@ -4580,6 +4607,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m682f961a07 => 'Design';
+
+  @override
+  String get maf54b7ab11 => 'Теней в конце боя';
 
   @override
   String get md137294f05 => 'Теней от «Козла отпущения»';

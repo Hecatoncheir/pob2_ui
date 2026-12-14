@@ -483,6 +483,12 @@ abstract class AppLocalizations {
   /// **'Address and port'**
   String get mfdee5c1897;
 
+  /// Активаций огненным умением
+  ///
+  /// In en, this message translates to:
+  /// **'Активаций огненным умением'**
+  String get md82f3ee405;
+
   /// Активное оружие · {p0}
   ///
   /// In en, this message translates to:
@@ -1137,6 +1143,18 @@ abstract class AppLocalizations {
   /// **'Crystal explosions'**
   String get m5d21722ef5;
 
+  /// Взрывы по замороженной цели
+  ///
+  /// In en, this message translates to:
+  /// **'Взрывы по замороженной цели'**
+  String get m4f22bef65a;
+
+  /// Взрывы по подожжённой цели
+  ///
+  /// In en, this message translates to:
+  /// **'Взрывы по подожжённой цели'**
+  String get m93e4c50b9f;
+
   /// Взято
   ///
   /// In en, this message translates to:
@@ -1334,6 +1352,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lifetime after summoning, s'**
   String get m573bbcebdf;
+
+  /// Время жизни приспешников в бою, с
+  ///
+  /// In en, this message translates to:
+  /// **'Время жизни приспешников в бою, с'**
+  String get ma74b084ce4;
 
   /// Время жизни тени, с
   ///
@@ -3555,6 +3579,18 @@ abstract class AppLocalizations {
   /// **'Traps detonated by Fire skills'**
   String get m8f73b6459c;
 
+  /// Ловушек в ожидании
+  ///
+  /// In en, this message translates to:
+  /// **'Ловушек в ожидании'**
+  String get mf3c4f541ca;
+
+  /// Ловушек с истёкшим сроком
+  ///
+  /// In en, this message translates to:
+  /// **'Ловушек с истёкшим сроком'**
+  String get mf96b033f6b;
+
   /// Локальная проверка пройдена
   ///
   /// In en, this message translates to:
@@ -3626,6 +3662,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Максимум духа'**
   String get m176002ff6d;
+
+  /// Максимум живых теней
+  ///
+  /// In en, this message translates to:
+  /// **'Максимум живых теней'**
+  String get m659404ec63;
 
   /// Максимум здоровья
   ///
@@ -7402,6 +7444,12 @@ abstract class AppLocalizations {
   /// **'Рывки теней, урон/с'**
   String get m7ba0fcde01;
 
+  /// Рывков теней
+  ///
+  /// In en, this message translates to:
+  /// **'Рывков теней'**
+  String get m3266a3e0e7;
+
   /// Рывков теней за бой
   ///
   /// In en, this message translates to:
@@ -8224,6 +8272,12 @@ abstract class AppLocalizations {
   /// **'Способ расчёта порогов'**
   String get m2c0acb668e;
 
+  /// Срабатываний ловушек
+  ///
+  /// In en, this message translates to:
+  /// **'Срабатываний ловушек'**
+  String get m4ee866b04f;
+
   /// Срабатываний метакамней
   ///
   /// In en, this message translates to:
@@ -8499,6 +8553,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Theme'**
   String get m682f961a07;
+
+  /// Теней в конце боя
+  ///
+  /// In en, this message translates to:
+  /// **'Теней в конце боя'**
+  String get maf54b7ab11;
 
   /// Теней от «Козла отпущения»
   ///

@@ -55,6 +55,8 @@ class _ConditionsViewState extends State<ConditionsView> {
     'trapDetonate',
     'trapStealth',
     'trapSecondaryHits',
+    'trapDelay',
+    'trapLifetime',
     'trapRearms',
     'trapChilled',
     'stormOrder',

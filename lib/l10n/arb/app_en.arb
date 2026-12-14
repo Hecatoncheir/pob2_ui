@@ -374,6 +374,11 @@
     "description": "Адрес и порт",
     "placeholders": {}
   },
+  "md82f3ee405": "Активаций огненным умением",
+  "@md82f3ee405": {
+    "description": "Активаций огненным умением",
+    "placeholders": {}
+  },
   "m607c57804e": "Active weapon · {p0}",
   "@m607c57804e": {
     "description": "Активное оружие · {p0}",
@@ -949,6 +954,16 @@
     "description": "Взрывы кристаллов",
     "placeholders": {}
   },
+  "m4f22bef65a": "Взрывы по замороженной цели",
+  "@m4f22bef65a": {
+    "description": "Взрывы по замороженной цели",
+    "placeholders": {}
+  },
+  "m93e4c50b9f": "Взрывы по подожжённой цели",
+  "@m93e4c50b9f": {
+    "description": "Взрывы по подожжённой цели",
+    "placeholders": {}
+  },
   "md3ea4d0b95": "Взято",
   "@md3ea4d0b95": {
     "description": "Взято",
@@ -1112,6 +1127,11 @@
   "m573bbcebdf": "Lifetime after summoning, s",
   "@m573bbcebdf": {
     "description": "Время жизни после призыва, с",
+    "placeholders": {}
+  },
+  "ma74b084ce4": "Время жизни приспешников в бою, с",
+  "@ma74b084ce4": {
+    "description": "Время жизни приспешников в бою, с",
     "placeholders": {}
   },
   "md737214434": "Время жизни тени, с",
@@ -3050,6 +3070,16 @@
     "description": "Ловушек активировано огненным умением",
     "placeholders": {}
   },
+  "mf3c4f541ca": "Ловушек в ожидании",
+  "@mf3c4f541ca": {
+    "description": "Ловушек в ожидании",
+    "placeholders": {}
+  },
+  "mf96b033f6b": "Ловушек с истёкшим сроком",
+  "@mf96b033f6b": {
+    "description": "Ловушек с истёкшим сроком",
+    "placeholders": {}
+  },
   "m78692a3041": "Local diagnostics passed",
   "@m78692a3041": {
     "description": "Локальная проверка пройдена",
@@ -3108,6 +3138,11 @@
   "m176002ff6d": "Максимум духа",
   "@m176002ff6d": {
     "description": "Максимум духа",
+    "placeholders": {}
+  },
+  "m659404ec63": "Максимум живых теней",
+  "@m659404ec63": {
+    "description": "Максимум живых теней",
     "placeholders": {}
   },
   "mfab8a8a01c": "Максимум здоровья",
@@ -6517,6 +6552,11 @@
     "description": "Рывки теней, урон/с",
     "placeholders": {}
   },
+  "m3266a3e0e7": "Рывков теней",
+  "@m3266a3e0e7": {
+    "description": "Рывков теней",
+    "placeholders": {}
+  },
   "m92821efd32": "Рывков теней за бой",
   "@m92821efd32": {
     "description": "Рывков теней за бой",
@@ -7246,6 +7286,11 @@
     "description": "Способ расчёта порогов",
     "placeholders": {}
   },
+  "m4ee866b04f": "Срабатываний ловушек",
+  "@m4ee866b04f": {
+    "description": "Срабатываний ловушек",
+    "placeholders": {}
+  },
   "mbc5f459d18": "Срабатываний метакамней",
   "@mbc5f459d18": {
     "description": "Срабатываний метакамней",
@@ -7485,6 +7530,11 @@
   "m682f961a07": "Theme",
   "@m682f961a07": {
     "description": "Тема",
+    "placeholders": {}
+  },
+  "maf54b7ab11": "Теней в конце боя",
+  "@maf54b7ab11": {
+    "description": "Теней в конце боя",
     "placeholders": {}
   },
   "md137294f05": "Теней от «Козла отпущения»",

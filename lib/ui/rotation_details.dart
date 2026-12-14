@@ -22,6 +22,13 @@ class RotationDetails extends StatelessWidget {
           _Values(report.stats, '', const {
             'RotationSeconds': 'Длительность боя, с',
             'ManaWaitSeconds': 'Ожидание восстановления маны, с',
+            'TrapsWaiting': 'Ловушек в ожидании',
+            'TrapsExpired': 'Ловушек с истёкшим сроком',
+            'TrapsTriggered': 'Срабатываний ловушек',
+            'FireDetonations': 'Активаций огненным умением',
+            'ShadeDashes': 'Рывков теней',
+            'PeakShades': 'Максимум живых теней',
+            'ActiveShadesAtEnd': 'Теней в конце боя',
             'FullDPS': 'DPS ротации',
           }),
           for (final group in groups) ...[
@@ -37,6 +44,9 @@ class RotationDetails extends StatelessWidget {
               'Strikes': 'Ударов до проверки меткости',
               'FirstHitSeconds': 'Первый удар, с',
               'LastHitSeconds': 'Последний удар, с',
+              'FrozenExplosions': 'Взрывы по замороженной цели',
+              'FireExplosions': 'Взрывы по подожжённой цели',
+              'MinionActiveSeconds': 'Время жизни приспешников в бою, с',
               'SummonedAttacks': 'Атаки призванных существ',
               'DotSeconds': 'Время постепенного урона, с',
               'IgniteSeconds': 'Ожидаемое время поджога, с',
