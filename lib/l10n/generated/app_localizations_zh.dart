@@ -154,6 +154,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String md9039dfbeb(String p0) {
+    return '$p0 · до ограничения';
+  }
+
+  @override
   String m613198439d(String p0) {
     return '$p0 · 複製';
   }
@@ -727,6 +732,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String m03c714d64c(String p0, String p1) {
     return 'Встроенное дерево GGG $p0 - $p1 классов';
   }
+
+  @override
+  String get mb714a97850 => 'Встроенный пакет';
 
   @override
   String get m99068c6fe4 => '第二個流派';
@@ -2660,6 +2668,9 @@ class AppLocalizationsZh extends AppLocalizations {
       'Одно попадание до защиты цели. План сохраняется вручную в JSON.';
 
   @override
+  String get mb5d6941b26 => 'Ожидаемое время боя, с';
+
+  @override
   String get m83ab6bea4f => 'Ожидаемое число попаданий за бой';
 
   @override
@@ -3217,6 +3228,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m8c0ef0f511 => '自訂修飾符';
+
+  @override
+  String get m49a45a3d99 => 'Пользовательский пакет';
 
   @override
   String get m9765179977 => 'Попаданий в секунду';
@@ -4829,6 +4843,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m5d2173db9c => '魔力藥劑';
+
+  @override
+  String get md97100ffee => 'Формулы расчёта';
 
   @override
   String get m62d8c4932b => '混亂';
@@ -5268,6 +5285,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String md9039dfbeb(String p0) {
+    return '$p0 · до ограничения';
+  }
+
+  @override
   String m613198439d(String p0) {
     return '$p0 · 複製';
   }
@@ -5841,6 +5863,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String m03c714d64c(String p0, String p1) {
     return 'Встроенное дерево GGG $p0 - $p1 классов';
   }
+
+  @override
+  String get mb714a97850 => 'Встроенный пакет';
 
   @override
   String get m99068c6fe4 => '第二個流派';
@@ -7774,6 +7799,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       'Одно попадание до защиты цели. План сохраняется вручную в JSON.';
 
   @override
+  String get mb5d6941b26 => 'Ожидаемое время боя, с';
+
+  @override
   String get m83ab6bea4f => 'Ожидаемое число попаданий за бой';
 
   @override
@@ -8331,6 +8359,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m8c0ef0f511 => '自訂修飾符';
+
+  @override
+  String get m49a45a3d99 => 'Пользовательский пакет';
 
   @override
   String get m9765179977 => 'Попаданий в секунду';
@@ -9943,6 +9974,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m5d2173db9c => '魔力藥劑';
+
+  @override
+  String get md97100ffee => 'Формулы расчёта';
 
   @override
   String get m62d8c4932b => '混亂';

@@ -53,6 +53,22 @@ void main() {
     ]);
   });
 
+  test(
+    'При обновлении с 2.x сохраняется предыдущая версия для отката',
+    () async {
+      await install('2.13.0');
+      await install('3.0.0');
+      await install('3.0.0-rc.1');
+      expect(await versions.candidates(active: '2.13.0', pending: '3.0.0'), [
+        '3.0.0',
+        '3.0.0-rc.1',
+        '2.13.0',
+      ]);
+      expect(isInstalledVersion('../3.0.0'), isFalse);
+      expect(isInstalledVersion('3.00.0'), isFalse);
+    },
+  );
+
   test('Версии находятся и при отсутствии обоих маркеров', () async {
     await install('2.9.0');
     await install('2.10.3');

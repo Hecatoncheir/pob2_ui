@@ -54,7 +54,7 @@ def sha256(path):
 
 
 def stage(tag, run, release):
-    require(re.fullmatch(r"v2\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-rc\.[1-9]\d*)?", tag), "Нужен тег выпуска или кандидата v2")
+    require(re.fullmatch(r"v[23]\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-rc\.[1-9]\d*)?", tag), "Нужен тег выпуска или кандидата v2 либо v3")
     require(type(run) is int and type(release) is int, "Нужны номера запуска и черновика")
     verify_run(tag, run)
     draft(tag, release)

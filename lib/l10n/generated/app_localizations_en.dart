@@ -157,6 +157,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String md9039dfbeb(String p0) {
+    return '$p0 · uncapped';
+  }
+
+  @override
   String m613198439d(String p0) {
     return '$p0 · copy';
   }
@@ -730,6 +735,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String m03c714d64c(String p0, String p1) {
     return 'Встроенное дерево GGG $p0 - $p1 классов';
   }
+
+  @override
+  String get mb714a97850 => 'Built-in package';
 
   @override
   String get m99068c6fe4 => 'Second build';
@@ -2692,6 +2700,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Одно попадание до защиты цели. План сохраняется вручную в JSON.';
 
   @override
+  String get mb5d6941b26 => 'Estimated time to kill, s';
+
+  @override
   String get m83ab6bea4f => 'Expected hits per encounter';
 
   @override
@@ -3251,6 +3262,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m8c0ef0f511 => 'Custom modifiers';
+
+  @override
+  String get m49a45a3d99 => 'Custom package';
 
   @override
   String get m9765179977 => 'Попаданий в секунду';
@@ -4889,6 +4903,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m5d2173db9c => 'Mana flask';
+
+  @override
+  String get md97100ffee => 'Calculation formulas';
 
   @override
   String get m62d8c4932b => 'Chaos';

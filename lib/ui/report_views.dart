@@ -15,6 +15,7 @@ import 'shell_bloc.dart';
 import 'resistance_table.dart';
 import 'resource_table.dart';
 import 'calculation_diagnostics.dart';
+import 'formula_details.dart';
 import 'storm_rotation.dart';
 import 'character_tables.dart';
 import 'modifier_sources.dart';
@@ -576,6 +577,7 @@ class CalculationsView extends StatelessWidget {
             ),
           ),
         EncounterSummary(report),
+        FormulaDetails(report),
         if (report.stats['StormTrials'] is num)
           Padding(
             padding: const EdgeInsets.only(bottom: 20),

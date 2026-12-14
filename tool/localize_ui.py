@@ -214,6 +214,15 @@ def fill_missing(current, messages, source, target, online):
     print(f'{target} — строк с исходным текстом: {pending}')
 
 
+SEEDS.update({
+    'Формулы расчёта': 'Calculation formulas',
+    'Встроенный пакет': 'Built-in package',
+    'Пользовательский пакет': 'Custom package',
+    'Ожидаемое время боя, с': 'Estimated time to kill, s',
+    '{p0} · до ограничения': '{p0} · uncapped',
+})
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--translate', action='store_true')

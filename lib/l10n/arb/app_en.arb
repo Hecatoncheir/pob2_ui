@@ -248,6 +248,15 @@
       }
     }
   },
+  "md9039dfbeb": "{p0} · uncapped",
+  "@md9039dfbeb": {
+    "description": "{p0} · до ограничения",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "m613198439d": "{p0} · copy",
   "@m613198439d": {
     "description": "{p0} · копия",
@@ -1210,6 +1219,11 @@
         "type": "String"
       }
     }
+  },
+  "mb714a97850": "Built-in package",
+  "@mb714a97850": {
+    "description": "Встроенный пакет",
+    "placeholders": {}
   },
   "m99068c6fe4": "Second build",
   "@m99068c6fe4": {
@@ -4445,6 +4459,11 @@
     "description": "Одно попадание до защиты цели. План сохраняется вручную в JSON.",
     "placeholders": {}
   },
+  "mb5d6941b26": "Estimated time to kill, s",
+  "@mb5d6941b26": {
+    "description": "Ожидаемое время боя, с",
+    "placeholders": {}
+  },
   "m83ab6bea4f": "Expected hits per encounter",
   "@m83ab6bea4f": {
     "description": "Ожидаемое число попаданий за бой",
@@ -5383,6 +5402,11 @@
   "m8c0ef0f511": "Custom modifiers",
   "@m8c0ef0f511": {
     "description": "Пользовательские модификаторы",
+    "placeholders": {}
+  },
+  "m49a45a3d99": "Custom package",
+  "@m49a45a3d99": {
+    "description": "Пользовательский пакет",
     "placeholders": {}
   },
   "m9765179977": "Попаданий в секунду",
@@ -8100,6 +8124,11 @@
   "m5d2173db9c": "Mana flask",
   "@m5d2173db9c": {
     "description": "Флакон маны",
+    "placeholders": {}
+  },
+  "md97100ffee": "Calculation formulas",
+  "@md97100ffee": {
+    "description": "Формулы расчёта",
     "placeholders": {}
   },
   "m62d8c4932b": "Chaos",

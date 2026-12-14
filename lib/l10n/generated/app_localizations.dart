@@ -381,6 +381,12 @@ abstract class AppLocalizations {
   /// **'{p0} · вклад в DPS'**
   String m3118d82991(String p0);
 
+  /// {p0} · до ограничения
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} · uncapped'**
+  String md9039dfbeb(String p0);
+
   /// {p0} · копия
   ///
   /// In en, this message translates to:
@@ -1442,6 +1448,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Встроенное дерево GGG {p0} - {p1} классов'**
   String m03c714d64c(String p0, String p1);
+
+  /// Встроенный пакет
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in package'**
+  String get mb714a97850;
 
   /// Вторая сборка
   ///
@@ -5056,6 +5068,12 @@ abstract class AppLocalizations {
   /// **'Одно попадание до защиты цели. План сохраняется вручную в JSON.'**
   String get m62dc7fdcb5;
 
+  /// Ожидаемое время боя, с
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated time to kill, s'**
+  String get mb5d6941b26;
+
   /// Ожидаемое число попаданий за бой
   ///
   /// In en, this message translates to:
@@ -6129,6 +6147,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Custom modifiers'**
   String get m8c0ef0f511;
+
+  /// Пользовательский пакет
+  ///
+  /// In en, this message translates to:
+  /// **'Custom package'**
+  String get m49a45a3d99;
 
   /// Попаданий в секунду
   ///
@@ -9153,6 +9177,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mana flask'**
   String get m5d2173db9c;
+
+  /// Формулы расчёта
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation formulas'**
+  String get md97100ffee;
 
   /// Хаос
   ///
