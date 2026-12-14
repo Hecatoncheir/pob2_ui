@@ -588,7 +588,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m7051ce25dc => 'Время действия увечья, %';
 
   @override
+  String get m573bbcebdf => 'Время жизни после призыва, с';
+
+  @override
+  String get m5ce0fb2eb5 => 'Время накопления стадии, с';
+
+  @override
   String get m83053a4c26 => 'Время под шоком в ротации, %';
+
+  @override
+  String get m39f6ce8f6a => 'Время подхода после призыва, с';
 
   @override
   String get m1920b8b544 => 'Время призыва, с';
@@ -1214,6 +1223,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m081f630849 => 'Дополнительные ловушки на поле';
 
   @override
+  String get m551ffac312 => 'Дополнительные цели, урон/с';
+
+  @override
   String get m5707657096 => 'Дополнительные цепи от качества';
 
   @override
@@ -1222,6 +1234,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get m39aae66532 =>
       'Дополнительный периодический урон по герою от Истощения, %';
+
+  @override
+  String get mb086acee47 => 'Дополнительный урон от разбитой стойки до защиты';
 
   @override
   String get m18becb1cb2 => 'Дополнительных ударов';
@@ -1333,6 +1348,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get me1d20330c5 =>
       'Schließen Sie den aktuellen Vorgang ab oder schließen Sie das Dialogfeld PoB II.';
+
+  @override
+  String get m96f3c4c40d => 'Завершённых атак призванных зомби';
 
   @override
   String get m1cccf3f458 => 'Загружаем изображения дерева с GitHub GGG…';
@@ -1993,6 +2011,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m6dc5b85c45 => 'Накоплено заморозки к концу боя, %';
 
   @override
+  String get ma315d214c5 => 'Накоплено разложения';
+
+  @override
   String get m4e96976606 => 'Наложено проколов';
 
   @override
@@ -2589,6 +2610,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Одно попадание до защиты цели. План сохраняется вручную в JSON.';
 
   @override
+  String get m83ab6bea4f => 'Ожидаемое число попаданий за бой';
+
+  @override
   String get m480c4531b2 => 'Warten auf Berechnung';
 
   @override
@@ -2611,6 +2635,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m57fd4800f7 => 'Warte auf die aktuelle Build-Revision';
+
+  @override
+  String get m10c6c60cda => 'Ожидание восстановления маны, с';
 
   @override
   String get ma118a91f4f => 'Ожидание расчёта';
@@ -2653,6 +2680,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mcdc8c3d8af => 'Die Antwort überschreitet die zulässige Größe';
+
+  @override
+  String get m9b949ca284 => 'Ответных взрывов ледяной брони';
 
   @override
   String get m8e6a41ecd0 => 'Herauszoomen';
@@ -3126,6 +3156,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m95ad7878b6 => 'Попадания за цикл, урон/с';
 
   @override
+  String get md3847a4a31 => 'Порог готовности к заморозке, %';
+
+  @override
   String get mf4c20de7c4 => 'Порог добивания, % здоровья';
 
   @override
@@ -3245,6 +3278,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mba74719779 => 'Предел зарядов';
+
+  @override
+  String get ma7ba6bee58 => 'Предел стадий ледяной брони';
 
   @override
   String get mf5085acd52 => 'Предел сфер';
@@ -4124,6 +4160,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mbc5f459d18 => 'Срабатываний метакамней';
 
   @override
+  String get mb076fb2f28 => 'Срабатываний отдельных частей атак';
+
+  @override
   String get m38745af50a => 'Срабатывания Хора бури';
 
   @override
@@ -4196,6 +4235,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m91d6208508 => 'Noch keine stabilen Versionen';
 
   @override
+  String get me6b0203304 => 'Стадий ледяной брони к концу боя';
+
+  @override
   String get md3ae3e1986 => 'Nachher';
 
   @override
@@ -4211,6 +4253,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m189b6a5bdc => 'Статический шок, DPS';
 
   @override
+  String get m48f348332b => 'Стихийная часть урона торнадо в секунду';
+
+  @override
   String get mf7eaffec2f => 'Veröffentlichungen';
 
   @override
@@ -4218,6 +4263,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m46a0edbb58 => 'Сумма';
+
+  @override
+  String get m45d7546d39 => 'Суммарное время атак зомби, с';
+
+  @override
+  String get m3beddb22db =>
+      'Суммарное время действия периодических эффектов, с';
 
   @override
   String get m5e1e24beb9 => 'Суммарное изменение, %';
@@ -4350,6 +4402,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m978e457d4a => 'Удаляем резервную копию…';
+
+  @override
+  String get m0f37775a71 => 'Ударов за бой до проверки попадания';
 
   @override
   String get m538ebfe5bf => 'Ударов ледяными осколками';
@@ -4528,6 +4583,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mbc7df5cbc7 => 'Урон в среднем';
 
   @override
+  String get mafdd4a45e8 => 'Урон взрыва ледяной брони до защиты';
+
+  @override
   String get m6b1d4ca24f => 'Урон для накопления электризации';
 
   @override
@@ -4568,6 +4626,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mef0ddd07af => 'Урон, +%';
+
+  @override
+  String get mbce9bfd11f => 'Усиление инфекции при переносе, %';
 
   @override
   String get m908b6d3a83 => 'Konfiguration';

@@ -970,9 +970,24 @@
     "description": "Время действия увечья, %",
     "placeholders": {}
   },
+  "m573bbcebdf": "Lifetime after summoning, s",
+  "@m573bbcebdf": {
+    "description": "Время жизни после призыва, с",
+    "placeholders": {}
+  },
+  "m5ce0fb2eb5": "Time per stage, s",
+  "@m5ce0fb2eb5": {
+    "description": "Время накопления стадии, с",
+    "placeholders": {}
+  },
   "m83053a4c26": "Время под шоком в ротации, %",
   "@m83053a4c26": {
     "description": "Время под шоком в ротации, %",
+    "placeholders": {}
+  },
+  "m39f6ce8f6a": "Travel time after summoning, s",
+  "@m39f6ce8f6a": {
+    "description": "Время подхода после призыва, с",
     "placeholders": {}
   },
   "m1920b8b544": "Время призыва, с",
@@ -1960,6 +1975,11 @@
     "description": "Дополнительные ловушки на поле",
     "placeholders": {}
   },
+  "m551ffac312": "Secondary targets, damage/s",
+  "@m551ffac312": {
+    "description": "Дополнительные цели, урон/с",
+    "placeholders": {}
+  },
   "m5707657096": "Дополнительные цепи от качества",
   "@m5707657096": {
     "description": "Дополнительные цепи от качества",
@@ -1973,6 +1993,11 @@
   "m39aae66532": "Increased damage over time taken from Withered, %",
   "@m39aae66532": {
     "description": "Дополнительный периодический урон по герою от Истощения, %",
+    "placeholders": {}
+  },
+  "mb086acee47": "Broken Stance damage before mitigation",
+  "@mb086acee47": {
+    "description": "Дополнительный урон от разбитой стойки до защиты",
     "placeholders": {}
   },
   "m18becb1cb2": "Дополнительных ударов",
@@ -2154,6 +2179,11 @@
   "me1d20330c5": "Complete the current operation or close the PoB II dialog.",
   "@me1d20330c5": {
     "description": "Завершите текущую операцию или закройте диалог PoB II.",
+    "placeholders": {}
+  },
+  "m96f3c4c40d": "Completed zombie attacks",
+  "@m96f3c4c40d": {
+    "description": "Завершённых атак призванных зомби",
     "placeholders": {}
   },
   "m1cccf3f458": "Загружаем изображения дерева с GitHub GGG…",
@@ -3237,6 +3267,11 @@
     "description": "Накоплено заморозки к концу боя, %",
     "placeholders": {}
   },
+  "ma315d214c5": "Decay applied",
+  "@ma315d214c5": {
+    "description": "Накоплено разложения",
+    "placeholders": {}
+  },
   "m4e96976606": "Impales inflicted",
   "@m4e96976606": {
     "description": "Наложено проколов",
@@ -4226,6 +4261,11 @@
     "description": "Одно попадание до защиты цели. План сохраняется вручную в JSON.",
     "placeholders": {}
   },
+  "m83ab6bea4f": "Expected hits per encounter",
+  "@m83ab6bea4f": {
+    "description": "Ожидаемое число попаданий за бой",
+    "placeholders": {}
+  },
   "m480c4531b2": "Awaiting calculation",
   "@m480c4531b2": {
     "description": "Ожидает расчёта",
@@ -4264,6 +4304,11 @@
   "m57fd4800f7": "Waiting for the latest build revision",
   "@m57fd4800f7": {
     "description": "Ожидание актуальной ревизии сборки",
+    "placeholders": {}
+  },
+  "m10c6c60cda": "Waiting for mana, s",
+  "@m10c6c60cda": {
+    "description": "Ожидание восстановления маны, с",
     "placeholders": {}
   },
   "ma118a91f4f": "Ожидание расчёта",
@@ -4334,6 +4379,11 @@
   "mcdc8c3d8af": "Response exceeds allowed size",
   "@mcdc8c3d8af": {
     "description": "Ответ превышает допустимый размер",
+    "placeholders": {}
+  },
+  "m9b949ca284": "Arctic Armour retaliations",
+  "@m9b949ca284": {
+    "description": "Ответных взрывов ледяной брони",
     "placeholders": {}
   },
   "m8e6a41ecd0": "Zoom out",
@@ -5116,6 +5166,11 @@
     "description": "Попадания за цикл, урон/с",
     "placeholders": {}
   },
+  "md3847a4a31": "Primed for Freeze threshold, %",
+  "@md3847a4a31": {
+    "description": "Порог готовности к заморозке, %",
+    "placeholders": {}
+  },
   "mf4c20de7c4": "Culling threshold, % life",
   "@mf4c20de7c4": {
     "description": "Порог добивания, % здоровья",
@@ -5315,6 +5370,11 @@
   "mba74719779": "Предел зарядов",
   "@mba74719779": {
     "description": "Предел зарядов",
+    "placeholders": {}
+  },
+  "ma7ba6bee58": "Arctic Armour stage limit",
+  "@ma7ba6bee58": {
+    "description": "Предел стадий ледяной брони",
     "placeholders": {}
   },
   "mf5085acd52": "Предел сфер",
@@ -6738,6 +6798,11 @@
     "description": "Срабатываний метакамней",
     "placeholders": {}
   },
+  "mb076fb2f28": "Attack follow-ups",
+  "@mb076fb2f28": {
+    "description": "Срабатываний отдельных частей атак",
+    "placeholders": {}
+  },
   "m38745af50a": "Срабатывания Хора бури",
   "@m38745af50a": {
     "description": "Срабатывания Хора бури",
@@ -6858,6 +6923,11 @@
     "description": "Стабильных выпусков пока нет",
     "placeholders": {}
   },
+  "me6b0203304": "Arctic Armour stages remaining",
+  "@me6b0203304": {
+    "description": "Стадий ледяной брони к концу боя",
+    "placeholders": {}
+  },
   "md3ae3e1986": "After",
   "@md3ae3e1986": {
     "description": "Стало",
@@ -6882,6 +6952,11 @@
     "description": "Статический шок, DPS",
     "placeholders": {}
   },
+  "m48f348332b": "Tornado elemental damage per second",
+  "@m48f348332b": {
+    "description": "Стихийная часть урона торнадо в секунду",
+    "placeholders": {}
+  },
   "mf7eaffec2f": "Releases page",
   "@mf7eaffec2f": {
     "description": "Страница выпусков",
@@ -6895,6 +6970,16 @@
   "m46a0edbb58": "Сумма",
   "@m46a0edbb58": {
     "description": "Сумма",
+    "placeholders": {}
+  },
+  "m45d7546d39": "Total zombie attack time, s",
+  "@m45d7546d39": {
+    "description": "Суммарное время атак зомби, с",
+    "placeholders": {}
+  },
+  "m3beddb22db": "Combined active time of damage over time effects, s",
+  "@m3beddb22db": {
+    "description": "Суммарное время действия периодических эффектов, с",
     "placeholders": {}
   },
   "m5e1e24beb9": "Суммарное изменение, %",
@@ -7128,6 +7213,11 @@
   "m978e457d4a": "Удаляем резервную копию…",
   "@m978e457d4a": {
     "description": "Удаляем резервную копию…",
+    "placeholders": {}
+  },
+  "m0f37775a71": "Attack attempts before accuracy",
+  "@m0f37775a71": {
+    "description": "Ударов за бой до проверки попадания",
     "placeholders": {}
   },
   "m538ebfe5bf": "Ice Fragment hits",
@@ -7431,6 +7521,11 @@
     "description": "Урон в среднем",
     "placeholders": {}
   },
+  "mafdd4a45e8": "Arctic Armour damage before mitigation",
+  "@mafdd4a45e8": {
+    "description": "Урон взрыва ледяной брони до защиты",
+    "placeholders": {}
+  },
   "m6b1d4ca24f": "Урон для накопления электризации",
   "@m6b1d4ca24f": {
     "description": "Урон для накопления электризации",
@@ -7499,6 +7594,11 @@
   "mef0ddd07af": "Урон, +%",
   "@mef0ddd07af": {
     "description": "Урон, +%",
+    "placeholders": {}
+  },
+  "mbce9bfd11f": "Contagion spread bonus, %",
+  "@mbce9bfd11f": {
+    "description": "Усиление инфекции при переносе, %",
     "placeholders": {}
   },
   "m908b6d3a83": "Configuration",

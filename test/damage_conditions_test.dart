@@ -23,6 +23,12 @@ void main() {
   test('Для DPS различаем шанс 0%, уязвимость и неверные условия', () {
     Object read(String id, String text, {String type = 'float'}) =>
         ConditionDefinition(id: id, name: id, type: type).parse(text, null);
+    expect(read('minionLifetime', '0,1'), 0.1);
+    expect(read('wallBreakDelay', '0,25'), 0.25);
+    expect(read('meleeHitsPerSecond', '0'), 0);
+    expect(read('arcticInitialStages', '5', type: 'integer'), 5);
+    expect(statLabel('ManaWaitSeconds'), 'Ожидание восстановления маны, с');
+    expect(statLabel('ArcticExplosions'), 'Ответных взрывов ледяной брони');
     expect(read('presenceDistance', '4,5'), 4.5);
     expect(read('trapAilmentsPerKill', '10', type: 'integer'), 10);
     expect(read('enemyLifePct', '12'), 12);
@@ -47,6 +53,11 @@ void main() {
     expect(read('hitsPerUse', '1,25'), 1.25);
     expect(read('witheredStacks', '10', type: 'integer'), 10);
     for (final (id, value) in [
+      ('minionLifetime', '0'),
+      ('wallSegments', '0'),
+      ('wallBreakDelay', '-1'),
+      ('spikeDetonateEvery', '101'),
+      ('nearbyEnemies', '101'),
       ('presenceDistance', '-0,1'),
       ('trapAilmentsPerKill', '11'),
       ('enemyLifePct', '101'),

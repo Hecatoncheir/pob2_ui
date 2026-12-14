@@ -584,7 +584,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m7051ce25dc => 'Maim uptime, %';
 
   @override
+  String get m573bbcebdf => 'Lifetime after summoning, s';
+
+  @override
+  String get m5ce0fb2eb5 => 'Time per stage, s';
+
+  @override
   String get m83053a4c26 => 'Время под шоком в ротации, %';
+
+  @override
+  String get m39f6ce8f6a => 'Travel time after summoning, s';
 
   @override
   String get m1920b8b544 => 'Время призыва, с';
@@ -1190,6 +1199,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m081f630849 => 'Additional traps on the ground';
 
   @override
+  String get m551ffac312 => 'Secondary targets, damage/s';
+
+  @override
   String get m5707657096 => 'Дополнительные цепи от качества';
 
   @override
@@ -1197,6 +1209,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m39aae66532 => 'Increased damage over time taken from Withered, %';
+
+  @override
+  String get mb086acee47 => 'Broken Stance damage before mitigation';
 
   @override
   String get m18becb1cb2 => 'Дополнительных ударов';
@@ -1306,6 +1321,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get me1d20330c5 =>
       'Complete the current operation or close the PoB II dialog.';
+
+  @override
+  String get m96f3c4c40d => 'Completed zombie attacks';
 
   @override
   String get m1cccf3f458 => 'Загружаем изображения дерева с GitHub GGG…';
@@ -1963,6 +1981,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m6dc5b85c45 => 'Накоплено заморозки к концу боя, %';
 
   @override
+  String get ma315d214c5 => 'Decay applied';
+
+  @override
   String get m4e96976606 => 'Impales inflicted';
 
   @override
@@ -2555,6 +2576,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Одно попадание до защиты цели. План сохраняется вручную в JSON.';
 
   @override
+  String get m83ab6bea4f => 'Expected hits per encounter';
+
+  @override
   String get m480c4531b2 => 'Awaiting calculation';
 
   @override
@@ -2577,6 +2601,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m57fd4800f7 => 'Waiting for the latest build revision';
+
+  @override
+  String get m10c6c60cda => 'Waiting for mana, s';
 
   @override
   String get ma118a91f4f => 'Ожидание расчёта';
@@ -2619,6 +2646,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mcdc8c3d8af => 'Response exceeds allowed size';
+
+  @override
+  String get m9b949ca284 => 'Arctic Armour retaliations';
 
   @override
   String get m8e6a41ecd0 => 'Zoom out';
@@ -3084,6 +3114,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m95ad7878b6 => 'Попадания за цикл, урон/с';
 
   @override
+  String get md3847a4a31 => 'Primed for Freeze threshold, %';
+
+  @override
   String get mf4c20de7c4 => 'Culling threshold, % life';
 
   @override
@@ -3203,6 +3236,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mba74719779 => 'Предел зарядов';
+
+  @override
+  String get ma7ba6bee58 => 'Arctic Armour stage limit';
 
   @override
   String get mf5085acd52 => 'Предел сфер';
@@ -4070,6 +4106,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mbc5f459d18 => 'Срабатываний метакамней';
 
   @override
+  String get mb076fb2f28 => 'Attack follow-ups';
+
+  @override
   String get m38745af50a => 'Срабатывания Хора бури';
 
   @override
@@ -4142,6 +4181,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m91d6208508 => 'No stable releases yet';
 
   @override
+  String get me6b0203304 => 'Arctic Armour stages remaining';
+
+  @override
   String get md3ae3e1986 => 'After';
 
   @override
@@ -4157,6 +4199,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m189b6a5bdc => 'Статический шок, DPS';
 
   @override
+  String get m48f348332b => 'Tornado elemental damage per second';
+
+  @override
   String get mf7eaffec2f => 'Releases page';
 
   @override
@@ -4164,6 +4209,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m46a0edbb58 => 'Сумма';
+
+  @override
+  String get m45d7546d39 => 'Total zombie attack time, s';
+
+  @override
+  String get m3beddb22db =>
+      'Combined active time of damage over time effects, s';
 
   @override
   String get m5e1e24beb9 => 'Суммарное изменение, %';
@@ -4295,6 +4347,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m978e457d4a => 'Удаляем резервную копию…';
+
+  @override
+  String get m0f37775a71 => 'Attack attempts before accuracy';
 
   @override
   String get m538ebfe5bf => 'Ice Fragment hits';
@@ -4473,6 +4528,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mbc7df5cbc7 => 'Урон в среднем';
 
   @override
+  String get mafdd4a45e8 => 'Arctic Armour damage before mitigation';
+
+  @override
   String get m6b1d4ca24f => 'Урон для накопления электризации';
 
   @override
@@ -4513,6 +4571,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mef0ddd07af => 'Урон, +%';
+
+  @override
+  String get mbce9bfd11f => 'Contagion spread bonus, %';
 
   @override
   String get m908b6d3a83 => 'Configuration';

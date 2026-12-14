@@ -31,6 +31,18 @@ class _ConditionsViewState extends State<ConditionsView> {
     'fullEnergyShield',
     'initialShield',
     'incomingInterval',
+    'spikeDetonateEvery',
+    'wallSegments',
+    'wallBreakDelay',
+    'wallSlam',
+    'meleeHitsPerSecond',
+    'arcticInitialStages',
+    'contagionSpreads',
+    'tornadoFire',
+    'tornadoCold',
+    'tornadoLightning',
+    'minionTravelSeconds',
+    'minionLifetime',
     'trapKillsPerSecond',
     'trapAilmentsPerKill',
     'electrocuteConsumeRate',
@@ -65,6 +77,7 @@ class _ConditionsViewState extends State<ConditionsView> {
     'target' =>
       id.startsWith('enemy') ||
           const {
+            'nearbyEnemies',
             'presenceDistance',
             'thresholdMode',
             'shockChance',

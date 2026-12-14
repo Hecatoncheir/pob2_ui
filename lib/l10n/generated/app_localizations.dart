@@ -1167,11 +1167,29 @@ abstract class AppLocalizations {
   /// **'Maim uptime, %'**
   String get m7051ce25dc;
 
+  /// Время жизни после призыва, с
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime after summoning, s'**
+  String get m573bbcebdf;
+
+  /// Время накопления стадии, с
+  ///
+  /// In en, this message translates to:
+  /// **'Time per stage, s'**
+  String get m5ce0fb2eb5;
+
   /// Время под шоком в ротации, %
   ///
   /// In en, this message translates to:
   /// **'Время под шоком в ротации, %'**
   String get m83053a4c26;
+
+  /// Время подхода после призыва, с
+  ///
+  /// In en, this message translates to:
+  /// **'Travel time after summoning, s'**
+  String get m39f6ce8f6a;
 
   /// Время призыва, с
   ///
@@ -2295,6 +2313,12 @@ abstract class AppLocalizations {
   /// **'Additional traps on the ground'**
   String get m081f630849;
 
+  /// Дополнительные цели, урон/с
+  ///
+  /// In en, this message translates to:
+  /// **'Secondary targets, damage/s'**
+  String get m551ffac312;
+
   /// Дополнительные цепи от качества
   ///
   /// In en, this message translates to:
@@ -2312,6 +2336,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Increased damage over time taken from Withered, %'**
   String get m39aae66532;
+
+  /// Дополнительный урон от разбитой стойки до защиты
+  ///
+  /// In en, this message translates to:
+  /// **'Broken Stance damage before mitigation'**
+  String get mb086acee47;
 
   /// Дополнительных ударов
   ///
@@ -2510,6 +2540,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Complete the current operation or close the PoB II dialog.'**
   String get me1d20330c5;
+
+  /// Завершённых атак призванных зомби
+  ///
+  /// In en, this message translates to:
+  /// **'Completed zombie attacks'**
+  String get m96f3c4c40d;
 
   /// Загружаем изображения дерева с GitHub GGG…
   ///
@@ -3771,6 +3807,12 @@ abstract class AppLocalizations {
   /// **'Накоплено заморозки к концу боя, %'**
   String get m6dc5b85c45;
 
+  /// Накоплено разложения
+  ///
+  /// In en, this message translates to:
+  /// **'Decay applied'**
+  String get ma315d214c5;
+
   /// Наложено проколов
   ///
   /// In en, this message translates to:
@@ -4798,6 +4840,12 @@ abstract class AppLocalizations {
   /// **'Одно попадание до защиты цели. План сохраняется вручную в JSON.'**
   String get m62dc7fdcb5;
 
+  /// Ожидаемое число попаданий за бой
+  ///
+  /// In en, this message translates to:
+  /// **'Expected hits per encounter'**
+  String get m83ab6bea4f;
+
   /// Ожидает расчёта
   ///
   /// In en, this message translates to:
@@ -4845,6 +4893,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Waiting for the latest build revision'**
   String get m57fd4800f7;
+
+  /// Ожидание восстановления маны, с
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for mana, s'**
+  String get m10c6c60cda;
 
   /// Ожидание расчёта
   ///
@@ -4929,6 +4983,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Response exceeds allowed size'**
   String get mcdc8c3d8af;
+
+  /// Ответных взрывов ледяной брони
+  ///
+  /// In en, this message translates to:
+  /// **'Arctic Armour retaliations'**
+  String get m9b949ca284;
 
   /// Отдалить
   ///
@@ -5812,6 +5872,12 @@ abstract class AppLocalizations {
   /// **'Попадания за цикл, урон/с'**
   String get m95ad7878b6;
 
+  /// Порог готовности к заморозке, %
+  ///
+  /// In en, this message translates to:
+  /// **'Primed for Freeze threshold, %'**
+  String get md3847a4a31;
+
   /// Порог добивания, % здоровья
   ///
   /// In en, this message translates to:
@@ -6033,6 +6099,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Предел зарядов'**
   String get mba74719779;
+
+  /// Предел стадий ледяной брони
+  ///
+  /// In en, this message translates to:
+  /// **'Arctic Armour stage limit'**
+  String get ma7ba6bee58;
 
   /// Предел сфер
   ///
@@ -7648,6 +7720,12 @@ abstract class AppLocalizations {
   /// **'Срабатываний метакамней'**
   String get mbc5f459d18;
 
+  /// Срабатываний отдельных частей атак
+  ///
+  /// In en, this message translates to:
+  /// **'Attack follow-ups'**
+  String get mb076fb2f28;
+
   /// Срабатывания Хора бури
   ///
   /// In en, this message translates to:
@@ -7792,6 +7870,12 @@ abstract class AppLocalizations {
   /// **'No stable releases yet'**
   String get m91d6208508;
 
+  /// Стадий ледяной брони к концу боя
+  ///
+  /// In en, this message translates to:
+  /// **'Arctic Armour stages remaining'**
+  String get me6b0203304;
+
   /// Стало
   ///
   /// In en, this message translates to:
@@ -7816,6 +7900,12 @@ abstract class AppLocalizations {
   /// **'Статический шок, DPS'**
   String get m189b6a5bdc;
 
+  /// Стихийная часть урона торнадо в секунду
+  ///
+  /// In en, this message translates to:
+  /// **'Tornado elemental damage per second'**
+  String get m48f348332b;
+
   /// Страница выпусков
   ///
   /// In en, this message translates to:
@@ -7833,6 +7923,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Сумма'**
   String get m46a0edbb58;
+
+  /// Суммарное время атак зомби, с
+  ///
+  /// In en, this message translates to:
+  /// **'Total zombie attack time, s'**
+  String get m45d7546d39;
+
+  /// Суммарное время действия периодических эффектов, с
+  ///
+  /// In en, this message translates to:
+  /// **'Combined active time of damage over time effects, s'**
+  String get m3beddb22db;
 
   /// Суммарное изменение, %
   ///
@@ -8079,6 +8181,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Удаляем резервную копию…'**
   String get m978e457d4a;
+
+  /// Ударов за бой до проверки попадания
+  ///
+  /// In en, this message translates to:
+  /// **'Attack attempts before accuracy'**
+  String get m0f37775a71;
 
   /// Ударов ледяными осколками
   ///
@@ -8392,6 +8500,12 @@ abstract class AppLocalizations {
   /// **'Урон в среднем'**
   String get mbc7df5cbc7;
 
+  /// Урон взрыва ледяной брони до защиты
+  ///
+  /// In en, this message translates to:
+  /// **'Arctic Armour damage before mitigation'**
+  String get mafdd4a45e8;
+
   /// Урон для накопления электризации
   ///
   /// In en, this message translates to:
@@ -8475,6 +8589,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Урон, +%'**
   String get mef0ddd07af;
+
+  /// Усиление инфекции при переносе, %
+  ///
+  /// In en, this message translates to:
+  /// **'Contagion spread bonus, %'**
+  String get mbce9bfd11f;
 
   /// Условия
   ///

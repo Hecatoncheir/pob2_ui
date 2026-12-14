@@ -118,6 +118,14 @@ class ConditionDefinition {
       'shockChance' ||
       'enemyPhysicalReduction' => (0, 100),
       'critBonus' => (0, 100000),
+      'wallBreakDelay' || 'minionTravelSeconds' => (0, 120),
+      'minionLifetime' => (0.1, 120),
+      'wallSegments' => (1, 100),
+      'nearbyEnemies' ||
+      'spikeDetonateEvery' ||
+      'meleeHitsPerSecond' ||
+      'arcticInitialStages' ||
+      'contagionSpreads' => (0, 100),
       'presenceDistance' => (0, 1000),
       'incomingDot' => (0, 1000000000000),
       'selfWitheredStacks' || 'trapAilmentsPerKill' => (0, 10),
