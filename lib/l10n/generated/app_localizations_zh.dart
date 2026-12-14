@@ -2173,6 +2173,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get mc68b51c12e => 'Не удалось записать показатели в буфер обмена';
+
+  @override
   String get m813d48ab5d =>
       'Не удалось запустить pob2-engine. Проверьте путь к движку.';
 
@@ -3205,6 +3208,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mc7fc04e5df => '指標不會改變';
 
   @override
+  String get m58a787d977 => 'Показатели скопированы в формате JSON';
+
+  @override
   String get me59c8375af => '盟友數值';
 
   @override
@@ -4090,6 +4096,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m0b087c396a => '複製 pob2mcp 連線設定';
+
+  @override
+  String get m4ea76845f3 => 'Скопировать показатели для сверки';
 
   @override
   String get m8d81013698 => '複製鏈接';
@@ -7358,6 +7367,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get mc68b51c12e => 'Не удалось записать показатели в буфер обмена';
+
+  @override
   String get m813d48ab5d =>
       'Не удалось запустить pob2-engine. Проверьте путь к движку.';
 
@@ -8390,6 +8402,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mc7fc04e5df => '指標不會改變';
 
   @override
+  String get m58a787d977 => 'Показатели скопированы в формате JSON';
+
+  @override
   String get me59c8375af => '盟友數值';
 
   @override
@@ -9275,6 +9290,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m0b087c396a => '複製 pob2mcp 連線設定';
+
+  @override
+  String get m4ea76845f3 => 'Скопировать показатели для сверки';
 
   @override
   String get m8d81013698 => '複製鏈接';

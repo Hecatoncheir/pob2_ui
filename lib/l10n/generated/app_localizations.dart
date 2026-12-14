@@ -4191,6 +4191,12 @@ abstract class AppLocalizations {
   /// **'Не удалось закрыть сессию Go: {p0}'**
   String m4afd1756f6(String p0);
 
+  /// Не удалось записать показатели в буфер обмена
+  ///
+  /// In en, this message translates to:
+  /// **'Не удалось записать показатели в буфер обмена'**
+  String get mc68b51c12e;
+
   /// Не удалось запустить pob2-engine. Проверьте путь к движку.
   ///
   /// In en, this message translates to:
@@ -6094,6 +6100,12 @@ abstract class AppLocalizations {
   /// **'Indicators will not change'**
   String get mc7fc04e5df;
 
+  /// Показатели скопированы в формате JSON
+  ///
+  /// In en, this message translates to:
+  /// **'Показатели скопированы в формате JSON'**
+  String get m58a787d977;
+
   /// Показатели союзника
   ///
   /// In en, this message translates to:
@@ -7773,6 +7785,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy the connection settings for pob2mcp'**
   String get m0b087c396a;
+
+  /// Скопировать показатели для сверки
+  ///
+  /// In en, this message translates to:
+  /// **'Скопировать показатели для сверки'**
+  String get m4ea76845f3;
 
   /// Скопировать ссылку
   ///

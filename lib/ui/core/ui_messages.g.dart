@@ -1071,6 +1071,7 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Could not enable editing via pob2mcp. Check the PoB2Engine installation.": (
     l,
   ) => l.ma4994eb416,
+  "Не удалось записать показатели в буфер обмена": (l) => l.mc68b51c12e,
   "Не удалось запустить pob2-engine. Проверьте путь к движку.": (l) =>
       l.m813d48ab5d,
   "Не удалось защитить каталог подключения MCP": (l) => l.m6dc7d664a3,
@@ -1583,6 +1584,7 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Stats": (l) => l.mbf3c9df646,
   "Показатели не изменятся": (l) => l.mc7fc04e5df,
   "Indicators will not change": (l) => l.mc7fc04e5df,
+  "Показатели скопированы в формате JSON": (l) => l.m58a787d977,
   "Показатели союзника": (l) => l.me59c8375af,
   "Ally stats": (l) => l.me59c8375af,
   "Показатели текущего состояния сборки": (l) => l.m53788df38a,
@@ -2031,6 +2033,7 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Скопировать код сборки": (l) => l.mbc19d71edd,
   "Скопировать параметры подключения к pob2mcp": (l) => l.m0b087c396a,
   "Copy the connection settings for pob2mcp": (l) => l.m0b087c396a,
+  "Скопировать показатели для сверки": (l) => l.m4ea76845f3,
   "Скопировать ссылку": (l) => l.m8d81013698,
   "Copy link": (l) => l.m8d81013698,
   "Скопируйте предмет из игры": (l) => l.m09736af501,

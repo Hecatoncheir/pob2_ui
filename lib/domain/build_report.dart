@@ -24,6 +24,11 @@ class BuildReport {
   }
   final JsonMap raw;
   JsonMap get stats => jsonMap(raw['stats']);
+  Map<String, num> get auditStats => {
+    for (final entry in stats.entries)
+      if (entry.value case final num value when value.isFinite)
+        entry.key: value,
+  };
   int? get maxSupportGems => switch (raw['maxSupportGems']) {
     final int count when count > 0 => count,
     _ => null,

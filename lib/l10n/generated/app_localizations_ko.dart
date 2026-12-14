@@ -2177,6 +2177,9 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get mc68b51c12e => 'Не удалось записать показатели в буфер обмена';
+
+  @override
   String get m813d48ab5d =>
       'Не удалось запустить pob2-engine. Проверьте путь к движку.';
 
@@ -3211,6 +3214,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mc7fc04e5df => '지표는 변경되지 않습니다.';
 
   @override
+  String get m58a787d977 => 'Показатели скопированы в формате JSON';
+
+  @override
   String get me59c8375af => '아군 능력치';
 
   @override
@@ -4096,6 +4102,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m0b087c396a => 'pob2mcp 연결 설정 복사';
+
+  @override
+  String get m4ea76845f3 => 'Скопировать показатели для сверки';
 
   @override
   String get m8d81013698 => '링크 복사';

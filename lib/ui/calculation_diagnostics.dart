@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/build_report.dart';
@@ -9,6 +12,19 @@ import 'core/panels.dart';
 class CalculationDiagnostics extends StatelessWidget {
   const CalculationDiagnostics(this.report, {super.key});
   final BuildReport report;
+  Future<void> _copy(BuildContext context) async {
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    var message = 'Показатели скопированы в формате JSON';
+    try {
+      final text = jsonEncode({'expected': report.auditStats});
+      await Clipboard.setData(ClipboardData(text: text));
+    } on PlatformException {
+      message = 'Не удалось записать показатели в буфер обмена';
+    }
+    if (context.mounted)
+      messenger?.showSnackBar(SnackBar(content: AppText(message)));
+  }
+
   @override
   Widget build(BuildContext context) {
     final issues = jsonRows(report.raw['issues']);
@@ -30,6 +46,13 @@ class CalculationDiagnostics extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (report.auditStats.isNotEmpty)
+          OutlinedButton.icon(
+            onPressed: () => _copy(context),
+            icon: const Icon(Icons.copy, size: 16),
+            label: const AppText('Скопировать показатели для сверки'),
+          ),
+        const SizedBox(height: 8),
         if (report.warnings.isEmpty)
           const AppText(
             'Нет пропущенных условий или свойств, известных движку. Сверка с игрой пока не выполнена.',

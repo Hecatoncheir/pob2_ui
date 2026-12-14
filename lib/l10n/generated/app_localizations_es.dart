@@ -2216,6 +2216,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get mc68b51c12e => 'Не удалось записать показатели в буфер обмена';
+
+  @override
   String get m813d48ab5d =>
       'Не удалось запустить pob2-engine. Проверьте путь к движку.';
 
@@ -3270,6 +3273,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mc7fc04e5df => 'Los indicadores no cambiarán';
 
   @override
+  String get m58a787d977 => 'Показатели скопированы в формате JSON';
+
+  @override
   String get me59c8375af => 'Estadísticas del aliado';
 
   @override
@@ -4176,6 +4182,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m0b087c396a => 'Copiar los parámetros de conexión a pob2mcp';
+
+  @override
+  String get m4ea76845f3 => 'Скопировать показатели для сверки';
 
   @override
   String get m8d81013698 => 'Copiar enlace';
