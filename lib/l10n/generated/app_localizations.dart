@@ -3927,6 +3927,12 @@ abstract class AppLocalizations {
   /// **'Off hand II'**
   String get m7825825def;
 
+  /// Левая рука III
+  ///
+  /// In en, this message translates to:
+  /// **'Off hand III'**
+  String get m4564893507;
+
   /// Лига
   ///
   /// In en, this message translates to:
@@ -4332,14 +4338,20 @@ abstract class AppLocalizations {
   /// Набор I
   ///
   /// In en, this message translates to:
-  /// **'Набор I'**
+  /// **'Set I'**
   String get mf3cf3d3874;
 
   /// Набор II
   ///
   /// In en, this message translates to:
-  /// **'Набор II'**
+  /// **'Set II'**
   String get md539512023;
+
+  /// Набор III
+  ///
+  /// In en, this message translates to:
+  /// **'Set III'**
+  String get mb592e496de;
 
   /// Набор дерева
   ///
@@ -5734,6 +5746,18 @@ abstract class AppLocalizations {
   /// **'Weapon II'**
   String get m750b8fab71;
 
+  /// Оружие III
+  ///
+  /// In en, this message translates to:
+  /// **'Weapon III'**
+  String get m568e0f7caa;
+
+  /// Оружие {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Weapon {p0}'**
+  String m22f52ea429(String p0);
+
   /// Оружие с учётом локальных свойств
   ///
   /// In en, this message translates to:
@@ -6177,6 +6201,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Passive'**
   String get m1971cfb84c;
+
+  /// Пассивы для всех наборов оружия
+  ///
+  /// In en, this message translates to:
+  /// **'Passives for all weapon sets'**
+  String get ma84f418dc9;
 
   /// Пассивы для обоих наборов оружия
   ///

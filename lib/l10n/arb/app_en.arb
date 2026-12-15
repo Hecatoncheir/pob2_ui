@@ -3368,6 +3368,11 @@
     "description": "Левая рука II",
     "placeholders": {}
   },
+  "m4564893507": "Off hand III",
+  "@m4564893507": {
+    "description": "Левая рука III",
+    "placeholders": {}
+  },
   "m1190db95a3": "League",
   "@m1190db95a3": {
     "description": "Лига",
@@ -3707,14 +3712,19 @@
     "description": "На этом расстоянии подходящих узлов нет.",
     "placeholders": {}
   },
-  "mf3cf3d3874": "Набор I",
+  "mf3cf3d3874": "Set I",
   "@mf3cf3d3874": {
     "description": "Набор I",
     "placeholders": {}
   },
-  "md539512023": "Набор II",
+  "md539512023": "Set II",
   "@md539512023": {
     "description": "Набор II",
+    "placeholders": {}
+  },
+  "mb592e496de": "Set III",
+  "@mb592e496de": {
+    "description": "Набор III",
     "placeholders": {}
   },
   "me55cf2491b": "Passive tree set",
@@ -5026,6 +5036,20 @@
     "description": "Оружие II",
     "placeholders": {}
   },
+  "m568e0f7caa": "Weapon III",
+  "@m568e0f7caa": {
+    "description": "Оружие III",
+    "placeholders": {}
+  },
+  "m22f52ea429": "Weapon {p0}",
+  "@m22f52ea429": {
+    "description": "Оружие {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "m031758f4a1": "Weapon with local modifiers",
   "@m031758f4a1": {
     "description": "Оружие с учётом локальных свойств",
@@ -5418,6 +5442,11 @@
   "m1971cfb84c": "Passive",
   "@m1971cfb84c": {
     "description": "Пассивные",
+    "placeholders": {}
+  },
+  "ma84f418dc9": "Passives for all weapon sets",
+  "@ma84f418dc9": {
+    "description": "Пассивы для всех наборов оружия",
     "placeholders": {}
   },
   "m176ae98da8": "Пассивы для обоих наборов оружия",

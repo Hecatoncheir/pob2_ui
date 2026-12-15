@@ -2030,6 +2030,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m7825825def => '보조 장비 II';
 
   @override
+  String get m4564893507 => '보조 장비 III';
+
+  @override
   String get m1190db95a3 => '리그';
 
   @override
@@ -2235,10 +2238,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mb862bf4e42 => '이 거리에는 적합한 노드가 없습니다.';
 
   @override
-  String get mf3cf3d3874 => 'Набор I';
+  String get mf3cf3d3874 => '세트 I';
 
   @override
-  String get md539512023 => 'Набор II';
+  String get md539512023 => '세트 II';
+
+  @override
+  String get mb592e496de => '세트 III';
 
   @override
   String get me55cf2491b => '패시브 트리 세트';
@@ -3017,6 +3023,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m750b8fab71 => '무기 II';
 
   @override
+  String get m568e0f7caa => '무기 III';
+
+  @override
+  String m22f52ea429(String p0) {
+    return '무기 $p0';
+  }
+
+  @override
   String get m031758f4a1 => '로컬 속성이 적용된 무기';
 
   @override
@@ -3252,6 +3266,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m1971cfb84c => '패시브';
+
+  @override
+  String get ma84f418dc9 => '모든 무기 세트의 패시브';
 
   @override
   String get m176ae98da8 => 'Пассивы для обоих наборов оружия';

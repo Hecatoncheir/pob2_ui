@@ -2076,6 +2076,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m7825825def => 'Nebenhand II';
 
   @override
+  String get m4564893507 => 'Nebenhand III';
+
+  @override
   String get m1190db95a3 => 'Liga';
 
   @override
@@ -2283,10 +2286,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'In dieser Entfernung gibt es keine geeigneten Knoten.';
 
   @override
-  String get mf3cf3d3874 => 'Набор I';
+  String get mf3cf3d3874 => 'Set I';
 
   @override
-  String get md539512023 => 'Набор II';
+  String get md539512023 => 'Set II';
+
+  @override
+  String get mb592e496de => 'Set III';
 
   @override
   String get me55cf2491b => 'Passivbaum-Variante';
@@ -3079,6 +3085,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get m750b8fab71 => 'Waffe II';
 
   @override
+  String get m568e0f7caa => 'Waffe III';
+
+  @override
+  String m22f52ea429(String p0) {
+    return 'Waffe $p0';
+  }
+
+  @override
   String get m031758f4a1 => 'Waffe mit lokalen Modifikatoren';
 
   @override
@@ -3316,6 +3330,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m1971cfb84c => 'Passiv';
+
+  @override
+  String get ma84f418dc9 => 'Passive Fertigkeiten für alle Waffensets';
 
   @override
   String get m176ae98da8 => 'Пассивы для обоих наборов оружия';

@@ -2037,6 +2037,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m7825825def => 'มือรอง II';
 
   @override
+  String get m4564893507 => 'มือรอง III';
+
+  @override
   String get m1190db95a3 => 'ลีก';
 
   @override
@@ -2243,10 +2246,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mb862bf4e42 => 'ไม่มีโหนดที่เหมาะสมในระยะนี้';
 
   @override
-  String get mf3cf3d3874 => 'Набор I';
+  String get mf3cf3d3874 => 'ชุด I';
 
   @override
-  String get md539512023 => 'Набор II';
+  String get md539512023 => 'ชุด II';
+
+  @override
+  String get mb592e496de => 'ชุด III';
 
   @override
   String get me55cf2491b => 'ชุดผังพาสซีฟ';
@@ -3030,6 +3036,14 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m750b8fab71 => 'อาวุธ II';
 
   @override
+  String get m568e0f7caa => 'อาวุธ III';
+
+  @override
+  String m22f52ea429(String p0) {
+    return 'อาวุธ $p0';
+  }
+
+  @override
   String get m031758f4a1 => 'อาวุธหลังรวมม็อดเฉพาะชิ้น';
 
   @override
@@ -3265,6 +3279,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get m1971cfb84c => 'พาสซีฟ';
+
+  @override
+  String get ma84f418dc9 => 'พาสซีฟสำหรับชุดอาวุธทั้งหมด';
 
   @override
   String get m176ae98da8 => 'Пассивы для обоих наборов оружия';

@@ -2066,6 +2066,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m7825825def => 'Mano secundaria II';
 
   @override
+  String get m4564893507 => 'Mano secundaria III';
+
+  @override
   String get m1190db95a3 => 'Liga';
 
   @override
@@ -2272,10 +2275,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mb862bf4e42 => 'No hay nodos adecuados a esta distancia.';
 
   @override
-  String get mf3cf3d3874 => 'Набор I';
+  String get mf3cf3d3874 => 'Conjunto I';
 
   @override
-  String get md539512023 => 'Набор II';
+  String get md539512023 => 'Conjunto II';
+
+  @override
+  String get mb592e496de => 'Conjunto III';
 
   @override
   String get me55cf2491b => 'Configuración del árbol de pasivas';
@@ -3069,6 +3075,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m750b8fab71 => 'Arma II';
 
   @override
+  String get m568e0f7caa => 'Arma III';
+
+  @override
+  String m22f52ea429(String p0) {
+    return 'Arma $p0';
+  }
+
+  @override
   String get m031758f4a1 => 'Arma con modificadores locales';
 
   @override
@@ -3306,6 +3320,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m1971cfb84c => 'Pasivos';
+
+  @override
+  String get ma84f418dc9 => 'Pasivas para todos los conjuntos de armas';
 
   @override
   String get m176ae98da8 => 'Пассивы для обоих наборов оружия';

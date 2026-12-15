@@ -2030,6 +2030,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m7825825def => 'オフハンド II';
 
   @override
+  String get m4564893507 => 'オフハンド III';
+
+  @override
   String get m1190db95a3 => 'リーグ';
 
   @override
@@ -2235,10 +2238,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mb862bf4e42 => 'この距離には適切なノードがありません。';
 
   @override
-  String get mf3cf3d3874 => 'Набор I';
+  String get mf3cf3d3874 => 'セット I';
 
   @override
-  String get md539512023 => 'Набор II';
+  String get md539512023 => 'セット II';
+
+  @override
+  String get mb592e496de => 'セット III';
 
   @override
   String get me55cf2491b => 'パッシブツリーセット';
@@ -3018,6 +3024,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m750b8fab71 => '武器 II';
 
   @override
+  String get m568e0f7caa => '武器 III';
+
+  @override
+  String m22f52ea429(String p0) {
+    return '武器 $p0';
+  }
+
+  @override
   String get m031758f4a1 => 'ローカル補正適用後の武器';
 
   @override
@@ -3253,6 +3267,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m1971cfb84c => 'パッシブ';
+
+  @override
+  String get ma84f418dc9 => '全武器セット共通のパッシブ';
 
   @override
   String get m176ae98da8 => 'Пассивы для обоих наборов оружия';

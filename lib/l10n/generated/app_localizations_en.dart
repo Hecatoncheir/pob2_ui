@@ -2048,6 +2048,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m7825825def => 'Off hand II';
 
   @override
+  String get m4564893507 => 'Off hand III';
+
+  @override
   String get m1190db95a3 => 'League';
 
   @override
@@ -2254,10 +2257,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mb862bf4e42 => 'There are no suitable nodes at this distance.';
 
   @override
-  String get mf3cf3d3874 => 'Набор I';
+  String get mf3cf3d3874 => 'Set I';
 
   @override
-  String get md539512023 => 'Набор II';
+  String get md539512023 => 'Set II';
+
+  @override
+  String get mb592e496de => 'Set III';
 
   @override
   String get me55cf2491b => 'Passive tree set';
@@ -3046,6 +3052,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m750b8fab71 => 'Weapon II';
 
   @override
+  String get m568e0f7caa => 'Weapon III';
+
+  @override
+  String m22f52ea429(String p0) {
+    return 'Weapon $p0';
+  }
+
+  @override
   String get m031758f4a1 => 'Weapon with local modifiers';
 
   @override
@@ -3281,6 +3295,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m1971cfb84c => 'Passive';
+
+  @override
+  String get ma84f418dc9 => 'Passives for all weapon sets';
 
   @override
   String get m176ae98da8 => 'Пассивы для обоих наборов оружия';

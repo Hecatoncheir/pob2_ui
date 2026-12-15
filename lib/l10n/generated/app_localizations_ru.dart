@@ -2041,6 +2041,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m7825825def => 'Левая рука II';
 
   @override
+  String get m4564893507 => 'Левая рука III';
+
+  @override
   String get m1190db95a3 => 'Лига';
 
   @override
@@ -2251,6 +2254,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get md539512023 => 'Набор II';
+
+  @override
+  String get mb592e496de => 'Набор III';
 
   @override
   String get me55cf2491b => 'Набор дерева';
@@ -3037,6 +3043,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m750b8fab71 => 'Оружие II';
 
   @override
+  String get m568e0f7caa => 'Оружие III';
+
+  @override
+  String m22f52ea429(String p0) {
+    return 'Оружие $p0';
+  }
+
+  @override
   String get m031758f4a1 => 'Оружие с учётом локальных свойств';
 
   @override
@@ -3272,6 +3286,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get m1971cfb84c => 'Пассивные';
+
+  @override
+  String get ma84f418dc9 => 'Пассивы для всех наборов оружия';
 
   @override
   String get m176ae98da8 => 'Пассивы для обоих наборов оружия';

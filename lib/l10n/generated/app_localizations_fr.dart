@@ -2076,6 +2076,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m7825825def => 'Main secondaire II';
 
   @override
+  String get m4564893507 => 'Main secondaire III';
+
+  @override
   String get m1190db95a3 => 'Ligue';
 
   @override
@@ -2282,10 +2285,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mb862bf4e42 => 'Il n\'y a aucun nœud approprié à cette distance.';
 
   @override
-  String get mf3cf3d3874 => 'Набор I';
+  String get mf3cf3d3874 => 'Ensemble I';
 
   @override
-  String get md539512023 => 'Набор II';
+  String get md539512023 => 'Ensemble II';
+
+  @override
+  String get mb592e496de => 'Ensemble III';
 
   @override
   String get me55cf2491b => 'Configuration d’arbre des passifs';
@@ -3080,6 +3086,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get m750b8fab71 => 'Arme II';
 
   @override
+  String get m568e0f7caa => 'Arme III';
+
+  @override
+  String m22f52ea429(String p0) {
+    return 'Arme $p0';
+  }
+
+  @override
   String get m031758f4a1 => 'Arme avec modificateurs locaux';
 
   @override
@@ -3317,6 +3331,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get m1971cfb84c => 'Passifs';
+
+  @override
+  String get ma84f418dc9 => 'Passifs de tous les ensembles d’armes';
 
   @override
   String get m176ae98da8 => 'Пассивы для обоих наборов оружия';

@@ -2026,6 +2026,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m7825825def => '副手 II';
 
   @override
+  String get m4564893507 => '副手 III';
+
+  @override
   String get m1190db95a3 => '聯賽';
 
   @override
@@ -2231,10 +2234,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mb862bf4e42 => '此距離沒有合適的節點。';
 
   @override
-  String get mf3cf3d3874 => 'Набор I';
+  String get mf3cf3d3874 => '配置 I';
 
   @override
-  String get md539512023 => 'Набор II';
+  String get md539512023 => '配置 II';
+
+  @override
+  String get mb592e496de => '配置 III';
 
   @override
   String get me55cf2491b => '天賦樹配置';
@@ -3012,6 +3018,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m750b8fab71 => '武器 II';
 
   @override
+  String get m568e0f7caa => '武器 III';
+
+  @override
+  String m22f52ea429(String p0) {
+    return '武器 $p0';
+  }
+
+  @override
   String get m031758f4a1 => '套用區域詞綴後的武器';
 
   @override
@@ -3246,6 +3260,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m1971cfb84c => '天賦';
+
+  @override
+  String get ma84f418dc9 => '所有武器配置共用的天賦';
 
   @override
   String get m176ae98da8 => 'Пассивы для обоих наборов оружия';
@@ -7608,6 +7625,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m7825825def => '副手 II';
 
   @override
+  String get m4564893507 => '副手 III';
+
+  @override
   String get m1190db95a3 => '聯賽';
 
   @override
@@ -7813,10 +7833,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mb862bf4e42 => '此距離沒有合適的節點。';
 
   @override
-  String get mf3cf3d3874 => 'Набор I';
+  String get mf3cf3d3874 => '配置 I';
 
   @override
-  String get md539512023 => 'Набор II';
+  String get md539512023 => '配置 II';
+
+  @override
+  String get mb592e496de => '配置 III';
 
   @override
   String get me55cf2491b => '天賦樹配置';
@@ -8594,6 +8617,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m750b8fab71 => '武器 II';
 
   @override
+  String get m568e0f7caa => '武器 III';
+
+  @override
+  String m22f52ea429(String p0) {
+    return '武器 $p0';
+  }
+
+  @override
   String get m031758f4a1 => '套用區域詞綴後的武器';
 
   @override
@@ -8828,6 +8859,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m1971cfb84c => '天賦';
+
+  @override
+  String get ma84f418dc9 => '所有武器配置共用的天賦';
 
   @override
   String get m176ae98da8 => 'Пассивы для обоих наборов оружия';
