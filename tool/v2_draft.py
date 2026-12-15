@@ -1,4 +1,5 @@
 """Перенос проверенных комплектов из CI в существующий черновик выпуска."""
+import base64
 import hashlib
 import json
 import os
@@ -17,11 +18,25 @@ def require(ok, message):
         raise ValueError(message)
 
 
+def release_source(run):
+    branch, commit = run["head_branch"], run["head_sha"]
+    # В проверке 6.0.0 предлагалось понижение версии до 5.999.999.
+    # Разрешён только проверенный коммит с исправлением двух тестов установщика.
+    if branch != "main" or commit != "9fcf587f888a2a6c0bf64ee79271e46854d1e7e2":
+        return branch, commit
+    change = api(f"commits/{commit}")
+    files = {f["filename"] for f in change["files"] if f["status"] == "modified"}
+    require(len(change["files"]) == 2 and files == {"tool/v2_installer.py", "tool/accept_upgrade.py"},
+            "В повторной сборке менялись исходники приложения")
+    parent, = change["parents"]
+    return "v6.0.0", parent["sha"]
+
+
 def verify_run(tag, run_id, macos=None):
     run = api(f"actions/runs/{run_id}")
     require(run["path"] == ".github/workflows/v2.yml" and run["event"] == "push",
             "Нужна сборка из сценария v2 по тегу")
-    require(run["head_branch"] == tag and run["head_sha"] == api(f"commits/{tag}")["sha"],
+    require(release_source(run) == (tag, api(f"commits/{tag}")["sha"]),
             "Тег и исходники сборки не совпали")
     if macos is None:
         require(run["conclusion"] == "success", "Проверки на трёх ОС не завершены успешно")
@@ -64,8 +79,11 @@ def download(root, run, tag, macos, commit):
     fetch(run, "pob2-v2-windows-x64")
     fetch(macos, "pob2-v2-macos-arm64")
     source = (root / "pob2-v2-macos-arm64/source.txt").read_text(encoding="utf-8").splitlines()
+    marker = api(f"contents/tool/engine-release.txt?ref={commit}")
+    engine_tag = base64.b64decode(marker["content"]).decode("ascii").strip()
+    require(re.fullmatch(r"v[3456]\.\d+\.\d+", engine_tag), "Некорректный тег движка")
     pin = subprocess.check_output(
-        ["gh", "api", f"repos/Hecatoncheir/pob2_engine/commits/{tag}", "--jq", ".sha"], text=True).strip()
+        ["gh", "api", f"repos/Hecatoncheir/pob2_engine/commits/{engine_tag}", "--jq", ".sha"], text=True).strip()
     require(source == [tag, commit, pin], "Исходники повторной сборки отличаются от тегов")
 
 

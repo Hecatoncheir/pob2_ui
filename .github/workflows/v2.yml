@@ -73,7 +73,9 @@ jobs:
       - name: Собрать приложение со встроенными ресурсами, движком и MCP
         run: |
           version=$(sed -n 's/^version: //p' pubspec.yaml)
-          [[ "$(cat tool/engine-release.txt)" == "v${version%+*}" ]]
+          engine_tag=$(cat tool/engine-release.txt)
+          pin=$(git -C ../engine ls-remote --exit-code origin "refs/tags/$engine_tag" "refs/tags/$engine_tag^{}" | tail -1 | cut -f1)
+          [[ "$(git -C ../engine rev-parse HEAD)" == "$pin" ]]
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then
             [[ "$GITHUB_REF_NAME" == "v${version%+*}" ]]
           fi

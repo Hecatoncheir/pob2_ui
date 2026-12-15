@@ -1,7 +1,7 @@
 name: pob2_ui
 description: "Автономная мастерская Path of Exile 2 на данных GGG"
 publish_to: 'none'
-version: 6.0.0+396
+version: 6.0.1+397
 
 environment:
   sdk: ^3.14.2
@@ -43,6 +43,8 @@ dev_dependencies:
 flutter:
   generate: true
   uses-material-design: true
+  shaders:
+    - shaders/minimap_glass.frag
   assets:
     - assets/ggg/
     - docs/assets/brand/app-icon.svg

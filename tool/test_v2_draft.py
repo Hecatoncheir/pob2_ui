@@ -6,6 +6,22 @@ import v2_draft
 
 
 class DraftTest(unittest.TestCase):
+    def test_installer_recheck_matches_parent_and_only_test_files(self):
+        run = dict(head_branch="main", head_sha="9fcf587f888a2a6c0bf64ee79271e46854d1e7e2",
+                   event="push", path=".github/workflows/v2.yml", conclusion="success")
+        files = [dict(filename=name, status="modified")
+                 for name in ("tool/accept_upgrade.py", "tool/v2_installer.py")]
+        diff = dict(files=files, parents=[dict(sha="tag")])
+        with patch.object(v2_draft, "api", side_effect=[run, diff, dict(sha="tag")]):
+            v2_draft.verify_run("v6.0.0", 1)
+        with patch.object(v2_draft, "api", side_effect=[run, diff, dict(sha="other")]):
+            self.assertRaises(ValueError, v2_draft.verify_run, "v6.0.0", 1)
+        with patch.object(v2_draft, "api", side_effect=[dict(run, head_sha="other"), dict(sha="tag")]):
+            self.assertRaises(ValueError, v2_draft.verify_run, "v6.0.0", 1)
+        files.append(dict(filename="lib/main.dart", status="modified"))
+        with patch.object(v2_draft, "api", side_effect=[run, diff]):
+            self.assertRaises(ValueError, v2_draft.verify_run, "v6.0.0", 1)
+
     def test_release_kind(self):
         for tag in ("v2.0.0", "v2.0.0-rc.2", "v3.0.0", "v3.0.0-rc.1", "v4.0.0", "v5.0.0", "v5.0.0-rc.1", "v6.0.0", "v6.0.0-rc.1"):
             for preliminary in (True, False):

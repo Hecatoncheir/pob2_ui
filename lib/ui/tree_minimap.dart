@@ -31,7 +31,32 @@ class TreeMinimap extends StatefulWidget {
 
 class _TreeMinimapState extends State<TreeMinimap> {
   final _focus = FocusNode();
+  ui.FragmentShader? _glass;
+  ui.ImageFilter? _filter;
   Offset _grabOffset = Offset.zero;
+
+  @override
+  void initState() {
+    super.initState();
+    if (ui.ImageFilter.isShaderFilterSupported) _loadGlass();
+  }
+
+  Future<void> _loadGlass() async {
+    try {
+      final program = await ui.FragmentProgram.fromAsset(
+        'shaders/minimap_glass.frag',
+      );
+      if (!mounted) return;
+      final glass = _glass = program.fragmentShader();
+      final filter = ui.ImageFilter.shader(
+        glass,
+        filterQuality: FilterQuality.low,
+      );
+      setState(() => _filter = filter);
+    } catch (error) {
+      debugPrint('minimap_glass.frag — $error');
+    }
+  }
 
   double get _side => math.min(
     168,
@@ -91,6 +116,7 @@ class _TreeMinimapState extends State<TreeMinimap> {
 
   @override
   void dispose() {
+    _glass?.dispose();
     _focus.dispose();
     super.dispose();
   }
@@ -135,7 +161,7 @@ class _TreeMinimapState extends State<TreeMinimap> {
 
   Widget _mapSurface(double side) {
     final light = Theme.of(context).brightness == Brightness.light;
-    final radius = BorderRadius.circular(math.min(22, side * .14));
+    final radius = BorderRadius.circular(side * .18);
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: radius,
@@ -150,10 +176,8 @@ class _TreeMinimapState extends State<TreeMinimap> {
       ),
       child: ClipRRect(
         borderRadius: radius,
-        child: BackdropFilter(
-          key: const Key('tree-minimap-glass'),
-          filter: ui.ImageFilter.blur(sigmaX: 3.5, sigmaY: 3.5),
-          child: CustomPaint(
+        child: _glassSurface(
+          CustomPaint(
             foregroundPainter: _GlassRim(radius, _focus.hasFocus),
             child: DecoratedBox(
               decoration: BoxDecoration(
@@ -162,14 +186,14 @@ class _TreeMinimapState extends State<TreeMinimap> {
                   end: Alignment.bottomRight,
                   colors: light
                       ? const [
-                          Color(0x76FFFDF6),
-                          Color(0x66F1F4F4),
-                          Color(0x6DF4F1E9),
+                          Color(0x65FFFDF6),
+                          Color(0x56EEF3F9),
+                          Color(0x5CEFF1F5),
                         ]
                       : const [
-                          Color(0x3B3E494E),
-                          Color(0x420B121A),
-                          Color(0x3527353D),
+                          Color(0x31485B74),
+                          Color(0x30091121),
+                          Color(0x2D203751),
                         ],
                   stops: const [0, .48, 1],
                 ),
@@ -196,6 +220,19 @@ class _TreeMinimapState extends State<TreeMinimap> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _glassSurface(Widget content) {
+    // Внешний фильтр ограничивает текстуру областью карты. Без него
+    // шейдер получает координаты всего окна и смещает фон при прокрутке.
+    final filter = _filter;
+    return BackdropFilter(
+      key: const Key('tree-minimap-glass'),
+      filter: ui.ImageFilter.blur(sigmaX: 2.5, sigmaY: 2.5),
+      child: filter == null
+          ? content
+          : BackdropFilter(filter: filter, child: content),
     );
   }
 
@@ -233,6 +270,13 @@ class _GlassRim extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final bounds = Offset.zero & size;
+    final outline = radius.toRRect(bounds);
+    final edge = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.2)
+      ..color = const Color(0x24B7D6FF);
+    canvas.drawRRect(outline, edge);
     final width = focused ? 2.0 : 1.0;
     final rim = Paint()
       ..style = PaintingStyle.stroke
@@ -244,15 +288,15 @@ class _GlassRim extends CustomPainter {
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
         colors: [
-          Color(0x54FFFFFF),
-          Color(0x28FFFFFF),
-          Color(0x21FFFFFF),
-          Color(0x41FFFFFF),
+          Color(0x4DBCD5FF),
+          Color(0x24CFDEFF),
+          Color(0x19D6E4FF),
+          Color(0x44BFD5FF),
         ],
         stops: [0, .36, .65, 1],
       ).createShader(bounds);
     }
-    canvas.drawRRect(radius.toRRect(bounds).deflate(width / 2), rim);
+    canvas.drawRRect(outline.deflate(width / 2), rim);
   }
 
   @override

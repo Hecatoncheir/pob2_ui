@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'dart:ui' show PointerDeviceKind, SemanticsAction;
+import 'dart:ui' show FragmentProgram, PointerDeviceKind, SemanticsAction;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -95,6 +95,16 @@ Finder _treeButton(String icon) => find.byWidgetPredicate(
 );
 
 void main() {
+  testWidgets('Шейдер преломления доступен из комплекта приложения', (
+    tester,
+  ) async {
+    final program = await tester.runAsync(
+      () => FragmentProgram.fromAsset('shaders/minimap_glass.frag'),
+    );
+    expect(program, isNotNull);
+    program!.fragmentShader().dispose();
+  });
+
   testWidgets('Размытие ограничено мини-картой и остаётся под узлами', (
     tester,
   ) async {

@@ -275,6 +275,16 @@ def build_version():
     return match[1]
 
 
+def engine_version(version, tag):
+    if tag == "v" + version:
+        return version
+    base, _, patch = version.rpartition(".")
+    match = re.fullmatch(r"v" + re.escape(base) + r"\.(0|[1-9]\d*)", tag)
+    require(re.fullmatch(r"[23456]\.\d+", base) and match and patch.isdigit() and int(match[1]) < int(patch),
+            "Нужен движок того же выпуска или предыдущего исправления в этой серии")
+    return tag[1:]
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("target", choices=BUNDLES)
@@ -283,7 +293,9 @@ if __name__ == "__main__":
     args = parser.parse_args()
     version = build_version()
     bundle = ROOT / "build" / BUNDLES[args.target]
-    binary, mcp = assemble(args.engine.resolve(), bundle, version)
-    verify(binary, mcp, version)
+    tag = (ROOT / "tool/engine-release.txt").read_text(encoding="ascii").strip()
+    engine = engine_version(version, tag)
+    binary, mcp = assemble(args.engine.resolve(), bundle, engine)
+    verify(binary, mcp, engine)
     if args.output:
         archive(bundle, args.target, version, args.output)
