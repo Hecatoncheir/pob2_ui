@@ -26,7 +26,11 @@ class ProgressionComparisonBloc
     Set<ProgressionPart> initial = const {ProgressionPart.tree},
     this.describeGem,
     this.describeItem,
-  }) : super((parts: const {}, comparison: null, failed: false)) {
+  }) : super((
+         parts: Set<ProgressionPart>.unmodifiable(initial),
+         comparison: null,
+         failed: false,
+       )) {
     on<ProgressionPartsSelected>(_choose);
     add(ProgressionPartsSelected(initial));
   }

@@ -20,6 +20,7 @@ import 'package:pob2_ui/domain/progression_comparison.dart';
 import 'package:pob2_ui/domain/progression_loadout_change.dart';
 import 'package:pob2_ui/domain/tree_progression.dart';
 import 'package:pob2_ui/ui/core/spark_theme.dart';
+import 'package:pob2_ui/ui/progression_apply_dialog.dart';
 import 'package:pob2_ui/ui/progression_comparison_bloc.dart';
 import 'package:pob2_ui/ui/shell_bloc.dart';
 import 'package:pob2_ui/ui/tree_canvas.dart';
@@ -54,6 +55,77 @@ BuildReport _reportWith({
 });
 
 void main() {
+  testWidgets('При применении этапа прокручиваются только изменения', (
+    tester,
+  ) async {
+    final parts = TreeProgressionStep(
+      53,
+      [2],
+      skills: 'умения',
+      equipment: 'кольцо',
+    ).parts;
+    final pending = <Completer<ProgressionComparison>>[];
+    final bloc = ProgressionComparisonBloc(
+      (_) {
+        final result = Completer<ProgressionComparison>();
+        pending.add(result);
+        return result.future;
+      },
+      () async {},
+      initial: parts,
+    );
+    final comparison = (
+      before: fixture.fixture,
+      after: fixture.fixture,
+      nodes: (added: <int>{}, removed: <int>{}),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: BlocProvider(
+            create: (_) => bloc,
+            child: ProgressionApplyDialog(parts, const {}),
+          ),
+        ),
+      ),
+    );
+    final tiles = find.byType(CheckboxListTile);
+    final apply = find.widgetWithText(FilledButton, 'Применить этап');
+    List<Rect> positions() => [
+      tester.getRect(find.text('Что применить из этапа?')),
+      for (var i = 0; i < 3; i++) tester.getRect(tiles.at(i)),
+      tester.getRect(apply),
+    ];
+    expect(tester.widgetList<CheckboxListTile>(tiles).map((t) => t.value), [
+      true,
+      true,
+      true,
+    ]);
+    final initial = positions();
+    await tester.pump();
+    pending.single.complete(comparison);
+    await tester.pumpAndSettle();
+    expect(positions(), initial);
+    final changes = find.byKey(const Key('progression-changes-scroll'));
+    final nodes = find.text('Узлы без изменений');
+    final start = tester.getTopLeft(nodes);
+    await tester.drag(changes, const Offset(0, -180));
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(nodes).dy, lessThan(start.dy));
+    expect(positions(), initial);
+    await tester.tap(tiles.at(1));
+    await tester.pump();
+    await tester.pump();
+    expect(pending, hasLength(2));
+    expect(tester.widget<FilledButton>(apply).onPressed, isNull);
+    expect(positions(), initial);
+    pending.last.complete(comparison);
+    await tester.pumpAndSettle();
+    expect(positions(), initial);
+    expect(bloc.state.parts, {ProgressionPart.tree, ProgressionPart.equipment});
+    expect(tester.widget<FilledButton>(apply).onPressed, isNotNull);
+  });
+
   test('Экипировка этапа переносит предметы и самоцветы без конфликта ID', () {
     const saved = '''
 <PathOfBuilding2>

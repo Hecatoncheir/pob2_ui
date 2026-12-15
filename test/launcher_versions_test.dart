@@ -76,7 +76,18 @@ void main() {
       '4.0.0',
       '3.9.0',
     ]);
-    expect(isInstalledVersion('5.0.0'), isFalse);
+  });
+
+  test('Загрузчик видит 5.x и сохраняет возможность отката на 4.x', () async {
+    await install('4.7.0');
+    await install('5.0.0');
+    expect(await versions.candidates(active: '4.7.0', pending: '5.0.0'), [
+      '5.0.0',
+      '4.7.0',
+    ]);
+    expect(isInstalledVersion('5.0.0-rc.1'), isTrue);
+    expect(isInstalledVersion('5.00.0'), isFalse);
+    expect(isInstalledVersion('6.0.0'), isFalse);
   });
 
   test('Версии находятся и при отсутствии обоих маркеров', () async {

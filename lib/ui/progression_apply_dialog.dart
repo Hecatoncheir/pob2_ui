@@ -43,22 +43,22 @@ class ProgressionApplyDialog extends StatelessWidget {
       BlocBuilder<ProgressionComparisonBloc, ProgressionComparisonState>(
         builder: (context, state) => AlertDialog(
           title: AppText(_title),
-          scrollable: true,
-          content: SizedBox(
-            width: 540,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (stages case final pair?) _stageLabels(context, pair),
-                if (remaining case final step?)
-                  _stageLabel(context, 'Следующий этап', step),
-                if (_canApply && available.length > 1)
-                  for (final part in available) _checkbox(context, state, part),
-                _comparison(context, state),
-              ],
-            ),
-          ),
+          scrollable: !_canApply,
+          content: _canApply
+              ? _selection(context, state)
+              : SizedBox(
+                  width: 540,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (stages case final pair?) _stageLabels(context, pair),
+                      if (remaining case final step?)
+                        _stageLabel(context, 'Следующий этап', step),
+                      _comparison(context, state),
+                    ],
+                  ),
+                ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
@@ -72,6 +72,39 @@ class ProgressionApplyDialog extends StatelessWidget {
                 child: const AppText('Применить этап'),
               ),
           ],
+        ),
+      );
+
+  Widget _selection(BuildContext context, ProgressionComparisonState state) =>
+      SizedBox(
+        width: 540,
+        height: 660,
+        child: LayoutBuilder(
+          builder: (context, bounds) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (available.length > 1)
+                ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: bounds.maxHeight * .8),
+                  child: SingleChildScrollView(
+                    primary: false,
+                    child: Column(
+                      children: [
+                        for (final part in available)
+                          _checkbox(context, state, part),
+                      ],
+                    ),
+                  ),
+                ),
+              Expanded(
+                child: SingleChildScrollView(
+                  key: const Key('progression-changes-scroll'),
+                  primary: false,
+                  child: _comparison(context, state),
+                ),
+              ),
+            ],
+          ),
         ),
       );
 

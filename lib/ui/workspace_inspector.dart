@@ -99,7 +99,7 @@ class WorkspaceInspector extends StatelessWidget {
       onCapture: () async => key == null ? null : model.captureProgression(key),
       createComparison: (step, {baseline}) =>
           _comparison(key!, step, baseline: baseline),
-      createRemaining: (step) => _comparison(key!, step, allParts: true),
+      createRemaining: (step) => _comparison(key!, step),
       loadReports: key == null
           ? null
           : (steps) async {
@@ -147,16 +147,13 @@ class WorkspaceInspector extends StatelessWidget {
     TreeProgressionKey key,
     TreeProgressionStep step, {
     TreeProgressionStep? baseline,
-    bool allParts = false,
     ProgressionSourceRevision? revision,
   }) {
     final session = model.progressionComparison(key, revision: revision);
     return ProgressionComparisonBloc(
       (parts) => session.compare(step, parts, baseline: baseline),
       session.close,
-      initial: allParts || baseline != null
-          ? step.parts
-          : const {ProgressionPart.tree},
+      initial: step.parts,
       describeGem: session.describeGem,
       describeItem: session.describeItem,
     );
