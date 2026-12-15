@@ -270,7 +270,7 @@ def archive(bundle, target, version, output):
 
 def build_version():
     text = (ROOT / "pubspec.yaml").read_text(encoding="utf-8")
-    match = re.search(r"^version: ([23456]\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-(?:dev|rc)\.[1-9]\d*)?)\+\d+$", text, re.M)
+    match = re.search(r"^version: ([234567]\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-(?:dev|rc)\.[1-9]\d*)?)\+\d+$", text, re.M)
     require(match, "Для комплекта нужна допустимая версия 2.x–6.x в pubspec.yaml")
     return match[1]
 
@@ -280,7 +280,7 @@ def engine_version(version, tag):
         return version
     base, _, patch = version.rpartition(".")
     match = re.fullmatch(r"v" + re.escape(base) + r"\.(0|[1-9]\d*)", tag)
-    require(re.fullmatch(r"[23456]\.\d+", base) and match and patch.isdigit() and int(match[1]) < int(patch),
+    require(re.fullmatch(r"[234567]\.\d+", base) and match and patch.isdigit() and int(match[1]) < int(patch),
             "Нужен движок того же выпуска или предыдущего исправления в этой серии")
     return tag[1:]
 

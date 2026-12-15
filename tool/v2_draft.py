@@ -81,7 +81,7 @@ def download(root, run, tag, macos, commit):
     source = (root / "pob2-v2-macos-arm64/source.txt").read_text(encoding="utf-8").splitlines()
     marker = api(f"contents/tool/engine-release.txt?ref={commit}")
     engine_tag = base64.b64decode(marker["content"]).decode("ascii").strip()
-    require(re.fullmatch(r"v[3456]\.\d+\.\d+", engine_tag), "Некорректный тег движка")
+    require(re.fullmatch(r"v[34567]\.\d+\.\d+", engine_tag), "Некорректный тег движка")
     pin = subprocess.check_output(
         ["gh", "api", f"repos/Hecatoncheir/pob2_engine/commits/{engine_tag}", "--jq", ".sha"], text=True).strip()
     require(source == [tag, commit, pin], "Исходники повторной сборки отличаются от тегов")
@@ -115,7 +115,7 @@ def sha256(path):
 
 
 def stage(tag, run, release, macos=None):
-    require(re.fullmatch(r"v[23456]\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-rc\.[1-9]\d*)?", tag), "Нужен тег выпуска или кандидата v2, v3, v4, v5 или v6")
+    require(re.fullmatch(r"v[234567]\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-rc\.[1-9]\d*)?", tag), "Нужен тег выпуска или кандидата v2, v3, v4, v5 или v6")
     require(type(run) is int and type(release) is int, "Нужны номера запуска и черновика")
     commit = verify_run(tag, run, macos)
     draft(tag, release)

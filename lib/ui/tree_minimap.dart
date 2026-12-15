@@ -161,7 +161,7 @@ class _TreeMinimapState extends State<TreeMinimap> {
 
   Widget _mapSurface(double side) {
     final light = Theme.of(context).brightness == Brightness.light;
-    final radius = BorderRadius.circular(side * .18);
+    final radius = minimapRadius(side);
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: radius,
@@ -246,16 +246,9 @@ class _TreeMinimapState extends State<TreeMinimap> {
     if (frame.isEmpty) return const SizedBox.shrink();
     return Positioned.fromRect(
       rect: frame,
-      child: DecoratedBox(
+      child: CustomPaint(
         key: const Key('tree-minimap-viewport'),
-        decoration: BoxDecoration(
-          color: light ? const Color(0x2BB6740E) : const Color(0x32FFD488),
-          borderRadius: BorderRadius.circular(3),
-          border: Border.all(
-            color: light ? const Color(0xFFFFE19C) : const Color(0xFFFFD488),
-            width: 1.5,
-          ),
-        ),
+        painter: MinimapFramePainter(side, frame, light),
       ),
     );
   }

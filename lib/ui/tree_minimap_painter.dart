@@ -1,5 +1,5 @@
 import 'dart:typed_data';
-import 'dart:ui' show PointMode;
+import 'dart:ui' show PathOperation, PointMode;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -107,4 +107,54 @@ class _MinimapGeometry {
         : links;
     link.appendTo(path);
   }
+}
+
+BorderRadius minimapRadius(double side) => BorderRadius.circular(side * .18);
+
+class MinimapFramePainter extends CustomPainter {
+  const MinimapFramePainter(this.side, this.frame, this.light);
+  final double side;
+  final Rect frame;
+  final bool light;
+
+  static const _width = 1.5;
+
+  // Рисуем замкнутую границу пересечения. Обычная обрезка прямоугольника
+  // оставляет разрывы там, где он проходит через закругления карты.
+  Path outline() {
+    if (frame.shortestSide <= _width) return Path();
+    final surface = Offset.zero & Size.square(side);
+    final inner = minimapRadius(side).toRRect(surface).deflate(2.5);
+    final window = RRect.fromRectAndRadius(
+      frame.deflate(_width / 2),
+      const Radius.circular(2.25),
+    ).scaleRadii();
+    return Path.combine(
+      PathOperation.intersect,
+      Path()..addRRect(inner),
+      Path()..addRRect(window),
+    );
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = outline().shift(-frame.topLeft);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = light ? const Color(0x2BB6740E) : const Color(0x32FFD488),
+    );
+    canvas.drawPath(
+      path,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeJoin = StrokeJoin.round
+        ..strokeWidth = _width
+        ..color = light ? const Color(0xFFFFE19C) : const Color(0xFFFFD488),
+    );
+  }
+
+  @override
+  bool shouldRepaint(MinimapFramePainter old) =>
+      side != old.side || frame != old.frame || light != old.light;
 }

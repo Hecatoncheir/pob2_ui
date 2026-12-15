@@ -87,7 +87,8 @@ void main() {
     ]);
     expect(isInstalledVersion('5.0.0-rc.1'), isTrue);
     expect(isInstalledVersion('5.00.0'), isFalse);
-    expect(isInstalledVersion('7.0.0'), isFalse);
+    expect(isInstalledVersion('8.0.0'), isFalse);
+    expect(isInstalledVersion('7.0.0'), isTrue);
   });
 
   test('Версия 6.0.0 запускается с возможностью возврата на 5.9.0', () async {

@@ -1509,7 +1509,7 @@ Future<void> _checkWorkshopSkillChoice(String executable) async {
   expect(after.skillStatSetSelector['selected'], infused);
   expect(options['enabled'], isTrue);
   expect(after.raw['dataLeague'], 'Conquerors of Wraeclast');
-  expect(after.raw['clientBuild'], '27353744');
+  expect(after.raw['clientBuild'], '27398086');
   expect(after.stats['CritChance'], 9);
   expect(after.stats['AverageDamage'], closeTo(24 * 1.09, 1e-8));
   expect(after.stats['HitDPS'], greaterThan(before.stats['HitDPS'] as num));

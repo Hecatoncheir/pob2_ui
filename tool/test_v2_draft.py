@@ -23,7 +23,7 @@ class DraftTest(unittest.TestCase):
             self.assertRaises(ValueError, v2_draft.verify_run, "v6.0.0", 1)
 
     def test_release_kind(self):
-        for tag in ("v2.0.0", "v2.0.0-rc.2", "v3.0.0", "v3.0.0-rc.1", "v4.0.0", "v5.0.0", "v5.0.0-rc.1", "v6.0.0", "v6.0.0-rc.1"):
+        for tag in ("v2.0.0", "v2.0.0-rc.2", "v3.0.0", "v3.0.0-rc.1", "v4.0.0", "v5.0.0", "v5.0.0-rc.1", "v6.0.0", "v6.0.0-rc.1", "v7.0.0", "v7.0.0-rc.1"):
             for preliminary in (True, False):
                 for unpublished in (True, False):
                     with self.subTest(tag=tag, preliminary=preliminary, draft=unpublished):
@@ -40,7 +40,7 @@ class DraftTest(unittest.TestCase):
             self.assertRaises(ValueError, v2_draft.draft, "v2.0.0", 1)
 
     def test_invalid_tags(self):
-        for tag in ("v1.0.0", "v7.0.0", "v3.00.0", "v2.01.0", "v2.0.0-rc.0", "v2.0.0-dev.1", "v2.0.0/"):
+        for tag in ("v1.0.0", "v8.0.0", "v3.00.0", "v2.01.0", "v2.0.0-rc.0", "v2.0.0-dev.1", "v2.0.0/"):
             with self.subTest(tag=tag), patch.object(v2_draft, "api") as api:
                 self.assertRaises(ValueError, v2_draft.stage, tag, 1, 2)
                 api.assert_not_called()

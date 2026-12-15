@@ -8,6 +8,7 @@ import 'package:pob2_ui/data/engine_components.dart';
 import 'package:pob2_ui/data/installation_store.dart';
 import 'package:pob2_ui/data/workbench_client.dart';
 import 'package:pob2_ui/ui/app.dart';
+import 'package:pob2_ui/ui/tree_minimap_painter.dart';
 import 'package:pob2_ui/ui/core/spark_art.dart';
 import 'package:pob2_ui/ui/core/spark_theme.dart';
 import 'package:pob2_ui/ui/core/tree_glass.dart';
@@ -95,6 +96,37 @@ Finder _treeButton(String icon) => find.byWidgetPredicate(
 );
 
 void main() {
+  test('Рамка следует закруглениям карты при полном и частичном обзоре', () {
+    for (final height in [168.0, 60.0]) {
+      final frame = Rect.fromLTWH(0, 0, 168, height);
+      final path = MinimapFramePainter(168, frame, false).outline();
+      expect(path.computeMetrics().single.isClosed, isTrue);
+      expect(path.contains(const Offset(4, 4)), isFalse);
+      expect(path.contains(const Offset(12, 12)), isTrue);
+      expect(path.contains(Offset(84, height - 4)), isTrue);
+      expect(path.getBounds().left, closeTo(2.5, .01));
+      expect(
+        path.getBounds().bottom,
+        closeTo(height == 168 ? 165.5 : 59.25, .01),
+      );
+    }
+  });
+
+  test('Маленькая рамка внутри миникарты сохраняет положение камеры', () {
+    const frame = Rect.fromLTWH(32, 54, 41, 18);
+    final path = const MinimapFramePainter(168, frame, true).outline();
+    expect(path.getBounds(), frame.deflate(.75));
+    expect(path.computeMetrics().single.isClosed, isTrue);
+    expect(
+      const MinimapFramePainter(
+        168,
+        Rect.zero,
+        true,
+      ).outline().computeMetrics(),
+      isEmpty,
+    );
+  });
+
   testWidgets('Шейдер преломления доступен из комплекта приложения', (
     tester,
   ) async {
