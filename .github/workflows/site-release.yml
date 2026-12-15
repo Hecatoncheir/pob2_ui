@@ -1,0 +1,22 @@
+name: Проверить установщики для сайта
+
+on:
+  release:
+    types: [released]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Проверить ссылки трёх платформ
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tool/update_site_release.cjs
