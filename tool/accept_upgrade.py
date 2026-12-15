@@ -8,7 +8,7 @@ import time
 from check_profile import temporary_profile
 from v2_accept import run_stage, shutdown
 from v2_bundle import digest, require
-from v2_installer import install
+from v2_installer import install, missing_update
 
 
 def verify(package):
@@ -45,10 +45,11 @@ def upgrade(previous, current):
         require(launch(root, home, 'restore', new) == saved, 'Профиль изменился после обновления')
         require((root / 'previous-version').read_text() == old, 'Нет ссылки на прежнюю версию')
         pending = root / 'pending-version'
-        pending.write_text('5.999.999')
+        candidate = missing_update(new)
+        pending.write_text(candidate)
         require(launch(root, home, 'cleanup', new) == saved, 'Профиль изменился при откате')
         require(not pending.exists(), 'Не сброшена нерабочая версия')
-        require('5.999.999' in (root / 'rejected-versions.json').read_text(),
+        require(candidate in (root / 'rejected-versions.json').read_text(),
                 'Нет записи о неудачном запуске')
 
 
