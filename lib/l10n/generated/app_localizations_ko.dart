@@ -224,6 +224,16 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String md16541aa82(String p0, String p1) {
+    return '$p0 с · $p1';
+  }
+
+  @override
+  String m801c64f111(String p0, String p1, String p2) {
+    return '$p0 с · $p1 · $p2';
+  }
+
+  @override
   String m6bfd5c5a8f(String p0) {
     return '$p0. 다시 연결하는 중...';
   }
@@ -550,6 +560,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m6e5f8a941a => 'В среднем применений флакона маны';
 
   @override
+  String get m2b0e915880 => 'В этом интервале действий нет';
+
+  @override
   String get mf3194a3cde =>
       'В этом сценарии средний урон равен нулю. EHP не определено.';
 
@@ -836,6 +849,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m800707688e => 'Все показатели Go';
+
+  @override
+  String get m47240ccb3d => 'Все события';
 
   @override
   String get m51651958c6 => '모든 특성';
@@ -1696,6 +1712,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m9aa78230c7 => 'Заряды флакона маны в секунду';
 
   @override
+  String m6174b9d7e8(String p0) {
+    return 'Заряды энергии, ярости и выносливости · $p0';
+  }
+
+  @override
   String get m1107806954 => '마법';
 
   @override
@@ -1709,6 +1730,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m0cc21de8b8 => '생명력';
+
+  @override
+  String m511d3e4c50(String p0, String p1) {
+    return 'Здоровье $p0 · Мана $p1';
+  }
 
   @override
   String get m49bdbde392 => 'Здоровье в конце боя';
@@ -2051,6 +2077,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mf96b033f6b => 'Ловушек с истёкшим сроком';
 
   @override
+  String get m2686aae233 => 'Ловушка';
+
+  @override
   String get m78692a3041 => '로컬 진단이 통과되었습니다.';
 
   @override
@@ -2376,6 +2405,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m19bfca4752 => 'Не поддерживается';
 
   @override
+  String mabf7adc882(String p0) {
+    return 'Не показано событий · $p0';
+  }
+
+  @override
   String get ma4994eb416 => 'pob2mcp 편집을 활성화하지 못했습니다. PoB2Engine 설치를 확인하세요.';
 
   @override
@@ -2607,6 +2641,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get me36cd394ac => 'Недавний удар, % времени';
+
+  @override
+  String get m3f25e452f0 => 'Недостаточно ресурсов';
 
   @override
   String get m34f418bb26 => '알 수 없는 설정 버전';
@@ -2954,6 +2991,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get maec9734bfa => 'Ограничения расчёта';
 
   @override
+  String get m2b91dcb8bd => 'Один бой из серии. Итоговый DPS усреднён.';
+
+  @override
   String get m5791044c7e => '한 줄에 할 일 하나';
 
   @override
@@ -3184,6 +3224,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m8e8a1f5556 => 'Оценка по заданной броне противника';
 
   @override
+  String get ma3fa33d916 =>
+      'Оценка урона по секундам. Выберите столбец для просмотра событий.';
+
+  @override
   String m1f7a191cf3(String p0) {
     return 'Оценка ≈ $p0';
   }
@@ -3346,6 +3390,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m93e543decc => 'Пик горючести за бой, %';
+
+  @override
+  String ma748c572ee(String p0) {
+    return 'Пик за секунду · $p0';
+  }
 
   @override
   String get m95121a4cc0 => '부드러운 애니메이션';
@@ -3602,6 +3651,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m49a45a3d99 => 'Пользовательский пакет';
 
   @override
+  String get mcf8919fed8 => 'Попадание';
+
+  @override
   String get m9765179977 => 'Попаданий в секунду';
 
   @override
@@ -3838,9 +3890,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mbfb85a0178 => '확대';
 
   @override
+  String get m4af72c47e7 => 'Призыв';
+
+  @override
   String md25ca8974f(String p0) {
     return '데이터를 저장하기 위해 애플리케이션이 열려 있습니다: $p0';
   }
+
+  @override
+  String get m94c9a70a78 => 'Применение';
 
   @override
   String get md2a38dace8 => 'Применений в секунду';
@@ -4712,6 +4770,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get md17bf107c9 => '목록을 사용할 수 없습니다';
 
   @override
+  String get m0414845c81 => 'Срабатывание';
+
+  @override
   String get m4ee866b04f => 'Срабатываний ловушек';
 
   @override
@@ -5146,6 +5207,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m9c6708a566 => '피해/방어';
 
   @override
+  String mb5f61ae27c(String p0) {
+    return 'Урон · $p0';
+  }
+
+  @override
   String get m7f9ce466b1 => 'Урон атак';
 
   @override
@@ -5330,6 +5396,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m03cbb08e2f => 'Хор бури, урон/с';
 
   @override
+  String get mbb7840735f => 'Хронология боя';
+
+  @override
   String get m06984c12fe => '강조 색상';
 
   @override
@@ -5338,6 +5407,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m8a578b4bc6 => 'Цель охлаждена';
+
+  @override
+  String mc2671a84b2(String p0) {
+    return 'Цель побеждена к концу интервала · $p0 с';
+  }
 
   @override
   String get m863c9850e8 => 'Цепей молний с насыщением';

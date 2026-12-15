@@ -365,6 +365,33 @@
       }
     }
   },
+  "md16541aa82": "{p0} с · {p1}",
+  "@md16541aa82": {
+    "description": "{p0} с · {p1}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "m801c64f111": "{p0} с · {p1} · {p2}",
+  "@m801c64f111": {
+    "description": "{p0} с · {p1} · {p2}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
   "m6bfd5c5a8f": "{p0}. Reconnecting...",
   "@m6bfd5c5a8f": {
     "description": "{p0}. Переподключение…",
@@ -913,6 +940,11 @@
     "description": "В среднем применений флакона маны",
     "placeholders": {}
   },
+  "m2b0e915880": "В этом интервале действий нет",
+  "@m2b0e915880": {
+    "description": "В этом интервале действий нет",
+    "placeholders": {}
+  },
   "mf3194a3cde": "В этом сценарии средний урон равен нулю. EHP не определено.",
   "@mf3194a3cde": {
     "description": "В этом сценарии средний урон равен нулю. EHP не определено.",
@@ -1385,6 +1417,11 @@
   "m800707688e": "Все показатели Go",
   "@m800707688e": {
     "description": "Все показатели Go",
+    "placeholders": {}
+  },
+  "m47240ccb3d": "Все события",
+  "@m47240ccb3d": {
+    "description": "Все события",
     "placeholders": {}
   },
   "m51651958c6": "Total Attributes",
@@ -2816,6 +2853,15 @@
     "description": "Заряды флакона маны в секунду",
     "placeholders": {}
   },
+  "m6174b9d7e8": "Заряды энергии, ярости и выносливости · {p0}",
+  "@m6174b9d7e8": {
+    "description": "Заряды энергии, ярости и выносливости · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "m1107806954": "Enchantments",
   "@m1107806954": {
     "description": "Зачарования",
@@ -2840,6 +2886,18 @@
   "@m0cc21de8b8": {
     "description": "Здоровье",
     "placeholders": {}
+  },
+  "m511d3e4c50": "Здоровье {p0} · Мана {p1}",
+  "@m511d3e4c50": {
+    "description": "Здоровье {p0} · Мана {p1}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
   },
   "m49bdbde392": "Здоровье в конце боя",
   "@m49bdbde392": {
@@ -3403,6 +3461,11 @@
     "description": "Ловушек с истёкшим сроком",
     "placeholders": {}
   },
+  "m2686aae233": "Ловушка",
+  "@m2686aae233": {
+    "description": "Ловушка",
+    "placeholders": {}
+  },
   "m78692a3041": "Local diagnostics passed",
   "@m78692a3041": {
     "description": "Локальная проверка пройдена",
@@ -3947,6 +4010,15 @@
     "description": "Не поддерживается",
     "placeholders": {}
   },
+  "mabf7adc882": "Не показано событий · {p0}",
+  "@mabf7adc882": {
+    "description": "Не показано событий · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "ma4994eb416": "Could not enable editing via pob2mcp. Check the PoB2Engine installation.",
   "@ma4994eb416": {
     "description": "Не удалось включить правки через pob2mcp. Проверьте установку PoB2Engine.",
@@ -4344,6 +4416,11 @@
   "me36cd394ac": "Недавний удар, % времени",
   "@me36cd394ac": {
     "description": "Недавний удар, % времени",
+    "placeholders": {}
+  },
+  "m3f25e452f0": "Недостаточно ресурсов",
+  "@m3f25e452f0": {
+    "description": "Недостаточно ресурсов",
     "placeholders": {}
   },
   "m34f418bb26": "Unknown settings version",
@@ -4922,6 +4999,11 @@
     "description": "Ограничения расчёта",
     "placeholders": {}
   },
+  "m2b91dcb8bd": "Один бой из серии. Итоговый DPS усреднён.",
+  "@m2b91dcb8bd": {
+    "description": "Один бой из серии. Итоговый DPS усреднён.",
+    "placeholders": {}
+  },
   "m5791044c7e": "One task per line",
   "@m5791044c7e": {
     "description": "Одна задача на строку",
@@ -5300,6 +5382,11 @@
     "description": "Оценка по заданной броне противника",
     "placeholders": {}
   },
+  "ma3fa33d916": "Оценка урона по секундам. Выберите столбец для просмотра событий.",
+  "@ma3fa33d916": {
+    "description": "Оценка урона по секундам. Выберите столбец для просмотра событий.",
+    "placeholders": {}
+  },
   "m1f7a191cf3": "Оценка ≈ {p0}",
   "@m1f7a191cf3": {
     "description": "Оценка ≈ {p0}",
@@ -5585,6 +5672,15 @@
   "@m93e543decc": {
     "description": "Пик горючести за бой, %",
     "placeholders": {}
+  },
+  "ma748c572ee": "Пик за секунду · {p0}",
+  "@ma748c572ee": {
+    "description": "Пик за секунду · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "m95121a4cc0": "Smooth animations",
   "@m95121a4cc0": {
@@ -6004,6 +6100,11 @@
     "description": "Пользовательский пакет",
     "placeholders": {}
   },
+  "mcf8919fed8": "Попадание",
+  "@mcf8919fed8": {
+    "description": "Попадание",
+    "placeholders": {}
+  },
   "m9765179977": "Попаданий в секунду",
   "@m9765179977": {
     "description": "Попаданий в секунду",
@@ -6393,6 +6494,11 @@
     "description": "Приблизить",
     "placeholders": {}
   },
+  "m4af72c47e7": "Призыв",
+  "@m4af72c47e7": {
+    "description": "Призыв",
+    "placeholders": {}
+  },
   "md25ca8974f": "The application remains open to save data: {p0}",
   "@md25ca8974f": {
     "description": "Приложение остаётся открытым, чтобы сохранить данные: {p0}",
@@ -6401,6 +6507,11 @@
         "type": "String"
       }
     }
+  },
+  "m94c9a70a78": "Применение",
+  "@m94c9a70a78": {
+    "description": "Применение",
+    "placeholders": {}
   },
   "md2a38dace8": "Применений в секунду",
   "@md2a38dace8": {
@@ -7860,6 +7971,11 @@
     "description": "Справочник недоступен",
     "placeholders": {}
   },
+  "m0414845c81": "Срабатывание",
+  "@m0414845c81": {
+    "description": "Срабатывание",
+    "placeholders": {}
+  },
   "m4ee866b04f": "Срабатываний ловушек",
   "@m4ee866b04f": {
     "description": "Срабатываний ловушек",
@@ -8603,6 +8719,15 @@
     "description": "Урон / защита",
     "placeholders": {}
   },
+  "mb5f61ae27c": "Урон · {p0}",
+  "@mb5f61ae27c": {
+    "description": "Урон · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "m7f9ce466b1": "Урон атак",
   "@m7f9ce466b1": {
     "description": "Урон атак",
@@ -8910,6 +9035,11 @@
     "description": "Хор бури, урон/с",
     "placeholders": {}
   },
+  "mbb7840735f": "Хронология боя",
+  "@mbb7840735f": {
+    "description": "Хронология боя",
+    "placeholders": {}
+  },
   "m06984c12fe": "Accent color",
   "@m06984c12fe": {
     "description": "Цвет подсветки",
@@ -8924,6 +9054,15 @@
   "@m8a578b4bc6": {
     "description": "Цель охлаждена",
     "placeholders": {}
+  },
+  "mc2671a84b2": "Цель побеждена к концу интервала · {p0} с",
+  "@mc2671a84b2": {
+    "description": "Цель побеждена к концу интервала · {p0} с",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "m863c9850e8": "Цепей молний с насыщением",
   "@m863c9850e8": {

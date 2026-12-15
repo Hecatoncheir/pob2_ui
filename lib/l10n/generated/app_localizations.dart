@@ -489,6 +489,18 @@ abstract class AppLocalizations {
   /// **'{p0} bytes'**
   String m3f8bda535c(String p0);
 
+  /// {p0} с · {p1}
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} с · {p1}'**
+  String md16541aa82(String p0, String p1);
+
+  /// {p0} с · {p1} · {p2}
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} с · {p1} · {p2}'**
+  String m801c64f111(String p0, String p1, String p2);
+
   /// {p0}. Переподключение…
   ///
   /// In en, this message translates to:
@@ -1089,6 +1101,12 @@ abstract class AppLocalizations {
   /// **'В среднем применений флакона маны'**
   String get m6e5f8a941a;
 
+  /// В этом интервале действий нет
+  ///
+  /// In en, this message translates to:
+  /// **'В этом интервале действий нет'**
+  String get m2b0e915880;
+
   /// В этом сценарии средний урон равен нулю. EHP не определено.
   ///
   /// In en, this message translates to:
@@ -1652,6 +1670,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Все показатели Go'**
   String get m800707688e;
+
+  /// Все события
+  ///
+  /// In en, this message translates to:
+  /// **'Все события'**
+  String get m47240ccb3d;
 
   /// Все характеристики
   ///
@@ -3279,6 +3303,12 @@ abstract class AppLocalizations {
   /// **'Заряды флакона маны в секунду'**
   String get m9aa78230c7;
 
+  /// Заряды энергии, ярости и выносливости · {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Заряды энергии, ярости и выносливости · {p0}'**
+  String m6174b9d7e8(String p0);
+
   /// Зачарования
   ///
   /// In en, this message translates to:
@@ -3308,6 +3338,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Life'**
   String get m0cc21de8b8;
+
+  /// Здоровье {p0} · Мана {p1}
+  ///
+  /// In en, this message translates to:
+  /// **'Здоровье {p0} · Мана {p1}'**
+  String m511d3e4c50(String p0, String p1);
 
   /// Здоровье в конце боя
   ///
@@ -3969,6 +4005,12 @@ abstract class AppLocalizations {
   /// **'Ловушек с истёкшим сроком'**
   String get mf96b033f6b;
 
+  /// Ловушка
+  ///
+  /// In en, this message translates to:
+  /// **'Ловушка'**
+  String get m2686aae233;
+
   /// Локальная проверка пройдена
   ///
   /// In en, this message translates to:
@@ -4599,6 +4641,12 @@ abstract class AppLocalizations {
   /// **'Не поддерживается'**
   String get m19bfca4752;
 
+  /// Не показано событий · {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Не показано событий · {p0}'**
+  String mabf7adc882(String p0);
+
   /// Не удалось включить правки через pob2mcp. Проверьте установку PoB2Engine.
   ///
   /// In en, this message translates to:
@@ -4953,6 +5001,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Недавний удар, % времени'**
   String get me36cd394ac;
+
+  /// Недостаточно ресурсов
+  ///
+  /// In en, this message translates to:
+  /// **'Недостаточно ресурсов'**
+  String get m3f25e452f0;
 
   /// Неизвестная версия настроек
   ///
@@ -5614,6 +5668,12 @@ abstract class AppLocalizations {
   /// **'Ограничения расчёта'**
   String get maec9734bfa;
 
+  /// Один бой из серии. Итоговый DPS усреднён.
+  ///
+  /// In en, this message translates to:
+  /// **'Один бой из серии. Итоговый DPS усреднён.'**
+  String get m2b91dcb8bd;
+
   /// Одна задача на строку
   ///
   /// In en, this message translates to:
@@ -6058,6 +6118,12 @@ abstract class AppLocalizations {
   /// **'Estimated from the specified enemy armour'**
   String get m8e8a1f5556;
 
+  /// Оценка урона по секундам. Выберите столбец для просмотра событий.
+  ///
+  /// In en, this message translates to:
+  /// **'Оценка урона по секундам. Выберите столбец для просмотра событий.'**
+  String get ma3fa33d916;
+
   /// Оценка ≈ {p0}
   ///
   /// In en, this message translates to:
@@ -6351,6 +6417,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Пик горючести за бой, %'**
   String get m93e543decc;
+
+  /// Пик за секунду · {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Пик за секунду · {p0}'**
+  String ma748c572ee(String p0);
 
   /// Плавные анимации
   ///
@@ -6844,6 +6916,12 @@ abstract class AppLocalizations {
   /// **'Custom package'**
   String get m49a45a3d99;
 
+  /// Попадание
+  ///
+  /// In en, this message translates to:
+  /// **'Попадание'**
+  String get mcf8919fed8;
+
   /// Попаданий в секунду
   ///
   /// In en, this message translates to:
@@ -7282,11 +7360,23 @@ abstract class AppLocalizations {
   /// **'Zoom in'**
   String get mbfb85a0178;
 
+  /// Призыв
+  ///
+  /// In en, this message translates to:
+  /// **'Призыв'**
+  String get m4af72c47e7;
+
   /// Приложение остаётся открытым, чтобы сохранить данные: {p0}
   ///
   /// In en, this message translates to:
   /// **'The application remains open to save data: {p0}'**
   String md25ca8974f(String p0);
+
+  /// Применение
+  ///
+  /// In en, this message translates to:
+  /// **'Применение'**
+  String get m94c9a70a78;
 
   /// Применений в секунду
   ///
@@ -8932,6 +9022,12 @@ abstract class AppLocalizations {
   /// **'Catalog unavailable'**
   String get md17bf107c9;
 
+  /// Срабатывание
+  ///
+  /// In en, this message translates to:
+  /// **'Срабатывание'**
+  String get m0414845c81;
+
   /// Срабатываний ловушек
   ///
   /// In en, this message translates to:
@@ -9736,6 +9832,12 @@ abstract class AppLocalizations {
   /// **'Offence/Defence'**
   String get m9c6708a566;
 
+  /// Урон · {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Урон · {p0}'**
+  String mb5f61ae27c(String p0);
+
   /// Урон атак
   ///
   /// In en, this message translates to:
@@ -10090,6 +10192,12 @@ abstract class AppLocalizations {
   /// **'Хор бури, урон/с'**
   String get m03cbb08e2f;
 
+  /// Хронология боя
+  ///
+  /// In en, this message translates to:
+  /// **'Хронология боя'**
+  String get mbb7840735f;
+
   /// Цвет подсветки
   ///
   /// In en, this message translates to:
@@ -10107,6 +10215,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Target chilled'**
   String get m8a578b4bc6;
+
+  /// Цель побеждена к концу интервала · {p0} с
+  ///
+  /// In en, this message translates to:
+  /// **'Цель побеждена к концу интервала · {p0} с'**
+  String mc2671a84b2(String p0);
 
   /// Цепей молний с насыщением
   ///
