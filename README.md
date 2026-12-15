@@ -2,7 +2,13 @@
 
 PoB II помогает планировать сборки Path of Exile 2 без подключения к сети. Выберите класс и восхождение, распределите очки дерева, примерьте экипировку и соберите группы умений.
 
-В установщик входят [собственный движок на Go](https://github.com/Hecatoncheir/pob2_engine/releases/tag/v7.0.0), MCP, [дерево GGG](https://github.com/grindinggear/poe2-skilltree-export/releases/tag/1.0.0), каталоги и изображения из игрового клиента. С первого запуска можно работать автономно. Устанавливать игру и указывать путь к ней не требуется.
+В установщик входят [собственный движок на Go](https://github.com/Hecatoncheir/pob2_engine/releases/tag/v7.1.0), MCP, [дерево GGG](https://github.com/grindinggear/poe2-skilltree-export/releases/tag/1.0.0), каталоги и изображения из игрового клиента. С первого запуска можно работать автономно. Устанавливать игру и указывать путь к ней не требуется.
+
+## Версия 7.1.0
+
+[Скачать для Linux, Windows и macOS](https://github.com/Hecatoncheir/pob2_ui/releases/tag/v7.1.0) · [Посмотреть 13 снимков мастерской](https://hecatoncheir.github.io/pob2_ui/gallery.html)
+
+Движок учитывает новые ауры, защитные проклятия, обычные атаки и свойства поддержек. В проверочных сборках осталось 1 114 камней с ограничениями из 1 492. Откройте [отчёт по камням](https://github.com/Hecatoncheir/pob2_engine/blob/v7.1.0/docs/GEMS.md) и предупреждения для своей сборки. Во вкладке «Расчёты» можно проверить, как расход ресурсов влияет на частоту атак.
 
 ## Версия 7.0.0
 
@@ -180,7 +186,7 @@ PoB II помогает планировать сборки Path of Exile 2 бе
 
 В «Условиях» можно выбрать противника и режим боя. По умолчанию движок оценивает недостающие пороги состояний и электризации. Известные значения можно указать вручную. Источник значения указан в «Расчётах».
 
-[![Дерево пассивных умений Снайпера со «Стрелой молнии» и мини-карта](docs/assets/screenshots/v2-tree-minimap.png)](https://hecatoncheir.github.io/pob2_ui/gallery.html)
+[![Дерево Мастера оружия и миникарта в сборке «Кровавый росчерк»](docs/assets/screenshots/v7-tree-minimap.png)](https://hecatoncheir.github.io/pob2_ui/gallery.html)
 
 [Галерея мастерской](https://hecatoncheir.github.io/pob2_ui/gallery.html) · [Экипировка](https://hecatoncheir.github.io/pob2_ui/gallery.html#equipment) · [Умения](https://hecatoncheir.github.io/pob2_ui/gallery.html#skills) · [Расчёты](https://hecatoncheir.github.io/pob2_ui/gallery.html#calculations)
 

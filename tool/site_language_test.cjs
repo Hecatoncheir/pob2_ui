@@ -31,3 +31,13 @@ test('На всех страницах переключатель и подпи�
     }
   }
 });
+
+test('Подписи в статической галерее совпадают со словарём', () => {
+  const html = readFileSync(resolve(__dirname, '../docs/gallery.html'), 'utf8');
+  for (const [card] of html.matchAll(/<a [^>]+data-gallery[^>]*><img [^>]+>/g)) {
+    for (const field of ['data-title', 'data-description', 'alt']) {
+      const [, key] = card.match(new RegExp(`data-i18n-${field}="(\\w+)"`));
+      assert.ok(card.includes(`${field}="${siteStrings[key][0]}"`), key);
+    }
+  }
+});

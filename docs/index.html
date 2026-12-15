@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f2efe5">
-  <meta name="description" content="PoB II — автономная мастерская сборок для Path of Exile 2. Дерево и данные GGG входят в комплект." data-i18n-content="homeDescription">
+  <meta name="description" content="PoB II 7.1.0 для Path of Exile 2. Составьте план прокачки, сравните экипировку и проверьте урон и расход ресурсов без сети." data-i18n-content="homeDescription">
   <title data-i18n="homeTitle">PoB II — ваша сборка, всё под рукой</title>
   <link rel="icon" href="assets/brand/app-icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/nunito-800.ttf" as="font" type="font/ttf" crossorigin>
@@ -14,7 +14,7 @@
   <script src="scripts/downloads.js" defer></script>
   <script src="scripts/site.js" defer></script>
   <link rel="stylesheet" href="styles/language.css">
-  <script src="scripts/site-strings.js?v=2.0.1" defer></script>
+  <script src="scripts/site-strings.js?v=7.1.0" defer></script>
   <script src="scripts/site-language.js" defer></script>
 </head>
 <body>
@@ -33,7 +33,7 @@
       <div class="hero-copy reveal">
         <p class="eyebrow"><span class="dot"></span> <span data-i18n="heroEyebrow">ДЛЯ PATH OF EXILE 2</span></p>
         <h1><span data-i18n="heroLineOne">Ваша сборка.</span><br><span data-i18n="heroLineTwo">Всё</span> <span class="spark-word"><span data-i18n="heroUnderline">под рукой.</span><svg viewBox="0 0 360 20" aria-hidden="true"><path d="M5 14C100-1 225-1 350 7"/></svg></span></h1>
-        <p class="hero-lead"><span data-i18n="heroLead">Дерево, умения и экипировка в одном месте.</span><br> <span data-i18n="heroDetails">Работает без сети и установленной игры.</span></p>
+        <p class="hero-lead"><span data-i18n="heroLead">Дерево, камни и план прокачки для Path of Exile 2.</span><br> <span data-i18n="heroDetails">Работает без сети и установленной игры.</span></p>
         <div class="hero-actions"><a class="button" href="gallery.html"><span data-i18n="viewApp">Посмотреть приложение</span> <span data-icon="arrow"></span></a><button class="text-button" data-dialog="how"><span data-i18n="how">Как это работает</span> <span aria-hidden="true">↗</span></button></div>
         <section id="download" class="downloads" aria-label="Скачать приложение" data-i18n-aria-label="downloadApp">
           <div class="downloads-heading"><span data-i18n="downloadDesktop">Скачать для компьютера</span><a data-release-version href="https://github.com/Hecatoncheir/pob2_ui/releases/tag/v5.0.0">v5.0.0 ↗</a></div>
@@ -57,19 +57,19 @@
   </div>
   <dialog id="about">
     <div class="dialog-head"><h2 data-i18n="about">О приложении</h2><button class="icon-button" data-close aria-label="Закрыть" data-icon="close" data-i18n-aria-label="close"></button></div>
-    <p data-i18n="aboutIntro">PoB II 2.0 — автономная мастерская сборок Path of Exile 2 для Windows, macOS и Linux. В комплекте есть собственный движок на Go, MCP, дерево умений и изображения.</p>
-    <p data-i18n="aboutEditor">Наведите курсор на узел, чтобы увидеть путь и его стоимость. Примеряйте вещи и сравнивайте показатели для каждого набора оружия.</p>
+    <p data-i18n="aboutIntro">PoB II 7.1.0 помогает собрать персонажа для Conquerors of Wraeclast. Движок на Go, дерево GGG 1.0.0 и данные клиента 27398086 входят в установщик.</p>
+    <p data-i18n="aboutEditor">Сохраните дерево, камни и предметы для каждого этапа прокачки. Перед применением вы увидите, как изменятся урон и защита.</p>
     <p data-i18n="aboutTreeAndSockets">В дереве доступны 10 классов и 27 восхождений. Для каждого набора оружия можно распределить отдельные очки.</p>
-    <p data-i18n="aboutStorage">Сборки и заметки хранятся на компьютере. У версии 2 отдельный профиль. Перед обновлением с 1.x сохраните копии старых сборок. Их импорт не поддерживается.</p>
-    <p data-i18n="aboutRequirements">Расчёт частичный. Поддержаны не все свойства предметов, камни и варианты попаданий. Смотрите предупреждения в мастерской. PoB II — независимый проект с открытым исходным кодом.</p>
+    <p data-i18n="aboutStorage">Сборки и заметки хранятся на вашем компьютере. Персонажа можно импортировать из файла JSON от GGG. Для автоматизации доступны CLI и MCP.</p>
+    <p data-i18n="aboutRequirements">В версии 7.1.0 учтены ещё 94 поддержки и 16 умений в проверочных сборках. Расчёт остаётся частичным. Откройте предупреждения, чтобы узнать, что пропущено в вашей сборке. PoB II — независимый проект.</p>
     <a class="button" href="gallery.html#tree-minimap"><span data-i18n="viewMinimap">Дерево и мини-карта</span> <span data-icon="arrow"></span></a>
   </dialog>
   <dialog id="how">
     <div class="dialog-head"><h2 data-i18n="howTitle">От идеи к сборке</h2><button class="icon-button" data-close aria-label="Закрыть" data-icon="close" data-i18n-aria-label="close"></button></div>
     <ol class="how-list">
       <li><strong data-i18n="howSetup">Подготовьте PoB II</strong><span data-i18n="howSetupText">Скачайте установщик для своей системы. Движок и данные игры уже в комплекте. Первый запуск возможен без сети.</span></li>
-      <li><strong data-i18n="howFolder">Создайте сборку</strong><span data-i18n="howFolderText">В «Моих сборках» выберите класс и уровень или откройте JSON персонажа GGG через меню «Ещё».</span></li>
-      <li><strong data-i18n="howCompare">Сравните варианты</strong><span data-i18n="howCompareText">Меняйте узлы, умения и предметы. Сравнивайте результаты в разделе «Расчёты» и возвращайтесь к предыдущему варианту через историю.</span></li>
+      <li><strong data-i18n="howFolder">Создайте сборку</strong><span data-i18n="howFolderText">Выберите класс и уровень или импортируйте персонажа из файла GGG. В «Плане» сохраните этапы от первых уровней до карт.</span></li>
+      <li><strong data-i18n="howCompare">Сравните варианты</strong><span data-i18n="howCompareText">Задайте противника и длительность боя. На вкладке «Расчёты» проверьте, как часто срабатывают умения и хватает ли ресурсов на всю ротацию.</span></li>
     </ol>
     <a class="button" href="gallery.html"><span data-i18n="toGallery">В галерею</span> <span data-icon="arrow"></span></a>
   </dialog>
