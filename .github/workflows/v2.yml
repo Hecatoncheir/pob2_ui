@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           repository: Hecatoncheir/pob2_engine
-          ref: aa3072487e1a1fd2b7e5542f3575db3e3a9746d9
+          ref: 8b607e209d4398b087d21156bb4798c293896824
           path: engine
       - uses: actions/setup-go@v7.1.0
         with:
