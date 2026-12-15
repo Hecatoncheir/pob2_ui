@@ -1,7 +1,7 @@
 name: pob2_ui
 description: "Автономная мастерская Path of Exile 2 на данных GGG"
 publish_to: 'none'
-version: 7.1.2+401
+version: 7.2.0+402
 
 environment:
   sdk: ^3.14.2
