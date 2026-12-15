@@ -1,6 +1,6 @@
 // Языки в каждой строке: русский, английский, упрощённый китайский.
 const siteStrings = {
-  homeDescription: ["PoB II 7.2.0 для Path of Exile 2. Составьте план прокачки, сравните экипировку и проверьте урон и расход ресурсов без сети.", "PoB II 7.2.0 for Path of Exile 2. Plan your progression, compare gear and check damage and resource use offline.", "PoB II 7.2.0 是流放之路 2 的离线流派规划工具，可规划升级路线、比较装备、查看伤害和资源消耗。"],
+  homeDescription: ["PoB II 7.3.0 для Path of Exile 2. Составьте план прокачки, сравните экипировку и проверьте урон и расход ресурсов без сети.", "PoB II 7.3.0 for Path of Exile 2. Plan your progression, compare gear and check damage and resource use offline.", "PoB II 7.3.0 是流放之路 2 的离线流派规划工具，可规划升级路线、比较装备、查看伤害和资源消耗。"],
   homeTitle: ["PoB II — ваша сборка, всё под рукой", "PoB II — Your build, all in one place", "PoB II — 流派规划，一站完成"],
   skip: ["К содержимому", "Skip to content", "跳转到正文"],
   homeLabel: ["PoB II — главная", "PoB II home", "PoB II 首页"],
@@ -30,11 +30,11 @@ const siteStrings = {
   footerMotto: ["Меньше шума. Больше пространства для идей.", "Less clutter. More room for ideas.", "少一点杂乱，多一点创意空间。"],
   brandLink: ["Логотип и иконки ↗", "Logo and icons ↗", "标志与图标 ↗"],
   close: ["Закрыть", "Close", "关闭"],
-  aboutIntro: ["PoB II 7.2.0 помогает собрать персонажа для Conquerors of Wraeclast. Движок на Go, дерево GGG 1.0.0 и данные клиента 27398086 входят в установщик.", "PoB II 7.2.0 helps you plan a character for Conquerors of Wraeclast. The installer includes the Go engine, GGG tree 1.0.0 and game data from client build 27398086.", "PoB II 7.2.0 可用于规划 Conquerors of Wraeclast 赛季角色。安装包内含 Go 引擎、GGG 天赋树 1.0.0 和客户端版本 27398086 的数据。"],
+  aboutIntro: ["PoB II 7.3.0 помогает собрать персонажа для Conquerors of Wraeclast. Движок на Go, дерево GGG 1.0.0 и данные клиента 27398086 входят в установщик.", "PoB II 7.3.0 helps you plan a character for Conquerors of Wraeclast. The installer includes the Go engine, GGG tree 1.0.0 and game data from client build 27398086.", "PoB II 7.3.0 可用于规划 Conquerors of Wraeclast 赛季角色。安装包内含 Go 引擎、GGG 天赋树 1.0.0 和客户端版本 27398086 的数据。"],
   aboutEditor: ["Сохраните дерево, камни и предметы для каждого этапа прокачки. Перед применением вы увидите, как изменятся урон и защита.", "Save a tree, skills and gear for each leveling stage. Preview changes to damage and defenses before applying a stage.", "为每个升级阶段保存天赋、技能和装备。应用前可预览伤害和防御变化。"],
   aboutTreeAndSockets: ["В дереве доступны 10 классов и 27 восхождений. Для каждого набора оружия можно распределить отдельные очки.", "Explore 10 classes and 27 ascendancies and allocate separate points for each weapon set.", "天赋树包含 10 种职业和 27 种升华。可为每个武器组单独分配天赋点。"],
   aboutStorage: ["Сборки и заметки хранятся на вашем компьютере. Персонажа можно импортировать из файла JSON от GGG. Для автоматизации доступны CLI и MCP.", "Builds and notes stay on your computer. Import characters from local GGG JSON files or automate comparisons via CLI and MCP.", "流派和笔记保存在本机。可导入 GGG 角色 JSON 文件，也可通过 CLI 和 MCP 自动比较。"],
-  aboutRequirements: ["Версия 7.2.0 учитывает расход ярости и комбо, дистанцию и время усиления умений. Часть механик ещё не рассчитывается. Проверьте предупреждения в своей сборке. PoB II — независимый проект.", "Version 7.2.0 accounts for Rage and Combo consumption, distance and timed skill bonuses. Some mechanics are still missing. Check the warnings for your build. PoB II is an independent project.", "7.2.0 版本新增了怒火与连击消耗、距离和技能增益时间的计算。部分机制尚未覆盖，请查看流派警告。PoB II 是独立项目。"],
+  aboutRequirements: ["В версии 7.3.0 учтены расход зарядов, серии ударов, ловушки и добивание. Часть механик ещё не рассчитывается. Проверьте предупреждения в своей сборке. PoB II — независимый проект.", "Version 7.3.0 adds charge consumption, attack sequences, trap timing and culling. Some mechanics are still missing. Check your build warnings. PoB II is an independent project.", "7.3.0 版本新增了球的消耗、连续攻击、陷阱触发时机和终结效果的计算。部分机制尚未覆盖，请查看流派警告。PoB II 是独立项目。"],
   howTitle: ["От идеи к сборке", "From idea to build", "从灵感到流派"],
   howSetup: ["Подготовьте PoB II", "Set up PoB II", "准备 PoB II"],
   howSetupText: ["Скачайте установщик для своей системы. Движок и данные игры уже в комплекте. Первый запуск возможен без сети.", "Download the installer for your system. The engine and data are included. You can start offline.", "下载安装程序即可。安装包内含引擎和游戏数据，首次启动也可离线进行。"],
