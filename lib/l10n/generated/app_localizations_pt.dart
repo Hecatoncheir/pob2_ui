@@ -74,6 +74,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m4577961ef0 => 'Sangramento DPS';
 
   @override
+  String get m19e0251128 => 'DPS на очко';
+
+  @override
   String get m1c0d43548c => 'DPS одного попадания · ';
 
   @override
@@ -122,6 +125,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mf5593e021c => 'DPS da habilidade';
+
+  @override
+  String get mafdfa0e3dd => 'EHP на очко';
 
   @override
   String get mb2cb4230f0 =>
@@ -191,6 +197,11 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String m0f9f791b0d(String p0, String p1, String p2, String p3) {
+    return '$p0 · $p1 / $p2 · не хватает $p3';
+  }
+
+  @override
   String m448a70a596(String p0) {
     return '$p0 · авто';
   }
@@ -216,6 +227,11 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String m05c230fd38(String p0) {
+    return '$p0 · суммарно и на одно очко';
+  }
+
+  @override
   String mbefa507d02(String p0, String p1) {
     return '$p0 · nível $p1';
   }
@@ -233,6 +249,11 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String m801c64f111(String p0, String p1, String p2) {
     return '$p0 с · $p1 · $p2';
+  }
+
+  @override
+  String mc9ae3d8882(String p0, String p1, String p2, String p3, String p4) {
+    return '$p0 №$p1 · +$p2 за $p3 очк. · $p4';
   }
 
   @override
@@ -938,6 +959,9 @@ class AppLocalizationsPt extends AppLocalizations {
       'Selecione um nó não atribuído com um caminho acessível.';
 
   @override
+  String get m5d03f82bbc => 'Выберите основное умение';
+
+  @override
   String get m20819f68c2 => 'Выберите папку для хранения сборок.';
 
   @override
@@ -1352,6 +1376,11 @@ class AppLocalizationsPt extends AppLocalizations {
       'Для расчёта времени убийства укажите здоровье цели в условиях.';
 
   @override
+  String m0e981215ad(String p0, String p1) {
+    return 'Для резервирования не хватает $p0 · $p1';
+  }
+
+  @override
   String get m9a923fd47c =>
       'Nenhuma compra é necessária para as próximas etapas';
 
@@ -1387,6 +1416,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mf3d310dfb9 => 'До полного разрушения, с';
+
+  @override
+  String get mdc5ea4fc0c =>
+      'До предела сопротивления. При замене учтите потерю свойств старого предмета.';
 
   @override
   String get m2f36f5f0a5 => 'До убийства при победе, с';
@@ -1685,6 +1718,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m9932b73358 => 'Замедление от увечья, %';
+
+  @override
+  String get m8a5c48900a =>
+      'Замена последней поддержки. Прирост от группы без неё.';
 
   @override
   String get m6ea0e6ef03 => 'Substituir a build aberta pelo estado da sessão';
@@ -2115,6 +2152,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mba18ba5922 => 'Ponte local do PoB';
 
   @override
+  String get m84ecb3029d => 'Лучшие пути в пределах трёх очков';
+
+  @override
   String get mab7d96eb1a => 'Qualquer base';
 
   @override
@@ -2310,6 +2350,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mff86959fa1 => 'Armadura corporal';
+
+  @override
+  String get m161a781f1a =>
+      'Нажмите на сопротивление, чтобы подготовить фильтр торговли.';
 
   @override
   String get m38509ab991 =>
@@ -2778,6 +2822,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m43e5ab70f6 => 'Нет';
 
   @override
+  String get ma1c753f47c => 'Нет активного камня';
+
+  @override
   String get m41d413ec96 => 'Nenhum dado para limpar.';
 
   @override
@@ -2811,6 +2858,12 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get mfafb594eec =>
       'Нет пропущенных условий или свойств, известных движку. Сверка с игрой пока не выполнена.';
+
+  @override
+  String get ma5e57bb201 => 'Нет путей с положительным приростом';
+
+  @override
+  String get mf3f180780f => 'Нет рассчитанных улучшений';
 
   @override
   String get mf6aad715a9 => 'Não há encaixes de suporte livres';
@@ -3596,6 +3649,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mda6427ff8a => 'PoB2Engine conectado';
 
   @override
+  String get m013851cece => 'Подобрать поддержки основного умения';
+
+  @override
   String get m6287090984 => 'Confirme a limpeza';
 
   @override
@@ -3997,6 +4053,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get ma000cd3129 => 'Variação de DPS';
 
   @override
+  String get m4a763c8cde =>
+      'Прирост DPS одного умения. Проверьте стоимость и вместимость.';
+
+  @override
   String get m1678dcfc2b => 'Lacaio';
 
   @override
@@ -4006,6 +4066,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m80fc22e2a6 => 'Lacaios no grupo';
+
+  @override
+  String m60785a9b22(String p0, String p1) {
+    return 'Проверено поддержек · $p0 / $p1';
+  }
 
   @override
   String ma20b920db8(String p0) {
@@ -4870,6 +4935,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m18a29a98fa => 'Comparar suportes';
 
   @override
+  String get ma288b7646a => 'Сравнить предмет';
+
+  @override
   String get m043dd5eab1 => 'Comparar caminhos';
 
   @override
@@ -5175,6 +5243,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mc5a19e17f3 => 'Уклонение противника';
+
+  @override
+  String get mfbf2b550f9 => 'Улучшения сборки';
 
   @override
   String get meb8c5b5520 => 'Умение';
@@ -5756,9 +5827,18 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m86b250600f => 'Ячеек оберегов';
 
   @override
+  String get m550d990d35 => 'духа';
+
+  @override
+  String get m1365a81e5e => 'здоровья';
+
+  @override
   String mf32e07f923(String p0) {
     return 'клиента $p0';
   }
+
+  @override
+  String get m1b7396b1a6 => 'маны';
 
   @override
   String get m8a2796de72 => 'неизвестная команда';
@@ -5835,6 +5915,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m4577961ef0 => 'Sangramento DPS';
 
   @override
+  String get m19e0251128 => 'DPS на очко';
+
+  @override
   String get m1c0d43548c => 'DPS одного попадания · ';
 
   @override
@@ -5883,6 +5966,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get mf5593e021c => 'DPS da habilidade';
+
+  @override
+  String get mafdfa0e3dd => 'EHP на очко';
 
   @override
   String get mb2cb4230f0 =>
@@ -5952,6 +6038,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
+  String m0f9f791b0d(String p0, String p1, String p2, String p3) {
+    return '$p0 · $p1 / $p2 · не хватает $p3';
+  }
+
+  @override
   String m448a70a596(String p0) {
     return '$p0 · авто';
   }
@@ -5977,6 +6068,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
+  String m05c230fd38(String p0) {
+    return '$p0 · суммарно и на одно очко';
+  }
+
+  @override
   String mbefa507d02(String p0, String p1) {
     return '$p0 · nível $p1';
   }
@@ -5994,6 +6090,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String m801c64f111(String p0, String p1, String p2) {
     return '$p0 с · $p1 · $p2';
+  }
+
+  @override
+  String mc9ae3d8882(String p0, String p1, String p2, String p3, String p4) {
+    return '$p0 №$p1 · +$p2 за $p3 очк. · $p4';
   }
 
   @override
@@ -6699,6 +6800,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Selecione um nó não atribuído com um caminho acessível.';
 
   @override
+  String get m5d03f82bbc => 'Выберите основное умение';
+
+  @override
   String get m20819f68c2 => 'Выберите папку для хранения сборок.';
 
   @override
@@ -7113,6 +7217,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Для расчёта времени убийства укажите здоровье цели в условиях.';
 
   @override
+  String m0e981215ad(String p0, String p1) {
+    return 'Для резервирования не хватает $p0 · $p1';
+  }
+
+  @override
   String get m9a923fd47c =>
       'Nenhuma compra é necessária para as próximas etapas';
 
@@ -7148,6 +7257,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get mf3d310dfb9 => 'До полного разрушения, с';
+
+  @override
+  String get mdc5ea4fc0c =>
+      'До предела сопротивления. При замене учтите потерю свойств старого предмета.';
 
   @override
   String get m2f36f5f0a5 => 'До убийства при победе, с';
@@ -7446,6 +7559,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m9932b73358 => 'Замедление от увечья, %';
+
+  @override
+  String get m8a5c48900a =>
+      'Замена последней поддержки. Прирост от группы без неё.';
 
   @override
   String get m6ea0e6ef03 => 'Substituir a build aberta pelo estado da sessão';
@@ -7876,6 +7993,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mba18ba5922 => 'Ponte local do PoB';
 
   @override
+  String get m84ecb3029d => 'Лучшие пути в пределах трёх очков';
+
+  @override
   String get mab7d96eb1a => 'Qualquer base';
 
   @override
@@ -8071,6 +8191,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get mff86959fa1 => 'Armadura corporal';
+
+  @override
+  String get m161a781f1a =>
+      'Нажмите на сопротивление, чтобы подготовить фильтр торговли.';
 
   @override
   String get m38509ab991 =>
@@ -8539,6 +8663,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m43e5ab70f6 => 'Нет';
 
   @override
+  String get ma1c753f47c => 'Нет активного камня';
+
+  @override
   String get m41d413ec96 => 'Nenhum dado para limpar.';
 
   @override
@@ -8572,6 +8699,12 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get mfafb594eec =>
       'Нет пропущенных условий или свойств, известных движку. Сверка с игрой пока не выполнена.';
+
+  @override
+  String get ma5e57bb201 => 'Нет путей с положительным приростом';
+
+  @override
+  String get mf3f180780f => 'Нет рассчитанных улучшений';
 
   @override
   String get mf6aad715a9 => 'Não há encaixes de suporte livres';
@@ -9357,6 +9490,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mda6427ff8a => 'PoB2Engine conectado';
 
   @override
+  String get m013851cece => 'Подобрать поддержки основного умения';
+
+  @override
   String get m6287090984 => 'Confirme a limpeza';
 
   @override
@@ -9758,6 +9894,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get ma000cd3129 => 'Variação de DPS';
 
   @override
+  String get m4a763c8cde =>
+      'Прирост DPS одного умения. Проверьте стоимость и вместимость.';
+
+  @override
   String get m1678dcfc2b => 'Lacaio';
 
   @override
@@ -9767,6 +9907,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m80fc22e2a6 => 'Lacaios no grupo';
+
+  @override
+  String m60785a9b22(String p0, String p1) {
+    return 'Проверено поддержек · $p0 / $p1';
+  }
 
   @override
   String ma20b920db8(String p0) {
@@ -10631,6 +10776,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m18a29a98fa => 'Comparar suportes';
 
   @override
+  String get ma288b7646a => 'Сравнить предмет';
+
+  @override
   String get m043dd5eab1 => 'Comparar caminhos';
 
   @override
@@ -10936,6 +11084,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get mc5a19e17f3 => 'Уклонение противника';
+
+  @override
+  String get mfbf2b550f9 => 'Улучшения сборки';
 
   @override
   String get meb8c5b5520 => 'Умение';
@@ -11517,9 +11668,18 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m86b250600f => 'Ячеек оберегов';
 
   @override
+  String get m550d990d35 => 'духа';
+
+  @override
+  String get m1365a81e5e => 'здоровья';
+
+  @override
   String mf32e07f923(String p0) {
     return 'клиента $p0';
   }
+
+  @override
+  String get m1b7396b1a6 => 'маны';
 
   @override
   String get m8a2796de72 => 'неизвестная команда';

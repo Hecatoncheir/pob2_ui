@@ -230,6 +230,12 @@ abstract class AppLocalizations {
   /// **'Bleed DPS'**
   String get m4577961ef0;
 
+  /// DPS на очко
+  ///
+  /// In en, this message translates to:
+  /// **'DPS на очко'**
+  String get m19e0251128;
+
   /// DPS одного попадания ·
   ///
   /// In en, this message translates to:
@@ -325,6 +331,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Skill DPS'**
   String get mf5593e021c;
+
+  /// EHP на очко
+  ///
+  /// In en, this message translates to:
+  /// **'EHP на очко'**
+  String get mafdfa0e3dd;
 
   /// EHP учитывает блок, уклонение и отклонение в серии одинаковых ударов без восстановления. В таблице показан прошедший удар.
   ///
@@ -447,6 +459,12 @@ abstract class AppLocalizations {
   /// **'{p0} · {p1}\nБроня {p2} · Уклонение {p3} · Щит {p4}'**
   String m8f4f2b8df1(String p0, String p1, String p2, String p3, String p4);
 
+  /// {p0} · {p1} / {p2} · не хватает {p3}
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} · {p1} / {p2} · не хватает {p3}'**
+  String m0f9f791b0d(String p0, String p1, String p2, String p3);
+
   /// {p0} · авто
   ///
   /// In en, this message translates to:
@@ -477,6 +495,12 @@ abstract class AppLocalizations {
   /// **'{p0} · PoB II edits'**
   String m2fb8d3ac27(String p0);
 
+  /// {p0} · суммарно и на одно очко
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} · суммарно и на одно очко'**
+  String m05c230fd38(String p0);
+
   /// {p0} · уровень {p1}
   ///
   /// In en, this message translates to:
@@ -500,6 +524,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{p0} с · {p1} · {p2}'**
   String m801c64f111(String p0, String p1, String p2);
+
+  /// {p0} №{p1} · +{p2} за {p3} очк. · {p4}
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} №{p1} · +{p2} за {p3} очк. · {p4}'**
+  String mc9ae3d8882(String p0, String p1, String p2, String p3, String p4);
 
   /// {p0}. Переподключение…
   ///
@@ -1827,6 +1857,12 @@ abstract class AppLocalizations {
   /// **'Select an unassigned node with an accessible path.'**
   String get maf17ce8a37;
 
+  /// Выберите основное умение
+  ///
+  /// In en, this message translates to:
+  /// **'Выберите основное умение'**
+  String get m5d03f82bbc;
+
   /// Выберите папку для хранения сборок.
   ///
   /// In en, this message translates to:
@@ -2589,6 +2625,12 @@ abstract class AppLocalizations {
   /// **'Для расчёта времени убийства укажите здоровье цели в условиях.'**
   String get me54176ebba;
 
+  /// Для резервирования не хватает {p0} · {p1}
+  ///
+  /// In en, this message translates to:
+  /// **'Для резервирования не хватает {p0} · {p1}'**
+  String m0e981215ad(String p0, String p1);
+
   /// Для следующих этапов покупки не нужны
   ///
   /// In en, this message translates to:
@@ -2660,6 +2702,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Time to fully break armour, s'**
   String get mf3d310dfb9;
+
+  /// До предела сопротивления. При замене учтите потерю свойств старого предмета.
+  ///
+  /// In en, this message translates to:
+  /// **'До предела сопротивления. При замене учтите потерю свойств старого предмета.'**
+  String get mdc5ea4fc0c;
 
   /// До убийства при победе, с
   ///
@@ -3206,6 +3254,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Maim slow, %'**
   String get m9932b73358;
+
+  /// Замена последней поддержки. Прирост от группы без неё.
+  ///
+  /// In en, this message translates to:
+  /// **'Замена последней поддержки. Прирост от группы без неё.'**
+  String get m8a5c48900a;
 
   /// Заменить открытую сборку снимком сессии
   ///
@@ -4035,6 +4089,12 @@ abstract class AppLocalizations {
   /// **'Local PoB bridge'**
   String get mba18ba5922;
 
+  /// Лучшие пути в пределах трёх очков
+  ///
+  /// In en, this message translates to:
+  /// **'Лучшие пути в пределах трёх очков'**
+  String get m84ecb3029d;
+
   /// Любая база
   ///
   /// In en, this message translates to:
@@ -4418,6 +4478,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Body Armour'**
   String get mff86959fa1;
+
+  /// Нажмите на сопротивление, чтобы подготовить фильтр торговли.
+  ///
+  /// In en, this message translates to:
+  /// **'Нажмите на сопротивление, чтобы подготовить фильтр торговли.'**
+  String get m161a781f1a;
 
   /// Нажмите сочетание с Ctrl, Alt или Cmd. Esc — отмена.
   ///
@@ -5206,6 +5272,12 @@ abstract class AppLocalizations {
   /// **'Нет'**
   String get m43e5ab70f6;
 
+  /// Нет активного камня
+  ///
+  /// In en, this message translates to:
+  /// **'Нет активного камня'**
+  String get ma1c753f47c;
+
   /// Нет данных для очистки.
   ///
   /// In en, this message translates to:
@@ -5271,6 +5343,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Нет пропущенных условий или свойств, известных движку. Сверка с игрой пока не выполнена.'**
   String get mfafb594eec;
+
+  /// Нет путей с положительным приростом
+  ///
+  /// In en, this message translates to:
+  /// **'Нет путей с положительным приростом'**
+  String get ma5e57bb201;
+
+  /// Нет рассчитанных улучшений
+  ///
+  /// In en, this message translates to:
+  /// **'Нет рассчитанных улучшений'**
+  String get mf3f180780f;
 
   /// Нет свободных ячеек поддержки
   ///
@@ -6718,6 +6802,12 @@ abstract class AppLocalizations {
   /// **'PoB2Engine connected'**
   String get mda6427ff8a;
 
+  /// Подобрать поддержки основного умения
+  ///
+  /// In en, this message translates to:
+  /// **'Подобрать поддержки основного умения'**
+  String get m013851cece;
+
   /// Подтвердить очистку
   ///
   /// In en, this message translates to:
@@ -7480,6 +7570,12 @@ abstract class AppLocalizations {
   /// **'DPS change'**
   String get ma000cd3129;
 
+  /// Прирост DPS одного умения. Проверьте стоимость и вместимость.
+  ///
+  /// In en, this message translates to:
+  /// **'Прирост DPS одного умения. Проверьте стоимость и вместимость.'**
+  String get m4a763c8cde;
+
   /// Приспешник
   ///
   /// In en, this message translates to:
@@ -7497,6 +7593,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Minions in group'**
   String get m80fc22e2a6;
+
+  /// Проверено поддержек · {p0} / {p1}
+  ///
+  /// In en, this message translates to:
+  /// **'Проверено поддержек · {p0} / {p1}'**
+  String m60785a9b22(String p0, String p1);
 
   /// Проверено этапов прокачки · {p0}
   ///
@@ -9088,6 +9190,12 @@ abstract class AppLocalizations {
   /// **'Compare supports'**
   String get m18a29a98fa;
 
+  /// Сравнить предмет
+  ///
+  /// In en, this message translates to:
+  /// **'Сравнить предмет'**
+  String get ma288b7646a;
+
   /// Сравнить пути
   ///
   /// In en, this message translates to:
@@ -9657,6 +9765,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Уклонение противника'**
   String get mc5a19e17f3;
+
+  /// Улучшения сборки
+  ///
+  /// In en, this message translates to:
+  /// **'Улучшения сборки'**
+  String get mfbf2b550f9;
 
   /// Умение
   ///
@@ -10726,11 +10840,29 @@ abstract class AppLocalizations {
   /// **'Ячеек оберегов'**
   String get m86b250600f;
 
+  /// духа
+  ///
+  /// In en, this message translates to:
+  /// **'духа'**
+  String get m550d990d35;
+
+  /// здоровья
+  ///
+  /// In en, this message translates to:
+  /// **'здоровья'**
+  String get m1365a81e5e;
+
   /// клиента {p0}
   ///
   /// In en, this message translates to:
   /// **'клиента {p0}'**
   String mf32e07f923(String p0);
+
+  /// маны
+  ///
+  /// In en, this message translates to:
+  /// **'маны'**
+  String get m1b7396b1a6;
 
   /// неизвестная команда
   ///

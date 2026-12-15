@@ -19,6 +19,7 @@ Future<void> showTradeSearch(
   WorkshopCubit model,
   String slot, {
   String? initialBase,
+  Map<String, int> minima = const {},
   Future<void> Function(Uri)? openBrowser,
 }) async {
   final import = await sparkDialog<bool>(
@@ -27,6 +28,7 @@ Future<void> showTradeSearch(
       repository: model.tradeSearch,
       slot: slot,
       initialBase: initialBase,
+      minima: minima,
       initialLeague: model.state.library.active?.league,
       openBrowser: openBrowser ?? TradeBrowser().open,
     ),
@@ -61,6 +63,7 @@ class TradeSearchDialog extends StatefulWidget {
     required this.slot,
     required this.openBrowser,
     this.initialBase,
+    this.minima = const {},
     this.initialLeague,
     this.searchOnly = false,
   });
@@ -68,6 +71,7 @@ class TradeSearchDialog extends StatefulWidget {
   final String slot;
   final Future<void> Function(Uri) openBrowser;
   final String? initialBase;
+  final Map<String, int> minima;
   final String? initialLeague;
   final bool searchOnly;
   @override
@@ -80,6 +84,7 @@ class _TradeSearchDialogState extends State<TradeSearchDialog> {
     widget.slot,
     widget.openBrowser,
     initialBase: widget.initialBase,
+    minima: widget.minima,
     initialLeague: widget.initialLeague,
   )..load();
   @override

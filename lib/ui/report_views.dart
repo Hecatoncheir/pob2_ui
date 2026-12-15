@@ -1,3 +1,4 @@
+import 'upgrade_panel.dart';
 import 'core/dialog_close_button.dart';
 import 'core/app_text.dart';
 
@@ -610,6 +611,7 @@ class CalculationsView extends StatelessWidget {
         EncounterSummary(report),
         RotationDetails(report),
         CombatLog(report),
+        UpgradePanel(model, report, key: ObjectKey(report)),
         FormulaDetails(report),
         if (report.stats['StormTrials'] is num)
           Padding(

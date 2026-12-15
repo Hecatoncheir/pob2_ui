@@ -31,6 +31,7 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Secondary explosion DPS": (l) => l.mf38399a957,
   "DPS кровотечения": (l) => l.m4577961ef0,
   "Bleed DPS": (l) => l.m4577961ef0,
+  "DPS на очко": (l) => l.m19e0251128,
   "DPS одного попадания · ": (l) => l.m1c0d43548c,
   "DPS одного снаряда при контакте": (l) => l.m7f3cdc2f4c,
   "Single projectile contact DPS": (l) => l.m7f3cdc2f4c,
@@ -55,6 +56,7 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Hit DPS": (l) => l.m9ec0f47b47,
   "DPS умения": (l) => l.mf5593e021c,
   "Skill DPS": (l) => l.mf5593e021c,
+  "EHP на очко": (l) => l.mafdfa0e3dd,
   "EHP учитывает блок, уклонение и отклонение в серии одинаковых ударов без восстановления. В таблице показан прошедший удар.":
       (l) => l.mb2cb4230f0,
   "GGG не выдал разрешение на чтение персонажа.": (l) => l.m9b526d7fec,
@@ -431,6 +433,7 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Select class": (l) => l.m2ac910bfb3,
   "Выберите неназначенный узел с доступным путём.": (l) => l.maf17ce8a37,
   "Select an unassigned node with an accessible path.": (l) => l.maf17ce8a37,
+  "Выберите основное умение": (l) => l.m5d03f82bbc,
   "Выберите папку для хранения сборок.": (l) => l.m20819f68c2,
   "Выберите папку сборок.": (l) => l.mf0435f31b5,
   "Выберите поддержки для сравнения": (l) => l.m907fc4683f,
@@ -655,6 +658,8 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "До ограничений запаса": (l) => l.mcf1802a3e3,
   "До полного разрушения, с": (l) => l.mf3d310dfb9,
   "Time to fully break armour, s": (l) => l.mf3d310dfb9,
+  "До предела сопротивления. При замене учтите потерю свойств старого предмета.":
+      (l) => l.mdc5ea4fc0c,
   "До убийства при победе, с": (l) => l.m2f36f5f0a5,
   "До убийства, с": (l) => l.md867f674ea,
   "До узла": (l) => l.m08afe540b9,
@@ -791,6 +796,8 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Close": (l) => l.ma7a4033657,
   "Замедление от увечья, %": (l) => l.m9932b73358,
   "Maim slow, %": (l) => l.m9932b73358,
+  "Замена последней поддержки. Прирост от группы без неё.": (l) =>
+      l.m8a5c48900a,
   "Заменить открытую сборку снимком сессии": (l) => l.m6ea0e6ef03,
   "Replace the open build with the session snapshot": (l) => l.m6ea0e6ef03,
   "Заменить предмет": (l) => l.mbfc7b67eb5,
@@ -1005,6 +1012,7 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Локальный движок готов.": (l) => l.m5d13454cce,
   "Локальный мост PoB": (l) => l.mba18ba5922,
   "Local PoB bridge": (l) => l.mba18ba5922,
+  "Лучшие пути в пределах трёх очков": (l) => l.m84ecb3029d,
   "Любая база": (l) => l.mab7d96eb1a,
   "Any base": (l) => l.mab7d96eb1a,
   "Макс.": (l) => l.m5f546a78ff,
@@ -1100,6 +1108,8 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Награды за задания и испытания": (l) => l.m950493f49c,
   "Нагрудник": (l) => l.mff86959fa1,
   "Body Armour": (l) => l.mff86959fa1,
+  "Нажмите на сопротивление, чтобы подготовить фильтр торговли.": (l) =>
+      l.m161a781f1a,
   "Нажмите сочетание с Ctrl, Alt или Cmd. Esc — отмена.": (l) => l.m38509ab991,
   "Press the combination with Ctrl, Alt or Cmd. Esc - cancel.": (l) =>
       l.m38509ab991,
@@ -1284,6 +1294,7 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Неполная команда отрисовки дерева": (l) => l.me8eccaffc5,
   "Incomplete PoB II render command": (l) => l.me8eccaffc5,
   "Нет": (l) => l.m43e5ab70f6,
+  "Нет активного камня": (l) => l.ma1c753f47c,
   "Нет данных для очистки.": (l) => l.m41d413ec96,
   "No data to clear.": (l) => l.m41d413ec96,
   "Нет данных для проверки совместимости": (l) => l.m4b16b9eaa9,
@@ -1303,6 +1314,8 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Нет предыдущей версии локального каталога": (l) => l.m9b752c09e1,
   "Нет пропущенных условий или свойств, известных движку. Сверка с игрой пока не выполнена.":
       (l) => l.mfafb594eec,
+  "Нет путей с положительным приростом": (l) => l.ma5e57bb201,
+  "Нет рассчитанных улучшений": (l) => l.mf3f180780f,
   "Нет свободных ячеек поддержки": (l) => l.mf6aad715a9,
   "No free support sockets": (l) => l.mf6aad715a9,
   "Нет соединения с общей сессией": (l) => l.m8a210e3e2e,
@@ -1704,6 +1717,7 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Connect builds folder": (l) => l.m929d292c0e,
   "Подключён PoB2Engine": (l) => l.mda6427ff8a,
   "PoB2Engine connected": (l) => l.mda6427ff8a,
+  "Подобрать поддержки основного умения": (l) => l.m013851cece,
   "Подтвердить очистку": (l) => l.m6287090984,
   "Confirm cleaning": (l) => l.m6287090984,
   "Подтверждённый шанс крита, %": (l) => l.m037bc9bf2f,
@@ -1892,6 +1906,8 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Suspend": (l) => l.m6aab9e2cb4,
   "Прирост DPS": (l) => l.ma000cd3129,
   "DPS change": (l) => l.ma000cd3129,
+  "Прирост DPS одного умения. Проверьте стоимость и вместимость.": (l) =>
+      l.m4a763c8cde,
   "Приспешник": (l) => l.m1678dcfc2b,
   "Minion": (l) => l.m1678dcfc2b,
   "Приспешников в группе": (l) => l.m80fc22e2a6,
@@ -2328,6 +2344,7 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Сравнить": (l) => l.m83b70468cd,
   "Сравнить поддержки": (l) => l.m18a29a98fa,
   "Compare supports": (l) => l.m18a29a98fa,
+  "Сравнить предмет": (l) => l.ma288b7646a,
   "Сравнить пути": (l) => l.m043dd5eab1,
   "Compare paths": (l) => l.m043dd5eab1,
   "Сравнить с другим этапом": (l) => l.m42098f4d60,
@@ -2482,6 +2499,7 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Уклонение после попадания по врагу": (l) => l.m64e115019c,
   "Evasion after hitting an enemy": (l) => l.m64e115019c,
   "Уклонение противника": (l) => l.mc5a19e17f3,
+  "Улучшения сборки": (l) => l.mfbf2b550f9,
   "Умение": (l) => l.meb8c5b5520,
   "Умение для подбора поддержек": (l) => l.mdca021ee93,
   "Skill to support": (l) => l.mdca021ee93,
@@ -2746,6 +2764,9 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Language": (l) => l.m5bd57038db,
   "Ярость": (l) => l.m0b4b334806,
   "Ячеек оберегов": (l) => l.m86b250600f,
+  "духа": (l) => l.m550d990d35,
+  "здоровья": (l) => l.m1365a81e5e,
+  "маны": (l) => l.m1b7396b1a6,
   "неизвестная команда": (l) => l.m8a2796de72,
 };
 
@@ -2919,6 +2940,10 @@ final uiPatternTranslations = <UiRule>[
     (l, args) => l.mca0792f167(args[0]),
   ),
   UiRule(
+    "Для резервирования не хватает {p0} · {p1}",
+    (l, args) => l.m0e981215ad(args[0], args[1]),
+  ),
+  UiRule(
     "Встроенное дерево GGG {p0} - {p1} классов",
     (l, args) => l.m03c714d64c(args[0], args[1]),
   ),
@@ -3059,6 +3084,7 @@ final uiPatternTranslations = <UiRule>[
     (l, args) => l.m753a422b91(args[0], args[1]),
   ),
   UiRule("Архив GGG {p0} · только дерево", (l, args) => l.mf240550099(args[0])),
+  UiRule("{p0} · суммарно и на одно очко", (l, args) => l.m05c230fd38(args[0])),
   UiRule("PoB II window connection: {p0}", (l, args) => l.m8bfc4312d8(args[0])),
   UiRule("Failed to show highlight: {p0}", (l, args) => l.m0d58180884(args[0])),
   UiRule("Failed to save draft XML: {p0}", (l, args) => l.m62f5b562c1(args[0])),
@@ -3070,6 +3096,10 @@ final uiPatternTranslations = <UiRule>[
     (l, args) => l.m4c853af65e(args[0], args[1]),
   ),
   UiRule("Сайт {p0} не ответил вовремя.", (l, args) => l.m389de358a7(args[0])),
+  UiRule(
+    "Проверено поддержек · {p0} / {p1}",
+    (l, args) => l.m60785a9b22(args[0], args[1]),
+  ),
   UiRule("Папка сборок недоступна: {p0}", (l, args) => l.m610db38c9b(args[0])),
   UiRule(
     "Базовый физический урон {p0}–{p1}",
@@ -3107,6 +3137,10 @@ final uiPatternTranslations = <UiRule>[
   UiRule("Сопротивление огню, %{p0}", (l, args) => l.m93b5aedcc4(args[0])),
   UiRule("Failed to read node: {p0}", (l, args) => l.mbefc941808(args[0])),
   UiRule("Спецификация дерева {p0}", (l, args) => l.mf534a9d6b4(args[0])),
+  UiRule(
+    "{p0} · {p1} / {p2} · не хватает {p3}",
+    (l, args) => l.m0f9f791b0d(args[0], args[1], args[2], args[3]),
+  ),
   UiRule("Update not started: {p0}", (l, args) => l.m425b17d88a(args[0])),
   UiRule("Release check: HTTP {p0}", (l, args) => l.mfeb5830ec9(args[0])),
   UiRule("Loading incomplete: {p0}", (l, args) => l.m912da5cc75(args[0])),
@@ -3130,6 +3164,10 @@ final uiPatternTranslations = <UiRule>[
   UiRule("Движок отвечает · {p0}", (l, args) => l.m7e5fe3f30c(args[0])),
   UiRule("Активное оружие · {p0}", (l, args) => l.m607c57804e(args[0])),
   UiRule("{p0}. Переподключение…", (l, args) => l.m6bfd5c5a8f(args[0])),
+  UiRule(
+    "{p0} №{p1} · +{p2} за {p3} очк. · {p4}",
+    (l, args) => l.mc9ae3d8882(args[0], args[1], args[2], args[3], args[4]),
+  ),
   UiRule("Version {p0} installed", (l, args) => l.m44150e69ff(args[0])),
   UiRule("Version {p0} available", (l, args) => l.m10b5bc7e91(args[0])),
   UiRule("Tree unavailable: {p0}", (l, args) => l.m0e1306f92c(args[0])),

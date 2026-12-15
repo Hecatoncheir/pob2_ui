@@ -4,6 +4,7 @@ import '../data/mcp_error_message.dart';
 import '../data/trade_leagues.dart';
 import '../data/trade_search_repository.dart';
 import '../domain/trade_search.dart';
+import '../domain/upgrade_plan.dart';
 
 typedef TradeSearchForm = ({
   String league,
@@ -28,6 +29,7 @@ class TradeSearchCubit extends Cubit<TradeSearchState> {
     this.slot,
     this.openBrowser, {
     this.initialBase,
+    this.minima = const {},
     String? initialLeague,
   }) : super((
          catalog: null,
@@ -48,6 +50,7 @@ class TradeSearchCubit extends Cubit<TradeSearchState> {
   final String slot;
   final Future<void> Function(Uri) openBrowser;
   final String? initialBase;
+  final Map<String, int> minima;
 
   Future<void> load() async {
     try {
@@ -62,6 +65,7 @@ class TradeSearchCubit extends Cubit<TradeSearchState> {
         error: null,
       ));
       update(
+        filters: suggestedFilters(catalog, minima),
         base: catalog.bases.contains(initialBase) ? initialBase : null,
         currency: catalog.currencies.firstOrNull?.id,
       );
