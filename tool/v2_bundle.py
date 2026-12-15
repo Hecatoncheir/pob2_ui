@@ -270,8 +270,8 @@ def archive(bundle, target, version, output):
 
 def build_version():
     text = (ROOT / "pubspec.yaml").read_text(encoding="utf-8")
-    match = re.search(r"^version: ([2345]\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-(?:dev|rc)\.[1-9]\d*)?)\+\d+$", text, re.M)
-    require(match, "Для комплекта нужна допустимая версия 2.x–5.x в pubspec.yaml")
+    match = re.search(r"^version: ([23456]\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-(?:dev|rc)\.[1-9]\d*)?)\+\d+$", text, re.M)
+    require(match, "Для комплекта нужна допустимая версия 2.x–6.x в pubspec.yaml")
     return match[1]
 
 

@@ -97,7 +97,7 @@ def sha256(path):
 
 
 def stage(tag, run, release, macos=None):
-    require(re.fullmatch(r"v[2345]\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-rc\.[1-9]\d*)?", tag), "Нужен тег выпуска или кандидата v2, v3, v4 или v5")
+    require(re.fullmatch(r"v[23456]\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-rc\.[1-9]\d*)?", tag), "Нужен тег выпуска или кандидата v2, v3, v4, v5 или v6")
     require(type(run) is int and type(release) is int, "Нужны номера запуска и черновика")
     commit = verify_run(tag, run, macos)
     draft(tag, release)

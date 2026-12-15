@@ -7,10 +7,11 @@ import 'core/spark_theme.dart';
 import 'tree_canvas.dart';
 
 class TreeMinimapPainter extends CustomPainter {
-  const TreeMinimapPainter(this.scene, {this.selected});
+  const TreeMinimapPainter(this.scene, {this.selected, this.light = false});
 
   final TreeScene scene;
   final int? selected;
+  final bool light;
   // Координаты и связи можно использовать до смены сцены, в том числе при выборе узла.
   static final _geometry = Expando<_MinimapGeometry>();
   static const _background = Color(0xFF101619);
@@ -22,7 +23,6 @@ class TreeMinimapPainter extends CustomPainter {
     final bounds = Offset.zero & size;
     canvas.save();
     canvas.clipRect(bounds);
-    canvas.drawRect(bounds, Paint()..color = _background);
     canvas.scale(size.width / treeCanvasExtent, size.height / treeCanvasExtent);
     final pixel = treeCanvasExtent / size.shortestSide;
     final pen = Paint()
@@ -31,20 +31,20 @@ class TreeMinimapPainter extends CustomPainter {
     canvas.drawPath(
       geometry.links,
       pen
-        ..color = const Color(0xFF53605B)
+        ..color = light ? const Color(0xC2212B2C) : const Color(0xBE869595)
         ..strokeWidth = .55 * pixel,
     );
     canvas.drawRawPoints(
       PointMode.points,
       geometry.nodes,
       pen
-        ..color = const Color(0xFF76837A)
+        ..color = light ? const Color(0xFF101B20) : const Color(0xFFC1CDCB)
         ..strokeWidth = pixel,
     );
     canvas.drawPath(
       geometry.allocatedLinks,
       pen
-        ..color = Spark.sage
+        ..color = light ? const Color(0xFF694207) : Spark.sage
         ..strokeWidth = 1.15 * pixel,
     );
     for (final entry in geometry.allocatedNodes.entries) {
@@ -71,7 +71,7 @@ class TreeMinimapPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(TreeMinimapPainter old) =>
-      scene != old.scene || selected != old.selected;
+      scene != old.scene || selected != old.selected || light != old.light;
 }
 
 class _MinimapGeometry {

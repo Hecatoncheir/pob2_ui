@@ -87,7 +87,18 @@ void main() {
     ]);
     expect(isInstalledVersion('5.0.0-rc.1'), isTrue);
     expect(isInstalledVersion('5.00.0'), isFalse);
-    expect(isInstalledVersion('6.0.0'), isFalse);
+    expect(isInstalledVersion('7.0.0'), isFalse);
+  });
+
+  test('Версия 6.0.0 запускается с возможностью возврата на 5.9.0', () async {
+    await install('5.9.0');
+    await install('6.0.0');
+    expect(await versions.candidates(active: '5.9.0', pending: '6.0.0'), [
+      '6.0.0',
+      '5.9.0',
+    ]);
+    expect(isInstalledVersion('6.0.0-rc.1'), isTrue);
+    expect(isInstalledVersion('6.00.0'), isFalse);
   });
 
   test('Версии находятся и при отсутствии обоих маркеров', () async {

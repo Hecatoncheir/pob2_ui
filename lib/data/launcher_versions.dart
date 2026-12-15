@@ -7,7 +7,7 @@ import '../domain/app_release.dart';
 
 // Список установок может содержать кандидатов и каталоги прежней линии.
 final _installedVersion = RegExp(
-  r'^[2345]\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(dev|rc)\.([1-9]\d*))?$',
+  r'^[23456]\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(dev|rc)\.([1-9]\d*))?$',
 );
 
 bool isInstalledVersion(String value) {

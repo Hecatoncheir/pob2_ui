@@ -95,6 +95,19 @@ Finder _treeButton(String icon) => find.byWidgetPredicate(
 );
 
 void main() {
+  testWidgets('Размытие ограничено мини-картой и остаётся под узлами', (
+    tester,
+  ) async {
+    await _openTree(tester);
+    final glass = find.byKey(const Key('tree-minimap-glass'));
+    expect(tester.widget<BackdropFilter>(glass).enabled, isTrue);
+    expect(tester.getRect(glass), tester.getRect(_map));
+    expect(
+      find.ancestor(of: glass, matching: find.byType(ClipRRect)),
+      findsWidgets,
+    );
+    expect(find.descendant(of: glass, matching: _frame), findsOneWidget);
+  });
   testWidgets(
     'Щелчок по мини-карте центрирует камеру и сохраняет выбранный узел',
     (tester) async {
