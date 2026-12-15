@@ -45,10 +45,10 @@ def upgrade(previous, current):
         require(launch(root, home, 'restore', new) == saved, 'Профиль изменился после обновления')
         require((root / 'previous-version').read_text() == old, 'Нет ссылки на прежнюю версию')
         pending = root / 'pending-version'
-        pending.write_text('4.999.999')
+        pending.write_text('5.999.999')
         require(launch(root, home, 'cleanup', new) == saved, 'Профиль изменился при откате')
         require(not pending.exists(), 'Не сброшена нерабочая версия')
-        require('4.999.999' in (root / 'rejected-versions.json').read_text(),
+        require('5.999.999' in (root / 'rejected-versions.json').read_text(),
                 'Нет записи о неудачном запуске')
 
 

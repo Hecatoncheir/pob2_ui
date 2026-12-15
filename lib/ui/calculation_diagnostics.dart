@@ -13,29 +13,44 @@ import 'core/panels.dart';
 class CalculationDiagnostics extends StatelessWidget {
   const CalculationDiagnostics(this.report, {super.key});
   final BuildReport report;
-  Future<void> _copy(BuildContext context) async {
+
+  Future<void> _copy(BuildContext context, JsonMap data, String message) async {
     final messenger = ScaffoldMessenger.maybeOf(context);
-    var message = 'Показатели скопированы в формате JSON';
     try {
-      final text = jsonEncode({'expected': report.auditStats});
-      await Clipboard.setData(ClipboardData(text: text));
+      await Clipboard.setData(ClipboardData(text: jsonEncode(data)));
     } on PlatformException {
       message = 'Не удалось записать показатели в буфер обмена';
     }
-    if (context.mounted)
+    if (context.mounted) {
       messenger?.showSnackBar(SnackBar(content: AppText(message)));
+    }
   }
 
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      if (report.auditStats.isNotEmpty)
-        OutlinedButton.icon(
-          onPressed: () => _copy(context),
-          icon: const Icon(Icons.copy, size: 16),
-          label: const AppText('Скопировать показатели для сверки'),
-        ),
+      Wrap(
+        spacing: 8,
+        runSpacing: 4,
+        children: [
+          if (report.raw['coverageReport'] case final JsonMap coverage)
+            OutlinedButton.icon(
+              onPressed: () =>
+                  _copy(context, coverage, 'Диагностика скопирована'),
+              icon: const Icon(Icons.content_copy, size: 16),
+              label: const AppText('Скопировать диагностику'),
+            ),
+          if (report.auditStats.isNotEmpty)
+            OutlinedButton.icon(
+              onPressed: () => _copy(context, {
+                'expected': report.auditStats,
+              }, 'Показатели скопированы в формате JSON'),
+              icon: const Icon(Icons.fact_check_outlined, size: 16),
+              label: const AppText('Скопировать показатели для сверки'),
+            ),
+        ],
+      ),
       const SizedBox(height: 8),
       Expanded(child: _DiagnosticsBrowser(report)),
     ],

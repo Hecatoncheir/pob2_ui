@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -295,6 +297,7 @@ void main() {
   ) async {
     final report = BuildReport.fromJson({
       'source': 'ggg-native',
+      'coverageReport': {'schema': 1, 'input': 'test'},
       'stats': {'Life': 1000},
       'issues': [
         for (var i = 1; i <= 38; i++)
@@ -334,5 +337,41 @@ void main() {
     await tester.tap(close);
     await tester.pumpAndSettle();
     expect(field, findsNothing);
+  });
+
+  testWidgets('Диагностика копирует отчёт для сравнения без XML и заметок', (
+    tester,
+  ) async {
+    final messenger = tester.binding.defaultBinaryMessenger;
+    String? copied;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData')
+        copied = call.arguments['text'] as String;
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+    const stats = {'Life': 1000};
+    const coverage = {'schema': 1, 'input': 'hash', 'stats': stats};
+    final report = BuildReport.fromJson({
+      'source': 'ggg-native',
+      'notes': 'Заметки',
+      'xml': '<Build/>',
+      'stats': stats,
+      'coverageReport': coverage,
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: Spark.theme(),
+        home: Scaffold(body: CalculationDiagnostics(report)),
+      ),
+    );
+    await tester.tap(find.text('Скопировать диагностику'));
+    await tester.pump();
+    expect(jsonDecode(copied!), coverage);
+    await tester.tap(find.text('Скопировать показатели для сверки'));
+    await tester.pump();
+    expect(jsonDecode(copied!), {'expected': stats});
   });
 }

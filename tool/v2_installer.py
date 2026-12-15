@@ -50,10 +50,10 @@ def check_desktop(package, number, base, home):
         require(run_stage(launcher, home, "restore") == saved, "Потерян профиль после установки")
         require(active.read_text() == number, "Версия не активирована")
         require((root / "previous-version").read_text() == previous, "Утрачен предыдущий номер")
-        pending.write_text("4.999.999")
+        pending.write_text("5.999.999")
         require(run_stage(launcher, home, "cleanup") == saved, "Не сработал возврат к рабочей версии")
         require(active.read_text() == number and not pending.exists(), "Сбой выбора версии")
-        require("4.999.999" in (root / "rejected-versions.json").read_text(), "Сбой не зарегистрирован")
+        require("5.999.999" in (root / "rejected-versions.json").read_text(), "Сбой не зарегистрирован")
     finally:
         shutdown(target / engine, home)
 

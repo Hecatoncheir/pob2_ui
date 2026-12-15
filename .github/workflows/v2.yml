@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           repository: Hecatoncheir/pob2_engine
-          ref: c6fb553d7d7c4a2eb7b8b6083d42949904444c87
+          ref: 1de6bfd0a6bc7fb8062abd879faca7ac7fc4472b
           path: engine
       - uses: actions/setup-go@v7.1.0
         with:
@@ -114,6 +114,7 @@ jobs:
           python -B ../engine/tool/reference/audit.py "$POB2_ENGINE_EXECUTABLE" "$RUNNER_TEMP/cases" "$RUNNER_TEMP/reports"
           python -B ../engine/tool/reference/regression.py "$RUNNER_TEMP/reports"
           python -B ../engine/tool/reference/ascendancy.py "$POB2_ENGINE_EXECUTABLE" "$RUNNER_TEMP/cases"
+          python -B ../engine/tool/reference/check_coverage.py "$POB2_ENGINE_EXECUTABLE" "$RUNNER_TEMP/cases"
       - name: Запустить комплект, сохранить сборку и восстановить профиль
         run: |
           if [[ "$PLATFORM" == linux ]]; then
