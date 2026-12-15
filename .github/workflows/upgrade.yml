@@ -3,12 +3,20 @@ on:
   workflow_dispatch:
     inputs:
       previous:
-        description: Номер успешной сборки v2.yml для старого тега
+        description: Номер сборки v2.yml для старого тега
         required: true
         type: string
       current:
-        description: Номер успешной сборки v2.yml для нового тега
+        description: Номер сборки v2.yml для нового тега
         required: true
+        type: string
+      previous_macos:
+        description: Номер резервной сборки macOS для старого тега, если основная не началась
+        required: false
+        type: string
+      current_macos:
+        description: Номер резервной сборки macOS для нового тега, если основная не началась
+        required: false
         type: string
 
 permissions:
@@ -36,6 +44,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PREVIOUS: ${{ inputs.previous }}
           CURRENT: ${{ inputs.current }}
+          PREVIOUS_MACOS: ${{ inputs.previous_macos }}
+          CURRENT_MACOS: ${{ inputs.current_macos }}
         working-directory: tool
         run: |
           python3 -B - <<'PY'
@@ -46,7 +56,8 @@ jobs:
               tag, _ = release_source(api(f"actions/runs/{run}"))
               if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
                   raise ValueError(f"Ожидался тег стабильного выпуска, получен {tag}")
-              verify_run(tag, run)
+              macos = os.environ.get(directory.upper() + "_MACOS", "").strip()
+              verify_run(tag, run, int(macos) if macos else None)
               print(tag, run, flush=True)
               subprocess.run(["gh", "run", "download", str(run), "--name", "pob2-v2-linux-x64",
                               "--dir", f"../{directory}"], check=True)
