@@ -8,6 +8,8 @@ const equipmentLabels = {
   'Weapon 2': 'Левая рука',
   'Weapon 1 Swap': 'Оружие II',
   'Weapon 2 Swap': 'Левая рука II',
+  'Weapon 1 Third': 'Оружие III',
+  'Weapon 2 Third': 'Левая рука III',
   'Helmet': 'Шлем',
   'Body Armour': 'Нагрудник',
   'Gloves': 'Перчатки',
@@ -46,8 +48,8 @@ class EquipmentIcon extends StatelessWidget {
 }
 
 IconData _equipmentIcon(String slot) => switch (slot) {
-  'Weapon 1' || 'Weapon 1 Swap' => Icons.gavel_outlined,
-  'Weapon 2' || 'Weapon 2 Swap' => Icons.shield_outlined,
+  'Weapon 1' || 'Weapon 1 Swap' || 'Weapon 1 Third' => Icons.gavel_outlined,
+  'Weapon 2' || 'Weapon 2 Swap' || 'Weapon 2 Third' => Icons.shield_outlined,
   'Gloves' => Icons.back_hand_outlined,
   'Amulet' => Icons.diamond_outlined,
   'Belt' => Icons.horizontal_split_outlined,

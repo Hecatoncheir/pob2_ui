@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:grpc/grpc.dart' show GrpcError, StatusCode;
 import 'package:pob2_ui/data/engine_components.dart';
 import 'package:pob2_ui/data/engine_library_metadata.dart';
 import 'package:pob2_ui/data/engine_session_client.dart';
@@ -183,7 +184,7 @@ void main() {
     timeout: const Timeout(Duration(minutes: 2)),
   );
   test(
-    'Штатное дерево назначает и снимает пассивы во всех режимах',
+    'Штатное дерево меняет пассивы ведьмы только в доступных режимах',
     () => _checkSharedTree(executable!),
     skip: workshopSkip,
     timeout: const Timeout(Duration(minutes: 3)),
@@ -948,9 +949,24 @@ Future<void> _checkSharedTree(String executable) async {
   addTearDown(mcp.close);
   await mcp.initialize();
   await _rejectStaleTreePreview(opened, mcp);
-  for (final mode in TreeAllocationMode.values) {
+  for (final mode in const [
+    TreeAllocationMode.common,
+    TreeAllocationMode.weaponOne,
+    TreeAllocationMode.weaponTwo,
+  ]) {
     await _editWorkshopTree(opened, mcp, mode);
   }
+  final before = await mcp.call('export_build');
+  await opened.model.selectTreeMode(TreeAllocationMode.weaponThree);
+  await expectLater(
+    opened.model.previewSharedTreeNode(_sharedPassive),
+    throwsA(
+      isA<GrpcError>()
+          .having((error) => error.code, 'code', StatusCode.invalidArgument)
+          .having((error) => error.message, 'message', contains('50042')),
+    ),
+  );
+  expect(await mcp.call('export_build'), before);
   expect(
     await _cliBuildXml(executable, opened.flags),
     await opened.file.readAsString(),

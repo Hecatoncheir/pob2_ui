@@ -27,7 +27,8 @@ class TreePointCounters extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final values = counts;
-    if (values != null && values.length == 4) return _modes(context, values);
+    if (values != null && (values.length == 4 || values.length == 5))
+      return _modes(context, values);
     // В старом формате отчёта лимиты уже записаны в строке.
     final pairs = RegExp(r'(\d+)\s*/\s*(\d+)').allMatches(display).toList();
     if (pairs.length != 4) return AppText('Очки: $display');
@@ -46,7 +47,7 @@ class TreePointCounters extends StatelessWidget {
     );
   }
 
-  int? _limit(int i) => limits?.length == 4 ? limits![i] : null;
+  int? _limit(int i) => (limits?.length ?? 0) > i ? limits![i] : null;
   String _spent(int i, int value) =>
       _limit(i) == null ? '$value' : '$value/${_limit(i)}';
   bool _excess(int i, int value) => value > (_limit(i) ?? value);
@@ -56,23 +57,31 @@ class TreePointCounters extends StatelessWidget {
     runSpacing: 3,
     crossAxisAlignment: WrapCrossAlignment.center,
     children: [
-      for (final (i, label) in const ['Общие', 'Набор I', 'Набор II'].indexed)
+      // Четвёртый счётчик занят очками восхождения.
+      for (final (i, counter, label) in [
+        (0, 0, 'Общие'),
+        (1, 1, 'Набор I'),
+        (2, 2, 'Набор II'),
+        if (values.length == 5) (3, 4, 'Набор III'),
+      ])
         _modeButton(
           context,
           i,
           AppTooltip(
             message: i == 0
-                ? 'Пассивы для обоих наборов оружия'
+                ? (values.length == 5
+                      ? 'Пассивы для всех наборов оружия'
+                      : 'Пассивы для обоих наборов оружия')
                 : 'Пассивы только для набора оружия $i. Сейчас для расчёта выбран набор $activeSet.',
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
               child: Text(
-                '$label  ${_spent(i, values[i])}',
-                key: ValueKey('tree-counter-$i'),
+                '$label  ${_spent(counter, values[counter])}',
+                key: ValueKey('tree-counter-$counter'),
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  color: _excess(i, values[i])
+                  color: _excess(counter, values[counter])
                       ? Spark.of(context).danger
                       : _color(context, i),
                 ),
@@ -167,12 +176,21 @@ class TreePointCounters extends StatelessWidget {
 
   Color _color(BuildContext context, int index) {
     final dark = Theme.of(context).brightness == Brightness.dark;
+    if (dark) {
+      return switch (index) {
+        0 => Gruvbox.yellow,
+        1 => Color.lerp(Gruvbox.red, Gruvbox.brightText, .25)!,
+        2 => Gruvbox.aqua,
+        3 => const Color(0xff81adff),
+        _ => Gruvbox.brightText,
+      };
+    }
     return switch (index) {
-      0 => dark ? Gruvbox.yellow : const Color(0xFF8A5A13),
-      1 =>
-        dark ? Color.lerp(Gruvbox.red, Gruvbox.brightText, .25)! : Spark.danger,
-      2 => dark ? Gruvbox.aqua : Spark.green,
-      _ => dark ? Gruvbox.brightText : const Color(0xFF525D82),
+      0 => const Color(0xFF8A5A13),
+      1 => Spark.danger,
+      2 => Spark.green,
+      3 => const Color(0xff274f9d),
+      _ => const Color(0xFF525D82),
     };
   }
 }

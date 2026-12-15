@@ -16,8 +16,15 @@ const pointKeys = [
   'Weapon1Points',
   'Weapon2Points',
   'AscendancyPoints',
+  'Weapon3Points',
 ];
-const _pointNames = ['Общие', 'Набор I', 'Набор II', 'Восхождение'];
+const _pointNames = [
+  'Общие',
+  'Набор I',
+  'Набор II',
+  'Восхождение',
+  'Набор III',
+];
 
 class ChargeTable extends StatelessWidget {
   const ChargeTable(this.stats, {super.key});
@@ -279,7 +286,7 @@ class PointTable extends StatelessWidget {
     for (final entry in suffixes.entries) {
       final list = budget[entry.key];
       if (list is! List || list.length != 4) continue;
-      for (final (i, name) in pointKeys.indexed) {
+      for (final (i, name) in pointKeys.take(list.length).indexed) {
         values['$name${entry.value}'] = list[i];
       }
     }
@@ -291,15 +298,16 @@ class PointTable extends StatelessWidget {
     headers: const ['Взято', 'Лимит', 'Остаток', 'Сверх'],
     rows: [
       for (final (i, key) in pointKeys.indexed)
-        (
-          _pointNames[i],
-          [
-            stats[key],
-            stats['${key}Limit'],
-            stats['${key}Remaining'],
-            stats['${key}Excess'],
-          ],
-        ),
+        if (i < 4 || stats.containsKey(key))
+          (
+            _pointNames[i],
+            [
+              stats[key],
+              stats['${key}Limit'],
+              stats['${key}Remaining'],
+              stats['${key}Excess'],
+            ],
+          ),
     ],
     warnLast: true,
   );

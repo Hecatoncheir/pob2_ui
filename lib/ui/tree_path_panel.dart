@@ -62,8 +62,9 @@ class TreePathPanel extends StatelessWidget {
           TreeAllocationMode.common => 'Пассивные',
           TreeAllocationMode.weaponOne => 'Оружие I',
           TreeAllocationMode.weaponTwo => 'Оружие II',
+          TreeAllocationMode.weaponThree => 'Оружие III',
         }),
-        AppText('Активное оружие · ${weapon == 2 ? 'II' : 'I'}'),
+        AppText('Активное оружие · ${weaponNumeral(weapon)}'),
       ],
     );
   }

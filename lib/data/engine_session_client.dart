@@ -1295,6 +1295,7 @@ class EngineSessionClient
     passives: value.passives,
     weaponOne: value.weaponSet1,
     weaponTwo: value.weaponSet2,
+    weaponThree: value.weaponSet3,
   );
 
   @override

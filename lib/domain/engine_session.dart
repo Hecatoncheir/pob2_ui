@@ -191,7 +191,12 @@ typedef EnginePassiveAllocationChange = ({
   TreeAllocationMode? before,
   TreeAllocationMode? after,
 });
-typedef EnginePassivePoints = ({int passives, int weaponOne, int weaponTwo});
+typedef EnginePassivePoints = ({
+  int passives,
+  int weaponOne,
+  int weaponTwo,
+  int weaponThree,
+});
 typedef EnginePassivePointsChange = ({
   EnginePassivePoints before,
   EnginePassivePoints after,

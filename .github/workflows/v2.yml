@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           repository: Hecatoncheir/pob2_engine
-          ref: 7bd2d4068d0de0cecd3a64f3181e48ca136f2657
+          ref: e22c608a446aba6e954ec72a1f28eef03b7ad04d
           path: engine
       - uses: actions/setup-go@v7.1.0
         with:
@@ -103,7 +103,7 @@ jobs:
           else
             flutter test --no-pub -r expanded test/{league,game_bundle,game_art,game_profile,character_tables,native_planner,resistance_table,components_layout}_test.dart
           fi
-      - name: Сверить 540 сборок GGG с предыдущим выпуском через MCP
+      - name: Проверить 540 сборок GGG и девять сценариев восхождения через MCP
         if: runner.os == 'Linux'
         env:
           POB2_ENGINE_EXECUTABLE: ${{ github.workspace }}/app/${{ matrix.engine }}
@@ -113,6 +113,7 @@ jobs:
           python -B ../engine/tool/reference/scenarios.py "$POB2_GAME_DATA" "$RUNNER_TEMP/cases"
           python -B ../engine/tool/reference/audit.py "$POB2_ENGINE_EXECUTABLE" "$RUNNER_TEMP/cases" "$RUNNER_TEMP/reports"
           python -B ../engine/tool/reference/regression.py "$RUNNER_TEMP/reports"
+          python -B ../engine/tool/reference/ascendancy.py "$POB2_ENGINE_EXECUTABLE" "$RUNNER_TEMP/cases"
       - name: Запустить комплект, сохранить сборку и восстановить профиль
         run: |
           if [[ "$PLATFORM" == linux ]]; then

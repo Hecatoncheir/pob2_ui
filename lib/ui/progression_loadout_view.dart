@@ -1,3 +1,5 @@
+import '../domain/tree_allocation_mode.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -45,8 +47,8 @@ class ProgressionLoadoutView extends StatelessWidget {
     if (before is! int || after is! int || before == after) return null;
     return _ChangeRow(
       label: 'Набор оружия',
-      before: AppText(before == 1 ? 'Оружие I' : 'Оружие II'),
-      after: AppText(after == 1 ? 'Оружие I' : 'Оружие II'),
+      before: AppText('Оружие ${weaponNumeral(before)}'),
+      after: AppText('Оружие ${weaponNumeral(after)}'),
     );
   }
 

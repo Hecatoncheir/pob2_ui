@@ -1,3 +1,5 @@
+import '../domain/tree_allocation_mode.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -109,12 +111,16 @@ class _ItemsViewState extends State<ItemsView> {
     return Row(
       children: [
         const Expanded(child: AppText('Набор оружия')),
-        for (final index in [1, 2])
+        for (final index in [
+          1,
+          2,
+          if (widget.model.state.report!.stats["WeaponSetLimit"] == 3) 3,
+        ])
           Padding(
             padding: const EdgeInsets.only(left: 8),
             child: ChoiceChip(
               key: ValueKey('equipment-weapon-$index'),
-              label: Text(index == 1 ? 'I' : 'II'),
+              label: Text(weaponNumeral(index)),
               selected: current == index,
               onSelected:
                   widget.model.state.busy || !equipment.repository.available

@@ -21,7 +21,7 @@ class ItemBaseSearch extends StatefulWidget {
 class _ItemBaseSearchState extends State<ItemBaseSearch> {
   String query = '';
   bool _matches(JsonMap base) {
-    final slot = widget.slot.replaceFirst(RegExp(r' Swap$'), '');
+    final slot = widget.slot.replaceFirst(RegExp(r' (Swap|Third)$'), '');
     if (!jsonStrings(base['slots']).contains(slot)) return false;
     final name = '${base["ru"]} ${base["name"]} ${base["id"]}'.toLowerCase();
     return name.contains(query);

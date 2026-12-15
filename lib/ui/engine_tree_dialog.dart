@@ -288,7 +288,7 @@ class _EngineTreeDialogState extends State<EngineTreeDialog> {
   ) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      AppText('Активное оружие · ${tree.weaponSet == 2 ? "II" : "I"}'),
+      AppText('Активное оружие · ${weaponNumeral(tree.weaponSet)}'),
       const AppText('Режим назначения'),
       DropdownButton<TreeAllocationMode>(
         key: const Key('engine-tree-allocation-mode'),
@@ -297,7 +297,10 @@ class _EngineTreeDialogState extends State<EngineTreeDialog> {
         onChanged: enabled && !tree.nodes.contains(id) ? _chooseMode : null,
         items: [
           for (final entry in TreeAllocationMode.values)
-            DropdownMenuItem(value: entry, child: AppText(_modeLabel(entry))),
+            if (entry != TreeAllocationMode.weaponThree ||
+                tree.nodes.contains(50042) ||
+                entry == mode)
+              DropdownMenuItem(value: entry, child: AppText(_modeLabel(entry))),
         ],
       ),
     ],
@@ -456,6 +459,12 @@ class EngineTreeComparison extends StatelessWidget {
       _pointDelta('Пассивные', change.before.passives, change.after.passives),
       _pointDelta('Оружие I', change.before.weaponOne, change.after.weaponOne),
       _pointDelta('Оружие II', change.before.weaponTwo, change.after.weaponTwo),
+      if (change.before.weaponThree != change.after.weaponThree)
+        _pointDelta(
+          'Оружие III',
+          change.before.weaponThree,
+          change.after.weaponThree,
+        ),
     ],
   );
 
@@ -500,6 +509,7 @@ String _modeLabel(TreeAllocationMode mode) => switch (mode) {
   TreeAllocationMode.common => 'Общие пассивы',
   TreeAllocationMode.weaponOne => 'Оружие I',
   TreeAllocationMode.weaponTwo => 'Оружие II',
+  TreeAllocationMode.weaponThree => 'Оружие III',
 };
 
 String _attributeLabel(EnginePassiveAttribute attribute) => switch (attribute) {

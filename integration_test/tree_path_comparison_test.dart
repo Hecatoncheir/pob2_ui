@@ -306,6 +306,9 @@ Future<void> _verifyWeaponPreview(
     TreeAllocationMode.common => (5, 5),
     TreeAllocationMode.weaponOne => (4, 8),
     TreeAllocationMode.weaponTwo => (8, 4),
+    TreeAllocationMode.weaponThree => throw StateError(
+      'Этот персонаж не имеет третьего набора',
+    ),
   };
   expect((preview.reports.first.points, preview.reports.second.points), points);
   final expected = switch ((preview.weaponSet, preview.mode)) {

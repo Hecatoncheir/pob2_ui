@@ -61,6 +61,10 @@ void applyProgressionEquipment(XmlElement root, XmlElement spec, String saved) {
   final weaponSet = savedSet.getAttribute('useSecondWeaponSet');
   set.setAttribute('useSecondWeaponSet', weaponSet);
   items.setAttribute('useSecondWeaponSet', weaponSet);
+  set.setAttribute(
+    'useThirdWeaponSet',
+    savedSet.getAttribute('useThirdWeaponSet'),
+  );
   spec.getElement('Sockets')?.remove();
   spec.children.add(sockets.copy());
 }

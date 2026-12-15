@@ -46,6 +46,27 @@ class ModeEngine extends WorkbenchClient {
 }
 
 void main() {
+  testWidgets('Третий набор отделён от очков восхождения', (tester) async {
+    var mode = TreeAllocationMode.common;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: Spark.theme(),
+        home: Scaffold(
+          body: TreePointCounters(
+            '0',
+            counts: const [1, 2, 3, 4, 5],
+            limits: const [20, 10, 10, 8, 10],
+            onModeChanged: (value) => mode = value,
+          ),
+        ),
+      ),
+    );
+    expect(find.textContaining('5/10'), findsOneWidget);
+    expect(find.textContaining('4/8'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('tree-mode-3')));
+    expect(mode, TreeAllocationMode.weaponThree);
+  });
+
   testWidgets('Счётчики Go доступны без лимитов из заданий', (tester) async {
     var mode = TreeAllocationMode.common;
     await tester.pumpWidget(

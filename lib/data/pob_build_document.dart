@@ -15,7 +15,12 @@ const _allocationAttributes = [
   'secondaryAscendClassId',
   'masteryEffects',
 ];
-const _allocationElements = ['WeaponSet1', 'WeaponSet2', 'Overrides'];
+const _allocationElements = [
+  'WeaponSet1',
+  'WeaponSet2',
+  'WeaponSet3',
+  'Overrides',
+];
 final _masterySelection = RegExp(r'\{(\d+),(\d+)\}');
 
 class PobBuildDocument {
@@ -47,7 +52,7 @@ class PobBuildDocument {
 
   Map<int, int> get allocationModes => {
     for (final id in allocatedNodes) id: 0,
-    for (final mode in [1, 2])
+    for (final mode in [1, 2, 3])
       for (final id in _nodeIds(
         _activeSpec.getElement('WeaponSet$mode')?.getAttribute('nodes') ?? '',
       ))
@@ -246,7 +251,7 @@ void _copyAllocation(XmlElement source, XmlElement target) {
 }
 
 void _trimAllocation(XmlElement spec, Set<int> nodes) {
-  for (final name in ['WeaponSet1', 'WeaponSet2']) {
+  for (final name in ['WeaponSet1', 'WeaponSet2', 'WeaponSet3']) {
     final set = spec.getElement(name);
     final retained = _nodeIds(set?.getAttribute('nodes') ?? '')
         .intersection(nodes);

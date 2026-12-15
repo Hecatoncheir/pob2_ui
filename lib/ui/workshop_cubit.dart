@@ -1193,6 +1193,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   ) => switch (mode) {
     TreeAllocationMode.weaponOne => points.weaponOne,
     TreeAllocationMode.weaponTwo => points.weaponTwo,
+    TreeAllocationMode.weaponThree => points.weaponThree,
     _ => points.passives,
   };
 
@@ -1367,9 +1368,17 @@ class WorkshopCubit extends Cubit<WorkshopState> {
         components.store.previous.containsKey,
       );
 
+  bool _lostThirdWeapon(WorkshopState next) =>
+      next.treeMode == TreeAllocationMode.weaponThree &&
+      state.report?.stats['WeaponSetLimit'] == 3 &&
+      next.report?.stats['WeaponSetLimit'] != 3;
+
   void _update(WorkshopState next) {
     if (isClosed) return;
     final wasBusy = state.busy;
+    if (_lostThirdWeapon(next)) {
+      next = next.copyWith(treeMode: TreeAllocationMode.common);
+    }
     emit(next);
     if (_engineBinding != null && _engineBinding != _currentEngineBinding) {
       final release = _managedEngine && _currentEngineBinding == null;

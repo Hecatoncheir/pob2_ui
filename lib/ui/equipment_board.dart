@@ -114,7 +114,8 @@ class EquipmentBoard extends StatelessWidget {
     );
   }
 
-  Rect? _position(String name) => _positions[name.replaceFirst(' Swap', '')];
+  Rect? _position(String name) =>
+      _positions[name.replaceFirst(RegExp(r' (Swap|Third)$'), '')];
 
   Widget _tile(JsonMap slot) {
     final name = slot['name'] as String;

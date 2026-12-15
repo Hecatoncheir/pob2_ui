@@ -422,7 +422,11 @@ class TreePainter extends CustomPainter {
   }
 
   Color _setColor(int set) {
-    final color = set == 1 ? const Color(0xffff5d4c) : const Color(0xff47ef8b);
+    final color = switch (set) {
+      1 => const Color(0xffff5d4c),
+      3 => const Color(0xff81adff),
+      _ => const Color(0xff47ef8b),
+    };
     return mode == 0 || mode == set ? color : color.withValues(alpha: .42);
   }
 
