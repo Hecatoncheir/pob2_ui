@@ -30,7 +30,7 @@ jobs:
       - name: Проверить параметры
         shell: bash
         run: |
-          [[ "$TAG" =~ ^v3\.[0-9]+\.[0-9]+$ ]]
+          [[ "$TAG" =~ ^v[34]\.[0-9]+\.[0-9]+$ ]]
           [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]]
           [[ "$(uname -m)" == arm64 ]]
       - uses: actions/checkout@v7.0.1

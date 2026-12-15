@@ -25,6 +25,7 @@ class ConditionsView extends StatefulWidget {
 class _ConditionsViewState extends State<ConditionsView> {
   String section = '';
   static const rotationKeys = {
+    'battleScenario',
     'combatMode',
     'hitRecently',
     'hasEnergyShield',
@@ -273,6 +274,7 @@ class _ConditionsViewState extends State<ConditionsView> {
 
   String _order(ConditionDefinition entry) {
     const priority = [
+      'battleScenario',
       'combatMode',
       'enemyProfile',
       'thresholdMode',
@@ -347,6 +349,7 @@ class _ConditionsViewState extends State<ConditionsView> {
   }
 
   String _automatic(ConditionDefinition entry) => switch (entry.id) {
+    'battleScenario' => entry.choices.firstOrNull?['label'] as String? ?? '—',
     'combatMode' =>
       'Авто · ${widget.model.state.report!.combatLabel ?? 'Начало боя'}',
     'thresholdMode' => 'Оценивать незаданные пороги',

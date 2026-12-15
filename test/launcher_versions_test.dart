@@ -69,6 +69,16 @@ void main() {
     },
   );
 
+  test('Переход с 3.x на стабильную четвёртую версию', () async {
+    await install('3.9.0');
+    await install('4.0.0');
+    expect(await versions.candidates(active: '3.9.0', pending: '4.0.0'), [
+      '4.0.0',
+      '3.9.0',
+    ]);
+    expect(isInstalledVersion('5.0.0'), isFalse);
+  });
+
   test('Версии находятся и при отсутствии обоих маркеров', () async {
     await install('2.9.0');
     await install('2.10.3');

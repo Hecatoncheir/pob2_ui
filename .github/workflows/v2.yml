@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths-ignore: ['docs/**', '**/*.md']
-    tags: ['v2.*', 'v3.*']
+    tags: ['v2.*', 'v3.*', 'v4.*']
   pull_request:
     paths-ignore: ['docs/**', '**/*.md']
   workflow_dispatch:
@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           repository: Hecatoncheir/pob2_engine
-          ref: 3dbeb22199dc4e4065914b021a16f9cad841517c
+          ref: d14dce83b8331a78fcc14255b01fd296314cf783
           path: engine
       - uses: actions/setup-go@v7.1.0
         with:
