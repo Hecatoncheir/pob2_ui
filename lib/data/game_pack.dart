@@ -91,6 +91,8 @@ class GamePack {
     return await _valid(bundled) ? bundled : active;
   }
 
+  Future<bool> isInstalledValid() => _valid(installed);
+
   Future<bool> _valid(File? file) async {
     if (file == null) return false;
     try {

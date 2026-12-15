@@ -3957,6 +3957,12 @@ abstract class AppLocalizations {
   /// **'The command is not available in the PoB II editor.'**
   String get m4d1b5babac;
 
+  /// Комплект несовместим с этой версией движка.
+  ///
+  /// In en, this message translates to:
+  /// **'Комплект несовместим с этой версией движка.'**
+  String get me2e88479ec;
+
   /// Комплектный движок обновляется вместе с PoB II
   ///
   /// In en, this message translates to:
@@ -4713,6 +4719,12 @@ abstract class AppLocalizations {
   /// **'Не показано событий · {p0}'**
   String mabf7adc882(String p0);
 
+  /// Не совпала контрольная сумма {p0}.
+  ///
+  /// In en, this message translates to:
+  /// **'Не совпала контрольная сумма {p0}.'**
+  String mcfae681438(String p0);
+
   /// Не удалось включить правки через pob2mcp. Проверьте установку PoB2Engine.
   ///
   /// In en, this message translates to:
@@ -5133,6 +5145,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unknown build library format'**
   String get me90bfa5f82;
+
+  /// Неизвестный формат файла {p0}.
+  ///
+  /// In en, this message translates to:
+  /// **'Неизвестный формат файла {p0}.'**
+  String mf061fd0daa(String p0);
 
   /// Неизвестный язык.
   ///
@@ -5746,6 +5764,12 @@ abstract class AppLocalizations {
   /// **'Ограничения'**
   String get m02b7a03ed5;
 
+  /// Ограничения · появилось {p0}, исчезло {p1}
+  ///
+  /// In en, this message translates to:
+  /// **'Ограничения · появилось {p0}, исчезло {p1}'**
+  String m974c74a483(String p0, String p1);
+
   /// Ограничения расчёта
   ///
   /// In en, this message translates to:
@@ -5823,6 +5847,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ожидался XML сборки PoE 2.'**
   String get m9b7662cbd3;
+
+  /// Ожидался один файл {p0}.
+  ///
+  /// In en, this message translates to:
+  /// **'Ожидался один файл {p0}.'**
+  String ma39e392cb4(String p0);
 
   /// Ожидался отчёт движка Go
   ///
@@ -6586,6 +6616,12 @@ abstract class AppLocalizations {
   /// **'The build\'\'s engine binding is corrupted'**
   String get m9fd15a00ec;
 
+  /// Повреждён комплект данных GGG.
+  ///
+  /// In en, this message translates to:
+  /// **'Повреждён комплект данных GGG.'**
+  String get m053c28b410;
+
   /// Повторить
   ///
   /// In en, this message translates to:
@@ -7258,6 +7294,12 @@ abstract class AppLocalizations {
   /// **'Edit via pob2mcp'**
   String get m0e33f0c5c1;
 
+  /// Превышен размер комплекта GGG.
+  ///
+  /// In en, this message translates to:
+  /// **'Превышен размер комплекта GGG.'**
+  String get mda0bdfdf56;
+
   /// Превышение
   ///
   /// In en, this message translates to:
@@ -7719,6 +7761,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Checking the releases...'**
   String get m1ea3791d9d;
+
+  /// Проверяем комплект GGG…
+  ///
+  /// In en, this message translates to:
+  /// **'Проверяем комплект GGG…'**
+  String get maea8261067;
 
   /// Проверяем пакет…
   ///
@@ -8998,6 +9046,12 @@ abstract class AppLocalizations {
   /// **'The composition of the group has changed; repeat the transfer'**
   String get mcd4e66880d;
 
+  /// Состав ограничений не изменился
+  ///
+  /// In en, this message translates to:
+  /// **'Состав ограничений не изменился'**
+  String get mc6aaa27586;
+
   /// Состояние интерфейса устарело. Запросите snapshot заново.
   ///
   /// In en, this message translates to:
@@ -9123,6 +9177,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Catalog unavailable'**
   String get md17bf107c9;
+
+  /// Справочники и изображения проверены. Перезапустите приложение и движок.
+  ///
+  /// In en, this message translates to:
+  /// **'Справочники и изображения проверены. Перезапустите приложение и движок.'**
+  String get m6081d81014;
 
   /// Срабатывание
   ///
@@ -10131,6 +10191,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Install the components to open a build and calculate its stats.'**
   String get m4d9acf3506;
+
+  /// Установить комплект
+  ///
+  /// In en, this message translates to:
+  /// **'Установить комплект'**
+  String get m435de5b976;
+
+  /// Установить комплект GGG из ZIP
+  ///
+  /// In en, this message translates to:
+  /// **'Установить комплект GGG из ZIP'**
+  String get me7f32933fd;
 
   /// Установить компоненты
   ///

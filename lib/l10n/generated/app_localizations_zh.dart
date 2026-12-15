@@ -2058,6 +2058,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m4d1b5babac => '此指令在 PoB II 編輯器中不可用。';
 
   @override
+  String get me2e88479ec => 'Комплект несовместим с этой версией движка.';
+
+  @override
   String get m0e73d7c8d1 => '捆綁引擎更新為 PoB II';
 
   @override
@@ -2450,6 +2453,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String mcfae681438(String p0) {
+    return 'Не совпала контрольная сумма $p0.';
+  }
+
+  @override
   String get ma4994eb416 => '無法啟用透過 pob2mcp 編輯。請檢查 PoB2Engine 的安裝。';
 
   @override
@@ -2718,6 +2726,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get me90bfa5f82 => '未知的彙編庫格式';
+
+  @override
+  String mf061fd0daa(String p0) {
+    return 'Неизвестный формат файла $p0.';
+  }
 
   @override
   String get m5f6fa3296b => '未知語言。';
@@ -3036,6 +3049,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m02b7a03ed5 => 'Ограничения';
 
   @override
+  String m974c74a483(String p0, String p1) {
+    return 'Ограничения · появилось $p0, исчезло $p1';
+  }
+
+  @override
   String get maec9734bfa => 'Ограничения расчёта';
 
   @override
@@ -3076,6 +3094,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m9b7662cbd3 => 'Ожидался XML сборки PoE 2.';
+
+  @override
+  String ma39e392cb4(String p0) {
+    return 'Ожидался один файл $p0.';
+  }
 
   @override
   String get mc28d012be5 => 'Ожидался отчёт движка Go';
@@ -3489,6 +3512,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m9fd15a00ec => '流派配置與引擎的關聯資料已損毀';
 
   @override
+  String get m053c28b410 => 'Повреждён комплект данных GGG.';
+
+  @override
   String get m5189135a61 => '重試';
 
   @override
@@ -3835,6 +3861,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m0e33f0c5c1 => '透過 pob2mcp 編輯';
 
   @override
+  String get mda0bdfdf56 => 'Превышен размер комплекта GGG.';
+
+  @override
   String get mc97cc330c3 => 'Превышение';
 
   @override
@@ -4084,6 +4113,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m1ea3791d9d => '檢查版本...';
+
+  @override
+  String get maea8261067 => 'Проверяем комплект GGG…';
 
   @override
   String get m44fb23157e => 'Проверяем пакет…';
@@ -4757,6 +4789,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mcd4e66880d => '團體的組成發生了變化；重複傳輸';
 
   @override
+  String get mc6aaa27586 => 'Состав ограничений не изменился';
+
+  @override
   String get mc152c120ef => '介面狀態已變更，請重新取得 snapshot。';
 
   @override
@@ -4826,6 +4861,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get md17bf107c9 => '無法使用目錄';
+
+  @override
+  String get m6081d81014 =>
+      'Справочники и изображения проверены. Перезапустите приложение и движок.';
 
   @override
   String get m0414845c81 => 'Срабатывание';
@@ -5364,6 +5403,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m4d9acf3506 => '安裝組件以打開組裝體並獲得真正的計算。';
+
+  @override
+  String get m435de5b976 => 'Установить комплект';
+
+  @override
+  String get me7f32933fd => 'Установить комплект GGG из ZIP';
 
   @override
   String get mfdeaa71380 => '安裝元件';
@@ -7811,6 +7856,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m4d1b5babac => '此指令在 PoB II 編輯器中不可用。';
 
   @override
+  String get me2e88479ec => 'Комплект несовместим с этой версией движка.';
+
+  @override
   String get m0e73d7c8d1 => '捆綁引擎更新為 PoB II';
 
   @override
@@ -8203,6 +8251,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String mcfae681438(String p0) {
+    return 'Не совпала контрольная сумма $p0.';
+  }
+
+  @override
   String get ma4994eb416 => '無法啟用透過 pob2mcp 編輯。請檢查 PoB2Engine 的安裝。';
 
   @override
@@ -8471,6 +8524,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get me90bfa5f82 => '未知的彙編庫格式';
+
+  @override
+  String mf061fd0daa(String p0) {
+    return 'Неизвестный формат файла $p0.';
+  }
 
   @override
   String get m5f6fa3296b => '未知語言。';
@@ -8789,6 +8847,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m02b7a03ed5 => 'Ограничения';
 
   @override
+  String m974c74a483(String p0, String p1) {
+    return 'Ограничения · появилось $p0, исчезло $p1';
+  }
+
+  @override
   String get maec9734bfa => 'Ограничения расчёта';
 
   @override
@@ -8829,6 +8892,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m9b7662cbd3 => 'Ожидался XML сборки PoE 2.';
+
+  @override
+  String ma39e392cb4(String p0) {
+    return 'Ожидался один файл $p0.';
+  }
 
   @override
   String get mc28d012be5 => 'Ожидался отчёт движка Go';
@@ -9242,6 +9310,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m9fd15a00ec => '流派配置與引擎的關聯資料已損毀';
 
   @override
+  String get m053c28b410 => 'Повреждён комплект данных GGG.';
+
+  @override
   String get m5189135a61 => '重試';
 
   @override
@@ -9588,6 +9659,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m0e33f0c5c1 => '透過 pob2mcp 編輯';
 
   @override
+  String get mda0bdfdf56 => 'Превышен размер комплекта GGG.';
+
+  @override
   String get mc97cc330c3 => 'Превышение';
 
   @override
@@ -9837,6 +9911,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m1ea3791d9d => '檢查版本...';
+
+  @override
+  String get maea8261067 => 'Проверяем комплект GGG…';
 
   @override
   String get m44fb23157e => 'Проверяем пакет…';
@@ -10510,6 +10587,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mcd4e66880d => '團體的組成發生了變化；重複傳輸';
 
   @override
+  String get mc6aaa27586 => 'Состав ограничений не изменился';
+
+  @override
   String get mc152c120ef => '介面狀態已變更，請重新取得 snapshot。';
 
   @override
@@ -10579,6 +10659,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get md17bf107c9 => '無法使用目錄';
+
+  @override
+  String get m6081d81014 =>
+      'Справочники и изображения проверены. Перезапустите приложение и движок.';
 
   @override
   String get m0414845c81 => 'Срабатывание';
@@ -11117,6 +11201,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m4d9acf3506 => '安裝組件以打開組裝體並獲得真正的計算。';
+
+  @override
+  String get m435de5b976 => 'Установить комплект';
+
+  @override
+  String get me7f32933fd => 'Установить комплект GGG из ZIP';
 
   @override
   String get mfdeaa71380 => '安裝元件';

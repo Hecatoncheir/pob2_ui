@@ -35,6 +35,12 @@ class _Local extends LeagueService {
       if (build != null)
         'conflicts': ['Нужна проверка узла']
       else ...{
+        'issueDiff': {
+          'added': [
+            {'message': 'Новое свойство', 'path': 'group.1'},
+          ],
+          'removed': [],
+        },
         'preview': 'ok',
         'progressionSteps': 12,
         'stages': [
@@ -108,6 +114,22 @@ void main() {
       expect(find.text('Сохранить копию XML'), findsNothing);
     },
   );
+
+  testWidgets('Смена лиги показывает новые ограничения и источник', (
+    tester,
+  ) async {
+    final report = await _Local().run([]);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(child: LeagueResult(report)),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Ограничения · появилось 1, исчезло 0'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Новое свойство · group.1'), findsOneWidget);
+  });
 
   final exe = Platform.environment['POB2_LEAGUE_TEST_EXECUTABLE'];
   test('Полный снимок, повторное чтение и безопасная копия XML', () async {

@@ -978,6 +978,7 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "The MCP command failed.": (l) => l.m2120553b29,
   "Команда недоступна в редакторе PoB II.": (l) => l.m4d1b5babac,
   "The command is not available in the PoB II editor.": (l) => l.m4d1b5babac,
+  "Комплект несовместим с этой версией движка.": (l) => l.me2e88479ec,
   "Комплектный движок обновляется вместе с PoB II": (l) => l.m0e73d7c8d1,
   "The bundled engine updates with PoB II": (l) => l.m0e73d7c8d1,
   "Контрольный удар": (l) => l.m45f8788740,
@@ -1660,6 +1661,7 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Победы, %": (l) => l.m9b4c9ae587,
   "Повреждена привязка сборки к движку": (l) => l.m9fd15a00ec,
   "The build's engine binding is corrupted": (l) => l.m9fd15a00ec,
+  "Повреждён комплект данных GGG.": (l) => l.m053c28b410,
   "Повторить": (l) => l.m5189135a61,
   "Retry": (l) => l.m5189135a61,
   "Повторить действие": (l) => l.madb0c613d6,
@@ -1835,6 +1837,7 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Правила расчёта": (l) => l.maf0775da51,
   "Правки через pob2mcp": (l) => l.m0e33f0c5c1,
   "Edit via pob2mcp": (l) => l.m0e33f0c5c1,
+  "Превышен размер комплекта GGG.": (l) => l.mda0bdfdf56,
   "Превышение": (l) => l.mc97cc330c3,
   "Предел": (l) => l.ma1af764818,
   "Предел блока": (l) => l.m25e5b2df3e,
@@ -1941,6 +1944,7 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Check text to see description and compatibility": (l) => l.m21d9ad659d,
   "Проверяем выпуски…": (l) => l.m1ea3791d9d,
   "Checking the releases...": (l) => l.m1ea3791d9d,
+  "Проверяем комплект GGG…": (l) => l.maea8261067,
   "Проверяем пакет…": (l) => l.m44fb23157e,
   "Проверяем профиль…": (l) => l.m1d1347fc69,
   "Checking the profile...": (l) => l.m1d1347fc69,
@@ -2299,6 +2303,7 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Состав группы изменился; повторите перенос": (l) => l.mcd4e66880d,
   "The composition of the group has changed; repeat the transfer": (l) =>
       l.mcd4e66880d,
+  "Состав ограничений не изменился": (l) => l.mc6aaa27586,
   "Состояние интерфейса устарело. Запросите snapshot заново.": (l) =>
       l.mc152c120ef,
   "The interface state is stale. Request a new snapshot.": (l) => l.mc152c120ef,
@@ -2327,6 +2332,9 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Способ расчёта порогов": (l) => l.m2c0acb668e,
   "Справочник недоступен": (l) => l.md17bf107c9,
   "Catalog unavailable": (l) => l.md17bf107c9,
+  "Справочники и изображения проверены. Перезапустите приложение и движок.": (
+    l,
+  ) => l.m6081d81014,
   "Срабатывание": (l) => l.m0414845c81,
   "Срабатываний ловушек": (l) => l.m4ee866b04f,
   "Срабатываний метакамней": (l) => l.mbc5f459d18,
@@ -2586,6 +2594,8 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   ) => l.m4d9acf3506,
   "Install the components to open a build and calculate its stats.": (l) =>
       l.m4d9acf3506,
+  "Установить комплект": (l) => l.m435de5b976,
+  "Установить комплект GGG из ZIP": (l) => l.me7f32933fd,
   "Установить компоненты": (l) => l.mfdeaa71380,
   "Install components": (l) => l.mfdeaa71380,
   "Установка не найдена. Запустите PoB II из меню приложений или скачайте установщик со страницы выпусков. Переносные и тестовые копии обновляются вручную.":
@@ -2920,6 +2930,10 @@ final uiPatternTranslations = <UiRule>[
     (l, args) => l.mdbe17974dd(args[0]),
   ),
   UiRule(
+    "Ограничения · появилось {p0}, исчезло {p1}",
+    (l, args) => l.m974c74a483(args[0], args[1]),
+  ),
+  UiRule(
     "Не удалось прочитать изображения: {p0}",
     (l, args) => l.mfdddf71553(args[0]),
   ),
@@ -2986,6 +3000,10 @@ final uiPatternTranslations = <UiRule>[
   UiRule(
     "Не удалось загрузить перевод: {p0}",
     (l, args) => l.m4b1c83eb15(args[0]),
+  ),
+  UiRule(
+    "Не совпала контрольная сумма {p0}.",
+    (l, args) => l.mcfae681438(args[0]),
   ),
   UiRule(
     "Атак в секунду {p0} · Крит. шанс {p1}%",
@@ -3079,6 +3097,7 @@ final uiPatternTranslations = <UiRule>[
     "Unknown PoB II scene mode: {p0}",
     (l, args) => l.mfa6babce61(args[0]),
   ),
+  UiRule("Неизвестный формат файла {p0}.", (l, args) => l.mf061fd0daa(args[0])),
   UiRule(
     "Данные расчёта · {p0} · Steam {p1}",
     (l, args) => l.m753a422b91(args[0], args[1]),
@@ -3137,6 +3156,7 @@ final uiPatternTranslations = <UiRule>[
   UiRule("Сопротивление огню, %{p0}", (l, args) => l.m93b5aedcc4(args[0])),
   UiRule("Failed to read node: {p0}", (l, args) => l.mbefc941808(args[0])),
   UiRule("Спецификация дерева {p0}", (l, args) => l.mf534a9d6b4(args[0])),
+  UiRule("Ожидался один файл {p0}.", (l, args) => l.ma39e392cb4(args[0])),
   UiRule(
     "{p0} · {p1} / {p2} · не хватает {p3}",
     (l, args) => l.m0f9f791b0d(args[0], args[1], args[2], args[3]),

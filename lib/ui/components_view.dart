@@ -11,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/engine_components.dart';
 import '../data/engine_maintenance.dart';
 import '../data/game_pack.dart';
+import '../data/game_bundle.dart';
 import '../data/process_service.dart';
 
 import 'app_update_cubit.dart';
@@ -132,6 +133,10 @@ class _ComponentsViewState extends State<ComponentsView> {
         model,
         enabled: !_busy,
         packages: [
+          OutlinedButton(
+            onPressed: _busy ? null : _installBundle,
+            child: const AppText('Установить комплект GGG из ZIP'),
+          ),
           for (final kind in GameFile.values)
             _pack(GamePack(model.components.store.root, kind)),
         ],
@@ -280,6 +285,18 @@ class _ComponentsViewState extends State<ComponentsView> {
         await GamePack.downloadTree(pack.root);
         _message = 'Изображения дерева сохранены. Перезапустите приложение.';
       });
+
+  Future<void> _installBundle() => _run('Проверяем комплект GGG…', () async {
+    final file = await openFile(
+      confirmButtonText: 'Установить комплект',
+      acceptedTypeGroups: [
+        const XTypeGroup(label: 'pob2-data.zip', extensions: ['zip']),
+      ],
+    );
+    if (file == null) return;
+    await GameBundle(model.components.store.root).install(File(file.path));
+    _message = 'Справочники и изображения проверены. Перезапустите приложение и движок.';
+  });
 
   Future<void> _installPack(GamePack pack) => _run(
     'Проверяем пакет…',

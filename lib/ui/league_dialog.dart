@@ -186,6 +186,8 @@ class LeagueResult extends StatelessWidget {
           Text('Проверено этапов прокачки · $count'),
         if (data['stages'] case final List<dynamic> stages)
           _StageList(stages.cast<LeagueJson>()),
+        if (data['issueDiff'] case final LeagueJson changes)
+          _IssueDiff(changes),
         _messages('Перенос остановлен', data['conflicts']),
         _messages('Изменения в сборке', data['affected']),
         if (data['after'] is LeagueJson) _Numbers(data),
@@ -206,6 +208,34 @@ class LeagueResult extends StatelessWidget {
       child: SelectableText('$title\n• ${values.join("\n• ")}'),
     );
   }
+}
+
+class _IssueDiff extends StatelessWidget {
+  const _IssueDiff(this.diff);
+  final LeagueJson diff;
+
+  @override
+  Widget build(BuildContext context) {
+    final added = (diff['added'] as List).cast<LeagueJson>();
+    final removed = (diff['removed'] as List).cast<LeagueJson>();
+    if (added.isEmpty && removed.isEmpty)
+      return const Text('Состав ограничений не изменился');
+    return ExpansionTile(
+      tilePadding: EdgeInsets.zero,
+      title: Text(
+        'Ограничения · появилось ${added.length}, исчезло ${removed.length}',
+      ),
+      children: [
+        for (final issue in added) _row('+', issue),
+        for (final issue in removed) _row('−', issue),
+      ],
+    );
+  }
+
+  Widget _row(String marker, LeagueJson issue) => Align(
+    alignment: Alignment.centerLeft,
+    child: SelectableText('$marker ${issue["message"]} · ${issue["path"]}'),
+  );
 }
 
 class _Group extends StatelessWidget {
@@ -324,6 +354,8 @@ class _StageList extends StatelessWidget {
         ].join('   '),
       ),
       children: [
+        if (stage['issueDiff'] case final LeagueJson changes)
+          _IssueDiff(changes),
         _Numbers({
           'before': before?['stats'],
           'after': stats,

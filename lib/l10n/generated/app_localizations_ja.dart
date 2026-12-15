@@ -2062,6 +2062,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m4d1b5babac => 'このコマンドは PoB II エディタでは使用できません。';
 
   @override
+  String get me2e88479ec => 'Комплект несовместим с этой версией движка.';
+
+  @override
   String get m0e73d7c8d1 => 'バンドルされたエンジンは PoB II で更新されます';
 
   @override
@@ -2454,6 +2457,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String mcfae681438(String p0) {
+    return 'Не совпала контрольная сумма $p0.';
+  }
+
+  @override
   String get ma4994eb416 =>
       'pob2mcp による編集を有効にできませんでした。PoB2Engine のインストールを確認してください。';
 
@@ -2723,6 +2731,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get me90bfa5f82 => '不明なアセンブリ ライブラリ形式';
+
+  @override
+  String mf061fd0daa(String p0) {
+    return 'Неизвестный формат файла $p0.';
+  }
 
   @override
   String get m5f6fa3296b => '不明な言語です。';
@@ -3042,6 +3055,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m02b7a03ed5 => 'Ограничения';
 
   @override
+  String m974c74a483(String p0, String p1) {
+    return 'Ограничения · появилось $p0, исчезло $p1';
+  }
+
+  @override
   String get maec9734bfa => 'Ограничения расчёта';
 
   @override
@@ -3082,6 +3100,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m9b7662cbd3 => 'Ожидался XML сборки PoE 2.';
+
+  @override
+  String ma39e392cb4(String p0) {
+    return 'Ожидался один файл $p0.';
+  }
 
   @override
   String get mc28d012be5 => 'Ожидался отчёт движка Go';
@@ -3496,6 +3519,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m9fd15a00ec => 'ビルドとエンジンの関連付けが破損しています';
 
   @override
+  String get m053c28b410 => 'Повреждён комплект данных GGG.';
+
+  @override
   String get m5189135a61 => '再試行';
 
   @override
@@ -3842,6 +3868,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m0e33f0c5c1 => 'pob2mcp で編集';
 
   @override
+  String get mda0bdfdf56 => 'Превышен размер комплекта GGG.';
+
+  @override
   String get mc97cc330c3 => 'Превышение';
 
   @override
@@ -4091,6 +4120,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m1ea3791d9d => 'リリースを確認しています...';
+
+  @override
+  String get maea8261067 => 'Проверяем комплект GGG…';
 
   @override
   String get m44fb23157e => 'Проверяем пакет…';
@@ -4765,6 +4797,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mcd4e66880d => 'グループの構成が変更されました。転送を繰り返す';
 
   @override
+  String get mc6aaa27586 => 'Состав ограничений не изменился';
+
+  @override
   String get mc152c120ef => '画面の状態が変わりました。snapshotを再取得してください。';
 
   @override
@@ -4834,6 +4869,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get md17bf107c9 => 'カタログを利用できません';
+
+  @override
+  String get m6081d81014 =>
+      'Справочники и изображения проверены. Перезапустите приложение и движок.';
 
   @override
   String get m0414845c81 => 'Срабатывание';
@@ -5372,6 +5411,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m4d9acf3506 => 'コンポーネントをインストールしてアセンブリを開き、実際の計算を取得します。';
+
+  @override
+  String get m435de5b976 => 'Установить комплект';
+
+  @override
+  String get me7f32933fd => 'Установить комплект GGG из ZIP';
 
   @override
   String get mfdeaa71380 => 'コンポーネントをインストール';

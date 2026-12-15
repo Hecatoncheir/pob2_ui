@@ -3461,6 +3461,11 @@
     "description": "Команда недоступна в редакторе PoB II.",
     "placeholders": {}
   },
+  "me2e88479ec": "Комплект несовместим с этой версией движка.",
+  "@me2e88479ec": {
+    "description": "Комплект несовместим с этой версией движка.",
+    "placeholders": {}
+  },
   "m0e73d7c8d1": "The bundled engine updates with PoB II",
   "@m0e73d7c8d1": {
     "description": "Комплектный движок обновляется вместе с PoB II",
@@ -4114,6 +4119,15 @@
       }
     }
   },
+  "mcfae681438": "Не совпала контрольная сумма {p0}.",
+  "@mcfae681438": {
+    "description": "Не совпала контрольная сумма {p0}.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "ma4994eb416": "Could not enable editing via pob2mcp. Check the PoB2Engine installation.",
   "@ma4994eb416": {
     "description": "Не удалось включить правки через pob2mcp. Проверьте установку PoB2Engine.",
@@ -4575,6 +4589,15 @@
   "@me90bfa5f82": {
     "description": "Неизвестный формат библиотеки сборок",
     "placeholders": {}
+  },
+  "mf061fd0daa": "Неизвестный формат файла {p0}.",
+  "@mf061fd0daa": {
+    "description": "Неизвестный формат файла {p0}.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "m5f6fa3296b": "Unknown language.",
   "@m5f6fa3296b": {
@@ -5104,6 +5127,18 @@
     "description": "Ограничения",
     "placeholders": {}
   },
+  "m974c74a483": "Ограничения · появилось {p0}, исчезло {p1}",
+  "@m974c74a483": {
+    "description": "Ограничения · появилось {p0}, исчезло {p1}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
   "maec9734bfa": "Ограничения расчёта",
   "@maec9734bfa": {
     "description": "Ограничения расчёта",
@@ -5172,6 +5207,15 @@
   "@m9b7662cbd3": {
     "description": "Ожидался XML сборки PoE 2.",
     "placeholders": {}
+  },
+  "ma39e392cb4": "Ожидался один файл {p0}.",
+  "@ma39e392cb4": {
+    "description": "Ожидался один файл {p0}.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "mc28d012be5": "Ожидался отчёт движка Go",
   "@mc28d012be5": {
@@ -5865,6 +5909,11 @@
     "description": "Повреждена привязка сборки к движку",
     "placeholders": {}
   },
+  "m053c28b410": "Повреждён комплект данных GGG.",
+  "@m053c28b410": {
+    "description": "Повреждён комплект данных GGG.",
+    "placeholders": {}
+  },
   "m5189135a61": "Retry",
   "@m5189135a61": {
     "description": "Повторить",
@@ -6437,6 +6486,11 @@
     "description": "Правки через pob2mcp",
     "placeholders": {}
   },
+  "mda0bdfdf56": "Превышен размер комплекта GGG.",
+  "@mda0bdfdf56": {
+    "description": "Превышен размер комплекта GGG.",
+    "placeholders": {}
+  },
   "mc97cc330c3": "Превышение",
   "@mc97cc330c3": {
     "description": "Превышение",
@@ -6855,6 +6909,11 @@
   "m1ea3791d9d": "Checking the releases...",
   "@m1ea3791d9d": {
     "description": "Проверяем выпуски…",
+    "placeholders": {}
+  },
+  "maea8261067": "Проверяем комплект GGG…",
+  "@maea8261067": {
+    "description": "Проверяем комплект GGG…",
     "placeholders": {}
   },
   "m44fb23157e": "Проверяем пакет…",
@@ -7982,6 +8041,11 @@
     "description": "Состав группы изменился; повторите перенос",
     "placeholders": {}
   },
+  "mc6aaa27586": "Состав ограничений не изменился",
+  "@mc6aaa27586": {
+    "description": "Состав ограничений не изменился",
+    "placeholders": {}
+  },
   "mc152c120ef": "The interface state is stale. Request a new snapshot.",
   "@mc152c120ef": {
     "description": "Состояние интерфейса устарело. Запросите snapshot заново.",
@@ -8101,6 +8165,11 @@
   "md17bf107c9": "Catalog unavailable",
   "@md17bf107c9": {
     "description": "Справочник недоступен",
+    "placeholders": {}
+  },
+  "m6081d81014": "Справочники и изображения проверены. Перезапустите приложение и движок.",
+  "@m6081d81014": {
+    "description": "Справочники и изображения проверены. Перезапустите приложение и движок.",
     "placeholders": {}
   },
   "m0414845c81": "Срабатывание",
@@ -9018,6 +9087,16 @@
   "m4d9acf3506": "Install the components to open a build and calculate its stats.",
   "@m4d9acf3506": {
     "description": "Установите компоненты, чтобы открыть сборку и получить настоящий расчёт.",
+    "placeholders": {}
+  },
+  "m435de5b976": "Установить комплект",
+  "@m435de5b976": {
+    "description": "Установить комплект",
+    "placeholders": {}
+  },
+  "me7f32933fd": "Установить комплект GGG из ZIP",
+  "@me7f32933fd": {
+    "description": "Установить комплект GGG из ZIP",
     "placeholders": {}
   },
   "mfdeaa71380": "Install components",
