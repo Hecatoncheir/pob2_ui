@@ -7,6 +7,7 @@ import 'package:pob2_ui/domain/encounter_settings.dart';
 import 'package:pob2_ui/ui/calculation_diagnostics.dart';
 import 'package:pob2_ui/ui/core/spark_theme.dart';
 import 'package:pob2_ui/ui/opponent_picker.dart';
+import 'package:pob2_ui/ui/report_views.dart';
 import 'package:pob2_ui/ui/window_frame.dart';
 
 void main() {
@@ -245,5 +246,93 @@ void main() {
     expect(field.selection(null), isNull);
     expect(field.parse('', false), isFalse);
     expect(() => field.parse('', null), throwsFormatException);
+  });
+  testWidgets('Путь и категория позволяют различить одинаковые сообщения', (
+    tester,
+  ) async {
+    final report = BuildReport.fromJson({
+      'source': 'ggg-native',
+      'issues': [
+        for (final id in [123, 123, 456])
+          {'code': 'unsupported', 'path': 'tree.$id', 'message': 'Пропуск'},
+        {
+          'code': 'resource',
+          'path': 'rotation.cost',
+          'message': 'Не хватает маны',
+        },
+      ],
+      'warnings': ['Пропуск', 'Не хватает маны'],
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: Spark.theme(),
+        home: Scaffold(body: CalculationDiagnostics(report)),
+      ),
+    );
+    expect(find.text('Пропуск'), findsNWidgets(2));
+    expect(find.text('Ресурсы · 1'), findsOneWidget);
+    final field = find.byType(TextField);
+    final top = tester.getTopLeft(field);
+    await tester.enterText(field, 'TREE.456');
+    await tester.pumpAndSettle();
+    expect(find.text('Пропуск'), findsOneWidget);
+    expect(find.text('Не хватает маны'), findsNothing);
+    expect(tester.getTopLeft(field), top);
+    await tester.tap(find.byTooltip('Очистить поиск'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(DropdownButton<String>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ресурсы').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Не хватает маны'), findsOneWidget);
+    expect(find.text('Пропуск'), findsNothing);
+    await tester.enterText(field, 'tree');
+    await tester.pumpAndSettle();
+    expect(find.text('Ничего не найдено'), findsOneWidget);
+  });
+  testWidgets('В длинном отчёте поиск и кнопка закрытия остаются на месте', (
+    tester,
+  ) async {
+    final report = BuildReport.fromJson({
+      'source': 'ggg-native',
+      'stats': {'Life': 1000},
+      'issues': [
+        for (var i = 1; i <= 38; i++)
+          {
+            'code': 'missing',
+            'path': 'config.option$i',
+            'message': 'Условие $i',
+          },
+      ],
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: Spark.theme(),
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(
+              onPressed: () => showWarnings(context, report),
+              child: const Text('Отчёт'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Отчёт'));
+    await tester.pumpAndSettle();
+    final field = find.byType(TextField);
+    final close = find.text('Закрыть');
+    final header = tester.getTopLeft(field);
+    final footer = tester.getTopLeft(close);
+    await tester.drag(find.text('Условие 1'), const Offset(0, -300));
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(field), header);
+    await tester.enterText(field, 'option38');
+    await tester.pumpAndSettle();
+    expect(find.text('Условие 38').hitTestable(), findsOneWidget);
+    expect(tester.getTopLeft(close), footer);
+    await tester.tap(close);
+    await tester.pumpAndSettle();
+    expect(field, findsNothing);
   });
 }

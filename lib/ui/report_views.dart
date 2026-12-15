@@ -573,8 +573,9 @@ void showWarnings(BuildContext context, BuildReport report) =>
       AlertDialog(
         title: const AppText('Полнота расчёта'),
         content: SizedBox(
-          width: 500,
-          child: SingleChildScrollView(child: CalculationDiagnostics(report)),
+          width: 560,
+          height: 560,
+          child: CalculationDiagnostics(report),
         ),
         actions: [const DialogCloseButton(label: 'Закрыть')],
       ),

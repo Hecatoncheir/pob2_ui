@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../domain/build_report.dart';
 import '../domain/encounter_settings.dart';
 import 'core/app_text.dart';
+import 'core/ui_translation.dart';
 import 'core/spark_theme.dart';
 import 'core/panels.dart';
 
@@ -26,60 +27,192 @@ class CalculationDiagnostics extends StatelessWidget {
   }
 
   @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      if (report.auditStats.isNotEmpty)
+        OutlinedButton.icon(
+          onPressed: () => _copy(context),
+          icon: const Icon(Icons.copy, size: 16),
+          label: const AppText('Скопировать показатели для сверки'),
+        ),
+      const SizedBox(height: 8),
+      Expanded(child: _DiagnosticsBrowser(report)),
+    ],
+  );
+}
+
+const _categories = {
+  'missing': 'Требуются данные',
+  'unsupported': 'Не поддерживается',
+  'resource': 'Ресурсы',
+  'other': 'Другие предупреждения',
+  'estimate': 'Приблизительно',
+  'calculated': 'Учтено',
+  'info': 'Пояснения',
+};
+
+typedef _Line = ({String code, String path, String message});
+
+Map<String, Set<_Line>> _diagnostics(BuildReport report) {
+  final groups = <String, Set<_Line>>{};
+  final warnings = report.warnings.toSet();
+  for (final issue in jsonRows(report.raw['issues'])) {
+    final text = cleanPoB('${issue['message'] ?? ''}');
+    if (text.isEmpty) continue;
+    final code = '${issue['code'] ?? ''}';
+    final category = _categories.containsKey(code) ? code : 'other';
+    final path = '${issue['path'] ?? ''}';
+    groups.putIfAbsent(category, () => {}).add((
+      code: code,
+      path: path,
+      message: text,
+    ));
+    warnings.remove(text);
+  }
+  for (final text in warnings) {
+    groups.putIfAbsent('other', () => {}).add((
+      code: 'other',
+      path: '',
+      message: text,
+    ));
+  }
+  return groups;
+}
+
+class _DiagnosticsBrowser extends StatefulWidget {
+  const _DiagnosticsBrowser(this.report);
+  final BuildReport report;
+  @override
+  State<_DiagnosticsBrowser> createState() => _DiagnosticsBrowserState();
+}
+
+class _DiagnosticsBrowserState extends State<_DiagnosticsBrowser> {
+  final search = TextEditingController();
+  String category = '';
+  String query = '';
+
+  @override
+  void dispose() {
+    search.dispose();
+    super.dispose();
+  }
+
+  void _search(String value) =>
+      setState(() => query = value.trim().toLowerCase());
+
+  bool _matches(_Line line) {
+    if (query.isEmpty) return true;
+    final translated = translateUi(context, line.message);
+    return '${line.code} ${line.path} ${line.message} $translated'
+        .toLowerCase()
+        .contains(query);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final issues = jsonRows(report.raw['issues']);
-    final groups = <String, Set<String>>{};
-    final warnings = report.warnings.toSet();
-    for (final issue in issues) {
-      final text = cleanPoB('${issue["message"]}');
-      final key = switch (issue['code']) {
-        'missing' => 'Требуются данные',
-        'estimate' => 'Приблизительно',
-        'info' => 'Пояснения',
-        'calculated' => 'Учтено',
-        _ => 'Не поддерживается',
-      };
-      groups.putIfAbsent(key, () => {}).add(text);
-      warnings.remove(text);
-    }
-    if (warnings.isNotEmpty) groups['Другие предупреждения'] = warnings;
+    final groups = _diagnostics(widget.report);
+    final selected = groups.containsKey(category) ? category : '';
+    final matches = {
+      for (final key in _categories.keys)
+        if ((selected.isEmpty || selected == key) && groups.containsKey(key))
+          key: groups[key]!.where(_matches).toList(),
+    }..removeWhere((_, lines) => lines.isEmpty);
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (report.auditStats.isNotEmpty)
-          OutlinedButton.icon(
-            onPressed: () => _copy(context),
-            icon: const Icon(Icons.copy, size: 16),
-            label: const AppText('Скопировать показатели для сверки'),
-          ),
+        if (groups.isNotEmpty) _filters(groups, selected),
         const SizedBox(height: 8),
-        if (report.warnings.isEmpty)
-          const AppText(
-            'Нет пропущенных условий или свойств, известных движку. Сверка с игрой пока не выполнена.',
+        Expanded(
+          child: SingleChildScrollView(
+            key: ValueKey((selected, query)),
+            primary: false,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (matches.isEmpty && groups.isNotEmpty)
+                  const AppText('Ничего не найдено')
+                else if (query.isEmpty &&
+                    selected.isEmpty &&
+                    widget.report.warnings.isEmpty &&
+                    !groups.keys.any(
+                      const {
+                        'missing',
+                        'resource',
+                        'unsupported',
+                        'other',
+                      }.contains,
+                    ))
+                  const AppText(
+                    'Нет пропущенных условий или свойств, известных движку. Сверка с игрой пока не выполнена.',
+                  ),
+                for (final entry in matches.entries)
+                  _group(entry.key, entry.value),
+              ],
+            ),
           ),
-        for (final title in const [
-          'Требуются данные',
-          'Не поддерживается',
-          'Другие предупреждения',
-          'Приблизительно',
-          'Учтено',
-          'Пояснения',
-        ])
-          if (groups[title] case final lines?) _group(context, title, lines),
+        ),
       ],
     );
   }
 
-  Widget _group(BuildContext context, String title, Set<String> lines) {
+  Widget _filters(Map<String, Set<_Line>> groups, String selected) => Row(
+    children: [
+      Expanded(
+        child: TextField(
+          controller: search,
+          onChanged: _search,
+          decoration: InputDecoration(
+            hintText: translateUi(context, 'Поиск'),
+            prefixIcon: const Icon(Icons.search, size: 18),
+            suffixIcon: search.text.isEmpty
+                ? null
+                : IconButton(
+                    tooltip: translateUi(context, 'Очистить поиск'),
+                    onPressed: () {
+                      search.clear();
+                      _search('');
+                    },
+                    icon: const Icon(Icons.clear, size: 18),
+                  ),
+          ),
+        ),
+      ),
+      const SizedBox(width: 12),
+      Expanded(
+        child: DropdownButton<String>(
+          value: selected,
+          isExpanded: true,
+          items: [
+            const DropdownMenuItem(value: '', child: AppText('Все')),
+            for (final key in _categories.keys)
+              if (groups.containsKey(key))
+                DropdownMenuItem(
+                  value: key,
+                  child: AppText(
+                    _categories[key]!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+          ],
+          onChanged: (key) => setState(() => category = key ?? ''),
+        ),
+      ),
+    ],
+  );
+
+  Widget _group(String key, List<_Line> lines) {
     final colors = Spark.of(context);
-    final color = switch (title) {
-      'Требуются данные' || 'Приблизительно' => colors.warning,
-      'Не поддерживается' => colors.danger,
-      'Учтено' => colors.green,
+    final color = switch (key) {
+      'missing' || 'estimate' || 'resource' => colors.warning,
+      'unsupported' => colors.danger,
+      'calculated' => colors.green,
       _ => colors.muted,
     };
+    final title = _categories[key]!;
     return Padding(
-      padding: const EdgeInsets.only(top: 14),
+      padding: const EdgeInsets.only(top: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -87,11 +220,15 @@ class CalculationDiagnostics extends StatelessWidget {
             '$title · ${lines.length}',
             style: TextStyle(fontWeight: FontWeight.w700, color: color),
           ),
-          for (final text in lines)
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: AppText(text),
-            ),
+          for (final line in lines) ...[
+            const SizedBox(height: 10),
+            AppText(line.message),
+            if (line.path.isNotEmpty)
+              SelectableText(
+                line.path,
+                style: TextStyle(fontSize: 12, color: colors.muted),
+              ),
+          ],
         ],
       ),
     );
