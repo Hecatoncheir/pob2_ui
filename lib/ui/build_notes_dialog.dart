@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'core/app_text.dart';
+import 'core/markdown_document.dart';
+import 'core/markdown_editor.dart';
 import 'core/motion.dart';
 import 'core/spark_theme.dart';
 import 'notes_cubit.dart';
@@ -29,15 +31,21 @@ class _BuildNotesDialogState extends State<_BuildNotesDialog> {
     write: widget.model.sharedNotesEditor(widget.id),
   );
   final controller = TextEditingController();
+  bool _initialPreview = false;
   bool _allowClose = false;
   bool _closing = false;
 
   @override
   void initState() {
     super.initState();
-    notes.load().then((_) {
-      if (mounted) controller.text = notes.state.text;
-    });
+    _load();
+  }
+
+  Future<void> _load() async {
+    await notes.load();
+    if (!mounted) return;
+    controller.text = notes.state.text;
+    _initialPreview = hasMarkdown(controller.text);
   }
 
   @override
@@ -62,21 +70,31 @@ class _BuildNotesDialogState extends State<_BuildNotesDialog> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SizedBox(
-                height: 280,
-                child: TextField(
-                  key: const Key('build-notes'),
-                  controller: controller,
-                  enabled: !state.loading && notes.canEdit,
-                  onChanged: notes.edit,
-                  expands: true,
-                  minLines: null,
-                  maxLines: null,
-                  textAlignVertical: TextAlignVertical.top,
-                  keyboardType: TextInputType.multiline,
-                  decoration: const InputDecoration(
-                    hint: AppText('Планы, предметы, варианты развития…'),
-                  ),
+              Flexible(
+                child: SizedBox(
+                  height: 356,
+                  child: state.loading
+                      ? const Center(child: CircularProgressIndicator())
+                      : MarkdownEditor(
+                          initialPreview: _initialPreview,
+                          preview: (_) => MarkdownDocument(controller.text),
+                          editor: TextField(
+                            key: const Key('build-notes'),
+                            controller: controller,
+                            enabled: notes.canEdit,
+                            onChanged: notes.edit,
+                            expands: true,
+                            minLines: null,
+                            maxLines: null,
+                            textAlignVertical: TextAlignVertical.top,
+                            keyboardType: TextInputType.multiline,
+                            decoration: const InputDecoration(
+                              hint: AppText(
+                                'Планы, предметы, варианты развития…',
+                              ),
+                            ),
+                          ),
+                        ),
                 ),
               ),
               const SizedBox(height: 10),
@@ -120,8 +138,7 @@ class _BuildNotesDialogState extends State<_BuildNotesDialog> {
 
   Future<void> _retryOrFinish() async {
     if (!notes.canEdit) {
-      await notes.load();
-      if (mounted) controller.text = notes.state.text;
+      await _load();
       return;
     }
     await _finish();

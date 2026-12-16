@@ -7,6 +7,7 @@ import '../domain/build_report.dart';
 import '../domain/tree_progression.dart';
 import 'build_charts.dart';
 import 'core/app_text.dart';
+import 'core/markdown_label.dart';
 import 'core/motion.dart';
 import 'core/panels.dart';
 import 'core/spark_theme.dart';
@@ -102,9 +103,8 @@ class ProgressionCharts extends StatelessWidget {
         children: [
           _header(context, i, narrow),
           gap,
-          AppText(
+          MarkdownLabel(
             steps[i].title.isEmpty ? 'Этап ${i + 1}' : steps[i].title,
-            localize: false,
             style: TextStyle(color: Spark.of(context).muted),
           ),
           gap,
@@ -200,9 +200,8 @@ class ProgressionCharts extends StatelessWidget {
                   style: Theme.of(context).textTheme.labelSmall
                       ?.copyWith(letterSpacing: 1.4),
                 ),
-                AppText(
+                MarkdownLabel(
                   title,
-                  localize: false,
                   style: Theme.of(context).textTheme.titleLarge,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -246,9 +245,8 @@ class ProgressionCharts extends StatelessWidget {
               for (final (j, step) in steps.indexed)
                 PopupMenuItem(
                   value: j,
-                  child: AppText(
+                  child: MarkdownLabel(
                     '${j + 1}. Ур. ${step.level} · ${step.title}',
-                    localize: false,
                   ),
                 ),
             ],

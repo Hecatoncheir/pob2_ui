@@ -90,6 +90,8 @@ class ConditionDefinition {
       'enemyIgniteDPS' || 'enemyEnergyShield' => (0, 1000000000000),
       'initialShield' => (0, 1000000000),
       'rotationSeconds' => (1, 120),
+      'reloadRollSeconds' => (0, 60),
+      'crossbowKills' => (0, 1000),
       'enemyArmourBreakRemaining' => (0.01, 120),
       'enemyArmour' ||
       'enemyArmourBreak' ||
@@ -147,7 +149,8 @@ class ConditionDefinition {
       'witheredStacks' => (0, 10),
       'electrocutionThreshold' ||
       'freezeThreshold' ||
-      'enemyAilmentThreshold' => (1, 1000000000000),
+      'enemyHeavyStunThreshold' ||
+      'enemyAilmentThreshold' => (1, 1000000000),
       _ => null,
     };
     if (range != null && (value < range.$1 || value > range.$2)) {

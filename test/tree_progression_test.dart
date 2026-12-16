@@ -522,6 +522,54 @@ void main() {
     },
   );
 
+  testWidgets(
+    'Разметка этапа и задачи с флажками проходят через редактор и план',
+    (tester) async {
+      final repository = _MemoryRepository();
+      final bloc = TreeProgressionBloc(repository)
+        ..add(const TreeProgressionOpened());
+      addTearDown(bloc.close);
+      await _mountPlan(tester, bloc);
+      await _tapVisible(tester, find.text('Режим прохождения'));
+      await _tapVisible(tester, find.text('Следующий этап'));
+      await _tapVisible(tester, find.byTooltip('Изменить этап'));
+      const title = '**Акт 2**';
+      const note = '    +30 к силе\n\n## Защита\n\n- *Броня*\n';
+      const tasks = '- [x] **Взять узел**\n- [ ] Сменить *кольцо*';
+      final taskField = find.byKey(const Key('progression-tasks'));
+      await tester.enterText(find.byKey(const Key('progression-title')), title);
+      await tester.enterText(find.byKey(const Key('progression-note')), note);
+      await tester.enterText(taskField, tasks);
+      final size = tester.getSize(find.byType(AlertDialog));
+      await _tapVisible(tester, find.text('Предпросмотр'));
+      expect(tester.getSize(find.byType(AlertDialog)), size);
+      expect(find.text('Защита', findRichText: true), findsWidgets);
+      expect(find.text('Взять узел'), findsOneWidget);
+      await _tapVisible(tester, find.text('Markdown'));
+      expect(tester.widget<TextFormField>(taskField).controller!.text, tasks);
+      await _tapVisible(tester, find.text('Сохранить'));
+      final step = repository.steps.single;
+      expect(step.title, title);
+      expect(step.note, note);
+      expect(step.tasks, [
+        (text: '**Взять узел**', done: true),
+        (text: 'Сменить *кольцо*', done: false),
+      ]);
+      expect(find.text('Акт 2'), findsWidgets);
+      expect(find.text('Защита', findRichText: true), findsWidgets);
+      await _tapVisible(tester, find.text('Сменить кольцо'));
+      expect(repository.steps.single.tasks.last.done, isTrue);
+      await _tapVisible(tester, find.byTooltip('Изменить этап'));
+      expect(
+        tester.widget<TextFormField>(taskField).controller!.text,
+        contains('- [x] Сменить *кольцо*'),
+      );
+      await _tapVisible(tester, find.text('Сохранить'));
+      expect(repository.steps.single.tasks.every((t) => t.done), isTrue);
+      expect(repository.steps.single.note, note);
+    },
+  );
+
   testWidgets('Обновление одной части сохраняет план и отметки прохождения', (
     tester,
   ) async {

@@ -1,4 +1,5 @@
 import 'core/app_text.dart';
+import 'core/markdown_label.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -175,9 +176,11 @@ class _LibraryViewState extends State<LibraryView> {
       .library
       .entries
       .where(
-        (entry) => '${entry.title} ${entry.characterClass}'
-            .toLowerCase()
-            .contains(query),
+        (entry) =>
+            '${entry.title} ${entry.characterClass}'.toLowerCase().contains(
+              query,
+            ) ||
+            plainMarkdownLabel(entry.title).toLowerCase().contains(query),
       )
       .toList();
   Widget _results(BuildContext context, String query) {
@@ -262,9 +265,8 @@ class _BuildCard extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 16),
-        AppText(
+        MarkdownLabel(
           entry.title,
-          localize: false,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: Theme.of(context).textTheme.titleLarge,
@@ -357,7 +359,7 @@ class _BuildCard extends StatelessWidget {
       context,
       AlertDialog(
         title: const AppText('Удалить сборку?'),
-        content: AppText(entry.title, localize: false),
+        content: MarkdownLabel(entry.title),
         actions: [
           TextButton(
             autofocus: true,

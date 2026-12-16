@@ -6,6 +6,7 @@ import '../domain/build_report.dart';
 import '../domain/combat_timeline.dart';
 import 'combat_plot.dart';
 import 'core/app_text.dart';
+import 'core/markdown_label.dart';
 import 'core/panels.dart';
 
 class CombatLog extends StatefulWidget {
@@ -35,7 +36,11 @@ class _CombatLogState extends State<CombatLog> {
     final events = timeline.events;
     if (events.isEmpty) return const SizedBox.shrink();
     final selected = events.where(_inRange).toList();
-    final names = {for (final g in widget.report.groups) g['id']: g['label']};
+    final names = {
+      for (final g in widget.report.groups)
+        if (g['label'] case final String label)
+          g['id']: plainMarkdownLabel(label),
+    };
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: PanelExpansionTile(

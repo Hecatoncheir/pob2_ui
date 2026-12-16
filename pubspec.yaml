@@ -20,6 +20,7 @@ dependencies:
   fixnum: 1.1.1
   grpc: 5.2.0
   intl: ^0.20.3
+  markdown: 7.4.0
   material_ui: ^1.11.1
   path: 1.9.1
   pob2_engine_api:

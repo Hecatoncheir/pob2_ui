@@ -28,7 +28,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get med561ecfbc => ' · шаблон GGG';
 
   @override
+  String get mbf2cef53b5 => ' м';
+
+  @override
   String get md947b52fed => ' на всех этапах';
+
+  @override
+  String get mddae8eb8bf => ' с';
 
   @override
   String get m49de42d331 => '+ Дух';
@@ -304,11 +310,12 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get m65606b8f10 => 'Авто по уровню цели';
+  String m29e6193888(String p0, String p1) {
+    return 'Авто · $p0$p1';
+  }
 
   @override
-  String get mf175ce8f5e =>
-      'Автоматическая оценка использует заданное здоровье или ориентир по уровню и типу цели. Значения для конкретных монстров не подтверждены. Введённые вручную пороги имеют приоритет.';
+  String get m65606b8f10 => 'Авто по уровню цели';
 
   @override
   String get m353cf589e9 => '自動';
@@ -400,6 +407,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m25de3a728f => 'Базовые правила';
+
+  @override
+  String get mabf691ad2a =>
+      'Базовые условия задают дистанцию 2 м и кувырок 0,75 с. В начале боя ярость, ожидание критического удара и время поддержания равны нулю. Введённые значения имеют приоритет. Чтобы отключить подстановку, выберите «Пользовательский». Пороги цели настраиваются отдельно.';
 
   @override
   String get m28b5b10002 => 'Базовый постепенный урон в секунду';
@@ -1297,6 +1308,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m770dbc530f => 'Движок отключён';
+
+  @override
+  String get m7a13207e09 =>
+      'Движок оценивает только незаданные пороги. Каждый порог можно задать вручную. Сброс значения возвращает оценку, а режим «Только ручные значения» отключает её.';
 
   @override
   String get mc68953a833 => 'PoB2Engine 已確認相容性';
@@ -6071,7 +6086,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get med561ecfbc => ' · шаблон GGG';
 
   @override
+  String get mbf2cef53b5 => ' м';
+
+  @override
   String get md947b52fed => ' на всех этапах';
+
+  @override
+  String get mddae8eb8bf => ' с';
 
   @override
   String get m49de42d331 => '+ Дух';
@@ -6347,11 +6368,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get m65606b8f10 => 'Авто по уровню цели';
+  String m29e6193888(String p0, String p1) {
+    return 'Авто · $p0$p1';
+  }
 
   @override
-  String get mf175ce8f5e =>
-      'Автоматическая оценка использует заданное здоровье или ориентир по уровню и типу цели. Значения для конкретных монстров не подтверждены. Введённые вручную пороги имеют приоритет.';
+  String get m65606b8f10 => 'Авто по уровню цели';
 
   @override
   String get m353cf589e9 => '自動';
@@ -6443,6 +6465,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m25de3a728f => 'Базовые правила';
+
+  @override
+  String get mabf691ad2a =>
+      'Базовые условия задают дистанцию 2 м и кувырок 0,75 с. В начале боя ярость, ожидание критического удара и время поддержания равны нулю. Введённые значения имеют приоритет. Чтобы отключить подстановку, выберите «Пользовательский». Пороги цели настраиваются отдельно.';
 
   @override
   String get m28b5b10002 => 'Базовый постепенный урон в секунду';
@@ -7340,6 +7366,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m770dbc530f => 'Движок отключён';
+
+  @override
+  String get m7a13207e09 =>
+      'Движок оценивает только незаданные пороги. Каждый порог можно задать вручную. Сброс значения возвращает оценку, а режим «Только ручные значения» отключает её.';
 
   @override
   String get mc68953a833 => 'PoB2Engine 已確認相容性';

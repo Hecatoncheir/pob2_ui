@@ -8,6 +8,7 @@ import '../domain/build_report.dart';
 import '../domain/library_entry.dart';
 import 'build_charts.dart';
 import 'core/app_text.dart';
+import 'core/markdown_label.dart';
 import 'core/motion.dart';
 import 'core/spark_theme.dart';
 import 'workshop_cubit.dart';
@@ -171,9 +172,8 @@ class _LibraryChartDialog extends StatelessWidget {
                     for (final e in model.entries)
                       DropdownMenuItem(
                         value: e.id,
-                        child: AppText(
+                        child: MarkdownLabel(
                           e.title,
-                          localize: false,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -261,7 +261,7 @@ class LibraryScatter extends StatelessWidget {
             selectedTileColor: chartColor(context, i).withValues(alpha: .09),
             onTap: () => select(i),
             leading: _badge(context, i),
-            title: AppText(row.name, localize: false),
+            title: MarkdownLabel(row.name),
             subtitle: AppText(_detail(row)),
           ),
       ],
@@ -284,7 +284,7 @@ class LibraryScatter extends StatelessWidget {
     left: (width - 26) * rows[i].dps! / peak,
     bottom: 182 * rows[i].health! / high,
     child: Tooltip(
-      message: '${rows[i].name}\n${_detail(rows[i])}',
+      message: '${plainMarkdownLabel(rows[i].name)}\n${_detail(rows[i])}',
       child: InkWell(onTap: () => select(i), child: _badge(context, i)),
     ),
   );

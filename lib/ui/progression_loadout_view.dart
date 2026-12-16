@@ -7,6 +7,7 @@ import '../data/mcp_error_message.dart';
 import '../domain/progression_comparison.dart';
 import '../domain/progression_loadout_change.dart';
 import 'core/app_text.dart';
+import 'core/markdown_label.dart';
 import 'core/dialog_close_button.dart';
 import 'core/motion.dart';
 import 'core/ui_translation.dart';
@@ -186,8 +187,8 @@ class _ChangeRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (label case final String text when text.isNotEmpty)
-          AppText(
-            text,
+          MarkdownLabel(
+            gameLabel ? text : translateUi(context, text),
             game: gameLabel,
             style: Theme.of(context).textTheme.labelMedium,
           ),

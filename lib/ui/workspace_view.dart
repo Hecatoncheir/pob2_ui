@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'core/app_text.dart';
+import 'core/markdown_label.dart';
 import 'core/language_scope.dart';
 import 'core/ui_translation.dart';
 
@@ -144,9 +145,8 @@ class _WorkspaceHeading extends StatelessWidget {
                 onTap: model.state.busy
                     ? null
                     : () => renameBuild(context, model),
-                child: AppText(
+                child: MarkdownLabel(
                   model.state.library.active?.title ?? report.name,
-                  localize: false,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.headlineMedium,

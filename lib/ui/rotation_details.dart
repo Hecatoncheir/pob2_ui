@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../domain/build_report.dart';
 import 'core/app_text.dart';
+import 'core/markdown_label.dart';
 import 'core/panels.dart';
 
 class RotationDetails extends StatelessWidget {
@@ -42,7 +43,7 @@ class RotationDetails extends StatelessWidget {
           }),
           for (final group in groups) ...[
             const Divider(height: 20),
-            AppText(
+            MarkdownLabel(
               group['label'] as String? ?? '',
               game: true,
               style: Theme.of(context).textTheme.titleSmall,

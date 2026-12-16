@@ -1,6 +1,7 @@
 import 'upgrade_panel.dart';
 import 'core/dialog_close_button.dart';
 import 'core/app_text.dart';
+import 'core/markdown_label.dart';
 
 import 'dart:convert';
 
@@ -228,7 +229,7 @@ class _Selector extends StatelessWidget {
         style: TextStyle(fontWeight: FontWeight.w700),
       );
     if (entries.length == 1)
-      return AppText(
+      return MarkdownLabel(
         '${entries.single['label']}',
         game: true,
         style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
@@ -245,7 +246,7 @@ class _Selector extends StatelessWidget {
           .map(
             (entry) => DropdownMenuItem(
               value: entry['id'] as int,
-              child: AppText(
+              child: MarkdownLabel(
                 '${entry['label']}',
                 game: true,
                 overflow: TextOverflow.ellipsis,
@@ -475,7 +476,8 @@ List<Widget> _statRows(BuildReport report, Map<String, String> entries) {
           StatRow(
             report: report,
             stat: 'Group${group['id']}DPS',
-            label: "${group['label']} · вклад в DPS",
+            label:
+                "${plainMarkdownLabel(group['label'].toString())} · вклад в DPS",
           ),
     for (final entry in entries.entries)
       if (_showStat(report, entry.key, showTable))

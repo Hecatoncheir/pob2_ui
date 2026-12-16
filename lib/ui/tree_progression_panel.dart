@@ -7,6 +7,9 @@ import '../domain/progression_comparison.dart';
 import '../domain/tree_geometry.dart';
 import '../domain/tree_progression.dart';
 import 'core/app_text.dart';
+import 'core/markdown_document.dart';
+import 'core/markdown_editor.dart';
+import 'core/markdown_label.dart';
 import 'core/motion.dart';
 import 'core/ui_translation.dart';
 import 'progression_apply_dialog.dart';
@@ -14,6 +17,7 @@ import 'progression_comparison_bloc.dart';
 import 'progression_node_order_dialog.dart';
 import 'progression_plan_actions.dart';
 import 'progression_shopping_dialog.dart';
+import 'progression_tasks.dart';
 import 'progression_timeline_reports.dart';
 import 'tree_progression_bloc.dart';
 
@@ -341,7 +345,7 @@ class TreeProgressionPanel extends StatelessWidget {
         if (note.isNotEmpty)
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 3, 4, 8),
-            child: Text(note, style: Theme.of(context).textTheme.bodySmall),
+            child: MarkdownDocument(note, compact: true),
           ),
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
@@ -417,7 +421,7 @@ class TreeProgressionPanel extends StatelessWidget {
     return CheckboxListTile(
       dense: true,
       contentPadding: EdgeInsets.zero,
-      title: Text(task.text),
+      title: MarkdownLabel(task.text),
       value: task.done,
       onChanged: enabled
           ? (done) => plan.add(
@@ -495,10 +499,7 @@ class TreeProgressionPanel extends StatelessWidget {
     if (result == null || !context.mounted) return;
     context.read<TreeProgressionBloc>().add(
       TreeProgressionRecorded(
-        captured.withProgress(
-          details: result.details,
-          tasks: [for (final text in result.tasks) (text: text, done: false)],
-        ),
+        captured.withProgress(details: result.details, tasks: result.tasks),
       ),
     );
   }
@@ -737,7 +738,7 @@ class _ProgressionMilestone extends StatelessWidget {
       runSpacing: 2,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Text(
+        MarkdownLabel(
           title,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
@@ -752,7 +753,10 @@ class _ProgressionMilestone extends StatelessWidget {
   }
 }
 
-typedef _EditedStage = ({TreeProgressionDetails details, List<String> tasks});
+typedef _EditedStage = ({
+  TreeProgressionDetails details,
+  List<ProgressionTask> tasks,
+});
 
 class _ProgressionStepDialog extends StatefulWidget {
   const _ProgressionStepDialog(this.step, {this.heading = 'Сохранить этап'});
@@ -770,7 +774,7 @@ class _ProgressionStepDialogState extends State<_ProgressionStepDialog> {
   late final title = TextEditingController(text: widget.step.title);
   late final note = TextEditingController(text: widget.step.note);
   late final tasks = TextEditingController(
-    text: widget.step.tasks.map((task) => task.text).join('\n'),
+    text: formatProgressionTasks(widget.step.tasks),
   );
   final form = GlobalKey<FormState>();
 
@@ -787,50 +791,33 @@ class _ProgressionStepDialogState extends State<_ProgressionStepDialog> {
   Widget build(BuildContext context) => AlertDialog(
     title: AppText(widget.heading),
     scrollable: true,
-    content: Form(
-      key: form,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          TextFormField(
-            key: const Key('progression-level'),
-            controller: level,
-            autofocus: true,
-            keyboardType: TextInputType.number,
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            decoration: const InputDecoration(label: AppText('Уровень')),
-            validator: _validateLevel,
-            onFieldSubmitted: (_) => _submit(),
-          ),
-          const SizedBox(height: 12),
-          TextFormField(
-            key: const Key('progression-title'),
-            controller: title,
-            decoration: const InputDecoration(label: AppText('Название этапа')),
-          ),
-          const SizedBox(height: 12),
-          TextFormField(
-            key: const Key('progression-note'),
-            controller: note,
-            minLines: 2,
-            maxLines: 4,
-            keyboardType: TextInputType.multiline,
-            decoration: const InputDecoration(
-              label: AppText('Заметка к этапу'),
+    content: SizedBox(
+      width: 510,
+      child: Form(
+        key: form,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextFormField(
+              key: const Key('progression-level'),
+              controller: level,
+              autofocus: true,
+              keyboardType: TextInputType.number,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              decoration: const InputDecoration(label: AppText('Уровень')),
+              validator: _validateLevel,
+              onFieldSubmitted: (_) => _submit(),
             ),
-          ),
-          const SizedBox(height: 12),
-          TextFormField(
-            key: const Key('progression-tasks'),
-            controller: tasks,
-            minLines: 2,
-            maxLines: 4,
-            decoration: const InputDecoration(
-              label: AppText('Задачи этапа'),
-              helper: AppText('Одна задача на строку'),
+            const SizedBox(height: 12),
+            SizedBox(
+              height: (MediaQuery.sizeOf(context).height - 278).clamp(
+                342.0,
+                500.0,
+              ),
+              child: MarkdownEditor(preview: _preview, editor: _fields()),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     ),
     actions: [
@@ -839,6 +826,80 @@ class _ProgressionStepDialogState extends State<_ProgressionStepDialog> {
         child: const AppText('Отмена'),
       ),
       FilledButton(onPressed: _submit, child: const AppText('Сохранить')),
+    ],
+  );
+
+  Widget _fields() => Column(
+    children: [
+      TextFormField(
+        key: const Key('progression-title'),
+        controller: title,
+        decoration: const InputDecoration(label: AppText('Название этапа')),
+      ),
+      const SizedBox(height: 12),
+      Expanded(
+        child: TextFormField(
+          key: const Key('progression-note'),
+          controller: note,
+          expands: true,
+          minLines: null,
+          maxLines: null,
+          textAlignVertical: TextAlignVertical.top,
+          keyboardType: TextInputType.multiline,
+          decoration: const InputDecoration(label: AppText('Заметка к этапу')),
+        ),
+      ),
+      const SizedBox(height: 12),
+      Expanded(
+        child: TextFormField(
+          key: const Key('progression-tasks'),
+          controller: tasks,
+          expands: true,
+          minLines: null,
+          maxLines: null,
+          textAlignVertical: TextAlignVertical.top,
+          keyboardType: TextInputType.multiline,
+          decoration: const InputDecoration(
+            isDense: true,
+            label: AppText('Задачи этапа'),
+            helper: AppText('Одна задача на строку'),
+          ),
+        ),
+      ),
+    ],
+  );
+
+  List<ProgressionTask> get _tasks =>
+      parseProgressionTasks(tasks.text, widget.step.tasks);
+
+  Widget _preview(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      if (title.text.trim().isNotEmpty) ...[
+        MarkdownLabel(
+          title.text.trim(),
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        const SizedBox(height: 10),
+      ],
+      if (note.text.isNotEmpty) MarkdownDocument(note.text),
+      for (final task in _tasks)
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Row(
+            children: [
+              Icon(
+                task.done ? Icons.check_box : Icons.check_box_outline_blank,
+                color: task.done
+                    ? Theme.of(context).colorScheme.primary
+                    : Theme.of(context).colorScheme.onSurfaceVariant,
+                size: 18,
+              ),
+              const SizedBox(width: 8),
+              Expanded(child: MarkdownLabel(task.text)),
+            ],
+          ),
+        ),
     ],
   );
 
@@ -854,15 +915,9 @@ class _ProgressionStepDialogState extends State<_ProgressionStepDialog> {
       details: (
         level: int.parse(level.text),
         title: title.text.trim(),
-        note: note.text.trim(),
+        note: note.text,
       ),
-      tasks: [
-        ...tasks.text
-            .split('\n')
-            .map((line) => line.trim())
-            .where((line) => line.isNotEmpty)
-            .toSet(),
-      ],
+      tasks: _tasks,
     ));
   }
 }

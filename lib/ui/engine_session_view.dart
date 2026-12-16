@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'core/app_text.dart';
+import 'core/markdown_label.dart';
 import 'core/ui_translation.dart';
 import 'engine_session_cubit.dart';
 
@@ -65,7 +66,7 @@ class EngineSessionBar extends StatelessWidget {
     }
     final revision = translateUi(context, 'Ревизия ${snapshot.revision}');
     final message = translateUi(context, state.message);
-    return '${snapshot.buildName} · $revision · $message';
+    return '${plainMarkdownLabel(snapshot.buildName)} · $revision · $message';
   }
 }
 

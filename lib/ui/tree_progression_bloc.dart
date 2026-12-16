@@ -60,7 +60,7 @@ final class TreeProgressionEdited extends TreeProgressionEvent {
   const TreeProgressionEdited(this.step, this.details, {this.tasks});
   final TreeProgressionStep step;
   final TreeProgressionDetails details;
-  final List<String>? tasks;
+  final List<ProgressionTask>? tasks;
 }
 
 final class TreeProgressionUpdated extends TreeProgressionEvent {
@@ -182,22 +182,8 @@ class TreeProgressionBloc
     await _replace(
       emit,
       event.step,
-      (step) => step.withProgress(
-        details: details,
-        tasks: _editTasks(step, event.tasks),
-      ),
+      (step) => step.withProgress(details: details, tasks: event.tasks),
     );
-  }
-
-  List<ProgressionTask>? _editTasks(
-    TreeProgressionStep step,
-    List<String>? labels,
-  ) {
-    if (labels == null) return null;
-    final completed = {for (final task in step.tasks) task.text: task.done};
-    return [
-      for (final text in labels) (text: text, done: completed[text] ?? false),
-    ];
   }
 
   Future<void> _replace(

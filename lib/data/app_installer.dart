@@ -2,6 +2,7 @@ import 'dart:io';
 
 import '../domain/app_release.dart';
 import 'managed_installation.dart';
+import 'web_link.dart';
 
 class AppInstaller {
   Future<ManagedInstallation?> detect() => ManagedInstallation.detect();
@@ -52,16 +53,6 @@ class AppInstaller {
     if (!isReleaseLink(uri)) {
       throw const FormatException('Ожидалась ссылка HTTPS');
     }
-    final url = uri.toString();
-    final command = Platform.isWindows
-        ? 'rundll32.exe'
-        : Platform.isMacOS
-        ? '/usr/bin/open'
-        : 'xdg-open';
-    await Process.start(
-      command,
-      Platform.isWindows ? ['url.dll,FileProtocolHandler', url] : [url],
-      mode: ProcessStartMode.detached,
-    );
+    await openWebLink(uri);
   }
 }

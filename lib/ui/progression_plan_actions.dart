@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../domain/tree_progression.dart';
 import 'core/app_text.dart';
+import 'core/markdown_label.dart';
 import 'core/motion.dart';
 import 'progression_apply_dialog.dart';
 
@@ -36,7 +37,7 @@ class ProgressionStageName extends StatelessWidget {
       spacing: 8,
       runSpacing: 2,
       children: [
-        if (step.title.isNotEmpty) Text(step.title),
+        if (step.title.isNotEmpty) MarkdownLabel(step.title),
         AppText('Уровень $level'),
       ],
     );

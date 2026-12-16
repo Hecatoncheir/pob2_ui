@@ -8,6 +8,7 @@ import '../domain/component.dart';
 import '../domain/library_entry.dart';
 import 'comparison_stats_table.dart';
 import 'core/app_text.dart';
+import 'core/markdown_label.dart';
 import 'core/motion.dart';
 import 'core/spark_theme.dart';
 import 'core/ui_translation.dart';
@@ -214,7 +215,7 @@ class _BuildComparisonDialog extends StatelessWidget {
           PopupMenuItem(
             key: ValueKey('build-comparison-library-${side.name}-${entry.id}'),
             value: entry,
-            child: Text(
+            child: MarkdownLabel(
               entry.title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -231,7 +232,11 @@ class _BuildComparisonDialog extends StatelessWidget {
             Expanded(
               child: title == null
                   ? const AppText('Выберите сборку')
-                  : Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  : MarkdownLabel(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
             ),
             const Icon(Icons.arrow_drop_down),
           ],

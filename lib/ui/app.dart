@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'core/dialog_close_button.dart';
 import 'core/app_text.dart';
+import 'core/markdown_label.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -791,9 +792,8 @@ class _Recents extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                child: AppText(
+                child: MarkdownLabel(
                   entry.title,
-                  localize: false,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontSize: 11),

@@ -122,10 +122,15 @@ class _ConditionDialogState extends State<_ConditionDialog> {
     'enemyArmourBreakRemaining' => 'Оставшееся время уже наложенного эффекта. Без этого значения начальное разрушение сохраняется весь бой, а при наличии умений разрушения действует их обычный срок.',
     'enemyBrokenArmour' || 'enemySunderedArmour' => 'Полное разрушение брони увеличивает физический урон от попаданий на 25%. Расколотая броня добавляет ещё 25% и требует полного разрушения.',
     'enemyPhysicalReduction' => 'Заданный процент, включая ноль, заменяет оценку снижения урона по броне. Бонус за полное разрушение учитывается отдельно.',
-    'thresholdMode' => 'Автоматическая оценка использует заданное здоровье или ориентир по уровню и типу цели. Значения для конкретных монстров не подтверждены. Введённые вручную пороги имеют приоритет.',
+    'battleScenario'
+        when widget.model.state.report!.raw.containsKey('configPlaceholders') =>
+      'Базовые условия задают дистанцию 2 м и кувырок 0,75 с. В начале боя ярость, ожидание критического удара и время поддержания равны нулю. Введённые значения имеют приоритет. Чтобы отключить подстановку, выберите «Пользовательский». Пороги цели настраиваются отдельно.',
+    'thresholdMode' => 'Движок оценивает только незаданные пороги. Каждый порог можно задать вручную. Сброс значения возвращает оценку, а режим «Только ручные значения» отключает её.',
+    'freezeThreshold' ||
+    'enemyHeavyStunThreshold' ||
     'enemyAilmentThreshold' ||
     'electrocutionThreshold' => widget.model.state.report!.thresholdLabel(id),
-    _ => null,
+    _ => widget.model.state.report!.baselineLabel(id),
   };
 
   Widget _field(ConditionEditorState state) => switch (widget.definition.type) {

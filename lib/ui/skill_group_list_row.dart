@@ -4,6 +4,7 @@ import '../data/game_catalog_repository.dart';
 import '../domain/build_report.dart';
 import '../domain/skill_gem.dart';
 import 'core/app_text.dart';
+import 'core/markdown_label.dart';
 import 'core/spark_theme.dart';
 import 'gem_drag.dart';
 import 'gem_medallion.dart';
@@ -92,7 +93,7 @@ class SkillGroupListRow extends StatelessWidget {
       Expanded(
         child: InkWell(
           onTap: busy ? null : edit,
-          child: AppText(
+          child: MarkdownLabel(
             '${group['label']}',
             game: true,
             style: const TextStyle(fontWeight: FontWeight.w700),

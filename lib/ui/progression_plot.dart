@@ -7,6 +7,7 @@ import '../domain/build_report.dart';
 import '../domain/tree_progression.dart';
 import 'build_charts.dart';
 import 'core/app_text.dart';
+import 'core/markdown_label.dart';
 import 'core/spark_theme.dart';
 
 class ProgressionPlot extends StatelessWidget {
@@ -76,7 +77,7 @@ class ProgressionPlot extends StatelessWidget {
       bottom: 0,
       child: Tooltip(
         message:
-            'Уровень ${step.level} · ${step.title}\n${metric.label} · $value',
+            'Уровень ${step.level} · ${plainMarkdownLabel(step.title)}\n${metric.label} · $value',
         waitDuration: const Duration(milliseconds: 100),
         child: Semantics(
           selected: selected == i,

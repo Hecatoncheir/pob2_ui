@@ -105,7 +105,77 @@ Future<bool> nativeClose(WidgetTester tester) async {
   return response.future;
 }
 
+Future<void> _openNotes(WidgetTester tester, WorkshopCubit model) async {
+  await tester.pumpWidget(
+    MaterialApp(
+      theme: Spark.theme(),
+      home: Builder(
+        builder: (context) => Scaffold(
+          body: TextButton(
+            onPressed: () => showBuildNotes(context, model, 'a' * 32),
+            child: const Text('Заметки'),
+          ),
+        ),
+      ),
+    ),
+  );
+  await tester.tap(find.text('Заметки'));
+  await tester.pumpAndSettle();
+}
+
 void main() {
+  testWidgets('Длинная заметка прокручивается в узком окне', (tester) async {
+    tester.view.physicalSize = const Size(360, 590);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    final session = MemoryText()
+      ..text = '## План\n\n${'- Задача\n' * 40}\n**Итог**';
+    final model = createModel(session);
+    addTearDown(model.close);
+    await _openNotes(tester, model);
+    final preview = find.byKey(const Key('markdown-preview'));
+    final height = tester.getSize(preview).height;
+    await tester.drag(preview, const Offset(0, -180));
+    await tester.pumpAndSettle();
+    expect(tester.getSize(preview).height, height);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.text('Готово'));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('Заметка сохраняет Markdown и открывается с оформлением', (
+    tester,
+  ) async {
+    const source = '## Акт 2\n\n- **Броня**\n- [x] Сапоги\n\n    +30 к силе\n';
+    final session = MemoryText()..text = source;
+    final model = createModel(session);
+    addTearDown(model.close);
+    await _openNotes(tester, model);
+    final field = find.byKey(const Key('build-notes'));
+    final dialog = find.byType(AlertDialog);
+    final size = tester.getSize(dialog);
+    expect(field, findsNothing);
+    expect(find.text('Акт 2', findRichText: true), findsWidgets);
+    await tester.tap(find.text('Markdown'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<TextField>(field).controller!.text, source);
+    expect(tester.getSize(dialog), size);
+    const changed =
+        '    +3 к уровню\n\n### Камни\n\n**Цепь молний**  \nСфера бурь';
+    await tester.enterText(field, changed);
+    await tester.pumpAndSettle();
+    expect(field, findsOneWidget);
+    await tester.tap(find.text('Предпросмотр'));
+    await tester.pumpAndSettle();
+    expect(find.text('Камни', findRichText: true), findsWidgets);
+    expect(tester.getSize(dialog), size);
+    await tester.tap(find.text('Готово'));
+    await tester.pumpAndSettle();
+    expect(session.text, changed);
+    expect(dialog, findsNothing);
+  });
+
   test(
     'Ошибка чтения не разрешает затереть заметки; повтор загружает оригинал',
     () async {
@@ -129,21 +199,7 @@ void main() {
       final session = MemoryText();
       final model = createModel(session);
       addTearDown(model.close);
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: Spark.theme(),
-          home: Builder(
-            builder: (context) => Scaffold(
-              body: TextButton(
-                onPressed: () => showBuildNotes(context, model, 'a' * 32),
-                child: const Text('Заметки'),
-              ),
-            ),
-          ),
-        ),
-      );
-      await tester.tap(find.text('Заметки'));
-      await tester.pumpAndSettle();
+      await _openNotes(tester, model);
       final field = find.byKey(const Key('build-notes'));
       expect(tester.widget<TextField>(field).controller!.text, 'План сборки');
       session.failWrite = true;

@@ -22,6 +22,7 @@ extension EncounterSettings on BuildReport {
   };
 
   Object? modeSelection(String id) => switch (id) {
+    'battleScenario' => configPlaceholders[id],
     'combatMode' => combatMode,
     'thresholdMode' =>
       jsonMap(raw['opponent'])['estimateThresholds'] == false
@@ -67,16 +68,33 @@ extension EncounterSettings on BuildReport {
         : 'Оценка по заданной броне противника';
   }
 
+  String? baselineLabel(String id) {
+    if (config.containsKey(id)) return null;
+    final value = configPlaceholders[id];
+    if (value is! num) return null;
+    final unit = switch (id) {
+      'enemyDistance' => ' м',
+      'reloadRollSeconds' ||
+      'critWaitSeconds' ||
+      'supportChannelSeconds' => ' с',
+      'currentRage' => '',
+      _ => null,
+    };
+    return unit == null ? null : 'Авто · ${formatStat(value)}$unit';
+  }
+
   String? thresholdLabel(String id) {
     final key = switch (id) {
       'enemyAilmentThreshold' => 'AilmentThreshold',
       'electrocutionThreshold' => 'ElectrocutionThreshold',
+      'freezeThreshold' => 'FreezeThreshold',
+      'enemyHeavyStunThreshold' => 'HeavyStunThreshold',
       _ => null,
     };
     if (key == null) return null;
-    final value = stats['Estimated$key'];
-    if (value is num) return 'Оценка ≈ ${formatStat(value)}';
     final manual = config[id];
-    return manual is num ? 'Вручную · ${formatStat(manual)}' : null;
+    if (manual is num) return 'Вручную · ${formatStat(manual)}';
+    final value = stats['Estimated$key'];
+    return value is num ? 'Оценка ≈ ${formatStat(value)}' : null;
   }
 }

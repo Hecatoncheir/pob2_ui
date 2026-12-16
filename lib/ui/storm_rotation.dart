@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../domain/build_report.dart';
 import 'core/app_text.dart';
+import 'core/markdown_label.dart';
 import 'core/panels.dart';
 import 'core/spark_theme.dart';
 
@@ -137,7 +138,7 @@ class StormRotation extends StatelessWidget {
 
   String _label(JsonMap group) {
     final label = group['label']?.toString().trim() ?? '';
-    if (label.isNotEmpty) return label;
+    if (label.isNotEmpty) return plainMarkdownLabel(label);
     final gem = jsonRows(group['gems']).firstOrNull;
     return gem?['name']?.toString() ?? 'Умение ${group["id"]}';
   }

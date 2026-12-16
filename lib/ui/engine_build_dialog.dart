@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../domain/engine_session.dart';
 import 'core/app_text.dart';
+import 'core/markdown_label.dart';
 import 'core/dialog_close_button.dart';
 import 'core/motion.dart';
 import 'engine_equipment_dialog.dart';
@@ -84,7 +85,7 @@ class _EngineBuildDialogState extends State<_EngineBuildDialog> {
   ) {
     final canChange = state.connected && !_busy;
     return AlertDialog(
-      title: AppText(snapshot.buildName, localize: false),
+      title: MarkdownLabel(snapshot.buildName),
       content: SizedBox(
         width: 420,
         child: SingleChildScrollView(
@@ -152,7 +153,9 @@ class _EngineBuildGroup extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       const SizedBox(height: 12),
-      AppText(group.label.isEmpty ? 'Группа ${group.id}' : group.label),
+      group.label.isEmpty
+          ? AppText('Группа ${group.id}')
+          : MarkdownLabel(group.label),
       for (final gem in group.gems)
         Wrap(
           spacing: 6,

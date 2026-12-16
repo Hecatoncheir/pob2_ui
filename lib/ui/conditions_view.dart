@@ -308,7 +308,10 @@ class _ConditionsViewState extends State<ConditionsView> {
     final report = widget.model.state.report!;
     final id = entry.id;
     if (missing.contains(id)) return 'Требуются данные';
-    final hint = report.inactiveCondition(id) ?? report.thresholdLabel(id);
+    final hint =
+        report.inactiveCondition(id) ??
+        report.thresholdLabel(id) ??
+        report.baselineLabel(id);
     if (hint != null) return hint;
     if (report.config.containsKey(id)) return _value(entry, report.config[id]);
     return _automatic(entry);

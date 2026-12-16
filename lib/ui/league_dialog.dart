@@ -6,6 +6,7 @@ import '../data/league_service.dart';
 import '../domain/build_report.dart';
 import '../domain/game_version.dart';
 import 'core/motion.dart';
+import 'core/markdown_label.dart';
 import 'core/search_query_bloc.dart';
 import 'league_cubit.dart';
 import 'workshop_cubit.dart';
@@ -109,7 +110,7 @@ class LeagueDialog extends StatelessWidget {
       children: [
         OutlinedButton(
           onPressed: state.busy ? null : () => cubit.open(false),
-          child: Text(state.build?.name ?? 'Выбрать XML'),
+          child: MarkdownLabel(state.build?.name ?? 'Выбрать XML'),
         ),
         if (state.build != null)
           TextButton(

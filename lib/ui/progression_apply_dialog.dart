@@ -7,6 +7,7 @@ import '../domain/tree_geometry.dart';
 import '../domain/tree_progression.dart';
 import 'comparison_stats_table.dart';
 import 'core/app_text.dart';
+import 'core/markdown_label.dart';
 import 'core/ui_translation.dart';
 import 'progression_comparison_bloc.dart';
 import 'progression_loadout_view.dart';
@@ -132,7 +133,7 @@ class ProgressionApplyDialog extends StatelessWidget {
     final name = step.title.isEmpty
         ? translateUi(context, 'Уровень $level')
         : step.title;
-    return Text('${translateUi(context, label)} · $name');
+    return MarkdownLabel('${translateUi(context, label)} · $name');
   }
 
   Widget _checkbox(
@@ -228,7 +229,7 @@ class _RemainingActions extends StatelessWidget {
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.check_box_outline_blank),
-            title: Text(task.text),
+            title: MarkdownLabel(task.text),
           ),
         if (!missingLevel && !hasChanges && tasks.isEmpty)
           const AppText('Все действия для этапа выполнены'),
