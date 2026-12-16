@@ -50,7 +50,7 @@ class HistoryEngine extends WorkbenchClient {
 }
 
 void main() {
-  test('Несколько отмен и повторов восстанавливают XML и название в правильном порядке', () async {
+  test('Хранятся текущая и две предыдущие ревизии XML и названия', () async {
     final (model: model, engine: engine) = await _historyFixture();
     await model.treeAction(1, false);
     await model.treeAction(2, false);
@@ -59,16 +59,19 @@ void main() {
     await model.undo();
     await model.undo();
     expect(engine.value, 1);
-    expect(model.state.history, (undo: 1, redo: 2));
+    expect(model.state.history, (undo: 0, redo: 2));
+    await model.undo();
+    expect(engine.value, 1);
+    expect(model.state.history, (undo: 0, redo: 2));
     await model.redo();
     expect(engine.value, 2);
     expect(model.state.library.active!.title, title);
     await model.redo();
     expect(model.state.library.active!.title, 'После переименования');
-    expect(model.state.history, (undo: 3, redo: 0));
+    expect(model.state.history, (undo: 2, redo: 0));
     await model.redo();
     expect(engine.value, 2);
-    expect(model.state.history, (undo: 3, redo: 0));
+    expect(model.state.history, (undo: 2, redo: 0));
   });
 
   test('Неизменяющие и отклонённые действия сохраняют Redo; новое изменение и импорт очищают его', () async {

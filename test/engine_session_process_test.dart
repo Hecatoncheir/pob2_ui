@@ -560,7 +560,7 @@ Future<void> _checkPrimaryConfirmedEdit(WorkshopCubit model, File file) async {
   final xml = confirmed.snapshot.build!.xml;
   expect(PobBuildDocument(xml).notes, 'Правка из мастерской');
   expect(await file.readAsString(), xml);
-  expect(model.state.history.undo, undoCount + 1);
+  expect(model.state.history.undo, (undoCount + 1).clamp(0, 2));
 }
 
 Future<void> _checkPrimaryWorkbenchIsolation(

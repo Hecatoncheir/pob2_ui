@@ -4296,7 +4296,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
 
   void _appendSnapshot(List<_BuildSnapshot> history, _BuildSnapshot snapshot) {
     history.add(snapshot);
-    if (history.length > 50) history.removeAt(0);
+    if (history.length > 2) history.removeAt(0);
   }
 
   void _publishHistory() => _update(
