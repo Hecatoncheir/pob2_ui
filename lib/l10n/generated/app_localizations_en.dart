@@ -450,6 +450,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ma76e02068c => 'Без разбивки';
 
   @override
+  String get mb2f2c114de =>
+      'No exact match. Add these properties manually if needed.';
+
+  @override
   String get m1174a37a5a => 'Teal';
 
   @override
@@ -1422,6 +1426,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m130a0abbfa => 'For original icons, update MCP to 0.6.0.';
+
+  @override
+  String get mca53d9b35f =>
+      'Only checked properties are required for the search.';
 
   @override
   String get m6f9519e788 =>

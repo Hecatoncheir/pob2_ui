@@ -448,6 +448,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ma76e02068c => 'Без разбивки';
 
   @override
+  String get mb2f2c114de => '정확히 일치하는 항목이 없습니다. 필요한 경우 직접 추가하세요.';
+
+  @override
   String get m1174a37a5a => '청록색';
 
   @override
@@ -1410,6 +1413,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m130a0abbfa => '원본 아이콘의 경우 MCP을 0.6.0으로 업데이트하세요.';
+
+  @override
+  String get mca53d9b35f => '선택한 속성만 필수 검색 조건으로 사용됩니다.';
 
   @override
   String get m6f9519e788 => '특성으로 검색하려면 구성 요소 섹션에서 MCP을 0.9.0으로 업데이트하세요.';

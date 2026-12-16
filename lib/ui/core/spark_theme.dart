@@ -125,7 +125,16 @@ abstract final class Spark {
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: panel,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+        elevation: 12,
+        shadowColor: const Color(0xFF000000)
+            .withValues(alpha: dark ? .55 : .24),
+        surfaceTintColor: const Color(0x00000000),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(22),
+          side: BorderSide(
+            color: foreground.withValues(alpha: dark ? .19 : .14),
+          ),
+        ),
       ),
       tooltipTheme: const TooltipThemeData(
         waitDuration: Duration(milliseconds: 400),

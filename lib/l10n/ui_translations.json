@@ -124,6 +124,7 @@
     "m603cdecf0a": "Без предела",
     "m2f8bfdf88b": "Без прокси",
     "ma76e02068c": "Без разбивки",
+    "mb2f2c114de": "Без точного совпадения. При необходимости добавьте вручную.",
     "m1174a37a5a": "Бирюзовый",
     "me3c88d1357": "Ближний бой",
     "mfc52cf98ef": "Блок",
@@ -432,6 +433,7 @@
     "mbc02d1b826": "Для локальных файлов проверяется контрольная сумма.",
     "m2de39a6caa": "Для наборов",
     "m130a0abbfa": "Для оригинальных иконок обновите MCP до 0.6.0.",
+    "mca53d9b35f": "Для поиска обязательны только отмеченные свойства.",
     "m6f9519e788": "Для поиска по характеристике обновите MCP до 0.9.0 в разделе «Компоненты».",
     "mbeaac9e727": "Для правки гнёзд самоцветов обновите движок.",
     "me54176ebba": "Для расчёта времени убийства укажите здоровье цели в условиях.",
@@ -3735,7 +3737,9 @@
     "m0be0a44db7": "Эфф. здоровье {p0}",
     "mcc1300af1d": "Эффективное здоровье · {p0}",
     "mf70701ad55": "есть предупреждения",
-    "m165ef96fe7": "этап {p0}"
+    "m165ef96fe7": "этап {p0}",
+    "mb2f2c114de": "No exact match. Add these properties manually if needed.",
+    "mca53d9b35f": "Only checked properties are required for the search."
   },
   "fr": {
     "mcdf95e40cd": "PoB II · Atelier",
@@ -5604,7 +5608,9 @@
     "m0be0a44db7": "Эфф. здоровье {p0}",
     "mcc1300af1d": "Эффективное здоровье · {p0}",
     "mf70701ad55": "есть предупреждения",
-    "m165ef96fe7": "этап {p0}"
+    "m165ef96fe7": "этап {p0}",
+    "mb2f2c114de": "Aucune correspondance exacte. Ajoutez ces propriétés manuellement si nécessaire.",
+    "mca53d9b35f": "Seules les propriétés cochées sont obligatoires pour la recherche."
   },
   "de": {
     "mcdf95e40cd": "PoB II · Workshop",
@@ -7473,7 +7479,9 @@
     "m0be0a44db7": "Эфф. здоровье {p0}",
     "mcc1300af1d": "Эффективное здоровье · {p0}",
     "mf70701ad55": "есть предупреждения",
-    "m165ef96fe7": "этап {p0}"
+    "m165ef96fe7": "этап {p0}",
+    "mb2f2c114de": "Keine genaue Übereinstimmung. Bei Bedarf manuell hinzufügen.",
+    "mca53d9b35f": "Nur markierte Eigenschaften sind für die Suche erforderlich."
   },
   "es": {
     "mcdf95e40cd": "PoB II · Taller",
@@ -9342,7 +9350,9 @@
     "m0be0a44db7": "Эфф. здоровье {p0}",
     "mcc1300af1d": "Эффективное здоровье · {p0}",
     "mf70701ad55": "есть предупреждения",
-    "m165ef96fe7": "этап {p0}"
+    "m165ef96fe7": "этап {p0}",
+    "mb2f2c114de": "Sin coincidencia exacta. Añade estas propiedades a mano si es necesario.",
+    "mca53d9b35f": "Solo se exigirán las propiedades marcadas en la búsqueda."
   },
   "pt_BR": {
     "mcdf95e40cd": "PoB II · Oficina",
@@ -11211,7 +11221,9 @@
     "m0be0a44db7": "Эфф. здоровье {p0}",
     "mcc1300af1d": "Эффективное здоровье · {p0}",
     "mf70701ad55": "есть предупреждения",
-    "m165ef96fe7": "этап {p0}"
+    "m165ef96fe7": "этап {p0}",
+    "mb2f2c114de": "Nenhuma correspondência exata. Adicione as propriedades manualmente se necessário.",
+    "mca53d9b35f": "Apenas as propriedades marcadas são obrigatórias na busca."
   },
   "ja": {
     "mcdf95e40cd": "PoB II · ワークショップ",
@@ -13080,7 +13092,9 @@
     "m0be0a44db7": "Эфф. здоровье {p0}",
     "mcc1300af1d": "Эффективное здоровье · {p0}",
     "mf70701ad55": "есть предупреждения",
-    "m165ef96fe7": "этап {p0}"
+    "m165ef96fe7": "этап {p0}",
+    "mb2f2c114de": "完全に一致する項目がありません。必要に応じて手動で追加してください。",
+    "mca53d9b35f": "チェックした特性のみが検索の必須条件になります。"
   },
   "ko": {
     "mcdf95e40cd": "PoB II · 워크숍",
@@ -14949,7 +14963,9 @@
     "m0be0a44db7": "Эфф. здоровье {p0}",
     "mcc1300af1d": "Эффективное здоровье · {p0}",
     "mf70701ad55": "есть предупреждения",
-    "m165ef96fe7": "этап {p0}"
+    "m165ef96fe7": "этап {p0}",
+    "mb2f2c114de": "정확히 일치하는 항목이 없습니다. 필요한 경우 직접 추가하세요.",
+    "mca53d9b35f": "선택한 속성만 필수 검색 조건으로 사용됩니다."
   },
   "th": {
     "mcdf95e40cd": "PoB II · เวิร์กช็อป",
@@ -16818,7 +16834,9 @@
     "m0be0a44db7": "Эфф. здоровье {p0}",
     "mcc1300af1d": "Эффективное здоровье · {p0}",
     "mf70701ad55": "есть предупреждения",
-    "m165ef96fe7": "этап {p0}"
+    "m165ef96fe7": "этап {p0}",
+    "mb2f2c114de": "ไม่พบรายการที่ตรงกันทั้งหมด เพิ่มด้วยตนเองได้หากต้องการ",
+    "mca53d9b35f": "การค้นหาจะใช้เฉพาะคุณสมบัติที่เลือกเป็นเงื่อนไขบังคับ"
   },
   "zh_Hant": {
     "mcdf95e40cd": "PoB II · 研討會",
@@ -18687,6 +18705,8 @@
     "m0be0a44db7": "Эфф. здоровье {p0}",
     "mcc1300af1d": "Эффективное здоровье · {p0}",
     "mf70701ad55": "есть предупреждения",
-    "m165ef96fe7": "этап {p0}"
+    "m165ef96fe7": "этап {p0}",
+    "mb2f2c114de": "找不到完全相符的項目。請視需要手動新增。",
+    "mca53d9b35f": "僅勾選的屬性為必要搜尋條件。"
   }
 }

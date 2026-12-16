@@ -198,6 +198,7 @@ class _ItemsViewState extends State<ItemsView> {
                             widget.model,
                             state.slot!,
                             initialBase: item?['base'] as String?,
+                            itemText: item?['raw'] as String?,
                           ),
                     icon: const Icon(Icons.search, size: 18),
                     label: AppText(filled ? 'Торговля' : 'Искать на рынке'),

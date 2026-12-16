@@ -19,6 +19,7 @@ Future<void> showTradeSearch(
   WorkshopCubit model,
   String slot, {
   String? initialBase,
+  String? itemText,
   Map<String, int> minima = const {},
   Future<void> Function(Uri)? openBrowser,
 }) async {
@@ -28,6 +29,7 @@ Future<void> showTradeSearch(
       repository: model.tradeSearch,
       slot: slot,
       initialBase: initialBase,
+      itemText: itemText,
       minima: minima,
       initialLeague: model.state.library.active?.league,
       openBrowser: openBrowser ?? TradeBrowser().open,
@@ -63,6 +65,7 @@ class TradeSearchDialog extends StatefulWidget {
     required this.slot,
     required this.openBrowser,
     this.initialBase,
+    this.itemText,
     this.minima = const {},
     this.initialLeague,
     this.searchOnly = false,
@@ -70,7 +73,7 @@ class TradeSearchDialog extends StatefulWidget {
   final TradeSearchRepository repository;
   final String slot;
   final Future<void> Function(Uri) openBrowser;
-  final String? initialBase;
+  final String? initialBase, itemText;
   final Map<String, int> minima;
   final String? initialLeague;
   final bool searchOnly;
@@ -84,6 +87,7 @@ class _TradeSearchDialogState extends State<TradeSearchDialog> {
     widget.slot,
     widget.openBrowser,
     initialBase: widget.initialBase,
+    itemText: widget.itemText,
     minima: widget.minima,
     initialLeague: widget.initialLeague,
   )..load();
@@ -195,6 +199,14 @@ class _TradeSearchDialogState extends State<TradeSearchDialog> {
             ),
           ],
         ),
+        if (state.form.filters.isNotEmpty)
+          const Padding(
+            padding: EdgeInsets.only(bottom: 10),
+            child: AppText(
+              'Для поиска обязательны только отмеченные свойства.',
+              style: TextStyle(fontSize: 12),
+            ),
+          ),
         for (final filter in state.form.filters)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
@@ -205,6 +217,8 @@ class _TradeSearchDialogState extends State<TradeSearchDialog> {
               busy: state.busy,
             ),
           ),
+        if (state.catalog!.unmatched.isNotEmpty)
+          _unmatched(state.catalog!.unmatched),
         if (state.error case final error?)
           AppText(error, style: TextStyle(color: Spark.of(context).danger)),
         if (state.busy) const LinearProgressIndicator(minHeight: 2),
@@ -216,6 +230,21 @@ class _TradeSearchDialogState extends State<TradeSearchDialog> {
       ],
     );
   }
+
+  Widget _unmatched(List<String> lines) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const AppText(
+          'Без точного совпадения. При необходимости добавьте вручную.',
+          style: TextStyle(fontSize: 12),
+        ),
+        for (final line in lines)
+          AppText(line, game: true, style: const TextStyle(fontSize: 12)),
+      ],
+    ),
+  );
 
   Widget _parameters(TradeSearchState state) => Wrap(
     spacing: 12,

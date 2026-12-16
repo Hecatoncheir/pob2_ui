@@ -29,6 +29,7 @@ class TradeSearchCubit extends Cubit<TradeSearchState> {
     this.slot,
     this.openBrowser, {
     this.initialBase,
+    this.itemText,
     this.minima = const {},
     String? initialLeague,
   }) : super((
@@ -49,12 +50,12 @@ class TradeSearchCubit extends Cubit<TradeSearchState> {
   final TradeSearchRepository repository;
   final String slot;
   final Future<void> Function(Uri) openBrowser;
-  final String? initialBase;
+  final String? initialBase, itemText;
   final Map<String, int> minima;
 
   Future<void> load() async {
     try {
-      final catalog = await repository.catalog(slot);
+      final catalog = await repository.catalog(slot, itemText: itemText);
       if (isClosed) return;
       emit((
         catalog: catalog,
@@ -65,7 +66,9 @@ class TradeSearchCubit extends Cubit<TradeSearchState> {
         error: null,
       ));
       update(
-        filters: suggestedFilters(catalog, minima),
+        filters: catalog.itemFilters.isEmpty
+            ? suggestedFilters(catalog, minima)
+            : catalog.fromItem(),
         base: catalog.bases.contains(initialBase) ? initialBase : null,
         currency: catalog.currencies.firstOrNull?.id,
       );
@@ -109,11 +112,22 @@ class TradeSearchCubit extends Cubit<TradeSearchState> {
     );
   }
 
-  void edit(String id, {String? min, String? max, String? option}) => update(
+  void edit(
+    String id, {
+    String? min,
+    String? max,
+    String? option,
+    bool? enabled,
+  }) => update(
     filters: [
       for (final filter in state.form.filters)
         filter.stat.id == id
-            ? filter.copyWith(min: min, max: max, option: option)
+            ? filter.copyWith(
+                min: min,
+                max: max,
+                option: option,
+                enabled: enabled,
+              )
             : filter,
     ],
   );
@@ -136,7 +150,10 @@ class TradeSearchCubit extends Cubit<TradeSearchState> {
         if (form.base != null) 'base': form.base,
         if (form.price.trim().isNotEmpty) 'maxPrice': _price(form.price),
         if (form.currency != null) 'currency': form.currency,
-        'filters': form.filters.map((filter) => filter.toJson()).toList(),
+        'filters': [
+          for (final filter in form.filters)
+            if (filter.enabled) filter.toJson(),
+        ],
       });
       _emit(url: uri, busy: false);
       return isClosed ? null : uri;

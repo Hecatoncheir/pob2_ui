@@ -18,38 +18,58 @@ class TradeFilterFields extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SurfacePanel(
-    padding: const EdgeInsets.all(12),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: AppText(
-                filter.stat.label,
-                game: true,
-                style: const TextStyle(fontSize: 13),
-              ),
-            ),
-            IconButton(
-              tooltip: 'Убрать',
-              onPressed: busy ? null : () => editor.remove(filter.stat.id),
-              icon: const Icon(Icons.close, size: 17),
-            ),
-          ],
-        ),
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+    child: LayoutBuilder(
+      builder: (context, box) {
         if (filter.stat.options.isNotEmpty)
-          _options()
-        else if (filter.stat.numeric)
-          Row(
-            children: [
-              Expanded(child: _number('min', 'Минимум', filter.min)),
-              const SizedBox(width: 12),
-              Expanded(child: _number('max', 'Максимум', filter.max)),
-            ],
-          ),
-      ],
+          return Column(children: [_title(), _options()]);
+        if (!filter.stat.numeric) return _title();
+        if (box.maxWidth < 540)
+          return Column(
+            children: [_title(), const SizedBox(height: 8), _bounds()],
+          );
+        return Row(
+          children: [
+            Expanded(child: _title()),
+            const SizedBox(width: 8),
+            SizedBox(width: 232, child: _bounds()),
+          ],
+        );
+      },
     ),
+  );
+
+  Widget _title() => Row(
+    children: [
+      Checkbox(
+        key: ValueKey('trade-${filter.stat.id}-enabled'),
+        value: filter.enabled,
+        semanticLabel: filter.stat.label,
+        onChanged: busy
+            ? null
+            : (value) => editor.edit(filter.stat.id, enabled: value),
+      ),
+      Expanded(
+        child: AppText(
+          filter.original ?? filter.stat.label,
+          game: true,
+          style: const TextStyle(fontSize: 13),
+        ),
+      ),
+      IconButton(
+        tooltip: 'Убрать',
+        onPressed: busy ? null : () => editor.remove(filter.stat.id),
+        icon: const Icon(Icons.close, size: 17),
+      ),
+    ],
+  );
+
+  Widget _bounds() => Row(
+    children: [
+      Expanded(child: _number('min', 'Минимум', filter.min)),
+      const SizedBox(width: 10),
+      Expanded(child: _number('max', 'Максимум', filter.max)),
+    ],
   );
 
   Widget _options() => DropdownButtonFormField<String>(
@@ -64,7 +84,7 @@ class TradeFilterFields extends StatelessWidget {
           ),
         )
         .toList(),
-    onChanged: busy
+    onChanged: busy || !filter.enabled
         ? null
         : (value) => editor.edit(filter.stat.id, option: value),
   );
@@ -72,7 +92,7 @@ class TradeFilterFields extends StatelessWidget {
   Widget _number(String kind, String label, String value) => TextFormField(
     key: ValueKey('trade-${filter.stat.id}-$kind'),
     initialValue: value,
-    enabled: !busy,
+    enabled: !busy && filter.enabled,
     keyboardType: const TextInputType.numberWithOptions(
       decimal: true,
       signed: true,

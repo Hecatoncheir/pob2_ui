@@ -451,6 +451,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get ma76e02068c => 'Без разбивки';
 
   @override
+  String get mb2f2c114de =>
+      'Nenhuma correspondência exata. Adicione as propriedades manualmente se necessário.';
+
+  @override
   String get m1174a37a5a => 'Turquesa';
 
   @override
@@ -1426,6 +1430,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m130a0abbfa => 'Para ícones originais, atualize MCP para 0.6.0.';
+
+  @override
+  String get mca53d9b35f =>
+      'Apenas as propriedades marcadas são obrigatórias na busca.';
 
   @override
   String get m6f9519e788 =>
@@ -6576,6 +6584,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get ma76e02068c => 'Без разбивки';
 
   @override
+  String get mb2f2c114de =>
+      'Nenhuma correspondência exata. Adicione as propriedades manualmente se necessário.';
+
+  @override
   String get m1174a37a5a => 'Turquesa';
 
   @override
@@ -7551,6 +7563,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m130a0abbfa => 'Para ícones originais, atualize MCP para 0.6.0.';
+
+  @override
+  String get mca53d9b35f =>
+      'Apenas as propriedades marcadas são obrigatórias na busca.';
 
   @override
   String get m6f9519e788 =>

@@ -10,10 +10,11 @@ class TradeSearchRepository {
   bool get available =>
       engine.tools.containsAll({'pob_trade_catalog', 'pob_trade_search'});
 
-  Future<TradeCatalog> catalog(String slot) async {
+  Future<TradeCatalog> catalog(String slot, {String? itemText}) async {
     if (!available)
       throw const FormatException('Обновите MCP для поиска на рынке');
     final first = await _preview('pob_trade_catalog', {
+      if (itemText != null && itemText.isNotEmpty) 'itemText': itemText,
       'slot': slot,
       'limit': 1000,
     });

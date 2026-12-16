@@ -448,6 +448,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ma76e02068c => 'Без разбивки';
 
   @override
+  String get mb2f2c114de => '完全に一致する項目がありません。必要に応じて手動で追加してください。';
+
+  @override
   String get m1174a37a5a => '青緑';
 
   @override
@@ -1410,6 +1413,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m130a0abbfa => 'オリジナルアイコンの場合、MCP を 0.6.0 に更新します。';
+
+  @override
+  String get mca53d9b35f => 'チェックした特性のみが検索の必須条件になります。';
 
   @override
   String get m6f9519e788 => '特性で検索するには、「コンポーネント」セクションで MCP を 0.9.0 に更新します。';

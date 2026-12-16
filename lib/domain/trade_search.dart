@@ -23,6 +23,8 @@ class TradeCatalog {
     : stats = List.unmodifiable(
         jsonRows(json['stats']).map(TradeStat.fromJson),
       ),
+      itemFilters = List.unmodifiable(jsonRows(json['itemFilters'])),
+      unmatched = List.unmodifiable(jsonStrings(json['unmatched'])),
       bases = List.unmodifiable(jsonStrings(json['bases'])),
       currencies = List.unmodifiable(
         jsonRows(json['currencies']).map(
@@ -33,7 +35,22 @@ class TradeCatalog {
       throw const FormatException('Ожидался торговый каталог');
   }
   final List<TradeStat> stats;
-  final List<String> bases;
+  final List<JsonMap> itemFilters;
+  final List<String> bases, unmatched;
+
+  List<TradeFilterDraft> fromItem() {
+    final byId = {for (final stat in stats) stat.id: stat};
+    return [
+      for (final entry in itemFilters)
+        if (byId[entry['id']] case final stat?)
+          TradeFilterDraft(
+            stat,
+            min: entry['min']?.toString() ?? '',
+            original: entry['text'] as String?,
+          ),
+    ];
+  }
+
   final List<TradeChoice> currencies;
 }
 
@@ -43,18 +60,27 @@ class TradeFilterDraft {
     this.min = '',
     this.max = '',
     this.option,
+    this.original,
+    this.enabled = true,
   });
   final TradeStat stat;
   final String min, max;
-  final String? option;
+  final String? option, original;
+  final bool enabled;
 
-  TradeFilterDraft copyWith({String? min, String? max, String? option}) =>
-      TradeFilterDraft(
-        stat,
-        min: min ?? this.min,
-        max: max ?? this.max,
-        option: option ?? this.option,
-      );
+  TradeFilterDraft copyWith({
+    String? min,
+    String? max,
+    String? option,
+    bool? enabled,
+  }) => TradeFilterDraft(
+    stat,
+    min: min ?? this.min,
+    max: max ?? this.max,
+    option: option ?? this.option,
+    enabled: enabled ?? this.enabled,
+    original: original,
+  );
 
   JsonMap toJson() => {
     'id': stat.id,

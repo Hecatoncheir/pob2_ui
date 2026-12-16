@@ -451,6 +451,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get ma76e02068c => 'Без разбивки';
 
   @override
+  String get mb2f2c114de =>
+      'Keine genaue Übereinstimmung. Bei Bedarf manuell hinzufügen.';
+
+  @override
   String get m1174a37a5a => 'Türkis';
 
   @override
@@ -1439,6 +1443,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get m130a0abbfa =>
       'Für Originalsymbole aktualisieren Sie MCP auf 0.6.0.';
+
+  @override
+  String get mca53d9b35f =>
+      'Nur markierte Eigenschaften sind für die Suche erforderlich.';
 
   @override
   String get m6f9519e788 =>

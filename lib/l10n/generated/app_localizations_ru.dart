@@ -449,6 +449,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ma76e02068c => 'Без разбивки';
 
   @override
+  String get mb2f2c114de =>
+      'Без точного совпадения. При необходимости добавьте вручную.';
+
+  @override
   String get m1174a37a5a => 'Бирюзовый';
 
   @override
@@ -1414,6 +1418,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get m130a0abbfa => 'Для оригинальных иконок обновите MCP до 0.6.0.';
+
+  @override
+  String get mca53d9b35f =>
+      'Для поиска обязательны только отмеченные свойства.';
 
   @override
   String get m6f9519e788 =>

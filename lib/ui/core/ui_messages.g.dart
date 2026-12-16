@@ -155,6 +155,10 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Без прокси": (l) => l.m2f8bfdf88b,
   "No proxy": (l) => l.m2f8bfdf88b,
   "Без разбивки": (l) => l.ma76e02068c,
+  "Без точного совпадения. При необходимости добавьте вручную.": (l) =>
+      l.mb2f2c114de,
+  "No exact match. Add these properties manually if needed.": (l) =>
+      l.mb2f2c114de,
   "Бирюзовый": (l) => l.m1174a37a5a,
   "Teal": (l) => l.m1174a37a5a,
   "Ближний бой": (l) => l.me3c88d1357,
@@ -638,6 +642,8 @@ final uiExactTranslations = <String, String Function(AppLocalizations)>{
   "Для наборов": (l) => l.m2de39a6caa,
   "Для оригинальных иконок обновите MCP до 0.6.0.": (l) => l.m130a0abbfa,
   "For original icons, update MCP to 0.6.0.": (l) => l.m130a0abbfa,
+  "Для поиска обязательны только отмеченные свойства.": (l) => l.mca53d9b35f,
+  "Only checked properties are required for the search.": (l) => l.mca53d9b35f,
   "Для поиска по характеристике обновите MCP до 0.9.0 в разделе «Компоненты».":
       (l) => l.m6f9519e788,
   "To search by characteristic, update MCP to 0.9.0 in the Components section.":

@@ -446,6 +446,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ma76e02068c => 'Без разбивки';
 
   @override
+  String get mb2f2c114de => '找不到完全相符的項目。請視需要手動新增。';
+
+  @override
   String get m1174a37a5a => '藍綠色';
 
   @override
@@ -1407,6 +1410,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m130a0abbfa => '對於原始圖標，請將 MCP 更新為 0.6.0。';
+
+  @override
+  String get mca53d9b35f => '僅勾選的屬性為必要搜尋條件。';
 
   @override
   String get m6f9519e788 => '若要依特徵搜索，請將「組件」部分中的 MCP 更新為 0.9.0。';
@@ -6483,6 +6489,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get ma76e02068c => 'Без разбивки';
 
   @override
+  String get mb2f2c114de => '找不到完全相符的項目。請視需要手動新增。';
+
+  @override
   String get m1174a37a5a => '藍綠色';
 
   @override
@@ -7444,6 +7453,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m130a0abbfa => '對於原始圖標，請將 MCP 更新為 0.6.0。';
+
+  @override
+  String get mca53d9b35f => '僅勾選的屬性為必要搜尋條件。';
 
   @override
   String get m6f9519e788 => '若要依特徵搜索，請將「組件」部分中的 MCP 更新為 0.9.0。';

@@ -861,6 +861,12 @@ abstract class AppLocalizations {
   /// **'Без разбивки'**
   String get ma76e02068c;
 
+  /// Без точного совпадения. При необходимости добавьте вручную.
+  ///
+  /// In en, this message translates to:
+  /// **'No exact match. Add these properties manually if needed.'**
+  String get mb2f2c114de;
+
   /// Бирюзовый
   ///
   /// In en, this message translates to:
@@ -2708,6 +2714,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For original icons, update MCP to 0.6.0.'**
   String get m130a0abbfa;
+
+  /// Для поиска обязательны только отмеченные свойства.
+  ///
+  /// In en, this message translates to:
+  /// **'Only checked properties are required for the search.'**
+  String get mca53d9b35f;
 
   /// Для поиска по характеристике обновите MCP до 0.9.0 в разделе «Компоненты».
   ///

@@ -449,6 +449,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get ma76e02068c => 'Без разбивки';
 
   @override
+  String get mb2f2c114de =>
+      'ไม่พบรายการที่ตรงกันทั้งหมด เพิ่มด้วยตนเองได้หากต้องการ';
+
+  @override
   String get m1174a37a5a => 'สีเขียวอมฟ้า';
 
   @override
@@ -1415,6 +1419,10 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get m130a0abbfa => 'สำหรับไอคอนดั้งเดิม ให้อัปเดต MCP เป็น 0.6.0';
+
+  @override
+  String get mca53d9b35f =>
+      'การค้นหาจะใช้เฉพาะคุณสมบัติที่เลือกเป็นเงื่อนไขบังคับ';
 
   @override
   String get m6f9519e788 =>

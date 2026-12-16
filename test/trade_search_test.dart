@@ -8,6 +8,7 @@ import 'package:pob2_ui/data/trade_leagues.dart';
 import 'package:pob2_ui/data/trade_search_repository.dart';
 import 'package:pob2_ui/domain/build_report.dart';
 import 'package:pob2_ui/ui/item_comparison_panel.dart';
+import 'package:pob2_ui/ui/core/spark_theme.dart';
 import 'package:pob2_ui/ui/trade_search_cubit.dart';
 import 'package:pob2_ui/ui/trade_search_dialog.dart';
 
@@ -31,6 +32,10 @@ class TradeEngine extends EquipmentEngine {
       return {
         'source': 'ggg-native',
         'bases': ['Lazuli Ring'],
+        if (arguments['itemText'] == '+86 to maximum Life')
+          'itemFilters': [
+            {'id': 'explicit.life', 'text': '+86 to maximum Life', 'min': 86},
+          ],
         'currencies': [
           {'id': 'divine', 'label': 'Divine Orb'},
         ],
@@ -77,6 +82,65 @@ class TradeEngine extends EquipmentEngine {
 }
 
 void main() {
+  for (final theme in Brightness.values) {
+    testWidgets(
+      'Свойство предмета, необязательный фильтр и оформление окна $theme',
+      (tester) async {
+        final engine = TradeEngine();
+        final style = Spark.theme(brightness: theme);
+        await tester.binding.setSurfaceSize(const Size(1240, 880));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        final shape = style.dialogTheme.shape! as RoundedRectangleBorder;
+        expect(shape.side.color.a, inExclusiveRange(0.0, .3));
+        expect(style.dialogTheme.elevation, greaterThan(0));
+        await tester.pumpWidget(
+          application(
+            Theme(
+              data: style,
+              child: TradeSearchDialog(
+                repository: TradeSearchRepository(engine),
+                slot: 'Ring 1',
+                initialBase: 'Lazuli Ring',
+                itemText: '+86 to maximum Life',
+                openBrowser: (_) async {},
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final toggle = find.byKey(
+          const ValueKey('trade-explicit.life-enabled'),
+        );
+        final open = find.byKey(const Key('trade-open'));
+        final min = find.byKey(const ValueKey('trade-explicit.life-min'));
+        await tester.ensureVisible(toggle);
+        expect(tester.widget<Checkbox>(toggle).value, isTrue);
+        expect(find.text('+86 to maximum Life'), findsOneWidget);
+        await tester.tap(open);
+        await tester.pumpAndSettle();
+        expect(engine.searches.last['filters'], [
+          {'id': 'explicit.life', 'min': 86},
+        ]);
+        await tester.ensureVisible(min);
+        await tester.enterText(min, '82');
+        await tester.tap(toggle);
+        await tester.pumpAndSettle();
+        await tester.tap(open);
+        await tester.pumpAndSettle();
+        expect(engine.searches.last['filters'], isEmpty);
+        await tester.tap(toggle);
+        await tester.pumpAndSettle();
+        await tester.tap(open);
+        await tester.pumpAndSettle();
+        expect(engine.searches.last['filters'], [
+          {'id': 'explicit.life', 'min': 82},
+        ]);
+        expect(engine.searches.last['base'], 'Lazuli Ring');
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
   test('Без сети доступны постоянные лиги', () async {
     final leagues = TradeLeagues(
       fetch: () => throw TimeoutException('offline'),
