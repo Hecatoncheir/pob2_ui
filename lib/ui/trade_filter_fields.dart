@@ -32,7 +32,7 @@ class TradeFilterFields extends StatelessWidget {
           children: [
             Expanded(child: _title()),
             const SizedBox(width: 8),
-            SizedBox(width: 232, child: _bounds()),
+            SizedBox(width: 274, child: _bounds()),
           ],
         );
       },
@@ -97,7 +97,9 @@ class TradeFilterFields extends StatelessWidget {
       decimal: true,
       signed: true,
     ),
-    decoration: InputDecoration(label: AppText(label)),
+    decoration: InputDecoration(
+      label: AppText(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+    ),
     onChanged: (text) => kind == 'min'
         ? editor.edit(filter.stat.id, min: text)
         : editor.edit(filter.stat.id, max: text),

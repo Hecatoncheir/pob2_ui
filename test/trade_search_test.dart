@@ -116,6 +116,8 @@ void main() {
         await tester.ensureVisible(toggle);
         expect(tester.widget<Checkbox>(toggle).value, isTrue);
         expect(find.text('+86 to maximum Life'), findsOneWidget);
+        expect(tester.widget<Text>(find.text('Максимум')).maxLines, 1);
+        expect(tester.getSize(min).width, greaterThan(120));
         await tester.tap(open);
         await tester.pumpAndSettle();
         expect(engine.searches.last['filters'], [

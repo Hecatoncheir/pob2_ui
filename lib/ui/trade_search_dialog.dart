@@ -251,7 +251,7 @@ class _TradeSearchDialogState extends State<TradeSearchDialog> {
     runSpacing: 12,
     children: [
       SizedBox(
-        width: 210,
+        width: 260,
         child: TextFormField(
           key: const Key('trade-league'),
           initialValue: state.form.league,
