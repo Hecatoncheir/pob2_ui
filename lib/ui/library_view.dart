@@ -18,6 +18,7 @@ import 'pob_character_dialog.dart';
 import 'shell_bloc.dart';
 import 'native_planner.dart';
 import 'league_dialog.dart';
+import 'library_chart.dart';
 import 'workshop_cubit.dart';
 import 'build_notes_dialog.dart';
 import 'core/ui_translation.dart';
@@ -151,6 +152,11 @@ class _LibraryViewState extends State<LibraryView> {
           ],
           if (canEdit) McpEditorButton(model, outlined: true),
           if (model.ready) BuildComparisonButton(model),
+          if (model.ready && model.state.library.entries.length > 1)
+            BlocBuilder<SearchQueryBloc, String>(
+              builder: (context, query) =>
+                  LibraryChartButton(model, _matching(query)),
+            ),
           if (hasFolder)
             OutlinedButton.icon(
               key: const Key('build-folder-menu'),
@@ -163,15 +169,20 @@ class _LibraryViewState extends State<LibraryView> {
     );
   }
 
+  List<LibraryEntry> _matching(String query) => widget
+      .model
+      .state
+      .library
+      .entries
+      .where(
+        (entry) => '${entry.title} ${entry.characterClass}'
+            .toLowerCase()
+            .contains(query),
+      )
+      .toList();
   Widget _results(BuildContext context, String query) {
     final model = widget.model;
-    final entries = model.state.library.entries
-        .where(
-          (entry) => '${entry.title} ${entry.characterClass}'
-              .toLowerCase()
-              .contains(query),
-        )
-        .toList();
+    final entries = _matching(query);
     if (entries.isEmpty) {
       return SliverFillRemaining(
         hasScrollBody: false,

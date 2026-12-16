@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../domain/build_report.dart';
 import '../domain/equipment_item.dart';
 import '../domain/item_comparison.dart';
+import 'comparison_bar.dart';
 import 'core/app_text.dart';
 import 'core/panels.dart';
 import 'core/pob_text.dart';
@@ -132,6 +133,13 @@ class ItemComparisonPanel extends StatelessWidget {
         ),
         if (row.change case final change?)
           PoBText(change, size: 12, textAlign: TextAlign.end),
+        if (row.change != null && _important.contains(row.id))
+          if (row.relativeChange case final ratio?)
+            Tooltip(
+              message:
+                  'Относительное изменение · ${formatStat(ratio * 100, fractionDigits: 1)} % · шкала до 100 %',
+              child: ComparisonBar(ratio),
+            ),
       ],
     ),
   );

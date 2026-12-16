@@ -29,12 +29,16 @@ class ItemComparisonRow {
     this.before,
     this.after,
     this.change,
+    this.beforeValue,
+    this.afterValue,
   });
 
   ItemComparisonRow.fromJson(JsonMap json)
     : id = json['id'] as String,
       label = resistanceLabels[json['id']] ?? json['label'] as String,
       actor = json['actor'] as String? ?? 'player',
+      beforeValue = json['beforeValue'] as num?,
+      afterValue = json['afterValue'] as num?,
       before = _value(json, 'beforeText'),
       after = _value(json, 'afterText'),
       change = _value(json, 'changeText');
@@ -47,4 +51,11 @@ class ItemComparisonRow {
 
   final String id, label, actor;
   final String? before, after, change;
+  final num? beforeValue, afterValue;
+
+  double? get relativeChange {
+    final a = beforeValue, b = afterValue;
+    if (a == null || b == null || a == 0 || a == b) return null;
+    return (b - a) / a.abs();
+  }
 }

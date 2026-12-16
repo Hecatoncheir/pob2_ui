@@ -12,32 +12,61 @@ Future<BuildComparison> compareSavedXml(
   String candidateXml,
 ) async {
   try {
+    final comparison = SavedBuildSession(session, components);
+    final before = await comparison.start(baselineXml);
+    final after = await comparison.calculate(candidateXml);
+    return (before: before, after: after, components: components);
+  } finally {
+    await session.close();
+  }
+}
+
+/// Одна отдельная сессия на сравнение. Для всех вариантов фиксируем условия
+/// и уровень противника из первой сохранённой сборки.
+class SavedBuildSession {
+  SavedBuildSession(this.session, this.components);
+
+  final WorkbenchClient session;
+  final Installations components;
+  late final int enemyLevel;
+  late final PobBuildDocument conditions;
+  late final BuildReport before;
+
+  Future<BuildReport> start(String baselineXml) async {
     await session.connect(components);
     await session.call('pob_import_xml', {
       'xml': splitTreeProgression(baselineXml).xml,
     });
     final original = await _readReport(session);
-    final enemyLevel =
+    enemyLevel =
         _positiveLevel(original.config['enemyLevel']) ??
         _positiveLevel(original.configPlaceholders['enemyLevel']) ??
         original.level;
     final canonicalXml = await session.exportBuildXml();
-    final conditions = PobBuildDocument(canonicalXml);
+    conditions = PobBuildDocument(canonicalXml);
     await session.call('pob_import_xml', {'xml': canonicalXml});
-    final before = await _readWithEnemyLevel(session, enemyLevel);
+    before = await _readWithEnemyLevel(session, enemyLevel);
+    if (before.config['enemyLevel'] != enemyLevel) {
+      throw const FormatException(
+        'Движок не применил выбранный уровень противника',
+      );
+    }
+    return before;
+  }
+
+  Future<BuildReport> calculate(String candidateXml) async {
     final candidate = PobBuildDocument(splitTreeProgression(candidateXml).xml);
     await session.call('pob_import_xml', {
       'xml': candidate.withCalculationConditions(conditions),
     });
     final after = await _readWithEnemyLevel(session, enemyLevel);
-    if (before.config['enemyLevel'] != enemyLevel ||
-        !_sameConfig(before.config, after.config)) {
+    if (!_sameConfig(before.config, after.config)) {
       throw const FormatException('Движок применил разные условия расчёта');
     }
-    return (before: before, after: after, components: components);
-  } finally {
-    await session.close();
+    return after;
   }
+
+  Future<void> close() => session.close();
 }
 
 Future<BuildReport> _readWithEnemyLevel(

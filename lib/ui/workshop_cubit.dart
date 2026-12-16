@@ -1064,6 +1064,11 @@ class WorkshopCubit extends Cubit<WorkshopState> {
       workspaceConnected &&
       (state.classes.isNotEmpty || (state.report != null && hasSharedTree));
 
+  SavedBuildSession libraryChartSession() => SavedBuildSession(
+    _createEngine(),
+    Map<Component, Installation>.unmodifiable(components.active),
+  );
+
   Future<BuildComparison> compareSavedBuilds(
     String baselineXml,
     String candidateXml,

@@ -33,6 +33,7 @@ class TreeProgressionPanel extends StatelessWidget {
     required this.createComparison,
     this.createRemaining,
     this.loadReports,
+    this.buildTitle,
     this.report,
     this.findPath,
     this.onPath,
@@ -52,6 +53,7 @@ class TreeProgressionPanel extends StatelessWidget {
   final ProgressionComparisonBloc Function(TreeProgressionStep)?
   createRemaining;
   final ProgressionReportsLoader? loadReports;
+  final String? buildTitle;
   final BuildReport? report;
   final Future<List<int>> Function(int)? findPath;
   final void Function(int, List<int>)? onPath;
@@ -73,6 +75,8 @@ class TreeProgressionPanel extends StatelessWidget {
             _header(context, state),
             Expanded(
               child: ProgressionTimelineReports(
+                title: buildTitle ?? report?.name ?? 'Сборка',
+                selected: state.selected,
                 steps: state.steps,
                 load: loadReports,
                 source: report,

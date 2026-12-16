@@ -1,11 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/build_charts.dart';
 import '../domain/build_report.dart';
 import '../domain/progression_comparison.dart';
 import '../domain/tree_progression.dart';
 import 'core/app_text.dart';
+import 'core/motion.dart';
 import 'core/ui_translation.dart';
+import 'progression_charts.dart';
 
 typedef ProgressionReportsLoader =
     Future<({BuildReport current, List<BuildReport> stages})> Function(
@@ -20,8 +23,12 @@ class ProgressionTimelineReports extends StatefulWidget {
     required this.source,
     required this.enabled,
     required this.builder,
+    required this.title,
+    this.selected,
   });
 
+  final String title;
+  final int? selected;
   final List<TreeProgressionStep> steps;
   final ProgressionReportsLoader? load;
   final BuildReport? source;
@@ -39,7 +46,13 @@ class ProgressionTimelineReports extends StatefulWidget {
 
 class _ProgressionTimelineReportsState
     extends State<ProgressionTimelineReports> {
-  Future<Map<Object, List<ProgressionHighlight>>>? _result;
+  Future<
+    ({
+      Map<Object, List<ProgressionHighlight>> highlights,
+      List<BuildCharts> charts,
+    })
+  >?
+  _result;
 
   @override
   void initState() {
@@ -56,6 +69,7 @@ class _ProgressionTimelineReportsState
 
   bool _changed(ProgressionTimelineReports old) =>
       old.source != widget.source ||
+      (old.load == null) != (widget.load == null) ||
       !listEquals(
         old.steps.map(_snapshot).toList(),
         widget.steps.map(_snapshot).toList(),
@@ -73,38 +87,80 @@ class _ProgressionTimelineReportsState
   void _refresh() {
     final load = widget.load;
     final steps = widget.steps;
-    if (!widget.enabled || load == null || steps.length < 2) return;
-    _result = load(steps).then(
-      (result) => {
-        for (var index = 1; index < steps.length; index++)
-          steps[index].identity: progressionHighlights(
-            result.stages[index - 1],
-            result.stages[index],
-          ),
-      },
+    if (!widget.enabled || load == null || steps.isEmpty) return;
+    _result = load(steps).then((result) {
+      if (steps.length != result.stages.length) {
+        throw const FormatException('Получены отчёты не для всех этапов');
+      }
+      return (
+        highlights: {
+          for (var index = 1; index < steps.length; index++)
+            steps[index].identity: progressionHighlights(
+              result.stages[index - 1],
+              result.stages[index],
+            ),
+        },
+        charts: result.stages.map(BuildCharts.new).toList(),
+      );
+    });
+  }
+
+  void _open(List<BuildCharts> reports) {
+    final steps = widget.steps;
+    final next = steps.indexWhere((s) => !s.completed);
+    sparkDialog<void>(
+      context,
+      ProgressionCharts(
+        title: widget.title,
+        steps: steps,
+        reports: reports,
+        initial: widget.selected ?? (next < 0 ? steps.length - 1 : next),
+      ),
     );
   }
 
   @override
-  Widget build(BuildContext context) => FutureBuilder(
-    future: _result,
-    builder: (context, snapshot) {
-      if (snapshot.connectionState != ConnectionState.done) {
-        return widget.builder(const {}, null);
-      }
-      if (snapshot.hasError) {
+  Widget build(BuildContext context) {
+    if (_result == null) return widget.builder(const {}, null);
+    return FutureBuilder(
+      future: _result,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return widget.builder(
+            const {},
+            TextButton.icon(
+              onPressed: null,
+              icon: const SizedBox.square(
+                dimension: 14,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+              label: const AppText('Расчёт этапов…'),
+            ),
+          );
+        }
+        if (snapshot.hasError) {
+          return widget.builder(
+            const {},
+            TextButton.icon(
+              onPressed: widget.enabled ? () => setState(_refresh) : null,
+              icon: const Icon(Icons.refresh, size: 16),
+              label: const AppText('Повторить расчёт этапов'),
+            ),
+          );
+        }
+        final data = snapshot.requireData;
         return widget.builder(
-          const {},
+          data.highlights,
           TextButton.icon(
-            onPressed: widget.enabled ? () => setState(_refresh) : null,
-            icon: const Icon(Icons.refresh, size: 16),
-            label: const AppText('Повторить расчёт этапов'),
+            key: const Key('progression-charts'),
+            onPressed: widget.enabled ? () => _open(data.charts) : null,
+            icon: const Icon(Icons.show_chart, size: 18),
+            label: const AppText('Графики'),
           ),
         );
-      }
-      return widget.builder(snapshot.data ?? const {}, null);
-    },
-  );
+      },
+    );
+  }
 }
 
 class ProgressionTimelineHighlights extends StatelessWidget {

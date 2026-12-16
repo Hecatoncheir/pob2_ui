@@ -96,6 +96,7 @@ class WorkspaceInspector extends StatelessWidget {
       nodes: {for (final node in tree.nodes) node.id: node},
       enabled: key != null && !model.state.busy && !document.stale,
       report: document.report,
+      buildTitle: model.state.library.active?.title,
       onCapture: () async => key == null ? null : model.captureProgression(key),
       createComparison: (step, {baseline}) =>
           _comparison(key!, step, baseline: baseline),

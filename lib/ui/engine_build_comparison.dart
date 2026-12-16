@@ -52,6 +52,8 @@ class EngineBuildComparisonPanel extends StatelessWidget {
     final sign = delta.difference > 0 ? '+' : '';
     return ItemComparisonRow(
       id: delta.name,
+      beforeValue: delta.before,
+      afterValue: delta.after,
       label: label,
       before: formatStat(delta.before, suffix: percent, fractionDigits: 2),
       after: formatStat(delta.after, suffix: percent, fractionDigits: 2),

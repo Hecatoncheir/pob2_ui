@@ -25,6 +25,11 @@
     "description": " · шаблон GGG",
     "placeholders": {}
   },
+  "md947b52fed": " на всех этапах",
+  "@md947b52fed": {
+    "description": " на всех этапах",
+    "placeholders": {}
+  },
   "m49de42d331": "+ Дух",
   "@m49de42d331": {
     "description": "+ Дух",
@@ -127,6 +132,11 @@
   "m702f584eba": "Poison DPS",
   "@m702f584eba": {
     "description": "DPS отравления",
+    "placeholders": {}
+  },
+  "m4c2c148bf2": "DPS по лог. шкале",
+  "@m4c2c148bf2": {
+    "description": "DPS по лог. шкале",
     "placeholders": {}
   },
   "m1f133cb415": "Ignite DPS",
@@ -327,6 +337,24 @@
       }
     }
   },
+  "m1277be312b": "{p0} · {p1}–{p2} с · {p3} %",
+  "@m1277be312b": {
+    "description": "{p0} · {p1}–{p2} с · {p3} %",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
+        "type": "String"
+      }
+    }
+  },
   "m448a70a596": "{p0} · авто",
   "@m448a70a596": {
     "description": "{p0} · авто",
@@ -402,14 +430,20 @@
       }
     }
   },
-  "md16541aa82": "{p0} с · {p1}",
-  "@md16541aa82": {
-    "description": "{p0} с · {p1}",
+  "m5cda1b8ea0": "{p0} п. п.",
+  "@m5cda1b8ea0": {
+    "description": "{p0} п. п.",
     "placeholders": {
       "p0": {
         "type": "String"
-      },
-      "p1": {
+      }
+    }
+  },
+  "mbaf1ec7874": "{p0} с",
+  "@mbaf1ec7874": {
+    "description": "{p0} с",
+    "placeholders": {
+      "p0": {
         "type": "String"
       }
     }
@@ -459,9 +493,57 @@
       }
     }
   },
+  "med82d2005e": "{p0}. Ур. {p1} · {p2}",
+  "@med82d2005e": {
+    "description": "{p0}. Ур. {p1} · {p2}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
   "mb7b217c429": "{p0}: {p1} of {p2} points spent",
   "@mb7b217c429": {
     "description": "{p0}: потрачено {p1} из {p2} очков",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "m7365da03e0": "{p0}к",
+  "@m7365da03e0": {
+    "description": "{p0}к",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m553e807ca3": "{p0}м",
+  "@m553e807ca3": {
+    "description": "{p0}м",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "mba4527230d": "{p0}–{p1} с · {p2}",
+  "@mba4527230d": {
+    "description": "{p0}–{p1} с · {p2}",
     "placeholders": {
       "p0": {
         "type": "String"
@@ -718,6 +800,11 @@
   "m2f8bfdf88b": "No proxy",
   "@m2f8bfdf88b": {
     "description": "Без прокси",
+    "placeholders": {}
+  },
+  "ma76e02068c": "Без разбивки",
+  "@ma76e02068c": {
+    "description": "Без разбивки",
     "placeholders": {}
   },
   "m1174a37a5a": "Teal",
@@ -1176,6 +1263,11 @@
   "m72030d3611": "Вклад",
   "@m72030d3611": {
     "description": "Вклад",
+    "placeholders": {}
+  },
+  "m003b736b96": "Вклад в DPS",
+  "@m003b736b96": {
+    "description": "Вклад в DPS",
     "placeholders": {}
   },
   "m9836599dcd": "Rotation DPS contribution",
@@ -1739,6 +1831,11 @@
     "description": "Выбрать снимок",
     "placeholders": {}
   },
+  "mf64332d532": "Выбрать этап",
+  "@mf64332d532": {
+    "description": "Выбрать этап",
+    "placeholders": {}
+  },
   "m20494f41ab": "Off",
   "@m20494f41ab": {
     "description": "Выключено",
@@ -1747,6 +1844,11 @@
   "ma665d03040": "Выносл.",
   "@ma665d03040": {
     "description": "Выносл.",
+    "placeholders": {}
+  },
+  "mae6095289e": "Выносливость",
+  "@mae6095289e": {
+    "description": "Выносливость",
     "placeholders": {}
   },
   "mba092edc71": "Preview the current revision",
@@ -1811,6 +1913,16 @@
   "mef05d57959": "Done",
   "@mef05d57959": {
     "description": "Готово",
+    "placeholders": {}
+  },
+  "m4dc51f549f": "Графики",
+  "@m4dc51f549f": {
+    "description": "Графики",
+    "placeholders": {}
+  },
+  "m5d97497896": "Графики урона и сопротивлений",
+  "@m5d97497896": {
+    "description": "Графики урона и сопротивлений",
     "placeholders": {}
   },
   "me3b6d6f3e6": "Гроза → сферы → прямые чары",
@@ -2053,6 +2165,11 @@
     "description": "Движок не предоставляет создание сборок общей сессии",
     "placeholders": {}
   },
+  "m087f330fc4": "Движок не применил выбранный уровень противника",
+  "@m087f330fc4": {
+    "description": "Движок не применил выбранный уровень противника",
+    "placeholders": {}
+  },
   "mffdb911366": "Движок не смог применить этот этап",
   "@mffdb911366": {
     "description": "Движок не смог применить этот этап",
@@ -2106,6 +2223,11 @@
     "description": "Движок применил разные условия расчёта",
     "placeholders": {}
   },
+  "m6b53aafe28": "Действие",
+  "@m6b53aafe28": {
+    "description": "Действие",
+    "placeholders": {}
+  },
   "md27019b2d6": "The action or its parameters are not available.",
   "@md27019b2d6": {
     "description": "Действие или его параметры недоступны.",
@@ -2119,6 +2241,11 @@
   "m062c95654b": "Actions per second",
   "@m062c95654b": {
     "description": "Действий в секунду",
+    "placeholders": {}
+  },
+  "mcad123465b": "Действия",
+  "@mcad123465b": {
+    "description": "Действия",
     "placeholders": {}
   },
   "m527028c7a1": "Действует",
@@ -2352,6 +2479,15 @@
     "description": "До ограничений запаса",
     "placeholders": {}
   },
+  "md515448625": "До ограничения · {p0}",
+  "@md515448625": {
+    "description": "До ограничения · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "mf3d310dfb9": "Time to fully break armour, s",
   "@mf3d310dfb9": {
     "description": "До полного разрушения, с",
@@ -2479,6 +2615,15 @@
   "@mbb560372d1": {
     "description": "Доля времени с кровотечением, %",
     "placeholders": {}
+  },
+  "m80481b3e8a": "Доля урона · метка — {p0}",
+  "@m80481b3e8a": {
+    "description": "Доля урона · метка — {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "m565bf545d9": "Доп. постепенный урон от истощения, %",
   "@m565bf545d9": {
@@ -2680,6 +2825,11 @@
   "mbe248e7645": "Есть ограничения расчёта",
   "@mbe248e7645": {
     "description": "Есть ограничения расчёта",
+    "placeholders": {}
+  },
+  "mb3f70c0954": "Есть предупреждения",
+  "@mb3f70c0954": {
+    "description": "Есть предупреждения",
     "placeholders": {}
   },
   "me4875671b7": "Есть щит, % времени",
@@ -2888,6 +3038,11 @@
     "description": "Заметки сохраняются автоматически",
     "placeholders": {}
   },
+  "m6c6cf8f217": "Заморозка",
+  "@m6c6cf8f217": {
+    "description": "Заморозка",
+    "placeholders": {}
+  },
   "m71c256e2c9": "Заморозок за бой",
   "@m71c256e2c9": {
     "description": "Заморозок за бой",
@@ -2922,6 +3077,15 @@
   "@ma2d2d73bb5": {
     "description": "Запустить подготовку",
     "placeholders": {}
+  },
+  "mbe5ab82f5b": "Зар. · {p0}",
+  "@mbe5ab82f5b": {
+    "description": "Зар. · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "me492fac0db": "Зарезервировано",
   "@me492fac0db": {
@@ -3132,6 +3296,15 @@
   "@m79728eef7d": {
     "description": "Изменение порога заморозки в присутствии, %",
     "placeholders": {}
+  },
+  "mc95a89648f": "Изменение с {p0}",
+  "@mc95a89648f": {
+    "description": "Изменение с {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "m83b2de1045": "Blinded enemy critical hit chance change, %",
   "@m83b2de1045": {
@@ -4110,6 +4283,15 @@
     "description": "Не поддерживается",
     "placeholders": {}
   },
+  "m3e1f931224": "Не показано интервалов состояний · {p0}",
+  "@m3e1f931224": {
+    "description": "Не показано интервалов состояний · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "mabf7adc882": "Не показано событий · {p0}",
   "@mabf7adc882": {
     "description": "Не показано событий · {p0}",
@@ -4709,6 +4891,11 @@
     "description": "Неполная команда отрисовки дерева",
     "placeholders": {}
   },
+  "m60f12b1919": "Неполный расчёт",
+  "@m60f12b1919": {
+    "description": "Неполный расчёт",
+    "placeholders": {}
+  },
   "m43e5ab70f6": "Нет",
   "@m43e5ab70f6": {
     "description": "Нет",
@@ -4732,6 +4919,11 @@
   "ma23cb3d23b": "Нет данных для сравнения",
   "@ma23cb3d23b": {
     "description": "Нет данных для сравнения",
+    "placeholders": {}
+  },
+  "m52122a1b7f": "Нет данных по этому показателю",
+  "@m52122a1b7f": {
+    "description": "Нет данных по этому показателю",
     "placeholders": {}
   },
   "ma04e1706b3": "There is no current build tree.",
@@ -4779,9 +4971,19 @@
     "description": "Нет путей с положительным приростом",
     "placeholders": {}
   },
+  "m613ce1db3c": "Нет разбивки DPS по умениям",
+  "@m613ce1db3c": {
+    "description": "Нет разбивки DPS по умениям",
+    "placeholders": {}
+  },
   "mf3f180780f": "Нет рассчитанных улучшений",
   "@mf3f180780f": {
     "description": "Нет рассчитанных улучшений",
+    "placeholders": {}
+  },
+  "mf71bf096f3": "Нет ресурсов",
+  "@mf71bf096f3": {
+    "description": "Нет ресурсов",
     "placeholders": {}
   },
   "mf6aad715a9": "No free support sockets",
@@ -5326,6 +5528,11 @@
     "description": "Осталось применений",
     "placeholders": {}
   },
+  "mdf4d8648ea": "Остальной урон",
+  "@mdf4d8648ea": {
+    "description": "Остальной урон",
+    "placeholders": {}
+  },
   "m93c53d4855": "Остаток",
   "@m93c53d4855": {
     "description": "Остаток",
@@ -5496,6 +5703,29 @@
     "description": "Отменить цель",
     "placeholders": {}
   },
+  "m909c7519da": "Относительно предела · было ({p0}) и стало, п. п.",
+  "@m909c7519da": {
+    "description": "Относительно предела · было ({p0}) и стало, п. п.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m12d5962434": "Относительно предела, п. п.",
+  "@m12d5962434": {
+    "description": "Относительно предела, п. п.",
+    "placeholders": {}
+  },
+  "m79aceda6f8": "Относительное изменение · {p0} % · шкала до 100 %",
+  "@m79aceda6f8": {
+    "description": "Относительное изменение · {p0} % · шкала до 100 %",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "m21247046cf": "The delay starts after casting Frost Wall. Leave blank for no explosions. Zero means immediate destruction. Crystals destroyed by enemies within the first 0.5 s deal 80% less damage.",
   "@m21247046cf": {
     "description": "Отсчёт начинается после сотворения Стены льда. Пустое поле исключает взрывы. Ноль означает мгновенное разрушение. В первые 0,5 с действует штраф 80%, если кристаллы разрушил противник.",
@@ -5525,6 +5755,20 @@
   "@m28af538cbc": {
     "description": "Оценить поддержку",
     "placeholders": {}
+  },
+  "mfec2ceaccc": "Оценка",
+  "@mfec2ceaccc": {
+    "description": "Оценка",
+    "placeholders": {}
+  },
+  "m57597b2154": "Оценка за {p0} с",
+  "@m57597b2154": {
+    "description": "Оценка за {p0} с",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "m91b0d4f1ab": "Estimated from base armour at the target’s level",
   "@m91b0d4f1ab": {
@@ -5827,9 +6071,9 @@
     "description": "Пик горючести за бой, %",
     "placeholders": {}
   },
-  "ma748c572ee": "Пик за секунду · {p0}",
-  "@ma748c572ee": {
-    "description": "Пик за секунду · {p0}",
+  "m590feba8e2": "Пик за интервал · {p0}",
+  "@m590feba8e2": {
+    "description": "Пик за интервал · {p0}",
     "placeholders": {
       "p0": {
         "type": "String"
@@ -6012,6 +6256,11 @@
   "mdf2b7d0a51": "Поддержки по типу умения",
   "@mdf2b7d0a51": {
     "description": "Поддержки по типу умения",
+    "placeholders": {}
+  },
+  "m4463c19746": "Поджог",
+  "@m4463c19746": {
+    "description": "Поджог",
     "placeholders": {}
   },
   "mf3e61320b6": "Поджог, урон/с",
@@ -6252,6 +6501,11 @@
   "m71af38fa9f": "Получено энергии до ограничения",
   "@m71af38fa9f": {
     "description": "Получено энергии до ограничения",
+    "placeholders": {}
+  },
+  "m839a54519b": "Получены отчёты не для всех этапов",
+  "@m839a54519b": {
+    "description": "Получены отчёты не для всех этапов",
     "placeholders": {}
   },
   "m8c0ef0f511": "Custom modifiers",
@@ -6510,6 +6764,15 @@
     "description": "Предел",
     "placeholders": {}
   },
+  "m01e929f558": "Предел · {p0}",
+  "@m01e929f558": {
+    "description": "Предел · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "m25e5b2df3e": "Предел блока",
   "@m25e5b2df3e": {
     "description": "Предел блока",
@@ -6631,6 +6894,11 @@
   "mc0aa51ea34": "Previous calculation",
   "@mc0aa51ea34": {
     "description": "Предыдущий расчёт",
+    "placeholders": {}
+  },
+  "m1d6991db15": "Предыдущий этап",
+  "@m1d6991db15": {
+    "description": "Предыдущий этап",
     "placeholders": {}
   },
   "mf28e8ebf5d": "Преобразование физического урона, %",
@@ -7148,6 +7416,18 @@
     "description": "Расстояние, м",
     "placeholders": {}
   },
+  "m17ab48bdf3": "Рассчитано {p0} из {p1}",
+  "@m17ab48bdf3": {
+    "description": "Рассчитано {p0} из {p1}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
   "m81ad452265": "Calculate",
   "@m81ad452265": {
     "description": "Рассчитать",
@@ -7157,6 +7437,15 @@
   "@m6fa4aff83a": {
     "description": "Рассчитать пути",
     "placeholders": {}
+  },
+  "m01e0d3cc0e": "Рассчитать сборки · {p0}",
+  "@m01e0d3cc0e": {
+    "description": "Рассчитать сборки · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "me8a9f317b6": "Расход зарядов флакона жизни",
   "@me8a9f317b6": {
@@ -7239,6 +7528,11 @@
   "m30a07ea432": "Calculating comparison…",
   "@m30a07ea432": {
     "description": "Расчёт сравнения…",
+    "placeholders": {}
+  },
+  "m908d8a64be": "Расчёт этапов…",
+  "@m908d8a64be": {
+    "description": "Расчёт этапов…",
     "placeholders": {}
   },
   "m94217e825e": "Estimated hit chance, %",
@@ -7353,6 +7647,11 @@
   "meba267d9f8": "Resources",
   "@meba267d9f8": {
     "description": "Ресурсы",
+    "placeholders": {}
+  },
+  "m0b234f1c24": "Ресурсы показаны на момент действия. У каждой строки своя шкала.",
+  "@m0b234f1c24": {
+    "description": "Ресурсы показаны на момент действия. У каждой строки своя шкала.",
     "placeholders": {}
   },
   "mcc26f19d56": "Ротация",
@@ -8129,6 +8428,11 @@
     "description": "Сохранить этап",
     "placeholders": {}
   },
+  "mcc2fc700d7": "Сохранённые сборки из результатов поиска. Условия боя берутся из выбранной сборки.",
+  "@mcc2fc700d7": {
+    "description": "Сохранённые сборки из результатов поиска. Условия боя берутся из выбранной сборки.",
+    "placeholders": {}
+  },
   "md7dfb40adb": "Combination already in use: {p0}",
   "@md7dfb40adb": {
     "description": "Сочетание уже используется: {p0}",
@@ -8265,6 +8569,11 @@
   "mc4268e6843": "Average Hit",
   "@mc4268e6843": {
     "description": "Средний удар",
+    "placeholders": {}
+  },
+  "m16c7851031": "Средний удар основного умения по типам урона",
+  "@m16c7851031": {
+    "description": "Средний удар основного умения по типам урона",
     "placeholders": {}
   },
   "m5abd151f2d": "Средний урон молнией",
@@ -8453,6 +8762,11 @@
     "description": "Только в сети",
     "placeholders": {}
   },
+  "mecf1322634": "Тонкая полоса — возможное действие состояния. Вероятность указана для отдельной попытки.",
+  "@mecf1322634": {
+    "description": "Тонкая полоса — возможное действие состояния. Вероятность указана для отдельной попытки.",
+    "placeholders": {}
+  },
   "mefaf68e3d8": "Trade",
   "@mefaf68e3d8": {
     "description": "Торговля",
@@ -8568,6 +8882,11 @@
   "m0cfbf7fb17": "Increased blind effect, %",
   "@m0cfbf7fb17": {
     "description": "Увеличение эффекта ослепления, %",
+    "placeholders": {}
+  },
+  "m3acc44d6a1": "Увеличить",
+  "@m3acc44d6a1": {
+    "description": "Увеличить",
     "placeholders": {}
   },
   "mcacf1f7fd0": "Enlarge interface",
@@ -8799,6 +9118,11 @@
     "description": "Умения связи",
     "placeholders": {}
   },
+  "m0b9ff60343": "Уменьшить",
+  "@m0b9ff60343": {
+    "description": "Уменьшить",
+    "placeholders": {}
+  },
   "m7eac5d04d3": "Make the interface smaller",
   "@m7eac5d04d3": {
     "description": "Уменьшить интерфейс",
@@ -8836,6 +9160,24 @@
     "description": "Уровень {p0}",
     "placeholders": {
       "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m5f3066af02": "Уровень {p0} · {p1}\n{p2} · {p3}",
+  "@m5f3066af02": {
+    "description": "Уровень {p0} · {p1}\n{p2} · {p3}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      },
+      "p3": {
         "type": "String"
       }
     }
@@ -8987,6 +9329,16 @@
   "ma307fcb6bd": "Damage per attempt including misses",
   "@ma307fcb6bd": {
     "description": "Урон за попытку с учётом промаха",
+    "placeholders": {}
+  },
+  "m90bb66d4fc": "Урон за ротацию равен нулю",
+  "@m90bb66d4fc": {
+    "description": "Урон за ротацию равен нулю",
+    "placeholders": {}
+  },
+  "m369e1a7a9e": "Урон и защита",
+  "@m369e1a7a9e": {
+    "description": "Урон и защита",
     "placeholders": {}
   },
   "m722f51017b": "Extracted Impale damage before mitigation",
@@ -9518,6 +9870,11 @@
     "description": "Шлем",
     "placeholders": {}
   },
+  "m0538d7ae9c": "Шок",
+  "@m0538d7ae9c": {
+    "description": "Шок",
+    "placeholders": {}
+  },
   "mea057f9387": "Шок, % времени",
   "@mea057f9387": {
     "description": "Шок, % времени",
@@ -9527,6 +9884,27 @@
   "@mf713b6d19e": {
     "description": "Штраф",
     "placeholders": {}
+  },
+  "m7d68432cd5": "Штраф · {p0}",
+  "@m7d68432cd5": {
+    "description": "Штраф · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "mae6adfa343": "Штраф к стихиям {p0} %{p1}",
+  "@mae6adfa343": {
+    "description": "Штраф к стихиям {p0} %{p1}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
   },
   "me43836c564": "Resistance penalty",
   "@me43836c564": {
@@ -9558,6 +9936,11 @@
     "description": "Электризаций за бой",
     "placeholders": {}
   },
+  "m47e715c855": "Электризация",
+  "@m47e715c855": {
+    "description": "Электризация",
+    "placeholders": {}
+  },
   "m476baab3aa": "The interface element is no longer available.",
   "@m476baab3aa": {
     "description": "Элемент интерфейса больше недоступен.",
@@ -9583,6 +9966,15 @@
     "description": "Энергощит",
     "placeholders": {}
   },
+  "m84f8297c43": "Энергощит · {p0}",
+  "@m84f8297c43": {
+    "description": "Энергощит · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "mf01a70caff": "Энергощит за убийство врага под шоком",
   "@mf01a70caff": {
     "description": "Энергощит за убийство врага под шоком",
@@ -9597,6 +9989,20 @@
   "@m419a8b5aaf": {
     "description": "Эта сборка уже есть в библиотеке. Выберите другое имя для копии.",
     "placeholders": {}
+  },
+  "mac4db1ad3a": "Этап",
+  "@mac4db1ad3a": {
+    "description": "Этап",
+    "placeholders": {}
+  },
+  "m1c865dfe14": "Этап {p0}",
+  "@m1c865dfe14": {
+    "description": "Этап {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "ma8201bb1c9": "Этап {p0} · уровень {p1}",
   "@ma8201bb1c9": {
@@ -9630,10 +10036,24 @@
     "description": "Этот узел и путь к нему дадут:",
     "placeholders": {}
   },
+  "m4fa6a73614": "Эфф. здоровье",
+  "@m4fa6a73614": {
+    "description": "Эфф. здоровье",
+    "placeholders": {}
+  },
   "m4d99099cc5": "Эфф. здоровье (EHP)",
   "@m4d99099cc5": {
     "description": "Эфф. здоровье (EHP)",
     "placeholders": {}
+  },
+  "m0be0a44db7": "Эфф. здоровье {p0}",
+  "@m0be0a44db7": {
+    "description": "Эфф. здоровье {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "m026f42945f": "Mastery effect {p0}",
   "@m026f42945f": {
@@ -9653,6 +10073,15 @@
   "@mf83e6d742f": {
     "description": "Эффективное здоровье",
     "placeholders": {}
+  },
+  "mcc1300af1d": "Эффективное здоровье · {p0}",
+  "@mcc1300af1d": {
+    "description": "Эффективное здоровье · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
   },
   "m585dc60b19": "Эффективность затрат маны, %",
   "@m585dc60b19": {
@@ -9729,6 +10158,11 @@
     "description": "духа",
     "placeholders": {}
   },
+  "mf70701ad55": "есть предупреждения",
+  "@mf70701ad55": {
+    "description": "есть предупреждения",
+    "placeholders": {}
+  },
   "m1365a81e5e": "здоровья",
   "@m1365a81e5e": {
     "description": "здоровья",
@@ -9756,6 +10190,15 @@
   "mfc1f7cd547": "lvl. {p0}",
   "@mfc1f7cd547": {
     "description": "ур. {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m165ef96fe7": "этап {p0}",
+  "@m165ef96fe7": {
+    "description": "этап {p0}",
     "placeholders": {
       "p0": {
         "type": "String"

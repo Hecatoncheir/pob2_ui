@@ -1,7 +1,10 @@
+import 'dart:math' as math;
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/engine_session.dart';
+import 'comparison_bar.dart';
 import 'core/app_text.dart';
 import 'core/language_scope.dart';
 import 'core/motion.dart';
@@ -165,6 +168,10 @@ class _SupportComparisonDialogState extends State<_SupportComparisonDialog> {
         ),
       );
     }
+    final maxDelta = result.results
+        .where((row) => row.error == null)
+        .map((row) => row.delta?.abs() ?? 0.0)
+        .fold<double>(0, math.max);
     return ListView(
       key: const Key('support-comparison-results'),
       children: [
@@ -195,12 +202,12 @@ class _SupportComparisonDialogState extends State<_SupportComparisonDialog> {
           result.results,
           bestFirst: _bestFirst,
         ))
-          _result(row, state.applying),
+          _result(row, state.applying, maxDelta),
       ],
     );
   }
 
-  Widget _result(EngineSupportVariant row, bool applying) {
+  Widget _result(EngineSupportVariant row, bool applying, double maxDelta) {
     final title = comparison.catalog
         .where((gem) => gem.id == row.id)
         .firstOrNull;
@@ -210,11 +217,18 @@ class _SupportComparisonDialogState extends State<_SupportComparisonDialog> {
       title: AppText(title?.name ?? row.id, game: true),
       subtitle: row.error != null
           ? AppText(row.error!)
-          : AppText(
-              [
-                'DPS ${_number(row.after)} (${_delta(row.delta)})',
-                ...row.warnings,
-              ].join('\n'),
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                AppText(
+                  [
+                    'DPS ${_number(row.after)} (${_delta(row.delta)})',
+                    ...row.warnings,
+                  ].join('\n'),
+                ),
+                if (maxDelta > 0 && row.delta != null)
+                  ComparisonBar(row.delta! / maxDelta),
+              ],
             ),
       trailing: row.error == null
           ? TextButton(

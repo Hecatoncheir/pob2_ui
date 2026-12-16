@@ -19,6 +19,7 @@ import 'calculation_diagnostics.dart';
 import 'formula_details.dart';
 import 'rotation_details.dart';
 import 'combat_log.dart';
+import 'build_charts.dart';
 import 'storm_rotation.dart';
 import 'character_tables.dart';
 import 'modifier_sources.dart';
@@ -610,6 +611,7 @@ class CalculationsView extends StatelessWidget {
             ),
           ),
         EncounterSummary(report),
+        ReportCharts(report),
         RotationDetails(report),
         CombatLog(report),
         UpgradePanel(model, report, key: ObjectKey(report)),
