@@ -8,10 +8,6 @@ import 'package:pob2_engine_api/pob2/v1/workbench.pbgrpc.dart' as api;
 import '../domain/component.dart';
 import 'bundled_engine.dart';
 
-typedef WorkbenchPreviewCall = Future<Map<String, dynamic>> Function(
-  String name,
-  Map<String, dynamic> arguments,
-);
 typedef WorkbenchPreview = Future<T> Function<T>(
   Future<T> Function(WorkbenchClient) action,
 );

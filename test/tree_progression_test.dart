@@ -12,9 +12,11 @@ import 'package:pob2_ui/data/installation_store.dart';
 import 'package:pob2_ui/data/item_art_catalog.dart';
 import 'package:pob2_ui/data/workbench_client.dart';
 import 'package:pob2_ui/data/pob_build_document.dart';
+import 'package:pob2_ui/data/progression_comparison_session.dart';
 import 'package:pob2_ui/data/tree_progression_repository.dart';
 import 'package:pob2_ui/data/tree_progression_exchange.dart';
 import 'package:pob2_ui/domain/build_report.dart';
+import 'package:pob2_ui/domain/component.dart';
 import 'package:pob2_ui/domain/equipment_item.dart';
 import 'package:pob2_ui/domain/progression_comparison.dart';
 import 'package:pob2_ui/domain/progression_loadout_change.dart';
@@ -54,7 +56,75 @@ BuildReport _reportWith({
   'slots': slots,
 });
 
+class _ProgressionReportEngine extends WorkbenchClient {
+  final calls = <String>[];
+  late String xml;
+
+  @override
+  bool get connected => true;
+
+  @override
+  Future<void> connect(Installations pair) async {}
+
+  @override
+  Future<JsonMap> call(String name, [JsonMap arguments = const {}]) async {
+    calls.add(name);
+    switch (name) {
+      case 'pob_import_xml':
+        xml = arguments['xml'] as String;
+        return {
+          'report': {
+            'source': 'ggg-native',
+            'snapshot': {
+              'buildInfo': {'level': PobBuildDocument(xml).level},
+            },
+          },
+        };
+      case 'pob_export_xml':
+        return {'xml': xml};
+      default:
+        throw StateError('Лишняя команда $name');
+    }
+  }
+}
+
 void main() {
+  test('Сравнение и графики используют отчёт из импорта этапа', () async {
+    final engine = _ProgressionReportEngine();
+    final session = ProgressionComparisonSession(
+      () async => (
+        components: const <Component, Installation>{},
+        report: fixture.fixture,
+        xml:
+            '<PathOfBuilding2><Build level="90"/>'
+            '<Tree><Spec nodes="11,15"/></Tree></PathOfBuilding2>',
+        starts: {11},
+      ),
+      engine: engine,
+    );
+    addTearDown(session.close);
+    final earlier = TreeProgressionStep(12, [15]);
+    final later = TreeProgressionStep(25, [20]);
+    final comparison = await session.compare(
+      later,
+      later.parts,
+      baseline: earlier,
+    );
+    expect(comparison.before.level, 12);
+    expect(comparison.after.level, 25);
+    expect(comparison.nodes.added, {20});
+    expect(comparison.nodes.removed, {15});
+
+    final reports = await session.reports([earlier, later]);
+    expect(reports.stages.map((report) => report.level), [12, 25]);
+    expect(engine.calls, [
+      for (var stage = 0; stage < 4; stage++) ...[
+        'pob_import_xml',
+        'pob_export_xml',
+      ],
+    ]);
+  });
+
   testWidgets('При применении этапа прокручиваются только изменения', (
     tester,
   ) async {

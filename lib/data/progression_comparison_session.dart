@@ -70,8 +70,7 @@ class ProgressionComparisonSession {
   ) async {
     final candidate = PobBuildDocument(source.xml)
         .withProgression(step, parts: parts);
-    await _engine.call('pob_import_xml', {'xml': candidate});
-    final result = await _engine.call('pob_check_build');
+    final result = await _engine.call('pob_import_xml', {'xml': candidate});
     final report = parseBuildReport(result);
     final after = PobBuildDocument(await _engine.exportBuildXml())
         .allocatedNodes

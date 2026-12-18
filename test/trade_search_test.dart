@@ -25,7 +25,13 @@ class TradeEngine extends EquipmentEngine {
     };
   }
   final searches = <JsonMap>[];
+  bool stopped = false;
   String? invalidUrl;
+  @override
+  bool get connected => !stopped;
+  @override
+  Future<void> close() async => stopped = true;
+
   @override
   Future<JsonMap> call(String name, [JsonMap arguments = const {}]) async {
     if (name == 'pob_trade_catalog')
@@ -81,7 +87,74 @@ class TradeEngine extends EquipmentEngine {
   }
 }
 
+class PagedTradeEngine extends TradeEngine {
+  final requests = <JsonMap>[];
+  bool failSecondPage = false;
+
+  @override
+  Future<JsonMap> call(String name, [JsonMap arguments = const {}]) async {
+    requests.add(arguments);
+    if (arguments['offset'] == 1) {
+      if (failSecondPage) throw StateError('Движок недоступен');
+      return {
+        'offset': 1,
+        'total': 2,
+        'stats': [
+          {'id': 'implicit.life', 'label': 'Здоровье', 'type': 'implicit'},
+        ],
+      };
+    }
+    return {...await super.call(name, arguments), 'total': 2};
+  }
+}
+
 void main() {
+  test('Читает каталог и строит ссылки в одной рабочей копии, восстанавливает связь', () async {
+    final engine = TradeEngine()..stopped = true;
+    final workers = <PagedTradeEngine>[];
+    final repository = TradeSearchRepository(
+      engine,
+      openWorker: () async {
+        final worker = PagedTradeEngine();
+        workers.add(worker);
+        return worker;
+      },
+    );
+    addTearDown(repository.close);
+
+    const raw = '+86 to maximum Life';
+    final plain = await repository.catalog('Ring 1');
+    expect(plain.itemFilters, isEmpty);
+    final worker = workers.single..failSecondPage = true;
+    await expectLater(
+      repository.catalog('Ring 1', itemText: raw),
+      throwsStateError,
+    );
+    worker.failSecondPage = false;
+
+    final catalog = await repository.catalog('Ring 1', itemText: raw);
+    expect(catalog.stats.map((stat) => stat.id), [
+      'explicit.life',
+      'implicit.life',
+    ]);
+    expect(catalog.fromItem().single.min, '86');
+    expect(worker.requests[4]['itemText'], raw);
+    expect(worker.requests[5]['itemText'], isNull);
+    expect(await repository.catalog('Ring 1', itemText: raw), same(catalog));
+    expect(worker.requests, hasLength(6));
+
+    const filter = {'slot': 'Ring 1', 'league': 'Standard'};
+    expect(validTradeLink(await repository.prepare(filter)), isTrue);
+    expect(workers.single.searches, [filter]);
+
+    await worker.close();
+    expect(validTradeLink(await repository.prepare(filter)), isTrue);
+    expect(workers, hasLength(2));
+    expect(workers.last.searches, [filter]);
+    await repository.close();
+    expect(workers.last.stopped, isTrue);
+  });
+
   for (final theme in Brightness.values) {
     testWidgets(
       'Свойство предмета, необязательный фильтр и оформление окна $theme',

@@ -1021,8 +1021,33 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     withPreview: withWorkbenchPreview,
   );
   GameCatalogRepository get catalogs => _catalogs;
-  TradeSearchRepository get tradeSearch =>
-      TradeSearchRepository(engine, preview: _callWorkbenchPreview);
+  TradeSearchRepository? _tradeSearch;
+  TradeSearchRepository get tradeSearch => _tradeSearch ??=
+      TradeSearchRepository(engine, openWorker: _openTradeWorker);
+
+  Future<WorkbenchClient> _openTradeWorker() async {
+    final client = _createEngine();
+    try {
+      await client.connect(components.active);
+      // Инструменты торговли читают каталог, но рабочей копии нужна сборка.
+      await client.call('pob_create_build');
+      return client;
+    } catch (_) {
+      await _closeComponentEngine(client);
+      rethrow;
+    }
+  }
+
+  Future<void> _closeTradeSearch() async {
+    final search = _tradeSearch;
+    _tradeSearch = null;
+    try {
+      await search?.close();
+    } catch (error) {
+      addLog('Не удалось закрыть рабочую копию поиска: $error');
+    }
+  }
+
   late final treeIcons = TreeIconRepository(
     root: Directory.fromUri(components.store.root.uri.resolve('tree-cache/')),
     readShared: _readSharedTexture,
@@ -1850,6 +1875,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     WorkshopDocument? document,
     String status,
   ) async {
+    await _closeTradeSearch();
     if (hasSharedTree) {
       await _closeComponentEngine(candidate);
       catalogs.clear();
@@ -1979,6 +2005,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
   Future<void> _connect() async {
     _update(state.copyWith(classes: []));
     engine.onDisconnected = _lostConnection;
+    await _closeTradeSearch();
     await engine.connect(components.active);
     catalogs.clear();
     final classes = await _readClasses(engine);
@@ -4600,6 +4627,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     await _progressionChanges.close();
     await _mcpEditor?.close();
     await _flushText();
+    await _closeTradeSearch();
     await engine.close();
     await _treeArtworkLoad;
     await components.profileUse?.close();
