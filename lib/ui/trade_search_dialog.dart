@@ -3,8 +3,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../data/trade_browser.dart';
+import '../data/trade_leagues.dart';
 import '../data/trade_search_repository.dart';
 import 'core/app_text.dart';
+import 'core/league_dropdown.dart';
 import 'core/motion.dart';
 import 'core/spark_theme.dart';
 import 'equipment_presentation.dart';
@@ -31,6 +33,7 @@ Future<void> showTradeSearch(
       initialBase: initialBase,
       itemText: itemText,
       minima: minima,
+      leagues: model.tradeLeagues,
       initialLeague: model.state.library.active?.league,
       openBrowser: openBrowser ?? TradeBrowser().open,
     ),
@@ -53,6 +56,7 @@ Future<void> showProgressionTrade(
     slot: slot,
     openBrowser: TradeBrowser().open,
     initialBase: base,
+    leagues: model.tradeLeagues,
     initialLeague: model.state.library.active?.league,
     searchOnly: true,
   ),
@@ -67,6 +71,7 @@ class TradeSearchDialog extends StatefulWidget {
     this.initialBase,
     this.itemText,
     this.minima = const {},
+    this.leagues,
     this.initialLeague,
     this.searchOnly = false,
   });
@@ -75,6 +80,7 @@ class TradeSearchDialog extends StatefulWidget {
   final Future<void> Function(Uri) openBrowser;
   final String? initialBase, itemText;
   final Map<String, int> minima;
+  final TradeLeagues? leagues;
   final String? initialLeague;
   final bool searchOnly;
   @override
@@ -89,6 +95,7 @@ class _TradeSearchDialogState extends State<TradeSearchDialog> {
     initialBase: widget.initialBase,
     itemText: widget.itemText,
     minima: widget.minima,
+    leagues: widget.leagues,
     initialLeague: widget.initialLeague,
   )..load();
   @override
@@ -252,12 +259,13 @@ class _TradeSearchDialogState extends State<TradeSearchDialog> {
     children: [
       SizedBox(
         width: 260,
-        child: TextFormField(
+        child: leagueDropdown(
           key: const Key('trade-league'),
-          initialValue: state.form.league,
-          enabled: !state.busy,
-          decoration: const InputDecoration(label: AppText('Лига')),
-          onChanged: (value) => editor.update(league: value),
+          options: state.leagues,
+          value: state.form.league,
+          onChanged: state.busy
+              ? null
+              : (value) => editor.update(league: value),
         ),
       ),
       SizedBox(

@@ -18,12 +18,14 @@ import 'package:pob2_ui/ui/app.dart';
 import 'package:pob2_ui/ui/exit_protection.dart';
 import 'package:pob2_ui/ui/workshop_cubit.dart';
 import 'package:pob2_ui/ui/item_comparison_panel.dart';
+import 'package:pob2_ui/ui/trade_search_dialog.dart';
 import 'package:pob2_ui/data/trade_search_repository.dart';
 
 const ring =
     'Item Class: Rings\nRarity: Rare\nTide Loop\nLazuli Ring\n--------\nItem Level: 80\n--------\n+50 to maximum Life\n+20% to Fire Resistance\n';
 const wand = 'Rarity: Normal\nWithered Wand\n';
-const league = 'Runes of Aldur';
+const league = 'Hardcore';
+const tradeLeague = 'Standard';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -69,7 +71,11 @@ void main() {
       await tester.pumpAndSettle();
       final before = model.state.report!.stats['Life'] as num;
       await _select(tester, 'Ring 1');
-      await _edit(tester, 'not an item');
+      await _edit(tester, 'Rarity: Rare\n--------\n+50 to maximum Life');
+      expect(
+        find.text('вставьте полный текст предмета из игры'),
+        findsOneWidget,
+      );
       expect(
         tester
             .widget<FilledButton>(find.byKey(const Key('item-editor-save')))
@@ -154,39 +160,25 @@ Future<void> _tradePreview(WidgetTester tester, WorkshopCubit model) async {
   final life = model.state.report!.stats['Life'] as num;
   final catalog = await TradeSearchRepository(model.engine).catalog('Ring 1');
   final stat = catalog.stats.firstWhere(
-    (entry) => entry.type == 'explicit' && entry.label == '# to maximum Life',
+    (entry) => entry.type == 'explicit' && entry.english == '# to maximum Life',
   );
   expect(find.text('Торговля'), findsOneWidget);
   await _tap(tester, find.byKey(const Key('equipment-trade')));
-  await _wait(
-    tester,
-    () => find.byKey(const Key('trade-league')).evaluate().isNotEmpty,
-  );
-  expect(
-    tester
-        .widget<TextFormField>(find.byKey(const Key('trade-league')))
-        .initialValue,
-    league,
-  );
+  final picker = find.byKey(const Key('trade-league'));
+  await _wait(tester, () => picker.evaluate().isNotEmpty);
+  expect(tester.state<FormFieldState<String>>(picker).value, league);
+  await _tap(tester, picker);
+  await _tap(tester, find.text(tradeLeague).last);
   await tester.enterText(find.byKey(const Key('trade-budget')), '5');
-  await _tap(tester, find.byKey(const Key('trade-add-stat')));
-  await tester.enterText(
-    find.byKey(const Key('trade-choice-search')),
-    'maximum Life',
-  );
-  await tester.pumpAndSettle();
-  final choice = find.byKey(ValueKey('trade-choice-${stat.id}'));
-  await tester.scrollUntilVisible(
-    choice,
-    120,
-    scrollable: find.descendant(
-      of: find.byKey(const Key('trade-choice-list')),
-      matching: find.byType(Scrollable),
-    ),
-  );
-  await _tap(tester, choice);
   final minimum = find.byKey(ValueKey('trade-${stat.id}-min'));
-  await tester.ensureVisible(minimum);
+  final searchScroll = find
+      .descendant(
+        of: find.byType(TradeSearchDialog),
+        matching: find.byType(Scrollable),
+      )
+      .first;
+  await tester.scrollUntilVisible(minimum, 120, scrollable: searchScroll);
+  expect(tester.state<FormFieldState<String>>(minimum).value, '50');
   await tester.enterText(minimum, '80');
   await _tap(tester, find.byKey(const Key('trade-copy')));
   Uri? uri;
@@ -196,7 +188,7 @@ Future<void> _tradePreview(WidgetTester tester, WorkshopCubit model) async {
     return uri != null && validTradeLink(uri!);
   });
   final query = jsonDecode(uri!.queryParameters['q']!) as Map<String, dynamic>;
-  expect(uri!.pathSegments.last, league);
+  expect(uri!.pathSegments.last, tradeLeague);
   expect(query['query']['type'], 'Lazuli Ring');
   expect(query['query']['stats'][0]['filters'][0]['id'], stat.id);
   expect(query['query']['stats'][0]['filters'][0]['value']['min'], 80);

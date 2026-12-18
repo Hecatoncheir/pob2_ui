@@ -7,6 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pob2_ui/data/trade_leagues.dart';
 import 'package:pob2_ui/data/trade_search_repository.dart';
 import 'package:pob2_ui/domain/build_report.dart';
+import 'package:pob2_ui/domain/game_version.dart';
+import 'package:pob2_ui/domain/library_entry.dart';
 import 'package:pob2_ui/ui/item_comparison_panel.dart';
 import 'package:pob2_ui/ui/core/spark_theme.dart';
 import 'package:pob2_ui/ui/trade_search_cubit.dart';
@@ -14,6 +16,28 @@ import 'package:pob2_ui/ui/trade_search_dialog.dart';
 
 import 'editor_widget_test.dart' show application;
 import 'equipment_editor_test.dart' show EquipmentEngine, EquipmentWorkshop;
+
+class _LeagueWorkshop extends EquipmentWorkshop {
+  _LeagueWorkshop(super.engine, String? league) {
+    emit(
+      state.copyWith(
+        library: LibraryState(
+          activeId: 'Тестовая сборка',
+          entries: [
+            LibraryEntry(
+              id: 'Тестовая сборка',
+              title: 'Тестовая сборка',
+              characterClass: 'Witch',
+              level: 90,
+              updated: DateTime(2026, 12, 19),
+              league: league,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 class TradeEngine extends EquipmentEngine {
   TradeEngine() {
@@ -223,6 +247,19 @@ void main() {
     expect(await leagues.options, ['Standard', 'Hardcore']);
   });
 
+  test('Для недоступной лиги сборки выбирает первую лигу рынка', () async {
+    final editor = TradeSearchCubit(
+      TradeSearchRepository(TradeEngine()),
+      'Ring 1',
+      (_) async {},
+      initialLeague: 'Прошлая лига',
+    );
+    addTearDown(editor.close);
+    await editor.load();
+    expect(editor.state.form.league, GameVersion.league);
+    expect(editor.state.leagues, isNot(contains('Прошлая лига')));
+  });
+
   test('Бюджет, характеристики, новая ссылка после изменения и защита повторного открытия', () async {
     final engine = TradeEngine();
     var opened = 0;
@@ -292,7 +329,8 @@ void main() {
           ),
         );
         final engine = TradeEngine();
-        final model = EquipmentWorkshop(engine);
+        final buildLeague = width == 360 ? 'HC ${GameVersion.league}' : null;
+        final model = _LeagueWorkshop(engine, buildLeague);
         addTearDown(model.close);
         Uri? opened;
         await tester.pumpWidget(
@@ -316,10 +354,17 @@ void main() {
         await tester.tap(find.text('Торговля'));
         await tester.pumpAndSettle();
         expect(find.text('Lazuli Ring'), findsOneWidget);
-        await tester.enterText(
-          find.byKey(const Key('trade-league')),
-          'Test League',
+        final league = find.byKey(const Key('trade-league'));
+        expect(
+          tester.state<FormFieldState<String>>(league).value,
+          buildLeague ?? GameVersion.league,
         );
+        await tester.tap(league);
+        await tester.pumpAndSettle();
+        expect(find.text('HC ${GameVersion.league}'), findsWidgets);
+        expect(find.text('Hardcore'), findsWidgets);
+        await tester.tap(find.text('Standard').last);
+        await tester.pumpAndSettle();
         await tester.enterText(find.byKey(const Key('trade-budget')), '5');
         await tester.pumpAndSettle();
         final scrollable = find
@@ -356,10 +401,13 @@ void main() {
         );
         await tester.tap(find.byKey(const Key('trade-copy')));
         await tester.pumpAndSettle();
-        expect(Uri.parse(clipboard).host, 'www.pathofexile.com');
+        final link = Uri.parse(clipboard);
+        expect(link.host, 'www.pathofexile.com');
+        expect(link.pathSegments.last, 'Standard');
         await tester.tap(find.byKey(const Key('trade-open')));
         await tester.pumpAndSettle();
-        expect(opened?.queryParameters['q'], contains('Test League'));
+        expect(opened, link);
+        expect(model.state.library.active?.league, buildLeague);
         clipboard = 'Rarity: Rare\nTide Loop\nLazuli Ring';
         await tester.tap(find.byKey(const Key('trade-import')));
         await tester.pumpAndSettle();

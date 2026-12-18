@@ -16,6 +16,7 @@ typedef TradeSearchForm = ({
 });
 typedef TradeSearchState = ({
   TradeCatalog? catalog,
+  List<String> leagues,
   TradeSearchForm form,
   bool loading,
   bool busy,
@@ -31,11 +32,14 @@ class TradeSearchCubit extends Cubit<TradeSearchState> {
     this.initialBase,
     this.itemText,
     this.minima = const {},
+    TradeLeagues? leagues,
     String? initialLeague,
-  }) : super((
+  }) : _leagues = leagues ?? TradeLeagues(),
+       super((
          catalog: null,
+         leagues: const [],
          form: (
-           league: initialLeague ?? TradeLeagues.standard,
+           league: initialLeague ?? '',
            price: '',
            base: null,
            currency: null,
@@ -52,26 +56,35 @@ class TradeSearchCubit extends Cubit<TradeSearchState> {
   final Future<void> Function(Uri) openBrowser;
   final String? initialBase, itemText;
   final Map<String, int> minima;
+  final TradeLeagues _leagues;
 
   Future<void> load() async {
     try {
+      final selection = _leagues.selection(state.form.league);
       final catalog = await repository.catalog(slot, itemText: itemText);
+      final (:options, :selected) = await selection;
       if (isClosed) return;
+      final form = state.form;
       emit((
         catalog: catalog,
-        form: state.form,
+        leagues: options,
+        form: (
+          league: selected,
+          price: form.price,
+          base: catalog.bases.contains(initialBase) ? initialBase : null,
+          currency: catalog.currencies.firstOrNull?.id,
+          online: form.online,
+          filters: List.unmodifiable(
+            catalog.itemFilters.isEmpty
+                ? suggestedFilters(catalog, minima)
+                : catalog.fromItem(),
+          ),
+        ),
         loading: false,
         busy: false,
         url: null,
         error: null,
       ));
-      update(
-        filters: catalog.itemFilters.isEmpty
-            ? suggestedFilters(catalog, minima)
-            : catalog.fromItem(),
-        base: catalog.bases.contains(initialBase) ? initialBase : null,
-        currency: catalog.currencies.firstOrNull?.id,
-      );
     } catch (error) {
       _emit(loading: false, error: mcpErrorMessage(error));
     }
@@ -196,6 +209,7 @@ class TradeSearchCubit extends Cubit<TradeSearchState> {
     if (isClosed) return;
     emit((
       catalog: state.catalog,
+      leagues: state.leagues,
       form: form ?? state.form,
       loading: loading ?? state.loading,
       busy: busy ?? state.busy,

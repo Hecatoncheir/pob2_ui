@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../domain/build_report.dart';
+import 'core/league_dropdown.dart';
 import 'core/motion.dart';
 import 'core/spark_art.dart';
 import 'core/spark_theme.dart';
@@ -125,7 +126,7 @@ class _NewBuildDialogState extends State<_NewBuildDialog> {
   final level = TextEditingController(text: '90');
   final form = GlobalKey<FormState>();
   int? classId;
-  List<String>? leagues;
+  List<String> leagues = const [];
   String? league;
 
   @override
@@ -135,11 +136,13 @@ class _NewBuildDialogState extends State<_NewBuildDialog> {
   }
 
   Future<void> _loadLeagues() async {
-    final options = await widget.model.tradeLeagues.options;
+    final (:options, :selected) = await widget.model.tradeLeagues.selection(
+      widget.model.state.library.active?.league,
+    );
     if (!mounted) return;
     setState(() {
       leagues = options;
-      league = options.first;
+      league = selected;
     });
   }
 
@@ -207,19 +210,11 @@ class _NewBuildDialogState extends State<_NewBuildDialog> {
     ],
   );
 
-  Widget _leaguePicker() => DropdownButtonFormField<String>(
+  Widget _leaguePicker() => leagueDropdown(
     key: const Key('build-league'),
-    initialValue: league,
-    isExpanded: true,
-    decoration: const InputDecoration(label: AppText('Лига')),
-    disabledHint: const LinearProgressIndicator(),
-    items: [
-      for (final option in leagues ?? const <String>[])
-        DropdownMenuItem(value: option, child: Text(option)),
-    ],
-    onChanged: leagues == null
-        ? null
-        : (value) => setState(() => league = value),
+    options: leagues,
+    value: league,
+    onChanged: (value) => setState(() => league = value),
   );
   Widget _classPicker(BuildContext context) => FormField<int>(
     key: const Key('build-class'),

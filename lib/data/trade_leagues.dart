@@ -18,6 +18,20 @@ class TradeLeagues {
     return _pending ??= _refresh();
   }
 
+  Future<({List<String> options, String selected})> selection(
+    String? preferred,
+  ) async {
+    final choices = await options;
+    final name = preferred?.trim();
+    return (
+      options: choices,
+      selected: choices.firstWhere(
+        (league) => league == name,
+        orElse: () => choices.first,
+      ),
+    );
+  }
+
   Future<List<String>> _refresh() async {
     try {
       _options = _current(await Future.sync(_fetch).timeout(_timeout));
@@ -48,5 +62,6 @@ class TradeLeagues {
 
   static Future<Object?> _load() async => const [
     {'Value': GameVersion.league, 'IsCurrent': true},
+    {'Value': 'HC ${GameVersion.league}', 'IsCurrent': true},
   ];
 }

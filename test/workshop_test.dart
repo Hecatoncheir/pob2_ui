@@ -12,6 +12,7 @@ import 'support/legacy/component_repository.dart';
 import 'package:pob2_ui/data/installation_store.dart';
 import 'package:pob2_ui/data/trade_leagues.dart';
 import 'package:pob2_ui/data/workbench_client.dart';
+import 'package:pob2_ui/domain/library_entry.dart';
 import 'package:pob2_ui/ui/app.dart';
 import 'package:pob2_ui/ui/build_dialogs.dart';
 import 'package:pob2_ui/ui/core/spark_theme.dart';
@@ -45,6 +46,26 @@ class _ClassPickerModel extends WorkshopCubit {
 
   int? selectedClass;
   String? selectedLeague;
+
+  void openBuildInLeague(String league) {
+    emit(
+      state.copyWith(
+        library: LibraryState(
+          activeId: 'Сборка.xml',
+          entries: [
+            LibraryEntry(
+              id: 'Сборка.xml',
+              title: 'Сборка',
+              characterClass: 'Monk',
+              level: 90,
+              updated: DateTime(2026, 12, 19),
+              league: league,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   @override
   Future<void> createBuild(
@@ -102,9 +123,11 @@ void main() {
     expect(model.selectedClass, 4);
     expect(model.selectedLeague, 'Новая лига');
 
+    model.openBuildInLeague('HC Новая лига');
     await tester.tap(find.text('Открыть'));
     await tester.pumpAndSettle();
     final picker = find.byKey(const Key('build-league'));
+    expect(tester.state<FormFieldState<String>>(picker).value, 'HC Новая лига');
     await tester.ensureVisible(picker);
     await tester.tap(picker);
     await tester.pumpAndSettle();
