@@ -6,6 +6,7 @@
 .gallery-section-heading h2 { font-size: 24px }
 .gallery-section-heading>span { color: var(--muted); font-size: 12px }
 .screenshot-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px }
+.portrait-grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
 .screenshot-card { margin: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); overflow: hidden }
 .screenshot-card.wide { grid-column: 1/-1 }
 .screenshot-card>a { display: block; overflow: hidden; background: var(--soft); cursor: zoom-in }
