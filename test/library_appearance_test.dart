@@ -49,6 +49,29 @@ void main() {
     );
   });
 
+  testWidgets('Карточка показывает местное время изменения до секунды', (
+    tester,
+  ) async {
+    final saved = initial.entries.first;
+    final entry = LibraryEntry.fromJson({
+      ...saved.toJson(),
+      'updated': DateTime(2026, 2, 3, 4, 5, 6, 789).toUtc().toIso8601String(),
+    });
+    final model = WorkshopCubit(
+      ComponentRepository(store: InstallationStore(root)),
+      WorkbenchClient(),
+      library: _WidgetLibrary(root),
+      initialState: WorkshopState(library: LibraryState(entries: [entry])),
+    );
+    addTearDown(model.close);
+
+    await tester.pumpWidget(PobApp(model: model));
+    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(const ValueKey('page-library')));
+
+    expect(find.text('03.02.2026 04:05:06'), findsOneWidget);
+  });
+
   testWidgets('Оформление применяется к одной карточке и сбрасывается', (
     tester,
   ) async {

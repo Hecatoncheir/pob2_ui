@@ -122,12 +122,15 @@ class _McpEditorDialogState extends State<_McpEditorDialog> {
                     ),
                   ),
                 if (state.command case final command?)
-                  OutlinedButton.icon(
-                    onPressed: () =>
-                        Clipboard.setData(ClipboardData(text: command)),
-                    icon: const Icon(Icons.copy_rounded, size: 16),
-                    label: const AppText(
-                      'Скопировать параметры подключения к pob2mcp',
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: OutlinedButton.icon(
+                      onPressed: () =>
+                          Clipboard.setData(ClipboardData(text: command)),
+                      icon: const Icon(Icons.copy_rounded, size: 16),
+                      label: const AppText(
+                        'Скопировать параметры подключения к pob2mcp',
+                      ),
                     ),
                   ),
               ],

@@ -1,8 +1,9 @@
 import 'core/app_text.dart';
 import 'core/markdown_label.dart';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../domain/library_entry.dart';
 import 'build_card_appearance_dialog.dart';
@@ -233,6 +234,8 @@ class _LibraryViewState extends State<LibraryView> {
 
 class _BuildCard extends StatelessWidget {
   const _BuildCard(this.entry, this.model, this.shell);
+  static final _updatedFormat = DateFormat('dd.MM.yyyy HH:mm:ss');
+
   final LibraryEntry entry;
   final WorkshopCubit model;
   final ShellBloc shell;
@@ -282,7 +285,8 @@ class _BuildCard extends StatelessWidget {
           children: [
             Expanded(
               child: AppText(
-                '${entry.updated.day.toString().padLeft(2, '0')}.${entry.updated.month.toString().padLeft(2, '0')}.${entry.updated.year}',
+                _updatedFormat.format(entry.updated.toLocal()),
+                localize: false,
                 style: TextStyle(color: Spark.of(context).muted, fontSize: 10),
               ),
             ),
