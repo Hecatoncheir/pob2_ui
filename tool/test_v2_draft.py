@@ -1,4 +1,7 @@
 """Проверка соответствия тега и типа выпуска без запросов к GitHub."""
+import hashlib
+from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -40,7 +43,7 @@ class DraftTest(unittest.TestCase):
             self.assertRaises(ValueError, v2_draft.draft, "v2.0.0", 1)
 
     def test_invalid_tags(self):
-        for tag in ("v1.0.0", "v8.0.0", "v3.00.0", "v2.01.0", "v2.0.0-rc.0", "v2.0.0-dev.1", "v2.0.0/"):
+        for tag in ("v1.0.0", "v08.0.0", "v3.00.0", "v2.01.0", "v2.0.0-rc.0", "v2.0.0-dev.1", "v2.0.0/"):
             with self.subTest(tag=tag), patch.object(v2_draft, "api") as api:
                 self.assertRaises(ValueError, v2_draft.stage, tag, 1, 2)
                 api.assert_not_called()
@@ -65,3 +68,46 @@ class DraftTest(unittest.TestCase):
             self.assertRaises(ValueError, verify, jobs[:index]+jobs[index+1:], other)
         self.assertRaises(ValueError, verify, jobs[:2]+[dict(jobs[2], steps=[{"conclusion":"failure"}])], other)
         self.assertRaises(ValueError, verify, jobs[:2]+[dict(jobs[2], status="completed", conclusion="failure")], other)
+
+
+class TagPublicationTest(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.enterContext(patch.object(v2_draft, "ROOT", self.root))
+        self.enterContext(patch.object(v2_draft, "check_remote_tag"))
+        self.enterContext(patch.dict(v2_draft.os.environ, GITHUB_REPOSITORY="owner/pob2_ui"))
+        self.enterContext(patch.object(v2_draft.subprocess, "check_output", return_value="abc\n"))
+        self.upload = self.enterContext(patch.object(v2_draft.subprocess, "run"))
+        for platform, extension in (("linux-x64", ".run"), ("windows-x64", "-setup.exe"), ("macos-arm64", ".dmg")):
+            folder = self.root / f"pob2-v2-{platform}"
+            folder.mkdir()
+            for name in (f"pob2-7.15.0-{platform}.tar.gz", f"pob2-ui-7.15.0-{platform}{extension}"):
+                data = name.encode("ascii")
+                (folder / name).write_bytes(data)
+                (folder / (name + ".sha256")).write_text(f"{hashlib.sha256(data).hexdigest()}  {name}\n")
+
+    def test_publishes_all_platforms_with_or_without_notes(self):
+        files = v2_draft.checksums(self.root, "7.15.0")
+        draft = dict(id=42, tag_name="v7.15.0", draft=True, prerelease=False, assets=[])
+        assets = [dict(name=path.name, digest=digest, state="uploaded", size=1) for path, digest in files.items()]
+        ready = {**draft, "assets": assets}
+        public = {**ready, "draft": False, "html_url": "https://example.test/release"}
+        for changelog, notes in (("", ""), ("## [7.15.0] - 2026-12-19\n\n- Вихрь\n\n## [7.14.1]\nПрежняя версия\n", "- Вихрь\n")):
+            with self.subTest(notes=notes):
+                if changelog:
+                    (self.root / "CHANGELOG.md").write_text(changelog, encoding="utf-8")
+                with patch.object(v2_draft, "api", side_effect=[{"status": "ahead"}, [[]], draft, ready, public]) as api:
+                    v2_draft.publish("v7.15.0", "abc", self.root)
+                self.assertEqual(api.call_args_list[-1].kwargs["body"]["body"], notes)
+                self.assertFalse(api.call_args_list[-1].kwargs["body"]["draft"])
+                self.assertEqual([arg for arg in self.upload.call_args.args[0] if isinstance(arg, Path)], list(files))
+                self.assertEqual(len(files), 12)
+
+    def test_corrupt_package_stops_before_creating_draft(self):
+        path = self.root / "pob2-v2-linux-x64/pob2-ui-7.15.0-linux-x64.run"
+        path.write_bytes(b"corrupt")
+        with patch.object(v2_draft, "api", return_value={"status": "identical"}) as api:
+            with self.assertRaisesRegex(ValueError, "Не совпала контрольная сумма"):
+                v2_draft.publish("v7.15.0", "abc", self.root)
+            api.assert_called_once()
+        self.upload.assert_not_called()

@@ -12,6 +12,8 @@ import sys
 import tarfile
 import tempfile
 
+from v2_version import NUMBER, PUBSPEC_VERSION
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "docs/audit-v2-2026-12-13"))
 import check
@@ -270,18 +272,18 @@ def archive(bundle, target, version, output):
 
 def build_version():
     text = (ROOT / "pubspec.yaml").read_text(encoding="utf-8")
-    match = re.search(r"^version: ([234567]\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-(?:dev|rc)\.[1-9]\d*)?)\+\d+$", text, re.M)
-    require(match, "Для комплекта нужна допустимая версия 2.x–6.x в pubspec.yaml")
+    match = PUBSPEC_VERSION.search(text)
+    require(match, "Для комплекта нужна версия PoB II в pubspec.yaml")
     return match[1]
 
 
 def engine_version(version, tag):
     if tag == "v" + version:
         return version
-    base, _, patch = version.rpartition(".")
-    match = re.fullmatch(r"v" + re.escape(base) + r"\.(0|[1-9]\d*)", tag)
-    require(re.fullmatch(r"[234567]\.\d+", base) and match and patch.isdigit() and int(match[1]) < int(patch),
-            "Нужен движок того же выпуска или предыдущего исправления в этой серии")
+    require(re.fullmatch(NUMBER, version) and re.fullmatch(rf"v{NUMBER}", tag),
+            "У стабильного комплекта и движка должны быть стабильные версии")
+    require(tuple(map(int, tag[1:].split("."))) < tuple(map(int, version.split("."))),
+            "Закреплённая версия движка новее версии комплекта")
     return tag[1:]
 
 

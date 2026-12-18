@@ -1,4 +1,5 @@
-"""Перенос проверенных комплектов из CI в существующий черновик выпуска."""
+"""Публикация комплектов PoB II и загрузка в черновик при ручном восстановлении."""
+import argparse
 import base64
 import hashlib
 import json
@@ -8,9 +9,13 @@ import re
 import subprocess
 import tempfile
 
+from publish_release import api as github_api, asset_hashes, check_remote_tag
+from release import ROOT, entry
+from v2_version import NUMBER
 
-def api(path):
-    return json.loads(subprocess.check_output(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/{path}"]))
+
+def api(path, *flags, **kwargs):
+    return github_api(f"repos/{os.environ['GITHUB_REPOSITORY']}/{path}", *flags, **kwargs)
 
 
 def require(ok, message):
@@ -81,7 +86,7 @@ def download(root, run, tag, macos, commit):
     source = (root / "pob2-v2-macos-arm64/source.txt").read_text(encoding="utf-8").splitlines()
     marker = api(f"contents/tool/engine-release.txt?ref={commit}")
     engine_tag = base64.b64decode(marker["content"]).decode("ascii").strip()
-    require(re.fullmatch(r"v[34567]\.\d+\.\d+", engine_tag), "Некорректный тег движка")
+    require(re.fullmatch(rf"v{NUMBER}", engine_tag), "Некорректный тег движка")
     pin = subprocess.check_output(
         ["gh", "api", f"repos/Hecatoncheir/pob2_engine/commits/{engine_tag}", "--jq", ".sha"], text=True).strip()
     require(source == [tag, commit, pin], "Исходники повторной сборки отличаются от тегов")
@@ -102,7 +107,7 @@ def checksums(root, number):
             binary = directory / name
             manifest = directory / (name + ".sha256")
             digest = sha256(binary)
-            require(manifest.read_text(encoding="ascii").strip() == f"{digest}  {name}",
+            require(binary.stat().st_size and manifest.read_text(encoding="ascii").strip() == f"{digest}  {name}",
                     f"Не совпала контрольная сумма {name}")
             files[binary] = "sha256:" + digest
             files[manifest] = "sha256:" + sha256(manifest)
@@ -115,7 +120,7 @@ def sha256(path):
 
 
 def stage(tag, run, release, macos=None):
-    require(re.fullmatch(r"v[234567]\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-rc\.[1-9]\d*)?", tag), "Нужен тег выпуска или кандидата v2, v3, v4, v5 или v6")
+    require(re.fullmatch(rf"v{NUMBER}(?:-rc\.[1-9][0-9]*)?", tag), "Нужен тег выпуска или кандидата PoB II")
     require(type(run) is int and type(release) is int, "Нужны номера запуска и черновика")
     commit = verify_run(tag, run, macos)
     draft(tag, release)
@@ -133,7 +138,78 @@ def stage(tag, run, release, macos=None):
         print(json.dumps(expected, indent=2))
 
 
+def verified_public(release, names):
+    actual = asset_hashes(release)
+    require(not release["draft"] and not release["prerelease"] and actual.keys() == names,
+            "Опубликован неполный или неожиданный набор файлов")
+    require(all(actual.values()), "В выпуске есть незагруженные файлы")
+    for asset in release["assets"]:
+        name = asset["name"]
+        if not name.endswith(".sha256"):
+            continue
+        data = subprocess.check_output([
+            "gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/releases/assets/{asset['id']}",
+            "-H", "Accept: application/octet-stream",
+        ])
+        binary = name.removesuffix(".sha256")
+        require(actual[name] == "sha256:" + hashlib.sha256(data).hexdigest() and
+                data.decode("ascii").strip() == f"{actual[binary].removeprefix('sha256:')}  {binary}",
+                f"Контрольная сумма опубликованного файла не совпала: {binary}")
+
+
+def upload_for_publish(release, tag, files):
+    expected = {path.name: digest for path, digest in files.items()}
+    actual = asset_hashes(release)
+    require(release["draft"] and not release["prerelease"] and release["tag_name"] == tag,
+            "Ожидается черновик стабильного выпуска для выбранного тега")
+    require(actual.keys() <= expected.keys(), "В черновике есть неожиданные файлы")
+    pending = [path for path, digest in files.items() if actual.get(path.name) != digest]
+    if pending:
+        subprocess.run(["gh", "release", "upload", tag, "--repo", os.environ["GITHUB_REPOSITORY"],
+                        *pending, "--clobber"], check=True)
+    require(draft(tag, release["id"]) == expected, "Состав черновика отличается от проверенных пакетов")
+    return expected
+
+
+def publish(tag, commit, root):
+    require(re.fullmatch(rf"v{NUMBER}", tag), "Для публикации нужен стабильный тег PoB II")
+    require(subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() == commit,
+            "Рабочая копия открыта на другом коммите")
+    check_remote_tag(tag, commit)
+    require(api(f"compare/{commit}...main?per_page=1")["status"] in {"ahead", "identical"},
+            "Коммит тега должен входить в main")
+    files = checksums(root, tag[1:])
+    names = {path.name for path in files}
+    pages = api("releases?per_page=100", "--paginate", "--slurp")
+    matches = [item for page in pages for item in page if item["tag_name"] == tag]
+    require(len(matches) <= 1, f"Для {tag} найдено несколько выпусков")
+    release = matches[0] if matches else None
+    if release and not release["draft"]:
+        verified_public(release, names)
+        print(release["html_url"])
+        return
+    changelog = ROOT / "CHANGELOG.md"
+    text = changelog.read_text(encoding="utf-8") if changelog.is_file() else ""
+    metadata = {"name": f"PoB II {tag}", "body": entry(text, tag[1:])}
+    if release is None:
+        release = api("releases", method="POST",
+                      body={**metadata, "tag_name": tag, "target_commitish": commit, "draft": True})
+    expected = upload_for_publish(release, tag, files)
+    check_remote_tag(tag, commit)
+    result = api(f"releases/{release['id']}", method="PATCH",
+                 body={**metadata, "draft": False, "make_latest": "true"})
+    require(not result["draft"] and result["tag_name"] == tag and asset_hashes(result) == expected,
+            "Опубликованный выпуск отличается от проверенного черновика")
+    print(result["html_url"])
+
+
 if __name__ == "__main__":
-    alternate = os.environ.get("MACOS_RUN")
-    stage(os.environ["RELEASE_TAG"], int(os.environ["BUILD_RUN"]), int(os.environ["DRAFT_ID"]),
-          int(alternate) if alternate else None)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--publish", type=Path)
+    args = parser.parse_args()
+    if args.publish:
+        publish(os.environ["GITHUB_REF_NAME"], os.environ["GITHUB_SHA"], args.publish)
+    else:
+        alternate = os.environ.get("MACOS_RUN")
+        stage(os.environ["RELEASE_TAG"], int(os.environ["BUILD_RUN"]), int(os.environ["DRAFT_ID"]),
+              int(alternate) if alternate else None)

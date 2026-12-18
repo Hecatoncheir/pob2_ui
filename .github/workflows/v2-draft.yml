@@ -27,6 +27,7 @@ permissions:
 jobs:
   draft:
     if: github.ref == 'refs/heads/main'
+    concurrency: release-refs/tags/${{ inputs.tag }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:

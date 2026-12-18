@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths-ignore: ['docs/**', '**/*.md']
-    tags: ['v2.*', 'v3.*', 'v4.*', 'v5.*', 'v6.*', 'v7.*']
+    tags: ['v[2-9].*', 'v[1-9][0-9]*.*']
   pull_request:
     paths-ignore: ['docs/**', '**/*.md']
   workflow_dispatch:
@@ -47,6 +47,9 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.14'
+      - name: Подставить версию из тега
+        if: github.ref_type == 'tag'
+        run: python -B tool/v2_version.py "$GITHUB_REF_NAME"
       - uses: ./app/.github/actions/setup-desktop
         with:
           app-dir: app
@@ -140,3 +143,30 @@ jobs:
           path: app/build/packages/pob2-*
           if-no-files-found: error
           compression-level: 0
+          overwrite: true
+
+  publish:
+    if: github.event_name == 'push' && github.ref_type == 'tag' && !contains(github.ref_name, '-')
+    needs: desktop
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency: release-${{ github.ref }}
+    permissions:
+      actions: write
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: pob2-v2-*
+          path: release-packages
+      - name: Опубликовать проверенные комплекты
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B tool/v2_draft.py --publish release-packages
+      - name: Запустить обновление сайта
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run site-release.yml --ref main
