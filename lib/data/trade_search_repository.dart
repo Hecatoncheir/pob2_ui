@@ -49,7 +49,7 @@ class TradeSearchRepository {
       final client = await Future.sync(open);
       if (!_closed) return client;
       await client.close();
-      throw StateError('Рабочая копия поиска закрыта');
+      throw StateError('Рабочая копия закрыта');
     } catch (_) {
       _worker = null;
       rethrow;
@@ -57,7 +57,7 @@ class TradeSearchRepository {
   }
 
   void _requireOpen() {
-    if (_closed) throw StateError('Рабочая копия поиска закрыта');
+    if (_closed) throw StateError('Рабочая копия закрыта');
   }
 
   Future<void> close() async {

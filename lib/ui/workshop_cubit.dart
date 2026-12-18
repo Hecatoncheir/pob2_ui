@@ -1044,7 +1044,7 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     try {
       await search?.close();
     } catch (error) {
-      addLog('Не удалось закрыть рабочую копию поиска: $error');
+      addLog('Не удалось закрыть сессию Go: $error');
     }
   }
 
