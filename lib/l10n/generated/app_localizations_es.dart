@@ -2241,6 +2241,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Копия пакета сохранена в профиле. Перезапустите приложение.';
 
   @override
+  String get mf79c25159d => 'Marrón';
+
+  @override
   String get m21b4d916f3 => 'Rojo';
 
   @override
@@ -3317,6 +3320,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ma118a91f4f => 'Ожидание расчёта';
 
   @override
+  String get m36cd623ea4 => 'Verde oliva';
+
+  @override
   String get m47cd7c0de1 => 'Sin descripción de la versión';
 
   @override
@@ -3496,6 +3502,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mde891dbc66 => 'Apariencia de la tarjeta';
+
+  @override
+  String get m3ea81205c1 => 'Ocre';
 
   @override
   String get m0b43ab9d09 => 'Оценивать незаданные пороги';
@@ -4648,6 +4657,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ресурсы показаны на момент действия. У каждой строки своя шкала.';
 
   @override
+  String get m6b64572a4b => 'Rosa';
+
+  @override
   String get mcc26f19d56 => 'Ротация';
 
   @override
@@ -4801,6 +4813,33 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mf0cd3a6033 => 'Luz';
 
   @override
+  String get m657a9d8273 => 'Verde claro';
+
+  @override
+  String get m4e607d1d48 => 'Marrón claro';
+
+  @override
+  String get m6ced1d7c16 => 'Rojo claro';
+
+  @override
+  String get m61b0b613d5 => 'Verde oliva claro';
+
+  @override
+  String get m018cc58de3 => 'Ocre claro';
+
+  @override
+  String get m481ac515f5 => 'Rosa claro';
+
+  @override
+  String get m5513c54880 => 'Gris claro';
+
+  @override
+  String get m1852ca74af => 'Azul claro';
+
+  @override
+  String get m176b999246 => 'Morado claro';
+
+  @override
   String get ma4a16368bb => 'Свирепость разорителя';
 
   @override
@@ -4847,6 +4886,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get m4bd93e3298 =>
       'El servidor no confirmó la conexión con la ventana de PoB II.';
+
+  @override
+  String get mea1ae91dfe => 'Gris';
 
   @override
   String get mff4d880370 => 'Sesión no encontrada. Créelo explícitamente';
@@ -4950,6 +4992,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mba5ec4071c => 'Cambiar clase o ascendencia';
 
   @override
+  String get m0cd8808fe1 => 'Más recientes primero';
+
+  @override
   String get m93e0cd3908 => 'Primero abra el ensamblaje.';
 
   @override
@@ -4961,6 +5006,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m19d9e93773 => 'Primero crea o abre una build.';
+
+  @override
+  String get mebcc4d844b => 'Más antiguos primero';
 
   @override
   String get m59b50cc146 => 'Retire primero las piedras de soporte';
@@ -5362,6 +5410,30 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m1eecfcaa7b => 'Oscuro';
+
+  @override
+  String get md105d40b40 => 'Verde oscuro';
+
+  @override
+  String get m9eff681e2f => 'Marrón oscuro';
+
+  @override
+  String get m7c2d90e75d => 'Rojo oscuro';
+
+  @override
+  String get mbac822d128 => 'Verde oliva oscuro';
+
+  @override
+  String get m4a614de72a => 'Rosa oscuro';
+
+  @override
+  String get mad729aa138 => 'Gris oscuro';
+
+  @override
+  String get me87c66d6ff => 'Azul oscuro';
+
+  @override
+  String get m2d5632bf2f => 'Morado oscuro';
 
   @override
   String get m2ec842e2f5 => 'El redireccionamiento no tiene dirección';

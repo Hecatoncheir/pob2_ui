@@ -2203,6 +2203,9 @@ class AppLocalizationsJa extends AppLocalizations {
       'Копия пакета сохранена в профиле. Перезапустите приложение.';
 
   @override
+  String get mf79c25159d => '茶色';
+
+  @override
   String get m21b4d916f3 => '赤';
 
   @override
@@ -3264,6 +3267,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ma118a91f4f => 'Ожидание расчёта';
 
   @override
+  String get m36cd623ea4 => 'オリーブ色';
+
+  @override
   String get m47cd7c0de1 => 'リリースの説明がありません';
 
   @override
@@ -3442,6 +3448,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mde891dbc66 => 'カードの外観';
+
+  @override
+  String get m3ea81205c1 => '黄土色';
 
   @override
   String get m0b43ab9d09 => 'Оценивать незаданные пороги';
@@ -4581,6 +4590,9 @@ class AppLocalizationsJa extends AppLocalizations {
       'Ресурсы показаны на момент действия. У каждой строки своя шкала.';
 
   @override
+  String get m6b64572a4b => 'ピンク';
+
+  @override
   String get mcc26f19d56 => 'Ротация';
 
   @override
@@ -4726,6 +4738,33 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mf0cd3a6033 => 'ライト';
 
   @override
+  String get m657a9d8273 => '薄い緑';
+
+  @override
+  String get m4e607d1d48 => '薄い茶色';
+
+  @override
+  String get m6ced1d7c16 => '薄い赤';
+
+  @override
+  String get m61b0b613d5 => '薄いオリーブ色';
+
+  @override
+  String get m018cc58de3 => '薄い黄土色';
+
+  @override
+  String get m481ac515f5 => '薄いピンク';
+
+  @override
+  String get m5513c54880 => '薄い灰色';
+
+  @override
+  String get m1852ca74af => '薄い青';
+
+  @override
+  String get m176b999246 => '薄い紫';
+
+  @override
   String get ma4a16368bb => 'Свирепость разорителя';
 
   @override
@@ -4766,6 +4805,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m4bd93e3298 => 'サーバーが PoB II のウィンドウ接続を確認できませんでした。';
+
+  @override
+  String get mea1ae91dfe => '灰色';
 
   @override
   String get mff4d880370 => 'セッションが見つかりません。明示的に作成する';
@@ -4867,6 +4909,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mba5ec4071c => 'クラスまたはアセンダンシーを変更';
 
   @override
+  String get m0cd8808fe1 => '新しい順';
+
+  @override
   String get m93e0cd3908 => 'まずアセンブリを開きます。';
 
   @override
@@ -4877,6 +4922,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m19d9e93773 => '先にビルドを作成するか開いてください。';
+
+  @override
+  String get mebcc4d844b => '古い順';
 
   @override
   String get m59b50cc146 => 'まずサポートストーンを取り外します';
@@ -5274,6 +5322,30 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m1eecfcaa7b => 'ダーク';
+
+  @override
+  String get md105d40b40 => '濃い緑';
+
+  @override
+  String get m9eff681e2f => '濃い茶色';
+
+  @override
+  String get m7c2d90e75d => '濃い赤';
+
+  @override
+  String get mbac822d128 => '濃いオリーブ色';
+
+  @override
+  String get m4a614de72a => '濃いピンク';
+
+  @override
+  String get mad729aa138 => '濃い灰色';
+
+  @override
+  String get me87c66d6ff => '濃い青';
+
+  @override
+  String get m2d5632bf2f => '濃い紫';
 
   @override
   String get m2ec842e2f5 => 'リダイレクトにはアドレスがありません';

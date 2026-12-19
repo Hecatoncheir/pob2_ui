@@ -2216,6 +2216,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Копия пакета сохранена в профиле. Перезапустите приложение.';
 
   @override
+  String get mf79c25159d => 'Коричневый';
+
+  @override
   String get m21b4d916f3 => 'Красный';
 
   @override
@@ -3285,6 +3288,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ma118a91f4f => 'Ожидание расчёта';
 
   @override
+  String get m36cd623ea4 => 'Оливковый';
+
+  @override
   String get m47cd7c0de1 => 'Описание выпуска отсутствует';
 
   @override
@@ -3463,6 +3469,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mde891dbc66 => 'Оформление карточки';
+
+  @override
+  String get m3ea81205c1 => 'Охристый';
 
   @override
   String get m0b43ab9d09 => 'Оценивать незаданные пороги';
@@ -4608,6 +4617,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Ресурсы показаны на момент действия. У каждой строки своя шкала.';
 
   @override
+  String get m6b64572a4b => 'Розовый';
+
+  @override
   String get mcc26f19d56 => 'Ротация';
 
   @override
@@ -4757,6 +4769,33 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mf0cd3a6033 => 'Светлая';
 
   @override
+  String get m657a9d8273 => 'Светло-зелёный';
+
+  @override
+  String get m4e607d1d48 => 'Светло-коричневый';
+
+  @override
+  String get m6ced1d7c16 => 'Светло-красный';
+
+  @override
+  String get m61b0b613d5 => 'Светло-оливковый';
+
+  @override
+  String get m018cc58de3 => 'Светло-охристый';
+
+  @override
+  String get m481ac515f5 => 'Светло-розовый';
+
+  @override
+  String get m5513c54880 => 'Светло-серый';
+
+  @override
+  String get m1852ca74af => 'Светло-синий';
+
+  @override
+  String get m176b999246 => 'Светло-фиолетовый';
+
+  @override
   String get ma4a16368bb => 'Свирепость разорителя';
 
   @override
@@ -4800,6 +4839,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get m4bd93e3298 => 'Сервер не подтвердил подключение окна PoB II.';
+
+  @override
+  String get mea1ae91dfe => 'Серый';
 
   @override
   String get mff4d880370 => 'Сессия не найдена. Создайте её явно';
@@ -4901,6 +4943,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mba5ec4071c => 'Сменить класс или восхождение';
 
   @override
+  String get m0cd8808fe1 => 'Сначала новые';
+
+  @override
   String get m93e0cd3908 => 'Сначала откройте сборку.';
 
   @override
@@ -4912,6 +4957,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get m19d9e93773 => 'Сначала создайте или откройте сборку.';
+
+  @override
+  String get mebcc4d844b => 'Сначала старые';
 
   @override
   String get m59b50cc146 => 'Сначала уберите камни поддержки';
@@ -5312,6 +5360,30 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get m1eecfcaa7b => 'Тёмная';
+
+  @override
+  String get md105d40b40 => 'Тёмно-зелёный';
+
+  @override
+  String get m9eff681e2f => 'Тёмно-коричневый';
+
+  @override
+  String get m7c2d90e75d => 'Тёмно-красный';
+
+  @override
+  String get mbac822d128 => 'Тёмно-оливковый';
+
+  @override
+  String get m4a614de72a => 'Тёмно-розовый';
+
+  @override
+  String get mad729aa138 => 'Тёмно-серый';
+
+  @override
+  String get me87c66d6ff => 'Тёмно-синий';
+
+  @override
+  String get m2d5632bf2f => 'Тёмно-фиолетовый';
 
   @override
   String get m2ec842e2f5 => 'У перенаправления нет адреса';

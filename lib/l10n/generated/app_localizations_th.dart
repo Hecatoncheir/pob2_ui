@@ -2212,6 +2212,9 @@ class AppLocalizationsTh extends AppLocalizations {
       'Копия пакета сохранена в профиле. Перезапустите приложение.';
 
   @override
+  String get mf79c25159d => 'น้ำตาล';
+
+  @override
   String get m21b4d916f3 => 'สีแดง';
 
   @override
@@ -3278,6 +3281,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get ma118a91f4f => 'Ожидание расчёта';
 
   @override
+  String get m36cd623ea4 => 'เขียวมะกอก';
+
+  @override
   String get m47cd7c0de1 => 'ไม่มีคำอธิบายการเปิดตัว';
 
   @override
@@ -3456,6 +3462,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get mde891dbc66 => 'รูปลักษณ์การ์ด';
+
+  @override
+  String get m3ea81205c1 => 'เหลืองดิน';
 
   @override
   String get m0b43ab9d09 => 'Оценивать незаданные пороги';
@@ -4596,6 +4605,9 @@ class AppLocalizationsTh extends AppLocalizations {
       'Ресурсы показаны на момент действия. У каждой строки своя шкала.';
 
   @override
+  String get m6b64572a4b => 'ชมพู';
+
+  @override
   String get mcc26f19d56 => 'Ротация';
 
   @override
@@ -4746,6 +4758,33 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mf0cd3a6033 => 'เบา';
 
   @override
+  String get m657a9d8273 => 'เขียวอ่อน';
+
+  @override
+  String get m4e607d1d48 => 'น้ำตาลอ่อน';
+
+  @override
+  String get m6ced1d7c16 => 'แดงอ่อน';
+
+  @override
+  String get m61b0b613d5 => 'เขียวมะกอกอ่อน';
+
+  @override
+  String get m018cc58de3 => 'เหลืองดินอ่อน';
+
+  @override
+  String get m481ac515f5 => 'ชมพูอ่อน';
+
+  @override
+  String get m5513c54880 => 'เทาอ่อน';
+
+  @override
+  String get m1852ca74af => 'น้ำเงินอ่อน';
+
+  @override
+  String get m176b999246 => 'ม่วงอ่อน';
+
+  @override
   String get ma4a16368bb => 'Свирепость разорителя';
 
   @override
@@ -4788,6 +4827,9 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get m4bd93e3298 =>
       'เซิร์ฟเวอร์ไม่ได้ยืนยันการเชื่อมต่อกับหน้าต่าง PoB II';
+
+  @override
+  String get mea1ae91dfe => 'เทา';
 
   @override
   String get mff4d880370 => 'ไม่พบเซสชัน สร้างมันขึ้นมาอย่างชัดเจน';
@@ -4889,6 +4931,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mba5ec4071c => 'เปลี่ยนคลาสหรือคลาสเสริม';
 
   @override
+  String get m0cd8808fe1 => 'ใหม่สุดก่อน';
+
+  @override
   String get m93e0cd3908 => 'ก่อนอื่นให้เปิดชุดประกอบ';
 
   @override
@@ -4900,6 +4945,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get m19d9e93773 => 'สร้างหรือเปิดบิลด์ก่อน';
+
+  @override
+  String get mebcc4d844b => 'เก่าสุดก่อน';
 
   @override
   String get m59b50cc146 => 'ถอดหินรองรับออกก่อน';
@@ -5298,6 +5346,30 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get m1eecfcaa7b => 'มืด';
+
+  @override
+  String get md105d40b40 => 'เขียวเข้ม';
+
+  @override
+  String get m9eff681e2f => 'น้ำตาลเข้ม';
+
+  @override
+  String get m7c2d90e75d => 'แดงเข้ม';
+
+  @override
+  String get mbac822d128 => 'เขียวมะกอกเข้ม';
+
+  @override
+  String get m4a614de72a => 'ชมพูเข้ม';
+
+  @override
+  String get mad729aa138 => 'เทาเข้ม';
+
+  @override
+  String get me87c66d6ff => 'น้ำเงินเข้ม';
+
+  @override
+  String get m2d5632bf2f => 'ม่วงเข้ม';
 
   @override
   String get m2ec842e2f5 => 'การเปลี่ยนเส้นทางไม่มีที่อยู่';

@@ -180,7 +180,12 @@ class _LibraryViewState extends State<LibraryView> {
       sliver: SliverLayoutBuilder(
         builder: (context, box) => switch (filters.layout) {
           LibraryLayout.cards => _cards(context, entries, box.crossAxisExtent),
-          LibraryLayout.table => _table(entries, box.crossAxisExtent >= 740),
+          LibraryLayout.table => _table(
+            context,
+            filters.oldestFirst,
+            entries,
+            box.crossAxisExtent >= 740,
+          ),
         },
       ),
     );
@@ -202,22 +207,40 @@ class _LibraryViewState extends State<LibraryView> {
         LibraryBuildTile(entries[index], widget.model, widget.shell),
   );
 
-  Widget _table(List<LibraryEntry> entries, bool detailed) =>
-      SliverMainAxisGroup(
-        slivers: [
-          SliverToBoxAdapter(child: LibraryTableHeader(detailed: detailed)),
-          SliverList.builder(
-            itemCount: entries.length,
-            itemBuilder: (context, index) => LibraryBuildTile(
-              entries[index],
-              widget.model,
-              widget.shell,
-              table: true,
-              detailed: detailed,
-            ),
+  Widget _table(
+    BuildContext context,
+    bool oldestFirst,
+    List<LibraryEntry> entries,
+    bool detailed,
+  ) {
+    final sorted = [...entries]
+      ..sort((first, second) {
+        final order = first.updated.compareTo(second.updated);
+        if (order == 0) return first.id.compareTo(second.id);
+        return oldestFirst ? order : -order;
+      });
+    return SliverMainAxisGroup(
+      slivers: [
+        SliverToBoxAdapter(
+          child: LibraryTableHeader(
+            detailed: detailed,
+            oldestFirst: oldestFirst,
+            onReverse: context.read<LibraryFiltersCubit>().reverseDateOrder,
           ),
-        ],
-      );
+        ),
+        SliverList.builder(
+          itemCount: sorted.length,
+          itemBuilder: (context, index) => LibraryBuildTile(
+            sorted[index],
+            widget.model,
+            widget.shell,
+            table: true,
+            detailed: detailed,
+          ),
+        ),
+      ],
+    );
+  }
 
   Widget _noMatches(BuildContext context, bool hasFilters) => Center(
     child: Column(

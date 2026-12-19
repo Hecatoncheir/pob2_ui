@@ -2203,6 +2203,9 @@ class AppLocalizationsKo extends AppLocalizations {
       'Копия пакета сохранена в профиле. Перезапустите приложение.';
 
   @override
+  String get mf79c25159d => '갈색';
+
+  @override
   String get m21b4d916f3 => '빨간색';
 
   @override
@@ -3263,6 +3266,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ma118a91f4f => 'Ожидание расчёта';
 
   @override
+  String get m36cd623ea4 => '올리브색';
+
+  @override
   String get m47cd7c0de1 => '출시 설명 없음';
 
   @override
@@ -3441,6 +3447,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mde891dbc66 => '카드 모양';
+
+  @override
+  String get m3ea81205c1 => '황토색';
 
   @override
   String get m0b43ab9d09 => 'Оценивать незаданные пороги';
@@ -4580,6 +4589,9 @@ class AppLocalizationsKo extends AppLocalizations {
       'Ресурсы показаны на момент действия. У каждой строки своя шкала.';
 
   @override
+  String get m6b64572a4b => '분홍색';
+
+  @override
   String get mcc26f19d56 => 'Ротация';
 
   @override
@@ -4725,6 +4737,33 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mf0cd3a6033 => '빛';
 
   @override
+  String get m657a9d8273 => '연한 초록색';
+
+  @override
+  String get m4e607d1d48 => '연한 갈색';
+
+  @override
+  String get m6ced1d7c16 => '연한 빨간색';
+
+  @override
+  String get m61b0b613d5 => '연한 올리브색';
+
+  @override
+  String get m018cc58de3 => '연한 황토색';
+
+  @override
+  String get m481ac515f5 => '연한 분홍색';
+
+  @override
+  String get m5513c54880 => '연한 회색';
+
+  @override
+  String get m1852ca74af => '연한 파란색';
+
+  @override
+  String get m176b999246 => '연한 보라색';
+
+  @override
   String get ma4a16368bb => 'Свирепость разорителя';
 
   @override
@@ -4765,6 +4804,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m4bd93e3298 => '서버에서 PoB II 창 연결을 확인하지 못했습니다.';
+
+  @override
+  String get mea1ae91dfe => '회색';
 
   @override
   String get mff4d880370 => '세션을 찾을 수 없습니다. 명시적으로 생성';
@@ -4866,6 +4908,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mba5ec4071c => '클래스 또는 전직 변경';
 
   @override
+  String get m0cd8808fe1 => '최신순';
+
+  @override
   String get m93e0cd3908 => '먼저 어셈블리를 엽니다.';
 
   @override
@@ -4876,6 +4921,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m19d9e93773 => '먼저 빌드를 만들거나 여세요.';
+
+  @override
+  String get mebcc4d844b => '오래된 순';
 
   @override
   String get m59b50cc146 => '받침돌을 먼저 제거하세요';
@@ -5273,6 +5321,30 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m1eecfcaa7b => '어두움';
+
+  @override
+  String get md105d40b40 => '진한 초록색';
+
+  @override
+  String get m9eff681e2f => '진한 갈색';
+
+  @override
+  String get m7c2d90e75d => '진한 빨간색';
+
+  @override
+  String get mbac822d128 => '진한 올리브색';
+
+  @override
+  String get m4a614de72a => '진한 분홍색';
+
+  @override
+  String get mad729aa138 => '진한 회색';
+
+  @override
+  String get me87c66d6ff => '진한 파란색';
+
+  @override
+  String get m2d5632bf2f => '진한 보라색';
 
   @override
   String get m2ec842e2f5 => '리디렉션에 주소가 없습니다.';

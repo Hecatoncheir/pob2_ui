@@ -2199,6 +2199,9 @@ class AppLocalizationsZh extends AppLocalizations {
       'Копия пакета сохранена в профиле. Перезапустите приложение.';
 
   @override
+  String get mf79c25159d => '棕色';
+
+  @override
   String get m21b4d916f3 => '紅色';
 
   @override
@@ -3258,6 +3261,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ma118a91f4f => 'Ожидание расчёта';
 
   @override
+  String get m36cd623ea4 => '橄欖綠';
+
+  @override
   String get m47cd7c0de1 => '無發布說明';
 
   @override
@@ -3435,6 +3441,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mde891dbc66 => '卡片外觀';
+
+  @override
+  String get m3ea81205c1 => '赭黃色';
 
   @override
   String get m0b43ab9d09 => 'Оценивать незаданные пороги';
@@ -4574,6 +4583,9 @@ class AppLocalizationsZh extends AppLocalizations {
       'Ресурсы показаны на момент действия. У каждой строки своя шкала.';
 
   @override
+  String get m6b64572a4b => '粉紅色';
+
+  @override
   String get mcc26f19d56 => 'Ротация';
 
   @override
@@ -4719,6 +4731,33 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mf0cd3a6033 => '光';
 
   @override
+  String get m657a9d8273 => '淺綠色';
+
+  @override
+  String get m4e607d1d48 => '淺棕色';
+
+  @override
+  String get m6ced1d7c16 => '淺紅色';
+
+  @override
+  String get m61b0b613d5 => '淺橄欖綠';
+
+  @override
+  String get m018cc58de3 => '淺赭黃色';
+
+  @override
+  String get m481ac515f5 => '淺粉紅色';
+
+  @override
+  String get m5513c54880 => '淺灰色';
+
+  @override
+  String get m1852ca74af => '淺藍色';
+
+  @override
+  String get m176b999246 => '淺紫色';
+
+  @override
   String get ma4a16368bb => 'Свирепость разорителя';
 
   @override
@@ -4759,6 +4798,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m4bd93e3298 => '伺服器未確認 PoB II 視窗連線。';
+
+  @override
+  String get mea1ae91dfe => '灰色';
 
   @override
   String get mff4d880370 => '找不到会话。明確創建它';
@@ -4860,6 +4902,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mba5ec4071c => '變更職業或昇華';
 
   @override
+  String get m0cd8808fe1 => '最新的在前';
+
+  @override
   String get m93e0cd3908 => '首先開啟程序集。';
 
   @override
@@ -4870,6 +4915,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m19d9e93773 => '請先建立或開啟流派配置。';
+
+  @override
+  String get mebcc4d844b => '最舊的在前';
 
   @override
   String get m59b50cc146 => '先移除支撐石';
@@ -5266,6 +5314,30 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m1eecfcaa7b => '黑暗';
+
+  @override
+  String get md105d40b40 => '深綠色';
+
+  @override
+  String get m9eff681e2f => '深棕色';
+
+  @override
+  String get m7c2d90e75d => '深紅色';
+
+  @override
+  String get mbac822d128 => '深橄欖綠';
+
+  @override
+  String get m4a614de72a => '深粉紅色';
+
+  @override
+  String get mad729aa138 => '深灰色';
+
+  @override
+  String get me87c66d6ff => '深藍色';
+
+  @override
+  String get m2d5632bf2f => '深紫色';
 
   @override
   String get m2ec842e2f5 => '重定向沒有位址';
@@ -8278,6 +8350,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       'Копия пакета сохранена в профиле. Перезапустите приложение.';
 
   @override
+  String get mf79c25159d => '棕色';
+
+  @override
   String get m21b4d916f3 => '紅色';
 
   @override
@@ -9337,6 +9412,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get ma118a91f4f => 'Ожидание расчёта';
 
   @override
+  String get m36cd623ea4 => '橄欖綠';
+
+  @override
   String get m47cd7c0de1 => '無發布說明';
 
   @override
@@ -9514,6 +9592,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mde891dbc66 => '卡片外觀';
+
+  @override
+  String get m3ea81205c1 => '赭黃色';
 
   @override
   String get m0b43ab9d09 => 'Оценивать незаданные пороги';
@@ -10653,6 +10734,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       'Ресурсы показаны на момент действия. У каждой строки своя шкала.';
 
   @override
+  String get m6b64572a4b => '粉紅色';
+
+  @override
   String get mcc26f19d56 => 'Ротация';
 
   @override
@@ -10798,6 +10882,33 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mf0cd3a6033 => '光';
 
   @override
+  String get m657a9d8273 => '淺綠色';
+
+  @override
+  String get m4e607d1d48 => '淺棕色';
+
+  @override
+  String get m6ced1d7c16 => '淺紅色';
+
+  @override
+  String get m61b0b613d5 => '淺橄欖綠';
+
+  @override
+  String get m018cc58de3 => '淺赭黃色';
+
+  @override
+  String get m481ac515f5 => '淺粉紅色';
+
+  @override
+  String get m5513c54880 => '淺灰色';
+
+  @override
+  String get m1852ca74af => '淺藍色';
+
+  @override
+  String get m176b999246 => '淺紫色';
+
+  @override
   String get ma4a16368bb => 'Свирепость разорителя';
 
   @override
@@ -10838,6 +10949,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m4bd93e3298 => '伺服器未確認 PoB II 視窗連線。';
+
+  @override
+  String get mea1ae91dfe => '灰色';
 
   @override
   String get mff4d880370 => '找不到会话。明確創建它';
@@ -10939,6 +11053,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mba5ec4071c => '變更職業或昇華';
 
   @override
+  String get m0cd8808fe1 => '最新的在前';
+
+  @override
   String get m93e0cd3908 => '首先開啟程序集。';
 
   @override
@@ -10949,6 +11066,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m19d9e93773 => '請先建立或開啟流派配置。';
+
+  @override
+  String get mebcc4d844b => '最舊的在前';
 
   @override
   String get m59b50cc146 => '先移除支撐石';
@@ -11345,6 +11465,30 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m1eecfcaa7b => '黑暗';
+
+  @override
+  String get md105d40b40 => '深綠色';
+
+  @override
+  String get m9eff681e2f => '深棕色';
+
+  @override
+  String get m7c2d90e75d => '深紅色';
+
+  @override
+  String get mbac822d128 => '深橄欖綠';
+
+  @override
+  String get m4a614de72a => '深粉紅色';
+
+  @override
+  String get mad729aa138 => '深灰色';
+
+  @override
+  String get me87c66d6ff => '深藍色';
+
+  @override
+  String get m2d5632bf2f => '深紫色';
 
   @override
   String get m2ec842e2f5 => '重定向沒有位址';

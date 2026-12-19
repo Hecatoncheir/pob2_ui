@@ -3,12 +3,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../domain/build_card_appearance.dart';
 import '../domain/library_entry.dart';
+import 'build_card_palette.dart';
 import 'core/app_text.dart';
 import 'core/motion.dart';
 import 'core/panels.dart';
 import 'core/spark_art.dart';
 import 'core/spark_theme.dart';
-import 'core/ui_translation.dart';
 import 'workshop_cubit.dart';
 import 'workshop_state.dart';
 
@@ -93,10 +93,16 @@ class _BuildCardAppearanceDialogState
             ],
           ),
           const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 4,
-            children: BuildCardColor.values.map(_colorChoice).toList(),
+          BuildCardPalette(
+            selected: _appearance.color,
+            keyPrefix: 'build-color',
+            showLegacy: widget.entry.appearance.color == BuildCardColor.teal,
+            onSelected: (color) => setState(() {
+              _appearance = BuildCardAppearance(
+                icon: _appearance.icon,
+                color: color,
+              );
+            }),
           ),
         ],
       ),
@@ -155,44 +161,6 @@ class _BuildCardAppearanceDialogState
       _appearance = BuildCardAppearance(icon: icon, color: _appearance.color);
     }),
   );
-
-  Widget _colorChoice(BuildCardColor color) {
-    final selected = _appearance.color == color;
-    final label = translateUi(context, color.label);
-    return Tooltip(
-      message: label,
-      excludeFromSemantics: true,
-      child: ChoiceChip(
-        key: ValueKey('build-color-${color.name}'),
-        label: Semantics(label: label, child: _swatch(color.accent, selected)),
-        labelPadding: EdgeInsets.zero,
-        showCheckmark: false,
-        selected: selected,
-        onSelected: (_) => setState(() {
-          _appearance = BuildCardAppearance(
-            icon: _appearance.icon,
-            color: color,
-          );
-        }),
-      ),
-    );
-  }
-
-  Widget _swatch(Color? color, bool selected) {
-    final symbol = selected ? Icons.check_rounded : Icons.block_outlined;
-    final foreground = color == null ? Spark.of(context).muted : Colors.black87;
-    return DecoratedBox(
-      decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-      child: SizedBox.square(
-        dimension: 24,
-        child: Icon(
-          selected || color == null ? symbol : null,
-          size: 16,
-          color: foreground,
-        ),
-      ),
-    );
-  }
 }
 
 class BuildCardIconArt extends StatelessWidget {
@@ -259,27 +227,5 @@ extension BuildCardIconLabel on BuildCardIcon {
     BuildCardIcon.frost => 'Холод',
     BuildCardIcon.lightning => 'Молния',
     BuildCardIcon.minion => 'Приспешник',
-  };
-}
-
-extension BuildCardAccent on BuildCardColor {
-  Color? get accent => switch (this) {
-    BuildCardColor.none => null,
-    BuildCardColor.gold => const Color(0xFFCF9D37),
-    BuildCardColor.red => const Color(0xFFD86C64),
-    BuildCardColor.green => const Color(0xFF6AAA61),
-    BuildCardColor.blue => const Color(0xFF699CD9),
-    BuildCardColor.purple => const Color(0xFFAA83D5),
-    BuildCardColor.teal => const Color(0xFF47A89D),
-  };
-
-  String get label => switch (this) {
-    BuildCardColor.none => 'Без подсветки',
-    BuildCardColor.gold => 'Золотой',
-    BuildCardColor.red => 'Красный',
-    BuildCardColor.green => 'Зелёный',
-    BuildCardColor.blue => 'Синий',
-    BuildCardColor.purple => 'Фиолетовый',
-    BuildCardColor.teal => 'Бирюзовый',
   };
 }

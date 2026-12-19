@@ -2251,6 +2251,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Копия пакета сохранена в профиле. Перезапустите приложение.';
 
   @override
+  String get mf79c25159d => 'Braun';
+
+  @override
   String get m21b4d916f3 => 'Rot';
 
   @override
@@ -3327,6 +3330,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get ma118a91f4f => 'Ожидание расчёта';
 
   @override
+  String get m36cd623ea4 => 'Olivgrün';
+
+  @override
   String get m47cd7c0de1 => 'Keine Releasebeschreibung';
 
   @override
@@ -3506,6 +3512,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mde891dbc66 => 'Kartenstil';
+
+  @override
+  String get m3ea81205c1 => 'Ocker';
 
   @override
   String get m0b43ab9d09 => 'Оценивать незаданные пороги';
@@ -4659,6 +4668,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ресурсы показаны на момент действия. У каждой строки своя шкала.';
 
   @override
+  String get m6b64572a4b => 'Rosa';
+
+  @override
   String get mcc26f19d56 => 'Ротация';
 
   @override
@@ -4814,6 +4826,33 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mf0cd3a6033 => 'Licht';
 
   @override
+  String get m657a9d8273 => 'Hellgrün';
+
+  @override
+  String get m4e607d1d48 => 'Hellbraun';
+
+  @override
+  String get m6ced1d7c16 => 'Hellrot';
+
+  @override
+  String get m61b0b613d5 => 'Helles Olivgrün';
+
+  @override
+  String get m018cc58de3 => 'Hellocker';
+
+  @override
+  String get m481ac515f5 => 'Hellrosa';
+
+  @override
+  String get m5513c54880 => 'Hellgrau';
+
+  @override
+  String get m1852ca74af => 'Hellblau';
+
+  @override
+  String get m176b999246 => 'Hellviolett';
+
+  @override
   String get ma4a16368bb => 'Свирепость разорителя';
 
   @override
@@ -4860,6 +4899,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get m4bd93e3298 =>
       'Der Server hat die Verbindung zum PoB II-II-Fenster nicht bestätigt.';
+
+  @override
+  String get mea1ae91dfe => 'Grau';
 
   @override
   String get mff4d880370 => 'Sitzung nicht gefunden. Erstellen Sie es explizit';
@@ -4963,6 +5005,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mba5ec4071c => 'Klasse oder Aszendenz wechseln';
 
   @override
+  String get m0cd8808fe1 => 'Neueste zuerst';
+
+  @override
   String get m93e0cd3908 => 'Öffnen Sie zuerst die Baugruppe.';
 
   @override
@@ -4974,6 +5019,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m19d9e93773 => 'Erstelle oder öffne zuerst einen Build.';
+
+  @override
+  String get mebcc4d844b => 'Älteste zuerst';
 
   @override
   String get m59b50cc146 => 'Entfernen Sie zuerst die Stützsteine';
@@ -5375,6 +5423,30 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get m1eecfcaa7b => 'Dunkel';
+
+  @override
+  String get md105d40b40 => 'Dunkelgrün';
+
+  @override
+  String get m9eff681e2f => 'Dunkelbraun';
+
+  @override
+  String get m7c2d90e75d => 'Dunkelrot';
+
+  @override
+  String get mbac822d128 => 'Dunkles Olivgrün';
+
+  @override
+  String get m4a614de72a => 'Dunkelrosa';
+
+  @override
+  String get mad729aa138 => 'Dunkelgrau';
+
+  @override
+  String get me87c66d6ff => 'Dunkelblau';
+
+  @override
+  String get m2d5632bf2f => 'Dunkelviolett';
 
   @override
   String get m2ec842e2f5 => 'Die Weiterleitung hat keine Adresse';

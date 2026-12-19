@@ -3721,6 +3721,11 @@
     "description": "Копия пакета сохранена в профиле. Перезапустите приложение.",
     "placeholders": {}
   },
+  "mf79c25159d": "Brown",
+  "@mf79c25159d": {
+    "description": "Коричневый",
+    "placeholders": {}
+  },
   "m21b4d916f3": "Red",
   "@m21b4d916f3": {
     "description": "Красный",
@@ -5506,6 +5511,11 @@
     "description": "Ожидание расчёта",
     "placeholders": {}
   },
+  "m36cd623ea4": "Olive",
+  "@m36cd623ea4": {
+    "description": "Оливковый",
+    "placeholders": {}
+  },
   "m47cd7c0de1": "No release description",
   "@m47cd7c0de1": {
     "description": "Описание выпуска отсутствует",
@@ -5801,6 +5811,11 @@
   "mde891dbc66": "Card appearance",
   "@mde891dbc66": {
     "description": "Оформление карточки",
+    "placeholders": {}
+  },
+  "m3ea81205c1": "Ochre",
+  "@m3ea81205c1": {
+    "description": "Охристый",
     "placeholders": {}
   },
   "m0b43ab9d09": "Оценивать незаданные пороги",
@@ -7711,6 +7726,11 @@
     "description": "Ресурсы показаны на момент действия. У каждой строки своя шкала.",
     "placeholders": {}
   },
+  "m6b64572a4b": "Pink",
+  "@m6b64572a4b": {
+    "description": "Розовый",
+    "placeholders": {}
+  },
   "mcc26f19d56": "Ротация",
   "@mcc26f19d56": {
     "description": "Ротация",
@@ -7956,6 +7976,51 @@
     "description": "Светлая",
     "placeholders": {}
   },
+  "m657a9d8273": "Light green",
+  "@m657a9d8273": {
+    "description": "Светло-зелёный",
+    "placeholders": {}
+  },
+  "m4e607d1d48": "Light brown",
+  "@m4e607d1d48": {
+    "description": "Светло-коричневый",
+    "placeholders": {}
+  },
+  "m6ced1d7c16": "Light red",
+  "@m6ced1d7c16": {
+    "description": "Светло-красный",
+    "placeholders": {}
+  },
+  "m61b0b613d5": "Light olive",
+  "@m61b0b613d5": {
+    "description": "Светло-оливковый",
+    "placeholders": {}
+  },
+  "m018cc58de3": "Light ochre",
+  "@m018cc58de3": {
+    "description": "Светло-охристый",
+    "placeholders": {}
+  },
+  "m481ac515f5": "Light pink",
+  "@m481ac515f5": {
+    "description": "Светло-розовый",
+    "placeholders": {}
+  },
+  "m5513c54880": "Light grey",
+  "@m5513c54880": {
+    "description": "Светло-серый",
+    "placeholders": {}
+  },
+  "m1852ca74af": "Light blue",
+  "@m1852ca74af": {
+    "description": "Светло-синий",
+    "placeholders": {}
+  },
+  "m176b999246": "Light purple",
+  "@m176b999246": {
+    "description": "Светло-фиолетовый",
+    "placeholders": {}
+  },
   "ma4a16368bb": "Свирепость разорителя",
   "@ma4a16368bb": {
     "description": "Свирепость разорителя",
@@ -8024,6 +8089,11 @@
   "m4bd93e3298": "The server did not confirm the PoB II window connection.",
   "@m4bd93e3298": {
     "description": "Сервер не подтвердил подключение окна PoB II.",
+    "placeholders": {}
+  },
+  "mea1ae91dfe": "Grey",
+  "@mea1ae91dfe": {
+    "description": "Серый",
     "placeholders": {}
   },
   "mff4d880370": "Session not found. Create it explicitly",
@@ -8191,6 +8261,11 @@
     "description": "Сменить класс или восхождение",
     "placeholders": {}
   },
+  "m0cd8808fe1": "Newest first",
+  "@m0cd8808fe1": {
+    "description": "Сначала новые",
+    "placeholders": {}
+  },
   "m93e0cd3908": "Open a build first.",
   "@m93e0cd3908": {
     "description": "Сначала откройте сборку.",
@@ -8209,6 +8284,11 @@
   "m19d9e93773": "Create or open a build first.",
   "@m19d9e93773": {
     "description": "Сначала создайте или откройте сборку.",
+    "placeholders": {}
+  },
+  "mebcc4d844b": "Oldest first",
+  "@mebcc4d844b": {
+    "description": "Сначала старые",
     "placeholders": {}
   },
   "m59b50cc146": "Remove support gems first",
@@ -8879,6 +8959,46 @@
   "m1eecfcaa7b": "Dark",
   "@m1eecfcaa7b": {
     "description": "Тёмная",
+    "placeholders": {}
+  },
+  "md105d40b40": "Dark green",
+  "@md105d40b40": {
+    "description": "Тёмно-зелёный",
+    "placeholders": {}
+  },
+  "m9eff681e2f": "Dark brown",
+  "@m9eff681e2f": {
+    "description": "Тёмно-коричневый",
+    "placeholders": {}
+  },
+  "m7c2d90e75d": "Dark red",
+  "@m7c2d90e75d": {
+    "description": "Тёмно-красный",
+    "placeholders": {}
+  },
+  "mbac822d128": "Dark olive",
+  "@mbac822d128": {
+    "description": "Тёмно-оливковый",
+    "placeholders": {}
+  },
+  "m4a614de72a": "Dark pink",
+  "@m4a614de72a": {
+    "description": "Тёмно-розовый",
+    "placeholders": {}
+  },
+  "mad729aa138": "Dark grey",
+  "@mad729aa138": {
+    "description": "Тёмно-серый",
+    "placeholders": {}
+  },
+  "me87c66d6ff": "Dark blue",
+  "@me87c66d6ff": {
+    "description": "Тёмно-синий",
+    "placeholders": {}
+  },
+  "m2d5632bf2f": "Dark purple",
+  "@m2d5632bf2f": {
+    "description": "Тёмно-фиолетовый",
     "placeholders": {}
   },
   "m2ec842e2f5": "Redirect has no address",

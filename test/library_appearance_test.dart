@@ -115,7 +115,7 @@ void main() {
 
     await filter('characterClass', 'Witch');
     await filter('ascendancy', 'Lich');
-    await filter('color', 'Фиолетовый');
+    await _tap(tester, find.byKey(const Key('library-filter-color-purple')));
     await filter('icon', 'Приспешник');
     await filter('league', 'Standard');
     expect(first, findsOneWidget);
@@ -157,6 +157,61 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('Заголовок даты разворачивает порядок сборок в таблице', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(1240, 900));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final entries = [
+      LibraryEntry.fromJson({
+        ...initial.entries.first.toJson(),
+        'updated': DateTime(2026, 2, 20, 23, 59).toIso8601String(),
+      }),
+      LibraryEntry.fromJson({
+        ...initial.entries.last.toJson(),
+        'updated': DateTime(2026, 2, 20, 12).toIso8601String(),
+      }),
+    ];
+    final model = WorkshopCubit(
+      ComponentRepository(store: InstallationStore(root)),
+      WorkbenchClient(),
+      library: _WidgetLibrary(root),
+      initialState: WorkshopState(
+        library: LibraryState(entries: entries.reversed.toList()),
+      ),
+    );
+    addTearDown(model.close);
+    await tester.pumpWidget(PobApp(model: model));
+    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(const Key('page-library')));
+    await _tap(tester, find.byKey(const Key('library-layout-table')));
+    final first = find.byKey(ValueKey('build-table-row-${entries.first.id}'));
+    final second = find.byKey(ValueKey('build-table-row-${entries.last.id}'));
+    final updated = find.byKey(const Key('library-sort-updated'));
+    expect(tester.getTopLeft(first).dy, lessThan(tester.getTopLeft(second).dy));
+    expect(
+      find.descendant(
+        of: updated,
+        matching: find.byIcon(Icons.arrow_downward_rounded),
+      ),
+      findsOneWidget,
+    );
+    await _tap(tester, updated);
+    expect(tester.getTopLeft(second).dy, lessThan(tester.getTopLeft(first).dy));
+    await tester.binding.setSurfaceSize(const Size(360, 800));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: updated,
+        matching: find.byIcon(Icons.arrow_upward_rounded),
+      ),
+      findsOneWidget,
+    );
+    await _tap(tester, updated);
+    expect(tester.getTopLeft(first).dy, lessThan(tester.getTopLeft(second).dy));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Оформление применяется к одной карточке и сбрасывается', (
     tester,
   ) async {
@@ -171,7 +226,7 @@ void main() {
     final selected = initial.entries.first.id;
     final other = initial.entries.last.id;
     const defaults = (BuildCardIcon.gem, BuildCardColor.none);
-    const custom = (BuildCardIcon.sword, BuildCardColor.purple);
+    const custom = (BuildCardIcon.sword, BuildCardColor.lightPurple);
 
     await tester.pumpWidget(PobApp(model: model));
     await tester.pumpAndSettle();
@@ -184,7 +239,7 @@ void main() {
 
     await _tap(tester, edit);
     await _tap(tester, find.byKey(const ValueKey('build-icon-sword')));
-    await _tap(tester, find.byKey(const ValueKey('build-color-purple')));
+    await _tap(tester, find.byKey(const ValueKey('build-color-lightPurple')));
     expect(_appearance(model.state.library, selected), defaults);
     await _tap(tester, find.text('Сохранить'));
 

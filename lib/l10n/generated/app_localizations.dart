@@ -4191,6 +4191,12 @@ abstract class AppLocalizations {
   /// **'Копия пакета сохранена в профиле. Перезапустите приложение.'**
   String get m256a2c4da3;
 
+  /// Коричневый
+  ///
+  /// In en, this message translates to:
+  /// **'Brown'**
+  String get mf79c25159d;
+
   /// Красный
   ///
   /// In en, this message translates to:
@@ -6118,6 +6124,12 @@ abstract class AppLocalizations {
   /// **'Ожидание расчёта'**
   String get ma118a91f4f;
 
+  /// Оливковый
+  ///
+  /// In en, this message translates to:
+  /// **'Olive'**
+  String get m36cd623ea4;
+
   /// Описание выпуска отсутствует
   ///
   /// In en, this message translates to:
@@ -6459,6 +6471,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Card appearance'**
   String get mde891dbc66;
+
+  /// Охристый
+  ///
+  /// In en, this message translates to:
+  /// **'Ochre'**
+  String get m3ea81205c1;
 
   /// Оценивать незаданные пороги
   ///
@@ -8578,6 +8596,12 @@ abstract class AppLocalizations {
   /// **'Ресурсы показаны на момент действия. У каждой строки своя шкала.'**
   String get m0b234f1c24;
 
+  /// Розовый
+  ///
+  /// In en, this message translates to:
+  /// **'Pink'**
+  String get m6b64572a4b;
+
   /// Ротация
   ///
   /// In en, this message translates to:
@@ -8848,6 +8872,60 @@ abstract class AppLocalizations {
   /// **'Light'**
   String get mf0cd3a6033;
 
+  /// Светло-зелёный
+  ///
+  /// In en, this message translates to:
+  /// **'Light green'**
+  String get m657a9d8273;
+
+  /// Светло-коричневый
+  ///
+  /// In en, this message translates to:
+  /// **'Light brown'**
+  String get m4e607d1d48;
+
+  /// Светло-красный
+  ///
+  /// In en, this message translates to:
+  /// **'Light red'**
+  String get m6ced1d7c16;
+
+  /// Светло-оливковый
+  ///
+  /// In en, this message translates to:
+  /// **'Light olive'**
+  String get m61b0b613d5;
+
+  /// Светло-охристый
+  ///
+  /// In en, this message translates to:
+  /// **'Light ochre'**
+  String get m018cc58de3;
+
+  /// Светло-розовый
+  ///
+  /// In en, this message translates to:
+  /// **'Light pink'**
+  String get m481ac515f5;
+
+  /// Светло-серый
+  ///
+  /// In en, this message translates to:
+  /// **'Light grey'**
+  String get m5513c54880;
+
+  /// Светло-синий
+  ///
+  /// In en, this message translates to:
+  /// **'Light blue'**
+  String get m1852ca74af;
+
+  /// Светло-фиолетовый
+  ///
+  /// In en, this message translates to:
+  /// **'Light purple'**
+  String get m176b999246;
+
   /// Свирепость разорителя
   ///
   /// In en, this message translates to:
@@ -8931,6 +9009,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The server did not confirm the PoB II window connection.'**
   String get m4bd93e3298;
+
+  /// Серый
+  ///
+  /// In en, this message translates to:
+  /// **'Grey'**
+  String get mea1ae91dfe;
 
   /// Сессия не найдена. Создайте её явно
   ///
@@ -9130,6 +9214,12 @@ abstract class AppLocalizations {
   /// **'Change class or ascendancy'**
   String get mba5ec4071c;
 
+  /// Сначала новые
+  ///
+  /// In en, this message translates to:
+  /// **'Newest first'**
+  String get m0cd8808fe1;
+
   /// Сначала откройте сборку.
   ///
   /// In en, this message translates to:
@@ -9153,6 +9243,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create or open a build first.'**
   String get m19d9e93773;
+
+  /// Сначала старые
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest first'**
+  String get mebcc4d844b;
 
   /// Сначала уберите камни поддержки
   ///
@@ -9885,6 +9981,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dark'**
   String get m1eecfcaa7b;
+
+  /// Тёмно-зелёный
+  ///
+  /// In en, this message translates to:
+  /// **'Dark green'**
+  String get md105d40b40;
+
+  /// Тёмно-коричневый
+  ///
+  /// In en, this message translates to:
+  /// **'Dark brown'**
+  String get m9eff681e2f;
+
+  /// Тёмно-красный
+  ///
+  /// In en, this message translates to:
+  /// **'Dark red'**
+  String get m7c2d90e75d;
+
+  /// Тёмно-оливковый
+  ///
+  /// In en, this message translates to:
+  /// **'Dark olive'**
+  String get mbac822d128;
+
+  /// Тёмно-розовый
+  ///
+  /// In en, this message translates to:
+  /// **'Dark pink'**
+  String get m4a614de72a;
+
+  /// Тёмно-серый
+  ///
+  /// In en, this message translates to:
+  /// **'Dark grey'**
+  String get mad729aa138;
+
+  /// Тёмно-синий
+  ///
+  /// In en, this message translates to:
+  /// **'Dark blue'**
+  String get me87c66d6ff;
+
+  /// Тёмно-фиолетовый
+  ///
+  /// In en, this message translates to:
+  /// **'Dark purple'**
+  String get m2d5632bf2f;
 
   /// У перенаправления нет адреса
   ///

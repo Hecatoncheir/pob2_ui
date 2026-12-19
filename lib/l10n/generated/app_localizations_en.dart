@@ -2223,6 +2223,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Копия пакета сохранена в профиле. Перезапустите приложение.';
 
   @override
+  String get mf79c25159d => 'Brown';
+
+  @override
   String get m21b4d916f3 => 'Red';
 
   @override
@@ -3294,6 +3297,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ma118a91f4f => 'Ожидание расчёта';
 
   @override
+  String get m36cd623ea4 => 'Olive';
+
+  @override
   String get m47cd7c0de1 => 'No release description';
 
   @override
@@ -3472,6 +3478,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mde891dbc66 => 'Card appearance';
+
+  @override
+  String get m3ea81205c1 => 'Ochre';
 
   @override
   String get m0b43ab9d09 => 'Оценивать незаданные пороги';
@@ -4614,6 +4623,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Ресурсы показаны на момент действия. У каждой строки своя шкала.';
 
   @override
+  String get m6b64572a4b => 'Pink';
+
+  @override
   String get mcc26f19d56 => 'Ротация';
 
   @override
@@ -4765,6 +4777,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mf0cd3a6033 => 'Light';
 
   @override
+  String get m657a9d8273 => 'Light green';
+
+  @override
+  String get m4e607d1d48 => 'Light brown';
+
+  @override
+  String get m6ced1d7c16 => 'Light red';
+
+  @override
+  String get m61b0b613d5 => 'Light olive';
+
+  @override
+  String get m018cc58de3 => 'Light ochre';
+
+  @override
+  String get m481ac515f5 => 'Light pink';
+
+  @override
+  String get m5513c54880 => 'Light grey';
+
+  @override
+  String get m1852ca74af => 'Light blue';
+
+  @override
+  String get m176b999246 => 'Light purple';
+
+  @override
   String get ma4a16368bb => 'Свирепость разорителя';
 
   @override
@@ -4809,6 +4848,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get m4bd93e3298 =>
       'The server did not confirm the PoB II window connection.';
+
+  @override
+  String get mea1ae91dfe => 'Grey';
 
   @override
   String get mff4d880370 => 'Session not found. Create it explicitly';
@@ -4911,6 +4953,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mba5ec4071c => 'Change class or ascendancy';
 
   @override
+  String get m0cd8808fe1 => 'Newest first';
+
+  @override
   String get m93e0cd3908 => 'Open a build first.';
 
   @override
@@ -4922,6 +4967,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m19d9e93773 => 'Create or open a build first.';
+
+  @override
+  String get mebcc4d844b => 'Oldest first';
 
   @override
   String get m59b50cc146 => 'Remove support gems first';
@@ -5322,6 +5370,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m1eecfcaa7b => 'Dark';
+
+  @override
+  String get md105d40b40 => 'Dark green';
+
+  @override
+  String get m9eff681e2f => 'Dark brown';
+
+  @override
+  String get m7c2d90e75d => 'Dark red';
+
+  @override
+  String get mbac822d128 => 'Dark olive';
+
+  @override
+  String get m4a614de72a => 'Dark pink';
+
+  @override
+  String get mad729aa138 => 'Dark grey';
+
+  @override
+  String get me87c66d6ff => 'Dark blue';
+
+  @override
+  String get m2d5632bf2f => 'Dark purple';
 
   @override
   String get m2ec842e2f5 => 'Redirect has no address';

@@ -5,6 +5,7 @@ import '../domain/build_card_appearance.dart';
 import '../domain/library_entry.dart';
 import '../domain/workspace_preferences.dart';
 import 'build_card_appearance_dialog.dart';
+import 'build_card_palette.dart';
 import 'core/app_text.dart';
 import 'core/language_scope.dart';
 import 'core/markdown_label.dart';
@@ -47,6 +48,7 @@ typedef LibraryFilterState = ({
   Map<LibraryFacet, String> filters,
   bool expanded,
   LibraryLayout layout,
+  bool oldestFirst,
 });
 
 class LibraryFiltersCubit extends Cubit<LibraryFilterState> {
@@ -57,6 +59,7 @@ class LibraryFiltersCubit extends Cubit<LibraryFilterState> {
         expanded: false,
         layout:
             preferences?.state.preferences.libraryLayout ?? LibraryLayout.cards,
+        oldestFirst: false,
       ));
 
   final WorkspacePreferencesBloc? preferences;
@@ -77,6 +80,8 @@ class LibraryFiltersCubit extends Cubit<LibraryFilterState> {
   void resetFilters() => _update(filters: const {});
   void reset() => _update(query: '', filters: const {});
 
+  void reverseDateOrder() => _update(oldestFirst: !state.oldestFirst);
+
   void layout(LibraryLayout layout) {
     _update(layout: layout);
     preferences?.add(LibraryLayoutChanged(layout));
@@ -87,11 +92,13 @@ class LibraryFiltersCubit extends Cubit<LibraryFilterState> {
     Map<LibraryFacet, String>? filters,
     bool? expanded,
     LibraryLayout? layout,
+    bool? oldestFirst,
   }) => emit((
     query: query ?? state.query,
     filters: filters ?? state.filters,
     expanded: expanded ?? state.expanded,
     layout: layout ?? state.layout,
+    oldestFirst: oldestFirst ?? state.oldestFirst,
   ));
 }
 
@@ -147,7 +154,9 @@ class LibraryFilterBar extends StatelessWidget {
               runSpacing: 10,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                for (final facet in LibraryFacet.values)
+                for (final facet in LibraryFacet.values.where(
+                  (facet) => facet != LibraryFacet.color,
+                ))
                   SizedBox(
                     width: filterWidth,
                     child: _picker(context, cubit, facet),
@@ -159,6 +168,8 @@ class LibraryFilterBar extends StatelessWidget {
                   ),
               ],
             ),
+            const SizedBox(height: 8),
+            _colors(cubit),
           ],
         ],
       );
@@ -224,6 +235,29 @@ class LibraryFilterBar extends StatelessWidget {
     selected: state.expanded,
     onSelected: (_) => cubit.toggle(),
   );
+
+  Widget _colors(LibraryFiltersCubit cubit) {
+    final value = state.filters[LibraryFacet.color];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 6,
+      children: [
+        const AppText('Цвет подсветки'),
+        BuildCardPalette(
+          selected: value == null ? null : BuildCardColor.values.byName(value),
+          keyPrefix: 'library-filter-color',
+          showLegacy: entries.any(
+            (entry) => entry.appearance.color == BuildCardColor.teal,
+          ),
+          onClear: () => cubit.filter(LibraryFacet.color, null),
+          onSelected: (color) => cubit.filter(
+            LibraryFacet.color,
+            color.name == value ? null : color.name,
+          ),
+        ),
+      ],
+    );
+  }
 
   Widget _layouts(
     BuildContext context,

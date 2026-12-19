@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../domain/library_entry.dart';
 import 'build_card_appearance_dialog.dart';
+import 'build_card_palette.dart';
 import 'build_notes_dialog.dart';
 import 'core/app_text.dart';
 import 'core/language_scope.dart';
@@ -138,7 +139,12 @@ class LibraryBuildTile extends StatelessWidget {
 
   Widget _nameAndClass(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
-    children: [_title(context), const SizedBox(height: 4), _character(context)],
+    children: [
+      _title(context),
+      const SizedBox(height: 4),
+      _character(context),
+      if (table) _updated(context),
+    ],
   );
 
   Widget _title(BuildContext context) => Tooltip(
@@ -277,9 +283,16 @@ class LibraryBuildTile extends StatelessWidget {
 enum _BuildAction { open, notes, delete }
 
 class LibraryTableHeader extends StatelessWidget {
-  const LibraryTableHeader({super.key, required this.detailed});
+  const LibraryTableHeader({
+    super.key,
+    required this.detailed,
+    required this.oldestFirst,
+    required this.onReverse,
+  });
 
   final bool detailed;
+  final bool oldestFirst;
+  final VoidCallback onReverse;
 
   @override
   Widget build(BuildContext context) => Material(
@@ -289,7 +302,7 @@ class LibraryTableHeader extends StatelessWidget {
       style: Theme.of(context).textTheme.labelMedium,
       child: _TableCells(
         detailed: detailed,
-        name: const AppText('Сборка'),
+        name: detailed ? const AppText('Сборка') : _dateHeader(context),
         character: const AppText('Класс и восхождение'),
         league: const AppText('Лига'),
         level: const AppText(
@@ -297,8 +310,45 @@ class LibraryTableHeader extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
-        updated: const AppText('Изменено'),
+        updated: detailed ? _dateHeader(context) : const SizedBox.shrink(),
         actions: const SizedBox.shrink(),
+      ),
+    ),
+  );
+
+  Widget _dateHeader(BuildContext context) => Tooltip(
+    message: translateUi(
+      context,
+      oldestFirst ? 'Сначала новые' : 'Сначала старые',
+    ),
+    child: Semantics(
+      button: true,
+      child: InkWell(
+        key: const Key('library-sort-updated'),
+        borderRadius: BorderRadius.circular(4),
+        onTap: onReverse,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 5),
+          child: Row(
+            spacing: 4,
+            children: [
+              const Flexible(
+                child: AppText(
+                  'Изменено',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              Icon(
+                oldestFirst
+                    ? Icons.arrow_upward_rounded
+                    : Icons.arrow_downward_rounded,
+                size: 14,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+            ],
+          ),
+        ),
       ),
     ),
   );
