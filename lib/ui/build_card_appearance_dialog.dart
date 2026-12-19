@@ -87,7 +87,7 @@ class _BuildCardAppearanceDialogState
             children: [
               const AppText('Цвет подсветки'),
               AppText(
-                _appearance.color._label,
+                _appearance.color.label,
                 style: TextStyle(color: Spark.of(context).muted),
               ),
             ],
@@ -149,7 +149,7 @@ class _BuildCardAppearanceDialogState
   Widget _iconChoice(BuildCardIcon icon) => ChoiceChip(
     key: ValueKey('build-icon-${icon.name}'),
     avatar: BuildCardIconArt(BuildCardAppearance(icon: icon), size: 18),
-    label: AppText(icon._label),
+    label: AppText(icon.label),
     selected: _appearance.icon == icon,
     onSelected: (_) => setState(() {
       _appearance = BuildCardAppearance(icon: icon, color: _appearance.color);
@@ -158,7 +158,7 @@ class _BuildCardAppearanceDialogState
 
   Widget _colorChoice(BuildCardColor color) {
     final selected = _appearance.color == color;
-    final label = translateUi(context, color._label);
+    final label = translateUi(context, color.label);
     return Tooltip(
       message: label,
       excludeFromSemantics: true,
@@ -249,8 +249,8 @@ class BuildCardIconArt extends StatelessWidget {
   }
 }
 
-extension on BuildCardIcon {
-  String get _label => switch (this) {
+extension BuildCardIconLabel on BuildCardIcon {
+  String get label => switch (this) {
     BuildCardIcon.gem => 'Самоцвет',
     BuildCardIcon.sword => 'Меч',
     BuildCardIcon.shield => 'Щит',
@@ -273,7 +273,7 @@ extension BuildCardAccent on BuildCardColor {
     BuildCardColor.teal => const Color(0xFF47A89D),
   };
 
-  String get _label => switch (this) {
+  String get label => switch (this) {
     BuildCardColor.none => 'Без подсветки',
     BuildCardColor.gold => 'Золотой',
     BuildCardColor.red => 'Красный',

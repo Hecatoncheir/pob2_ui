@@ -10,6 +10,7 @@ class LibraryEntry {
     required this.updated,
     this.revision,
     this.league,
+    this.ascendancy,
     this.appearance = const BuildCardAppearance(),
   });
   factory LibraryEntry.fromJson(JsonMap json) => LibraryEntry(
@@ -20,6 +21,7 @@ class LibraryEntry {
     updated: DateTime.parse(json['updated'] as String),
     revision: json['revision'] as String?,
     league: json['league'] as String?,
+    ascendancy: libraryAscendancy(json['ascendancy']),
     appearance: BuildCardAppearance.fromJson(jsonMap(json['appearance'])),
   );
   final String id, title, characterClass;
@@ -27,6 +29,7 @@ class LibraryEntry {
   final DateTime updated;
   final String? revision;
   final String? league;
+  final String? ascendancy;
   final BuildCardAppearance appearance;
 
   LibraryEntry copyWith({
@@ -41,6 +44,7 @@ class LibraryEntry {
     updated: updated,
     revision: revision ?? this.revision,
     league: league,
+    ascendancy: ascendancy,
     appearance: appearance ?? this.appearance,
   );
   JsonMap toJson() => {
@@ -51,9 +55,16 @@ class LibraryEntry {
     'updated': updated.toUtc().toIso8601String(),
     if (revision != null) 'revision': revision,
     if (league != null) 'league': league,
+    if (ascendancy != null) 'ascendancy': ascendancy,
     if (!appearance.isDefault) 'appearance': appearance.toJson(),
   };
 }
+
+String? libraryAscendancy(Object? value) => switch (value) {
+  final String name when name.trim().isNotEmpty && name.trim() != 'None' =>
+    name.trim(),
+  _ => null,
+};
 
 class LibraryState {
   LibraryState({

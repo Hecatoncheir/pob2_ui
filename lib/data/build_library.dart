@@ -163,6 +163,7 @@ class BuildLibrary implements BuildStorage {
       id: id,
       title: title ?? active?.title ?? report.name,
       characterClass: report.characterClass,
+      ascendancy: libraryAscendancy(report.character['ascendancy']),
       level: report.level,
       updated: DateTime.now(),
       revision: newId(),

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pob2_ui/data/build_library.dart';
@@ -70,6 +71,90 @@ void main() {
     await _tap(tester, find.byKey(const ValueKey('page-library')));
 
     expect(find.text('03.02.2026 04:05:06'), findsOneWidget);
+  });
+
+  testWidgets('Фильтры совместимы с таблицей, выбор вида переживает переход', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(1240, 900));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final entries = [
+      LibraryEntry.fromJson({
+        ...initial.entries.first.toJson(),
+        'ascendancy': 'Lich',
+        'league': 'Standard',
+        'appearance': {'color': 'purple', 'icon': 'minion'},
+      }),
+      LibraryEntry.fromJson({
+        ...initial.entries.last.toJson(),
+        'class': 'Monk',
+        'ascendancy': 'Invoker',
+      }),
+    ];
+    final model = WorkshopCubit(
+      ComponentRepository(store: InstallationStore(root)),
+      WorkbenchClient(),
+      library: _WidgetLibrary(root),
+      initialState: WorkshopState(library: LibraryState(entries: entries)),
+    );
+    addTearDown(model.close);
+    await tester.pumpWidget(PobApp(model: model));
+    await tester.pumpAndSettle();
+    final library = find.byKey(const ValueKey('page-library'));
+    await _tap(tester, library);
+    final first = find.byKey(ValueKey('build-card-${entries.first.id}'));
+    final second = find.byKey(ValueKey('build-card-${entries.last.id}'));
+    expect(tester.getSize(first).height, lessThan(180));
+    expect(second, findsOneWidget);
+
+    await _tap(tester, find.byKey(const Key('library-filters')));
+    Future<void> filter(String name, String value) async {
+      await _tap(tester, find.byKey(ValueKey('library-filter-$name')));
+      await _tap(tester, find.text(value).last);
+    }
+
+    await filter('characterClass', 'Witch');
+    await filter('ascendancy', 'Lich');
+    await filter('color', 'Фиолетовый');
+    await filter('icon', 'Приспешник');
+    await filter('league', 'Standard');
+    expect(first, findsOneWidget);
+    expect(second, findsNothing);
+    await _tap(tester, find.byKey(const Key('library-layout-table')));
+    final row = find.byKey(ValueKey('build-table-row-${entries.first.id}'));
+    final otherRow = find.byKey(ValueKey('build-table-row-${entries.last.id}'));
+    expect(row, findsOneWidget);
+    expect(otherRow, findsNothing);
+
+    await _tap(tester, find.text('Сбросить фильтры'));
+    expect(otherRow, findsOneWidget);
+    await _tap(tester, find.byKey(const Key('library-filters')));
+    await tester.binding.setSurfaceSize(const Size(360, 800));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      row,
+      120,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const Key('library-scroll')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    expect(row, findsOneWidget);
+    await _tap(
+      tester,
+      find.byKey(ValueKey('build-table-menu-${entries.first.id}')),
+    );
+    expect(find.text('Заметки к сборке'), findsOneWidget);
+    await tester.binding.setSurfaceSize(const Size(1240, 900));
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(const ValueKey('page-workspace')));
+    await _tap(tester, library);
+    expect(row, findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('Оформление применяется к одной карточке и сбрасывается', (

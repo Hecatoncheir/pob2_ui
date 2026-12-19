@@ -442,6 +442,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m7d4b534b8d => '未昇華';
 
   @override
+  String get me0f73d7e67 => '無聯盟';
+
+  @override
   String get m0792a052a1 => '無限制';
 
   @override
@@ -1335,6 +1338,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mcad123465b => 'Действия';
 
   @override
+  String get m95e46c4a3b => '流派操作';
+
+  @override
   String get m527028c7a1 => 'Действует';
 
   @override
@@ -1914,9 +1920,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ma9f9d23dcb => '正在載入遊戲翻譯...';
 
   @override
-  String get m5cb66ce618 => '您想要返回的想法';
-
-  @override
   String get mc88f7b9ebc => '會話 ID';
 
   @override
@@ -1990,6 +1993,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m3c043ffe87 => '裝備變更';
+
+  @override
+  String get mabc81fb82f => '修改時間';
 
   @override
   String get m3e6dfc9e9d => '變更等級';
@@ -2126,6 +2132,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get mc8174286cc => '卡片';
+
+  @override
   String get md0ef3540b0 => '目錄';
 
   @override
@@ -2139,6 +2148,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m1711aecef4 => '類別';
+
+  @override
+  String get m7da216b3b1 => '職業與昇華';
 
   @override
   String get ma860280b00 => 'Классы';
@@ -4686,6 +4698,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mde7b2b9b0d => '重置組合';
 
   @override
+  String get mcd45ec7836 => '清除篩選';
+
+  @override
   String get m87b737d42c => '折疊面板';
 
   @override
@@ -5194,6 +5209,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m68ca554f82 => 'Сфер создано за бой';
 
   @override
+  String get mb7f18dd0a9 => '表格';
+
+  @override
   String get mcda85a1ad9 => '項目文本';
 
   @override
@@ -5680,6 +5698,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mf9251b5de0 => 'Физический урон оружия';
+
+  @override
+  String get ma69757b1db => '篩選';
 
   @override
   String get m4aed2cd288 => '紫色';
@@ -6500,6 +6521,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m7d4b534b8d => '未昇華';
 
   @override
+  String get me0f73d7e67 => '無聯盟';
+
+  @override
   String get m0792a052a1 => '無限制';
 
   @override
@@ -7393,6 +7417,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mcad123465b => 'Действия';
 
   @override
+  String get m95e46c4a3b => '流派操作';
+
+  @override
   String get m527028c7a1 => 'Действует';
 
   @override
@@ -7972,9 +7999,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get ma9f9d23dcb => '正在載入遊戲翻譯...';
 
   @override
-  String get m5cb66ce618 => '您想要返回的想法';
-
-  @override
   String get mc88f7b9ebc => '會話 ID';
 
   @override
@@ -8048,6 +8072,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m3c043ffe87 => '裝備變更';
+
+  @override
+  String get mabc81fb82f => '修改時間';
 
   @override
   String get m3e6dfc9e9d => '變更等級';
@@ -8184,6 +8211,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get mc8174286cc => '卡片';
+
+  @override
   String get md0ef3540b0 => '目錄';
 
   @override
@@ -8197,6 +8227,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m1711aecef4 => '類別';
+
+  @override
+  String get m7da216b3b1 => '職業與昇華';
 
   @override
   String get ma860280b00 => 'Классы';
@@ -10744,6 +10777,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mde7b2b9b0d => '重置組合';
 
   @override
+  String get mcd45ec7836 => '清除篩選';
+
+  @override
   String get m87b737d42c => '折疊面板';
 
   @override
@@ -11252,6 +11288,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m68ca554f82 => 'Сфер создано за бой';
 
   @override
+  String get mb7f18dd0a9 => '表格';
+
+  @override
   String get mcda85a1ad9 => '項目文本';
 
   @override
@@ -11738,6 +11777,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mf9251b5de0 => 'Физический урон оружия';
+
+  @override
+  String get ma69757b1db => '篩選';
 
   @override
   String get m4aed2cd288 => '紫色';

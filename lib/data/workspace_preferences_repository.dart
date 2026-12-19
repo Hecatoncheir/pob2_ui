@@ -29,6 +29,9 @@ class WorkspacePreferencesRepository {
       return WorkspacePreferences(
         sidebarWidth: settledSidebarWidth(_width(json['sidebarWidth'])),
         expandedWidth: _width(json['expandedWidth']).clamp(160, 300),
+        libraryLayout: json['libraryLayout'] == 'table'
+            ? LibraryLayout.table
+            : LibraryLayout.cards,
         shortcuts: {
           for (final command in AppCommand.values)
             if (bindings.containsKey(command.name))
@@ -68,6 +71,7 @@ class WorkspacePreferencesRepository {
           'schema': 1,
           'sidebarWidth': preferences.sidebarWidth,
           'expandedWidth': preferences.expandedWidth,
+          'libraryLayout': preferences.libraryLayout.name,
           'shortcuts': preferences.shortcuts.map(
             (command, binding) => MapEntry(
               command.name,

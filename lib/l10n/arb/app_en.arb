@@ -804,6 +804,11 @@
     "description": "Без восхождения",
     "placeholders": {}
   },
+  "me0f73d7e67": "No league",
+  "@me0f73d7e67": {
+    "description": "Без лиги",
+    "placeholders": {}
+  },
   "m0792a052a1": "No limit",
   "@m0792a052a1": {
     "description": "Без ограничения",
@@ -2280,6 +2285,11 @@
     "description": "Действия",
     "placeholders": {}
   },
+  "m95e46c4a3b": "Build actions",
+  "@m95e46c4a3b": {
+    "description": "Действия со сборкой",
+    "placeholders": {}
+  },
   "m527028c7a1": "Действует",
   "@m527028c7a1": {
     "description": "Действует",
@@ -3249,11 +3259,6 @@
     "description": "Игровые переводы загружаются…",
     "placeholders": {}
   },
-  "m5cb66ce618": "Ideas that you want to return to",
-  "@m5cb66ce618": {
-    "description": "Идеи, к которым хочется вернуться",
-    "placeholders": {}
-  },
   "mc88f7b9ebc": "Session ID",
   "@mc88f7b9ebc": {
     "description": "Идентификатор сессии",
@@ -3376,6 +3381,11 @@
   "m3c043ffe87": "Equipment changes",
   "@m3c043ffe87": {
     "description": "Изменения экипировки",
+    "placeholders": {}
+  },
+  "mabc81fb82f": "Modified",
+  "@mabc81fb82f": {
+    "description": "Изменено",
     "placeholders": {}
   },
   "m3e6dfc9e9d": "Change level",
@@ -3601,6 +3611,11 @@
       }
     }
   },
+  "mc8174286cc": "Cards",
+  "@mc8174286cc": {
+    "description": "Карточки",
+    "placeholders": {}
+  },
   "md0ef3540b0": "Catalog",
   "@md0ef3540b0": {
     "description": "Каталог",
@@ -3624,6 +3639,11 @@
   "m1711aecef4": "Class",
   "@m1711aecef4": {
     "description": "Класс",
+    "placeholders": {}
+  },
+  "m7da216b3b1": "Class and ascendancy",
+  "@m7da216b3b1": {
+    "description": "Класс и восхождение",
     "placeholders": {}
   },
   "ma860280b00": "Классы",
@@ -7901,6 +7921,11 @@
     "description": "Сбросить сочетания",
     "placeholders": {}
   },
+  "mcd45ec7836": "Clear filters",
+  "@mcd45ec7836": {
+    "description": "Сбросить фильтры",
+    "placeholders": {}
+  },
   "m87b737d42c": "Collapse panel",
   "@m87b737d42c": {
     "description": "Свернуть панель",
@@ -8747,6 +8772,11 @@
     "description": "Сфер создано за бой",
     "placeholders": {}
   },
+  "mb7f18dd0a9": "Table",
+  "@mb7f18dd0a9": {
+    "description": "Таблица",
+    "placeholders": {}
+  },
   "mcda85a1ad9": "Item text",
   "@mcda85a1ad9": {
     "description": "Текст предмета",
@@ -9588,6 +9618,11 @@
   "mf9251b5de0": "Физический урон оружия",
   "@mf9251b5de0": {
     "description": "Физический урон оружия",
+    "placeholders": {}
+  },
+  "ma69757b1db": "Filters",
+  "@ma69757b1db": {
+    "description": "Фильтры",
     "placeholders": {}
   },
   "m4aed2cd288": "Purple",

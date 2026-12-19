@@ -191,11 +191,13 @@ void main() {
     );
     preferences
       ..add(ShortcutChanged(AppCommand.undo, custom))
+      ..add(const LibraryLayoutChanged(LibraryLayout.table))
       ..add(const ShortcutChanged(AppCommand.exportXml, null));
     await preferences.close();
     final saved = await repository.load();
     expect(saved.sidebarWidth, 78);
     expect(saved.expandedWidth, 260);
+    expect(saved.libraryLayout, LibraryLayout.table);
     expect(commandBinding(saved, AppCommand.undo), custom);
     expect(commandBinding(saved, AppCommand.exportXml), isNull);
     final next = WorkspacePreferencesBloc(repository, initial: saved);
@@ -226,6 +228,7 @@ void main() {
     await next.close();
     await repository.file.writeAsString('{broken');
     expect((await repository.load()).sidebarWidth, 198);
+    expect((await repository.load()).libraryLayout, LibraryLayout.cards);
   });
 
   testWidgets(

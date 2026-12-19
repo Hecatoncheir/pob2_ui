@@ -447,6 +447,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m7d4b534b8d => 'Sem ascendência';
 
   @override
+  String get me0f73d7e67 => 'Sem liga';
+
+  @override
   String get m0792a052a1 => 'Sem limite';
 
   @override
@@ -1352,6 +1355,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mcad123465b => 'Действия';
 
   @override
+  String get m95e46c4a3b => 'Ações da build';
+
+  @override
   String get m527028c7a1 => 'Действует';
 
   @override
@@ -1942,9 +1948,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get ma9f9d23dcb => 'Carregando traduções do jogo…';
 
   @override
-  String get m5cb66ce618 => 'Ideias às quais você deseja retornar';
-
-  @override
   String get mc88f7b9ebc => 'ID da sessão';
 
   @override
@@ -2018,6 +2021,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m3c043ffe87 => 'Alterações no equipamento';
+
+  @override
+  String get mabc81fb82f => 'Modificado';
 
   @override
   String get m3e6dfc9e9d => 'Mudar nível';
@@ -2155,6 +2161,9 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get mc8174286cc => 'Cartões';
+
+  @override
   String get md0ef3540b0 => 'Catálogo';
 
   @override
@@ -2168,6 +2177,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m1711aecef4 => 'Classe';
+
+  @override
+  String get m7da216b3b1 => 'Classe e ascendência';
 
   @override
   String get ma860280b00 => 'Классы';
@@ -4751,6 +4763,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mde7b2b9b0d => 'Redefinir combinações';
 
   @override
+  String get mcd45ec7836 => 'Limpar filtros';
+
+  @override
   String get m87b737d42c => 'Recolher painel';
 
   @override
@@ -5271,6 +5286,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m68ca554f82 => 'Сфер создано за бой';
 
   @override
+  String get mb7f18dd0a9 => 'Tabela';
+
+  @override
   String get mcda85a1ad9 => 'Texto do item';
 
   @override
@@ -5766,6 +5784,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mf9251b5de0 => 'Физический урон оружия';
+
+  @override
+  String get ma69757b1db => 'Filtros';
 
   @override
   String get m4aed2cd288 => 'Roxo';
@@ -6595,6 +6616,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m7d4b534b8d => 'Sem ascendência';
 
   @override
+  String get me0f73d7e67 => 'Sem liga';
+
+  @override
   String get m0792a052a1 => 'Sem limite';
 
   @override
@@ -7500,6 +7524,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mcad123465b => 'Действия';
 
   @override
+  String get m95e46c4a3b => 'Ações da build';
+
+  @override
   String get m527028c7a1 => 'Действует';
 
   @override
@@ -8090,9 +8117,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get ma9f9d23dcb => 'Carregando traduções do jogo…';
 
   @override
-  String get m5cb66ce618 => 'Ideias às quais você deseja retornar';
-
-  @override
   String get mc88f7b9ebc => 'ID da sessão';
 
   @override
@@ -8166,6 +8190,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m3c043ffe87 => 'Alterações no equipamento';
+
+  @override
+  String get mabc81fb82f => 'Modificado';
 
   @override
   String get m3e6dfc9e9d => 'Mudar nível';
@@ -8303,6 +8330,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
+  String get mc8174286cc => 'Cartões';
+
+  @override
   String get md0ef3540b0 => 'Catálogo';
 
   @override
@@ -8316,6 +8346,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get m1711aecef4 => 'Classe';
+
+  @override
+  String get m7da216b3b1 => 'Classe e ascendência';
 
   @override
   String get ma860280b00 => 'Классы';
@@ -10899,6 +10932,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get mde7b2b9b0d => 'Redefinir combinações';
 
   @override
+  String get mcd45ec7836 => 'Limpar filtros';
+
+  @override
   String get m87b737d42c => 'Recolher painel';
 
   @override
@@ -11419,6 +11455,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get m68ca554f82 => 'Сфер создано за бой';
 
   @override
+  String get mb7f18dd0a9 => 'Tabela';
+
+  @override
   String get mcda85a1ad9 => 'Texto do item';
 
   @override
@@ -11914,6 +11953,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get mf9251b5de0 => 'Физический урон оружия';
+
+  @override
+  String get ma69757b1db => 'Filtros';
 
   @override
   String get m4aed2cd288 => 'Roxo';

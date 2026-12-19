@@ -446,6 +446,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m7d4b534b8d => 'No ascendancy';
 
   @override
+  String get me0f73d7e67 => 'No league';
+
+  @override
   String get m0792a052a1 => 'No limit';
 
   @override
@@ -1348,6 +1351,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mcad123465b => 'Действия';
 
   @override
+  String get m95e46c4a3b => 'Build actions';
+
+  @override
   String get m527028c7a1 => 'Действует';
 
   @override
@@ -1936,9 +1942,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ma9f9d23dcb => 'Loading game translations…';
 
   @override
-  String get m5cb66ce618 => 'Ideas that you want to return to';
-
-  @override
   String get mc88f7b9ebc => 'Session ID';
 
   @override
@@ -2011,6 +2014,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m3c043ffe87 => 'Equipment changes';
+
+  @override
+  String get mabc81fb82f => 'Modified';
 
   @override
   String get m3e6dfc9e9d => 'Change level';
@@ -2148,6 +2154,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get mc8174286cc => 'Cards';
+
+  @override
   String get md0ef3540b0 => 'Catalog';
 
   @override
@@ -2162,6 +2171,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m1711aecef4 => 'Class';
+
+  @override
+  String get m7da216b3b1 => 'Class and ascendancy';
 
   @override
   String get ma860280b00 => 'Классы';
@@ -4732,6 +4744,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mde7b2b9b0d => 'Reset combinations';
 
   @override
+  String get mcd45ec7836 => 'Clear filters';
+
+  @override
   String get m87b737d42c => 'Collapse panel';
 
   @override
@@ -5250,6 +5265,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m68ca554f82 => 'Сфер создано за бой';
 
   @override
+  String get mb7f18dd0a9 => 'Table';
+
+  @override
   String get mcda85a1ad9 => 'Item text';
 
   @override
@@ -5744,6 +5762,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mf9251b5de0 => 'Физический урон оружия';
+
+  @override
+  String get ma69757b1db => 'Filters';
 
   @override
   String get m4aed2cd288 => 'Purple';

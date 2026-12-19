@@ -445,6 +445,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m7d4b534b8d => 'ไม่มีคลาสเสริม';
 
   @override
+  String get me0f73d7e67 => 'ไม่มีลีก';
+
+  @override
   String get m0792a052a1 => 'ไม่มีขีดจำกัด';
 
   @override
@@ -1342,6 +1345,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mcad123465b => 'Действия';
 
   @override
+  String get m95e46c4a3b => 'การทำงานกับบิลด์';
+
+  @override
   String get m527028c7a1 => 'Действует';
 
   @override
@@ -1926,9 +1932,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get ma9f9d23dcb => 'กำลังโหลดคำแปลเกม...';
 
   @override
-  String get m5cb66ce618 => 'ไอเดียที่อยากกลับมา';
-
-  @override
   String get mc88f7b9ebc => 'รหัสเซสชัน';
 
   @override
@@ -2002,6 +2005,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get m3c043ffe87 => 'การเปลี่ยนแปลงอุปกรณ์';
+
+  @override
+  String get mabc81fb82f => 'แก้ไขล่าสุด';
 
   @override
   String get m3e6dfc9e9d => 'เปลี่ยนเลเวล';
@@ -2139,6 +2145,9 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String get mc8174286cc => 'การ์ด';
+
+  @override
   String get md0ef3540b0 => 'แค็ตตาล็อก';
 
   @override
@@ -2152,6 +2161,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get m1711aecef4 => 'คลาส';
+
+  @override
+  String get m7da216b3b1 => 'คลาสและคลาสเสริม';
 
   @override
   String get ma860280b00 => 'Классы';
@@ -4713,6 +4725,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mde7b2b9b0d => 'รีเซ็ตชุดค่าผสม';
 
   @override
+  String get mcd45ec7836 => 'ล้างตัวกรอง';
+
+  @override
   String get m87b737d42c => 'แผงยุบ';
 
   @override
@@ -5226,6 +5241,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get m68ca554f82 => 'Сфер создано за бой';
 
   @override
+  String get mb7f18dd0a9 => 'ตาราง';
+
+  @override
   String get mcda85a1ad9 => 'ข้อความรายการ';
 
   @override
@@ -5719,6 +5737,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get mf9251b5de0 => 'Физический урон оружия';
+
+  @override
+  String get ma69757b1db => 'ตัวกรอง';
 
   @override
   String get m4aed2cd288 => 'สีม่วง';

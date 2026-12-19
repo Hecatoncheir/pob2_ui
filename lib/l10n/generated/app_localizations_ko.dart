@@ -444,6 +444,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m7d4b534b8d => '전직 없음';
 
   @override
+  String get me0f73d7e67 => '리그 없음';
+
+  @override
   String get m0792a052a1 => '제한 없음';
 
   @override
@@ -1337,6 +1340,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mcad123465b => 'Действия';
 
   @override
+  String get m95e46c4a3b => '빌드 작업';
+
+  @override
   String get m527028c7a1 => 'Действует';
 
   @override
@@ -1917,9 +1923,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ma9f9d23dcb => '게임 번역 로드 중…';
 
   @override
-  String get m5cb66ce618 => '돌아가고 싶은 아이디어';
-
-  @override
   String get mc88f7b9ebc => '세션 ID';
 
   @override
@@ -1993,6 +1996,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m3c043ffe87 => '장비 변경';
+
+  @override
+  String get mabc81fb82f => '수정됨';
 
   @override
   String get m3e6dfc9e9d => '레벨 변경';
@@ -2130,6 +2136,9 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get mc8174286cc => '카드';
+
+  @override
   String get md0ef3540b0 => '카탈로그';
 
   @override
@@ -2143,6 +2152,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get m1711aecef4 => '클래스';
+
+  @override
+  String get m7da216b3b1 => '클래스 및 전직';
 
   @override
   String get ma860280b00 => 'Классы';
@@ -4692,6 +4704,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mde7b2b9b0d => '조합 재설정';
 
   @override
+  String get mcd45ec7836 => '필터 초기화';
+
+  @override
   String get m87b737d42c => '패널 축소';
 
   @override
@@ -5201,6 +5216,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m68ca554f82 => 'Сфер создано за бой';
 
   @override
+  String get mb7f18dd0a9 => '표';
+
+  @override
   String get mcda85a1ad9 => '항목 텍스트';
 
   @override
@@ -5687,6 +5705,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mf9251b5de0 => 'Физический урон оружия';
+
+  @override
+  String get ma69757b1db => '필터';
 
   @override
   String get m4aed2cd288 => '보라색';

@@ -39,6 +39,11 @@ final class ShortcutsReset extends WorkspacePreferencesEvent {
   const ShortcutsReset();
 }
 
+final class LibraryLayoutChanged extends WorkspacePreferencesEvent {
+  const LibraryLayoutChanged(this.layout);
+  final LibraryLayout layout;
+}
+
 class WorkspacePreferencesBloc
     extends Bloc<WorkspacePreferencesEvent, WorkspacePreferencesState> {
   WorkspacePreferencesBloc(
@@ -81,6 +86,8 @@ class WorkspacePreferencesBloc
         return _changeShortcut(event, emit);
       case ShortcutsReset():
         return _save(preferences.copyWith(shortcuts: {}), emit);
+      case LibraryLayoutChanged(:final layout):
+        return _save(preferences.copyWith(libraryLayout: layout), emit);
     }
   }
 

@@ -226,6 +226,7 @@ class PobBuildLibrary implements BuildStorage, BuildNotesStorage {
     id: path.relative(file.path, from: root.path),
     title: path.basenameWithoutExtension(file.path),
     characterClass: document.characterClass,
+    ascendancy: libraryAscendancy(document.ascendancy),
     level: document.level,
     updated: updated,
     revision: document.revision,

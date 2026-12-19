@@ -447,6 +447,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m7d4b534b8d => 'Sin ascendencia';
 
   @override
+  String get me0f73d7e67 => 'Sin liga';
+
+  @override
   String get m0792a052a1 => 'Sin límite';
 
   @override
@@ -1359,6 +1362,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mcad123465b => 'Действия';
 
   @override
+  String get m95e46c4a3b => 'Acciones de la configuración';
+
+  @override
   String get m527028c7a1 => 'Действует';
 
   @override
@@ -1953,9 +1959,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ma9f9d23dcb => 'Cargando traducciones del juego…';
 
   @override
-  String get m5cb66ce618 => 'Ideas a las que quieres volver';
-
-  @override
   String get mc88f7b9ebc => 'ID de sesión';
 
   @override
@@ -2029,6 +2032,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m3c043ffe87 => 'Cambios de equipo';
+
+  @override
+  String get mabc81fb82f => 'Modificado';
 
   @override
   String get m3e6dfc9e9d => 'Cambiar nivel';
@@ -2166,6 +2172,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get mc8174286cc => 'Tarjetas';
+
+  @override
   String get md0ef3540b0 => 'Catálogo';
 
   @override
@@ -2180,6 +2189,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m1711aecef4 => 'Clase';
+
+  @override
+  String get m7da216b3b1 => 'Clase y ascendencia';
 
   @override
   String get ma860280b00 => 'Классы';
@@ -4768,6 +4780,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mde7b2b9b0d => 'Restablecer combinaciones';
 
   @override
+  String get mcd45ec7836 => 'Borrar filtros';
+
+  @override
   String get m87b737d42c => 'Contraer panel';
 
   @override
@@ -5290,6 +5305,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m68ca554f82 => 'Сфер создано за бой';
 
   @override
+  String get mb7f18dd0a9 => 'Tabla';
+
+  @override
   String get mcda85a1ad9 => 'Texto del elemento';
 
   @override
@@ -5786,6 +5804,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mf9251b5de0 => 'Физический урон оружия';
+
+  @override
+  String get ma69757b1db => 'Filtros';
 
   @override
   String get m4aed2cd288 => 'Morado';

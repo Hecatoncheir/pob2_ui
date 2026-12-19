@@ -1,29 +1,25 @@
 import 'core/app_text.dart';
-import 'core/markdown_label.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/library_entry.dart';
-import 'build_card_appearance_dialog.dart';
+import '../domain/workspace_preferences.dart';
 import 'build_comparison_dialog.dart';
 import 'build_dialogs.dart';
 import 'build_setup.dart';
-import 'core/motion.dart';
 import 'core/panels.dart';
-import 'core/search_query_bloc.dart';
 import 'core/spark_art.dart';
-import 'core/spark_theme.dart';
 import 'mcp_editor_dialog.dart';
 import 'pob_character_dialog.dart';
 import 'shell_bloc.dart';
 import 'native_planner.dart';
 import 'league_dialog.dart';
+import 'library_build_tile.dart';
 import 'library_chart.dart';
+import 'library_filters.dart';
 import 'workshop_cubit.dart';
-import 'build_notes_dialog.dart';
-import 'core/ui_translation.dart';
+import 'workspace_preferences_bloc.dart';
 import 'pob_build_folder_actions.dart';
 
 class LibraryView extends StatefulWidget {
@@ -55,11 +51,14 @@ class _LibraryViewState extends State<LibraryView> {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) => SearchQueryBloc(),
-    child: Builder(builder: _library),
+    create: (_) =>
+        LibraryFiltersCubit(context.read<WorkspacePreferencesBloc?>()),
+    child: BlocBuilder<LibraryFiltersCubit, LibraryFilterState>(
+      builder: _library,
+    ),
   );
 
-  Widget _library(BuildContext context) {
+  Widget _library(BuildContext context, LibraryFilterState filters) {
     final model = widget.model;
     final step = model.sharedLibrary == null ? null : BuildSetup.pending(model);
     if (!model.buildFolderReady && step != null) {
@@ -80,7 +79,10 @@ class _LibraryViewState extends State<LibraryView> {
         ),
       );
     }
+    final builds = model.state.library.entries;
+    final matching = matchingBuilds(context, builds, filters);
     return CustomScrollView(
+      key: const Key('library-scroll'),
       slivers: [
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(26, 26, 26, 20),
@@ -88,36 +90,24 @@ class _LibraryViewState extends State<LibraryView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SectionHeading(
-                  'Мои сборки',
-                  subtitle: 'Идеи, к которым хочется вернуться',
-                ),
-                _libraryActions(context, step),
-                TextField(
-                  key: const Key('library-search'),
-                  controller: _search,
-                  onChanged: (value) => context.read<SearchQueryBloc>().add(
-                    SearchQueryChanged(value),
-                  ),
-                  decoration: const InputDecoration(
-                    hint: AppText('Найти сборку'),
-                    prefixIcon: Padding(
-                      padding: EdgeInsets.all(13),
-                      child: SparkArt('icons/search', width: 18),
-                    ),
-                  ),
-                ),
+                const SectionHeading('Мои сборки'),
+                _libraryActions(context, step, matching),
+                LibraryFilterBar(builds, filters, _search),
               ],
             ),
           ),
         ),
-        BlocBuilder<SearchQueryBloc, String>(builder: _results),
+        _results(context, matching, filters),
         const SliverToBoxAdapter(child: SizedBox(height: 26)),
       ],
     );
   }
 
-  Widget _libraryActions(BuildContext context, BuildSetup? step) {
+  Widget _libraryActions(
+    BuildContext context,
+    BuildSetup? step,
+    List<LibraryEntry> matching,
+  ) {
     final model = widget.model;
     final busy = model.state.busy;
     final hasFolder = model.sharedLibrary != null;
@@ -155,10 +145,7 @@ class _LibraryViewState extends State<LibraryView> {
           if (canEdit) McpEditorButton(model, outlined: true),
           if (model.ready) BuildComparisonButton(model),
           if (model.ready && model.state.library.entries.length > 1)
-            BlocBuilder<SearchQueryBloc, String>(
-              builder: (context, query) =>
-                  LibraryChartButton(model, _matching(query)),
-            ),
+            LibraryChartButton(model, matching),
           if (hasFolder)
             OutlinedButton.icon(
               key: const Key('build-folder-menu'),
@@ -171,27 +158,16 @@ class _LibraryViewState extends State<LibraryView> {
     );
   }
 
-  List<LibraryEntry> _matching(String query) => widget
-      .model
-      .state
-      .library
-      .entries
-      .where(
-        (entry) =>
-            '${entry.title} ${entry.characterClass}'.toLowerCase().contains(
-              query,
-            ) ||
-            plainMarkdownLabel(entry.title).toLowerCase().contains(query),
-      )
-      .toList();
-  Widget _results(BuildContext context, String query) {
-    final model = widget.model;
-    final entries = _matching(query);
+  Widget _results(
+    BuildContext context,
+    List<LibraryEntry> entries,
+    LibraryFilterState filters,
+  ) {
     if (entries.isEmpty) {
       return SliverFillRemaining(
         hasScrollBody: false,
-        child: query.isNotEmpty
-            ? _noMatches(context)
+        child: filters.query.isNotEmpty || filters.filters.isNotEmpty
+            ? _noMatches(context, filters.filters.isNotEmpty)
             : const EmptyPanel(
                 title: 'Здесь будут ваши сборки',
                 message: 'Создайте персонажа или откройте сохранённую сборку.',
@@ -201,21 +177,49 @@ class _LibraryViewState extends State<LibraryView> {
     }
     return SliverPadding(
       padding: const EdgeInsets.symmetric(horizontal: 26),
-      sliver: SliverGrid.builder(
-        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-          maxCrossAxisExtent: 430,
-          mainAxisExtent: 250,
-          mainAxisSpacing: 20,
-          crossAxisSpacing: 20,
-        ),
-        itemCount: entries.length,
-        itemBuilder: (context, index) =>
-            _BuildCard(entries[index], model, widget.shell),
+      sliver: SliverLayoutBuilder(
+        builder: (context, box) => switch (filters.layout) {
+          LibraryLayout.cards => _cards(context, entries, box.crossAxisExtent),
+          LibraryLayout.table => _table(entries, box.crossAxisExtent >= 740),
+        },
       ),
     );
   }
 
-  Widget _noMatches(BuildContext context) => Center(
+  Widget _cards(
+    BuildContext context,
+    List<LibraryEntry> entries,
+    double width,
+  ) => SliverGrid.builder(
+    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+      crossAxisCount: ((width + 12) / 282).floor().clamp(1, 8),
+      mainAxisExtent: 70 + 62 * MediaQuery.textScalerOf(context).scale(1),
+      mainAxisSpacing: 12,
+      crossAxisSpacing: 12,
+    ),
+    itemCount: entries.length,
+    itemBuilder: (context, index) =>
+        LibraryBuildTile(entries[index], widget.model, widget.shell),
+  );
+
+  Widget _table(List<LibraryEntry> entries, bool detailed) =>
+      SliverMainAxisGroup(
+        slivers: [
+          SliverToBoxAdapter(child: LibraryTableHeader(detailed: detailed)),
+          SliverList.builder(
+            itemCount: entries.length,
+            itemBuilder: (context, index) => LibraryBuildTile(
+              entries[index],
+              widget.model,
+              widget.shell,
+              table: true,
+              detailed: detailed,
+            ),
+          ),
+        ],
+      );
+
+  Widget _noMatches(BuildContext context, bool hasFilters) => Center(
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -223,165 +227,11 @@ class _LibraryViewState extends State<LibraryView> {
         TextButton(
           onPressed: () {
             _search.clear();
-            context.read<SearchQueryBloc>().add(const SearchQueryChanged(''));
+            context.read<LibraryFiltersCubit>().reset();
           },
-          child: const AppText('Очистить поиск'),
+          child: AppText(hasFilters ? 'Сбросить' : 'Очистить поиск'),
         ),
       ],
     ),
   );
-}
-
-class _BuildCard extends StatelessWidget {
-  const _BuildCard(this.entry, this.model, this.shell);
-  static final _updatedFormat = DateFormat('dd.MM.yyyy HH:mm:ss');
-
-  final LibraryEntry entry;
-  final WorkshopCubit model;
-  final ShellBloc shell;
-  @override
-  Widget build(BuildContext context) => SurfacePanel(
-    key: ValueKey('build-card-${entry.id}'),
-    accent: entry.appearance.color.accent,
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            _appearanceButton(context),
-            const Spacer(),
-            AppText(
-              'ур. ${entry.level}',
-              style: Spark.mono.copyWith(
-                fontSize: 11,
-                color: Spark.of(context).muted,
-              ),
-            ),
-            ArtIconButton(
-              'trash',
-              key: ValueKey('delete-build-${entry.id}'),
-              label: 'Удалить сборку',
-              onPressed: model.state.busy
-                  ? null
-                  : () => _confirmDelete(context),
-            ),
-          ],
-        ),
-        const SizedBox(height: 16),
-        MarkdownLabel(
-          entry.title,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: Theme.of(context).textTheme.titleLarge,
-        ),
-        const SizedBox(height: 5),
-        AppText(
-          entry.characterClass,
-          game: true,
-          style: TextStyle(color: Spark.of(context).muted),
-        ),
-        const Spacer(),
-        Row(
-          children: [
-            Expanded(
-              child: AppText(
-                _updatedFormat.format(entry.updated.toLocal()),
-                localize: false,
-                style: TextStyle(color: Spark.of(context).muted, fontSize: 10),
-              ),
-            ),
-            IconButton(
-              tooltip: translateUi(context, 'Заметки к сборке'),
-              onPressed: () => showBuildNotes(context, model, entry.id),
-              icon: const Icon(Icons.notes_rounded, size: 18),
-            ),
-            TextButton(
-              onPressed: model.state.busy || !model.workspaceConnected
-                  ? null
-                  : () {
-                      model.openBuild(entry.id);
-                      shell.add(const PageSelected(AppPage.workspace));
-                    },
-              child: const AppText('Открыть'),
-            ),
-          ],
-        ),
-      ],
-    ),
-  );
-
-  Widget _appearanceButton(BuildContext context) => SizedBox(
-    width: 60,
-    height: 55,
-    child: IconButton(
-      key: ValueKey('build-appearance-${entry.id}'),
-      padding: EdgeInsets.zero,
-      tooltip: translateUi(context, 'Оформление карточки'),
-      onPressed: model.state.busy ? null : () => _editAppearance(context),
-      icon: Stack(
-        alignment: Alignment.center,
-        children: [
-          SizedBox(
-            width: 60,
-            height: 55,
-            child: Center(child: BuildCardIconArt(entry.appearance, size: 48)),
-          ),
-          Positioned(
-            right: 1,
-            bottom: 1,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.surfaceContainerHigh,
-                shape: BoxShape.circle,
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(3),
-                child: Icon(
-                  Icons.edit_outlined,
-                  size: 13,
-                  color: Spark.of(context).muted,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    ),
-  );
-
-  Future<void> _editAppearance(BuildContext context) async {
-    final folder = model.sharedLibrary?.directory;
-    final edit = await showBuildCardAppearance(context, model, entry);
-    if (edit == null || !context.mounted) return;
-    if (folder != model.sharedLibrary?.directory) return;
-    await model.updateBuildCard(entry.id, edit.appearance, title: edit.title);
-  }
-
-  Future<void> _confirmDelete(BuildContext context) async {
-    final colors = Theme.of(context).colorScheme;
-    final confirmed = await sparkDialog<bool>(
-      context,
-      AlertDialog(
-        title: const AppText('Удалить сборку?'),
-        content: MarkdownLabel(entry.title),
-        actions: [
-          TextButton(
-            autofocus: true,
-            onPressed: () => Navigator.of(context).pop(false),
-            child: const AppText('Отмена'),
-          ),
-          FilledButton(
-            key: const Key('confirm-delete-build'),
-            style: FilledButton.styleFrom(
-              backgroundColor: colors.error,
-              foregroundColor: colors.onError,
-            ),
-            onPressed: () => Navigator.of(context).pop(true),
-            child: const AppText('Удалить'),
-          ),
-        ],
-      ),
-    );
-    if (confirmed == true && context.mounted) await model.deleteBuild(entry.id);
-  }
 }

@@ -208,6 +208,7 @@ class PobBuildDocument {
   }
 
   String get characterClass => _build?.getAttribute('className') ?? '';
+  String? get ascendancy => _build?.getAttribute('ascendClassName');
   int get level => int.tryParse(_build?.getAttribute('level') ?? '') ?? 1;
   String get notes {
     final text = _notes?.innerText.replaceAll('\r\n', '\n') ?? '';

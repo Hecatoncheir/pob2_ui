@@ -46,6 +46,23 @@ void main() {
     expect(PobBuildDocument(xml).notes, 'План\n\tСвой отступ & текст');
   });
 
+  test(
+    'Восхождение читается из существующих XML при просмотре папки',
+    () async {
+      await existing.writeAsString(
+        buildXml(80).replaceFirst('<Build ', '<Build ascendClassName="Lich" '),
+      );
+      await File(path.join(builds.path, 'Начало.xml')).writeAsString(
+        buildXml(1).replaceFirst('<Build ', '<Build ascendClassName="None" '),
+      );
+      final listed = await library.configure(builds.path);
+      final lich = listed.requireEntry('PoB.xml');
+      expect(lich.ascendancy, 'Lich');
+      expect(LibraryEntry.fromJson(lich.toJson()).ascendancy, 'Lich');
+      expect(listed.requireEntry('Начало.xml').ascendancy, isNull);
+    },
+  );
+
   test('Выбор папки восстанавливает повреждённые настройки', () async {
     await profile.create();
     await File(path.join(profile.path, 'pob-builds.json')).writeAsString('{');

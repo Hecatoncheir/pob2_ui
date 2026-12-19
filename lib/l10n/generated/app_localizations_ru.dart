@@ -445,6 +445,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m7d4b534b8d => 'Без восхождения';
 
   @override
+  String get me0f73d7e67 => 'Без лиги';
+
+  @override
   String get m0792a052a1 => 'Без ограничения';
 
   @override
@@ -1340,6 +1343,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mcad123465b => 'Действия';
 
   @override
+  String get m95e46c4a3b => 'Действия со сборкой';
+
+  @override
   String get m527028c7a1 => 'Действует';
 
   @override
@@ -1930,9 +1936,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ma9f9d23dcb => 'Игровые переводы загружаются…';
 
   @override
-  String get m5cb66ce618 => 'Идеи, к которым хочется вернуться';
-
-  @override
   String get mc88f7b9ebc => 'Идентификатор сессии';
 
   @override
@@ -2006,6 +2009,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get m3c043ffe87 => 'Изменения экипировки';
+
+  @override
+  String get mabc81fb82f => 'Изменено';
 
   @override
   String get m3e6dfc9e9d => 'Изменить уровень';
@@ -2143,6 +2149,9 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get mc8174286cc => 'Карточки';
+
+  @override
   String get md0ef3540b0 => 'Каталог';
 
   @override
@@ -2156,6 +2165,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get m1711aecef4 => 'Класс';
+
+  @override
+  String get m7da216b3b1 => 'Класс и восхождение';
 
   @override
   String get ma860280b00 => 'Классы';
@@ -4724,6 +4736,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mde7b2b9b0d => 'Сбросить сочетания';
 
   @override
+  String get mcd45ec7836 => 'Сбросить фильтры';
+
+  @override
   String get m87b737d42c => 'Свернуть панель';
 
   @override
@@ -5240,6 +5255,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get m68ca554f82 => 'Сфер создано за бой';
 
   @override
+  String get mb7f18dd0a9 => 'Таблица';
+
+  @override
   String get mcda85a1ad9 => 'Текст предмета';
 
   @override
@@ -5734,6 +5752,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mf9251b5de0 => 'Физический урон оружия';
+
+  @override
+  String get ma69757b1db => 'Фильтры';
 
   @override
   String get m4aed2cd288 => 'Фиолетовый';

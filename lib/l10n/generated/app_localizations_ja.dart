@@ -444,6 +444,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m7d4b534b8d => 'アセンダンシーなし';
 
   @override
+  String get me0f73d7e67 => 'リーグなし';
+
+  @override
   String get m0792a052a1 => '制限なし';
 
   @override
@@ -1337,6 +1340,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mcad123465b => 'Действия';
 
   @override
+  String get m95e46c4a3b => 'ビルドの操作';
+
+  @override
   String get m527028c7a1 => 'Действует';
 
   @override
@@ -1917,9 +1923,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ma9f9d23dcb => 'ゲーム翻訳を読み込み中…';
 
   @override
-  String get m5cb66ce618 => '戻りたいアイデア';
-
-  @override
   String get mc88f7b9ebc => 'セッションID';
 
   @override
@@ -1993,6 +1996,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m3c043ffe87 => '装備の変更';
+
+  @override
+  String get mabc81fb82f => '更新日時';
 
   @override
   String get m3e6dfc9e9d => 'レベルを変更';
@@ -2130,6 +2136,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get mc8174286cc => 'カード';
+
+  @override
   String get md0ef3540b0 => 'カタログ';
 
   @override
@@ -2143,6 +2152,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m1711aecef4 => 'クラス';
+
+  @override
+  String get m7da216b3b1 => 'クラスとアセンダンシー';
 
   @override
   String get ma860280b00 => 'Классы';
@@ -4693,6 +4705,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mde7b2b9b0d => '組み合わせをリセット';
 
   @override
+  String get mcd45ec7836 => 'フィルターをクリア';
+
+  @override
   String get m87b737d42c => 'パネルを折りたたむ';
 
   @override
@@ -5202,6 +5217,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m68ca554f82 => 'Сфер создано за бой';
 
   @override
+  String get mb7f18dd0a9 => '表';
+
+  @override
   String get mcda85a1ad9 => 'アイテムテキスト';
 
   @override
@@ -5688,6 +5706,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mf9251b5de0 => 'Физический урон оружия';
+
+  @override
+  String get ma69757b1db => 'フィルター';
 
   @override
   String get m4aed2cd288 => '紫';

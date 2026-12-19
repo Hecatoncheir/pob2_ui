@@ -849,6 +849,12 @@ abstract class AppLocalizations {
   /// **'No ascendancy'**
   String get m7d4b534b8d;
 
+  /// Без лиги
+  ///
+  /// In en, this message translates to:
+  /// **'No league'**
+  String get me0f73d7e67;
+
   /// Без ограничения
   ///
   /// In en, this message translates to:
@@ -2565,6 +2571,12 @@ abstract class AppLocalizations {
   /// **'Действия'**
   String get mcad123465b;
 
+  /// Действия со сборкой
+  ///
+  /// In en, this message translates to:
+  /// **'Build actions'**
+  String get m95e46c4a3b;
+
   /// Действует
   ///
   /// In en, this message translates to:
@@ -3639,12 +3651,6 @@ abstract class AppLocalizations {
   /// **'Loading game translations…'**
   String get ma9f9d23dcb;
 
-  /// Идеи, к которым хочется вернуться
-  ///
-  /// In en, this message translates to:
-  /// **'Ideas that you want to return to'**
-  String get m5cb66ce618;
-
   /// Идентификатор сессии
   ///
   /// In en, this message translates to:
@@ -3788,6 +3794,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Equipment changes'**
   String get m3c043ffe87;
+
+  /// Изменено
+  ///
+  /// In en, this message translates to:
+  /// **'Modified'**
+  String get mabc81fb82f;
 
   /// Изменить уровень
   ///
@@ -4047,6 +4059,12 @@ abstract class AppLocalizations {
   /// **'PoB II window connection: {p0}'**
   String m8bfc4312d8(String p0);
 
+  /// Карточки
+  ///
+  /// In en, this message translates to:
+  /// **'Cards'**
+  String get mc8174286cc;
+
   /// Каталог
   ///
   /// In en, this message translates to:
@@ -4076,6 +4094,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Class'**
   String get m1711aecef4;
+
+  /// Класс и восхождение
+  ///
+  /// In en, this message translates to:
+  /// **'Class and ascendancy'**
+  String get m7da216b3b1;
 
   /// Классы
   ///
@@ -8782,6 +8806,12 @@ abstract class AppLocalizations {
   /// **'Reset combinations'**
   String get mde7b2b9b0d;
 
+  /// Сбросить фильтры
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get mcd45ec7836;
+
   /// Свернуть панель
   ///
   /// In en, this message translates to:
@@ -9754,6 +9784,12 @@ abstract class AppLocalizations {
   /// **'Сфер создано за бой'**
   String get m68ca554f82;
 
+  /// Таблица
+  ///
+  /// In en, this message translates to:
+  /// **'Table'**
+  String get mb7f18dd0a9;
+
   /// Текст предмета
   ///
   /// In en, this message translates to:
@@ -10648,6 +10684,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Физический урон оружия'**
   String get mf9251b5de0;
+
+  /// Фильтры
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get ma69757b1db;
 
   /// Фиолетовый
   ///

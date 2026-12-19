@@ -109,6 +109,14 @@
     "Эти настройки влияют на показатели сборки": "These settings affect build stats"
   },
   "terms": {
+    "Без лиги": ["No league", "Sans ligue", "Ohne Liga", "Sin liga", "Sem liga", "リーグなし", "리그 없음", "ไม่มีลีก", "無聯盟"],
+    "Действия со сборкой": ["Build actions", "Actions du build", "Build-Aktionen", "Acciones de la configuración", "Ações da build", "ビルドの操作", "빌드 작업", "การทำงานกับบิลด์", "流派操作"],
+    "Изменено": ["Modified", "Modifié", "Geändert", "Modificado", "Modificado", "更新日時", "수정됨", "แก้ไขล่าสุด", "修改時間"],
+    "Карточки": ["Cards", "Cartes", "Karten", "Tarjetas", "Cartões", "カード", "카드", "การ์ด", "卡片"],
+    "Класс и восхождение": ["Class and ascendancy", "Classe et ascendance", "Klasse und Aszendenz", "Clase y ascendencia", "Classe e ascendência", "クラスとアセンダンシー", "클래스 및 전직", "คลาสและคลาสเสริม", "職業與昇華"],
+    "Сбросить фильтры": ["Clear filters", "Effacer les filtres", "Filter zurücksetzen", "Borrar filtros", "Limpar filtros", "フィルターをクリア", "필터 초기화", "ล้างตัวกรอง", "清除篩選"],
+    "Таблица": ["Table", "Tableau", "Tabelle", "Tabla", "Tabela", "表", "표", "ตาราง", "表格"],
+    "Фильтры": ["Filters", "Filtres", "Filter", "Filtros", "Filtros", "フィルター", "필터", "ตัวกรอง", "篩選"],
     "Нет свободных ячеек поддержки": ["No free support sockets", "Aucune châsse de soutien libre", "Keine freien Unterstützungsfassungen", "No hay engarces de soporte libres", "Não há encaixes de suporte livres", "空きサポートソケットなし", "빈 보조 젬 홈 없음", "ไม่มีรูหินเสริมว่าง", "沒有可用的輔助插槽"],
     "Приспешников в группе": ["Minions in group", "Créatures du groupe", "Kreaturen in der Gruppe", "Esbirros del grupo", "Lacaios no grupo", "グループ内のミニオン数", "그룹 내 소환수 수", "จำนวนมิเนียนในกลุ่ม", "群組中的召喚物數量"],
     "Уровень приспешников": ["Minion level", "Niveau des créatures", "Kreaturenstufe", "Nivel de los esbirros", "Nível dos lacaios", "ミニオンレベル", "소환수 레벨", "เลเวลมิเนียน", "召喚物等級"],
