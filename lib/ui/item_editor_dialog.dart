@@ -296,8 +296,16 @@ class _ItemEditorDialogState extends State<_ItemEditorDialog> {
       for (final base in item.candidates)
         OutlinedButton(
           onPressed: () => _selectBase(item, base),
-          child: Text(
-            '${base["ru"]} · ${base["id"].toString().split("/").last}\nБроня ${base["armour"]} · Уклонение ${base["evasion"]} · Щит ${base["energyShield"]}',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '${base["ru"]} · ${base["id"].toString().split("/").last}\nБроня ${base["armour"]} · Уклонение ${base["evasion"]} · Щит ${base["energyShield"]}',
+              ),
+              if (base['runicWard'] case final num ward)
+                AppText('${statLabel("MaxRunicWard")} · ${formatStat(ward)}'),
+            ],
           ),
         ),
     ],

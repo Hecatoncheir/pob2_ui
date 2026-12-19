@@ -146,7 +146,7 @@ void main() {
       const asset = 'assets/ggg/warbringer.webp';
       expect(
         await fileSha256(File(asset)),
-        '6ff2b700cbccd8d72fb6ce91d4df2d95ed80ef6418ecddfa63c68dd9a4d179b0',
+        '14867bf9a28906dbc29b01a5a2ef09e27303df62386e9ebff2e1bc60d2c1abda',
       );
       final art = (await warrior)!;
       for (final overview in [true, false]) {

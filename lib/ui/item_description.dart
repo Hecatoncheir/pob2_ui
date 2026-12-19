@@ -111,7 +111,9 @@ class ItemDescription extends StatelessWidget {
         const SizedBox(height: 12),
         const AppText('Защита с учётом локальных свойств'),
         for (final stat in inspection.item.defenceValues.entries)
-          AppText('${statLabel(stat.key)} · ${formatStat(stat.value)}'),
+          AppText(
+            '${statLabel(stat.key == 'RunicWard' ? 'MaxRunicWard' : stat.key)} · ${formatStat(stat.value)}',
+          ),
       ],
       if (inspection.item.weapon.isNotEmpty)
         _weaponStats(inspection.item.weapon),
