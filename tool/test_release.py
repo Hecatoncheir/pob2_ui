@@ -11,6 +11,11 @@ from release import TARGETS, entry, filename, prepare, stage_engine, version
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_tag_heading(self):
+        for heading in ("v7.18.0", "7.18.0", "[7.18.0]", "[v7.18.0] — 2026-12-20"):
+            text = f"## [7.18.01]\nДругой номер\n## {heading}\nНовый выпуск\n## [7.17.0]\nАрхив"
+            self.assertEqual(entry(text, "7.18.0"), "Новый выпуск\n")
+
     def test_tag_selects_version_without_changing_pubspec(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

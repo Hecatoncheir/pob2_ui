@@ -13,6 +13,9 @@ from publish_release import api as github_api, asset_hashes, check_remote_tag
 from release import ROOT, entry
 from v2_version import NUMBER
 
+FALLBACK = ("Скачайте установщик для своей системы или распакуйте переносной архив целиком. "
+            "Движок и данные уже включены. Контрольные суммы SHA-256 приложены.")
+
 
 def api(path, *flags, **kwargs):
     return github_api(f"repos/{os.environ['GITHUB_REPOSITORY']}/{path}", *flags, **kwargs)
@@ -189,8 +192,8 @@ def publish(tag, commit, root):
         print(release["html_url"])
         return
     changelog = ROOT / "CHANGELOG.md"
-    text = changelog.read_text(encoding="utf-8") if changelog.is_file() else ""
-    metadata = {"name": f"PoB II {tag}", "body": entry(text, tag[1:])}
+    text = changelog.read_text(encoding="utf-8-sig") if changelog.is_file() else ""
+    metadata = {"name": f"PoB II {tag}", "body": entry(text, tag[1:]) or FALLBACK}
     if release is None:
         release = api("releases", method="POST",
                       body={**metadata, "tag_name": tag, "target_commitish": commit, "draft": True})

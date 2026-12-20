@@ -33,7 +33,8 @@ def version(root=ROOT, *, tag=None):
 
 
 def entry(text, number):
-    heading = rf'^## \[{re.escape(number)}\](?: - \d{{4}}-\d{{2}}-\d{{2}})?[ \t]*\r?$'
+    value = re.escape(number)
+    heading = rf'^##[ \t]+(?:\[v?{value}\]|v?{value})(?:[ \t]+[-—][ \t]+\d{{4}}-\d{{2}}-\d{{2}})?[ \t]*\r?$'
     match = re.search(heading, text, re.M)
     if not match:
         return ''

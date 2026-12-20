@@ -92,7 +92,8 @@ class TagPublicationTest(unittest.TestCase):
         assets = [dict(name=path.name, digest=digest, state="uploaded", size=1) for path, digest in files.items()]
         ready = {**draft, "assets": assets}
         public = {**ready, "draft": False, "html_url": "https://example.test/release"}
-        for changelog, notes in (("", ""), ("## [7.15.0] - 2026-12-19\n\n- Вихрь\n\n## [7.14.1]\nПрежняя версия\n", "- Вихрь\n")):
+        for changelog, notes in (("", v2_draft.FALLBACK), ("## [7.15.0]\n", v2_draft.FALLBACK),
+                                 ("## [7.15.0] - 2026-12-19\n\n- Вихрь\n\n## [7.14.1]\nПрежняя версия\n", "- Вихрь\n")):
             with self.subTest(notes=notes):
                 if changelog:
                     (self.root / "CHANGELOG.md").write_text(changelog, encoding="utf-8")
