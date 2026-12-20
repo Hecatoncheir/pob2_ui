@@ -20,3 +20,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node tool/update_site_release.cjs
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Запустить публикацию сайта из main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main

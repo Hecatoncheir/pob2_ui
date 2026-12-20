@@ -11,10 +11,6 @@ on:
       - 'tool/update_site_release.cjs'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
-  # Публикация из тега запрещена. После проверки выпуска запускаемся из main.
-  workflow_run:
-    workflows: ['Проверить установщики для сайта']
-    types: [completed]
 
 permissions:
   contents: read
@@ -25,7 +21,6 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     permissions:
       actions: read
