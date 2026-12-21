@@ -34,13 +34,15 @@ class TradeSearchCubit extends Cubit<TradeSearchState> {
     this.minima = const {},
     TradeLeagues? leagues,
     String? initialLeague,
+    String initialPrice = '',
+    this.initialCurrency,
   }) : _leagues = leagues ?? TradeLeagues(),
        super((
          catalog: null,
          leagues: const [],
          form: (
            league: initialLeague ?? '',
-           price: '',
+           price: initialPrice,
            base: null,
            currency: null,
            online: true,
@@ -54,7 +56,7 @@ class TradeSearchCubit extends Cubit<TradeSearchState> {
   final TradeSearchRepository repository;
   final String slot;
   final Future<void> Function(Uri) openBrowser;
-  final String? initialBase, itemText;
+  final String? initialBase, itemText, initialCurrency;
   final Map<String, int> minima;
   final TradeLeagues _leagues;
 
@@ -72,7 +74,9 @@ class TradeSearchCubit extends Cubit<TradeSearchState> {
           league: selected,
           price: form.price,
           base: catalog.bases.contains(initialBase) ? initialBase : null,
-          currency: catalog.currencies.firstOrNull?.id,
+          currency: catalog.currencies.any((e) => e.id == initialCurrency)
+              ? initialCurrency
+              : catalog.currencies.firstOrNull?.id,
           online: form.online,
           filters: List.unmodifiable(
             catalog.itemFilters.isEmpty

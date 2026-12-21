@@ -1,3 +1,4 @@
+import 'market_dialog.dart';
 import '../domain/tree_allocation_mode.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -46,6 +47,22 @@ class _ItemsViewState extends State<ItemsView> {
                 SurfacePanel(
                   child: Column(
                     children: [
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: FilledButton.tonalIcon(
+                          key: const Key('equipment-market'),
+                          onPressed:
+                              busy || widget.model.state.library.active == null
+                              ? null
+                              : () => showMarket(
+                                  context,
+                                  widget.model,
+                                  state.slot,
+                                ),
+                          icon: const Icon(Icons.storefront_outlined),
+                          label: const AppText('Рынок'),
+                        ),
+                      ),
                       _weapons(),
                       const SizedBox(height: 12),
                       EquipmentBoard(

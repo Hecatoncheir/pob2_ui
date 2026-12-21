@@ -48,6 +48,9 @@ const _reads = {
   'pob_compare_item',
   'pob_trade_catalog',
   'pob_trade_search',
+  'pob_trade_prices',
+  'pob_trade_analyze_build',
+  'pob_trade_compare_items',
 };
 const _edits = {
   'pob_tree_action': WorkshopTab.tree,

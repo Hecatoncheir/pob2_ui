@@ -69,6 +69,8 @@ class TradeSearchDialog extends StatefulWidget {
     required this.slot,
     required this.openBrowser,
     this.initialBase,
+    this.initialPrice = '',
+    this.initialCurrency,
     this.itemText,
     this.minima = const {},
     this.leagues,
@@ -78,7 +80,8 @@ class TradeSearchDialog extends StatefulWidget {
   final TradeSearchRepository repository;
   final String slot;
   final Future<void> Function(Uri) openBrowser;
-  final String? initialBase, itemText;
+  final String initialPrice;
+  final String? initialBase, itemText, initialCurrency;
   final Map<String, int> minima;
   final TradeLeagues? leagues;
   final String? initialLeague;
@@ -93,6 +96,8 @@ class _TradeSearchDialogState extends State<TradeSearchDialog> {
     widget.slot,
     widget.openBrowser,
     initialBase: widget.initialBase,
+    initialPrice: widget.initialPrice,
+    initialCurrency: widget.initialCurrency,
     itemText: widget.itemText,
     minima: widget.minima,
     leagues: widget.leagues,

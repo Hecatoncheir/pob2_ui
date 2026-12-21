@@ -276,6 +276,12 @@ void main() {
     timeout: const Timeout(Duration(minutes: 2)),
   );
   test(
+    'Рынок через MCP редактора сохраняет предложения отдельно от XML',
+    () => _checkMarketEditor(executable!),
+    skip: _skipWorkshopRelease(canUseWorkshop),
+    timeout: const Timeout(Duration(minutes: 2)),
+  );
+  test(
     'Движок передаёт команду только окну с включённым разрешением',
     () => _checkEditorBridge(executable!),
     skip: _skipWorkshopRelease(canUseWorkshop),
@@ -2009,4 +2015,83 @@ Future<void> _waitForShutdown(EngineOptions options) async {
       throw StateError('Сервер не завершился после отключения клиентов');
     await Future<void>.delayed(const Duration(milliseconds: 50));
   }
+}
+
+Future<void> _checkMarketEditor(String executable) async {
+  final opened = await _startWorkshop(executable, 'witch_fireball');
+  final before = await opened.file.readAsString();
+  final model = opened.model;
+  await model.mcpEditor.enable();
+  expect(model.mcpEditor.enabled, isTrue, reason: model.mcpEditor.state.error);
+  final endpoint = model.components.store.root.uri.resolve(
+    'mcp-editor/endpoint.json',
+  );
+  final peer = EngineMcpPeer(
+    await Process.start(executable, [
+      'editor',
+      '--endpoint',
+      endpoint.toFilePath(),
+    ]),
+  );
+  addTearDown(peer.close);
+  await peer.initialize();
+  const tool = 'pob_editor_market';
+  final first = await peer.call(tool, {'action': 'read'});
+  final prices = jsonMap(
+    (await peer.call(tool, {
+      'action': 'prices',
+      'category': 'armour',
+      'refresh': false,
+    }))['result'],
+  );
+  expect(prices['league'], jsonMap(first['result'])['league']);
+  expect(jsonRows(prices['feeds']), hasLength(2));
+  final named = await peer.call('pob_trade_prices', {
+    'league': 'Standard',
+    'category': 'accessory',
+    'source': 'scout',
+  });
+  expect(jsonRows(jsonMap(named['result'])['feeds']).single['source'], 'scout');
+  expect(jsonMap(first['result'])['bookVersion'], 0);
+  final added = await peer.call(tool, {
+    'action': 'add',
+    'bookVersion': 0,
+    'expectedRevision': first['revision'],
+    'items': [
+      {
+        'slot': 'Ring 1',
+        'raw': 'Rarity: Normal\nIron Ring\n--------\n+21 to Strength',
+        'currency': 'divine',
+        'price': 2,
+      },
+    ],
+  });
+  expect(jsonMap(added['result'])['bookVersion'], 1);
+  final analysis = await peer.call('pob_trade_analyze_build', {
+    'slots': ['Ring 1'],
+  });
+  expect(
+    jsonRows(jsonMap(analysis['result'])['slots']).single['slot'],
+    'Ring 1',
+  );
+  final compared = jsonMap(
+    (await peer.call(tool, {'action': 'optimize'}))['result'],
+  );
+  expect(jsonRows(compared['items']).single['error'], isNull);
+  expect(compared['evaluated'], 1);
+  final id = jsonRows(compared['items']).single['id'];
+  final bought = jsonMap(
+    (await peer.call(tool, {
+      'action': 'purchase',
+      'ids': [id],
+      'bookVersion': 1,
+    }))['result'],
+  );
+  expect(bought['spent'], 2);
+  expect(
+    (await model.marketRepository().load()).offers.single.status,
+    'bought',
+  );
+  expect(await opened.file.readAsString(), before);
+  await model.mcpEditor.disable();
 }

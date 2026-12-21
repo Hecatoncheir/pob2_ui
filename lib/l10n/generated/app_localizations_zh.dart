@@ -145,6 +145,9 @@ class AppLocalizationsZh extends AppLocalizations {
       'EHP учитывает блок, уклонение и отклонение в серии одинаковых ударов без восстановления. В таблице показан прошедший удар.';
 
   @override
+  String get m59f39e7649 => 'GGG ещё не опубликовала почасовую сводку';
+
+  @override
   String get m9b526d7fec => 'GGG не выдал разрешение на чтение персонажа.';
 
   @override
@@ -194,10 +197,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get me097dcd9f8 => 'XML 已儲存';
 
   @override
+  String get mc70a632d99 =>
+      '^(?:Rarity:\\s*Unique|Редкость:\\s*Уникальн)[^\\r\\n]*\\r?\\n([^\\r\\n]+)';
+
+  @override
   String get m81c7bcfbf3 => '^\\s*(rune sockets|гнёзда рун|руна|rune)\\s*:';
 
   @override
   String get m48b85b75c4 => 'pob2mcp 可編輯配置並管理收藏庫、檔案、元件和應用程式。手動切換配置會停用存取權。';
+
+  @override
+  String m9866dd8f7c(String p0, String p1) {
+    return '$p0 UTC · $p1 ex за 1 div';
+  }
 
   @override
   String m8f4f2b8df1(String p0, String p1, String p2, String p3, String p4) {
@@ -252,6 +264,11 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String m3f8bda535c(String p0) {
     return '$p0 位元組';
+  }
+
+  @override
+  String md509ae06cf(String p0) {
+    return '$p0 из 50 · Вставляйте выбранные предметы и цены вручную. Наличие и цены на сайте могут измениться.';
   }
 
   @override
@@ -439,13 +456,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get md923fcaf66 => 'Базы предметов';
 
   @override
+  String get mbf66030005 => 'Баланс';
+
+  @override
   String get m7d4b534b8d => '未昇華';
+
+  @override
+  String get m137e126cdd => 'Без дополнительных фильтров';
 
   @override
   String get me0f73d7e67 => '無聯盟';
 
   @override
+  String get m6f92d366bc => 'Без лимита';
+
+  @override
   String get m0792a052a1 => '無限制';
+
+  @override
+  String get me45a15c861 => 'Без осквернения';
 
   @override
   String get m312fc0deca => '不使用強調色';
@@ -461,6 +490,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mb2f2c114de => '找不到完全相符的項目。請視需要手動新增。';
+
+  @override
+  String get m4bb79fd799 =>
+      'Биржа GGG · Средний курс по объёму сделок за полный час. ';
 
   @override
   String get m1174a37a5a => '藍綠色';
@@ -526,6 +559,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mf6d42b8ef5 => 'Броня в ротации';
 
   @override
+  String get m602db7eaff => 'Броня и щиты';
+
+  @override
   String get mecc50ddd01 => 'Броня полностью разрушена';
 
   @override
@@ -565,6 +601,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m84e960d40a => '預算';
+
+  @override
+  String get mefc7001e54 =>
+      'Бюджет 0 снимает ограничение. Для разных валют задайте курс или примените его на вкладке «Валюты». При смене валюты введите новый бюджет.';
+
+  @override
+  String get m4c21beafb4 => 'Бюджет и цели';
 
   @override
   String get m2b96f1cb20 => '帳戶上沒有可用的字元。';
@@ -616,6 +659,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get meccb4de0ee => '共用工作階段沒有流派 XML';
 
   @override
+  String get mdd5b9324bb => 'В план';
+
+  @override
+  String get m1230280a97 => 'В плане';
+
+  @override
   String get m5e7ae30512 => '依寶石選取順序';
 
   @override
@@ -635,6 +684,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m6e5f8a941a => 'В среднем применений флакона маны';
 
   @override
+  String get m881ffaba31 => 'В этой лиге нет обменов за загруженные часы.';
+
+  @override
+  String get mf076cb13d0 => 'В этой лиге нет сохранённых курсов.';
+
+  @override
   String get m2b0e915880 => 'В этом интервале действий нет';
 
   @override
@@ -646,6 +701,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m6aa14ce33b => '貨幣';
+
+  @override
+  String get me3337a6063 => 'Валюты';
 
   @override
   String get m84bb1ae656 => '選項';
@@ -661,6 +719,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m65d05ab17f => '你的下一個版本';
+
+  @override
+  String m9a2e70505b(String p0, String p1) {
+    return 'Ваше предложение · $p0 · $p1';
+  }
 
   @override
   String get mda2dced409 => '請以主機:連接埠格式輸入 HTTP 代理伺服器位址。';
@@ -703,6 +766,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m7361a59bc3 => 'Вернуть архив GGG';
 
   @override
+  String get m7091ec5370 => 'Вернуть в предложения';
+
+  @override
   String get m73cac6c239 => '返回點';
 
   @override
@@ -742,6 +808,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get md3ea4d0b95 => 'Взято';
+
+  @override
+  String get m2a6860940d => 'Взять надетый предмет';
 
   @override
   String get m72030d3611 => 'Вклад';
@@ -968,6 +1037,13 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get m2092d1d01f =>
       'Вставьте XML сборки. Она будет проверена и рассчитана на Go.';
+
+  @override
+  String get m786481bad2 => 'Вставьте предмет.';
+
+  @override
+  String get m98fef6b735 =>
+      'Вставьте текст предмета из игры или Trade2. Для нескольких предложений разделите их строкой ===. Можно вставить массив JSON с полями slot, raw, price и currency.';
 
   @override
   String m03c714d64c(String p0, String p1) {
@@ -1427,6 +1503,9 @@ class AppLocalizationsZh extends AppLocalizations {
       'Для локальных файлов проверяется контрольная сумма.';
 
   @override
+  String get ma7cba32265 => 'Для минимальной цены укажите хотя бы одну цель.';
+
+  @override
   String get m2de39a6caa => 'Для наборов';
 
   @override
@@ -1440,6 +1519,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mbeaac9e727 => '請更新引擎以編輯珠寶插槽。';
+
+  @override
+  String get m0d262636cc => 'Для разных валют укажите курс в бюджете.';
 
   @override
   String get me54176ebba =>
@@ -1524,10 +1606,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get me598ae02b1 => '新增關鍵天賦節點';
 
   @override
+  String get mb83c31f67a => 'Добавить комплект в план';
+
+  @override
   String get mb66810e408 => 'Добавить пакет';
 
   @override
   String get maf42afbd5f => '加入輔助寶石';
+
+  @override
+  String get m9280339528 => 'Добавить предложение';
+
+  @override
+  String m8723271d28(String p0) {
+    return 'Добавить предложения · $p0';
+  }
 
   @override
   String get m9cef26392f => '新增物品';
@@ -1537,6 +1630,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mbc10505bdf => '增加一組石頭以獲得技能計算。';
+
+  @override
+  String get m26ac601ef8 =>
+      'Добавьте предложения в план вручную или подберите комплект.';
+
+  @override
+  String get m2ac0aca7d2 => 'Добавьте предложения для сравнения.';
 
   @override
   String get mea8da7a1c0 => '將配置';
@@ -1683,6 +1783,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m974eae850c => '如果 PoB 詢問是否儲存流派，請在它的視窗中回應。';
 
   @override
+  String get m896273d572 =>
+      'Если в тексте есть ~price или ~b/o с ценой в div или ex, будет использована эта цена.';
+
+  @override
   String get mbea96ae776 => 'Есть';
 
   @override
@@ -1716,6 +1820,20 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mf9a38201c0 => '日誌和詳細信息';
+
+  @override
+  String m4573ae8430(String p0, String p1) {
+    return 'За 1 div · от $p0 до $p1 ex';
+  }
+
+  @override
+  String m097e60b3aa(String p0) {
+    return 'За 1 $p0';
+  }
+
+  @override
+  String get ma11da6f851 =>
+      'За последний завершённый час курса нет. Показаны более ранние сделки.';
 
   @override
   String get m60accf745a => 'За путь';
@@ -1767,6 +1885,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String m7ac5d410c5(String p0) {
     return '載入中：HTTP $p0';
   }
+
+  @override
+  String get m32b796c42c => 'Задайте хотя бы один минимум для поиска по цене.';
 
   @override
   String get m480449acdf => 'Заданная броня цели';
@@ -1953,6 +2074,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mdcd4c2c384 => '法術避免幾率';
 
   @override
+  String m035a3f3c51(String p0, String p1) {
+    return 'Известны цены $p0 из $p1 предметов. Учитывается последняя цена при точном совпадении текста и слота.';
+  }
+
+  @override
   String get me7cf0fa38c => 'Извлечено проколов';
 
   @override
@@ -1987,6 +2113,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m4685743ef9 => 'Изменения максимумов, %';
+
+  @override
+  String get mdc2b215d96 =>
+      'Изменения относительно текущей сборки. Нажмите строку для подробностей.';
 
   @override
   String get m7b447f3126 => '技能變更';
@@ -2080,6 +2210,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mbb13a53474 => 'Истечений эффекта разрушения';
 
   @override
+  String get mceb2a32200 => 'История покупок';
+
+  @override
   String get mf166866e49 => 'Источники показателей';
 
   @override
@@ -2133,6 +2266,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mc8174286cc => '卡片';
+
+  @override
+  String get mee7e9d92da => 'Карты';
 
   @override
   String get md0ef3540b0 => '目錄';
@@ -2211,6 +2347,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m3425918c48 => 'Кровотечение, урон/с';
 
   @override
+  String get m423cefab57 => 'Курс';
+
+  @override
   String get m7bf311d808 => '副手';
 
   @override
@@ -2223,7 +2362,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m1190db95a3 => '聯賽';
 
   @override
+  String get m4a36567999 => 'Лига предложений не совпадает с текущей.';
+
+  @override
   String get ma84a137cff => 'Лимит';
+
+  @override
+  String get m066ed596d6 => 'Лимит запросов GGG. Повторите позже.';
 
   @override
   String get m609fc60c74 => '敏捷';
@@ -2254,6 +2399,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m84ecb3029d => 'Лучшие пути в пределах трёх очков';
+
+  @override
+  String get m8436c30368 =>
+      'Лучший вариант среди проверенных — сохранить текущие предметы.';
 
   @override
   String get mab7d96eb1a => '任何鹼基';
@@ -2347,6 +2496,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mbe517dba6c => '介面規模';
 
   @override
+  String get m9ef96e427a => 'Меньше предупреждений';
+
+  @override
   String get mb298c567dc => 'Меткость';
 
   @override
@@ -2366,6 +2518,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m5248490c63 => '天賦樹小地圖';
+
+  @override
+  String get medfe775391 => 'Минимальная цена';
+
+  @override
+  String get m7ad8f8505a =>
+      'Минимальные значения после замены. Оставьте ненужные поля пустыми.';
 
   @override
   String get m10808f1297 => '最小值';
@@ -2409,6 +2568,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m16d1252699 => '閃電';
+
+  @override
+  String get m3211878163 => 'Молния, %';
 
   @override
   String get mbc871ac79a => 'Морозный шар';
@@ -2469,6 +2631,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m8edeba72b2 => '名稱或 ID';
+
+  @override
+  String get m4b3ba556a6 => 'Название или база на английском';
 
   @override
   String get m02fba11678 => 'Название на английском или номер';
@@ -2635,6 +2800,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get m01d31722d2 =>
+      'Не удалось обновить курсы. Проверьте подключение и повторите позже.';
+
+  @override
   String m8644bfa547(String p0) {
     return '無法停用先前的 MCP 編輯器：$p0';
   }
@@ -2701,6 +2870,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String m470f47038a(String p0) {
+    return 'Не удалось получить цены. $p0';
+  }
+
+  @override
   String get m57d96c50f4 => '申請計畫失敗';
 
   @override
@@ -2750,12 +2924,18 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get m375ca63fb0 => 'Не удалось прочитать сохранённые курсы.';
+
+  @override
   String get mcc677f5e61 => 'Не удалось прочитать текущую сборку.';
 
   @override
   String mbefc941808(String p0) {
     return '無法讀取節點：$p0';
   }
+
+  @override
+  String get mea280c9137 => 'Не удалось распознать сводку GGG';
 
   @override
   String get m5b0627d21c => '無法複製診斷資訊';
@@ -2818,10 +2998,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m5426ce4a91 => '發佈文件來源無效';
 
   @override
+  String get m7ae6e70c1a => 'Неверный формат истории обмена';
+
+  @override
   String get me36cd394ac => 'Недавний удар, % времени';
 
   @override
   String get m3f25e452f0 => 'Недостаточно ресурсов';
+
+  @override
+  String get mf94208209f => 'Неизвестная валюта';
 
   @override
   String get m34f418bb26 => '未知設定版本';
@@ -2842,6 +3028,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String m51629e8867(String p0) {
     return '未知的天賦屬性：$p0';
   }
+
+  @override
+  String get m8ed7bd74f6 => 'Неизвестный вариант.';
 
   @override
   String mfa6babce61(String p0) {
@@ -2993,6 +3182,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m8a210e3e2e => '沒有連接到共享會話';
 
   @override
+  String get m0d95c415de =>
+      'Нет цен для этой категории. Нажмите «Обновить цены» или выберите другую категорию.';
+
+  @override
+  String m0dcfef836e(String p0) {
+    return 'Нет цены или курса · $p0';
+  }
+
+  @override
   String get m543e0d02c3 => 'Неучтённые свойства';
 
   @override
@@ -3033,6 +3231,9 @@ class AppLocalizationsZh extends AppLocalizations {
       'Нужен зарегистрированный адрес вида http://127.0.0.1:8080/callback.';
 
   @override
+  String get m4ad3262dcb => 'Нужен полный текст предмета.';
+
+  @override
   String get m0c3dd103cf =>
       'Нужен публичный клиент GGG с правом account:characters. Вход откроется в браузере. Токен используется один раз и не сохраняется.';
 
@@ -3041,6 +3242,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m92782507e5 => '需要 poe.ninja 的角色頁面。';
+
+  @override
+  String get mb1b739e84c =>
+      'Нужно от 1 до 50 активных предложений с учётом уже добавленных.';
+
+  @override
+  String get m18bfdaf4a8 => 'Нужны минимумы характеристик.';
 
   @override
   String get m83e9fd7c8a => '護符 I';
@@ -3059,6 +3267,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m21f93b49b3 => 'Оберег от оглушения';
+
+  @override
+  String get m072b1c9504 => 'Обереги';
 
   @override
   String get m6920e9bb20 => '發現問題';
@@ -3106,13 +3317,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m7eb5a0ccef => 'Обновите мастерскую и движок до одного выпуска.';
 
   @override
+  String get mbaf5ecbc49 => 'Обновите список предложений.';
+
+  @override
   String get m3ec99cd760 => '更新 PoB2Engine';
+
+  @override
+  String get m2876bf9b90 => 'Обновить курсы';
 
   @override
   String get m84868a6960 => 'Обновить пакет';
 
   @override
+  String get m163a016f3d => 'Обновить список';
+
+  @override
   String get m3d7df93803 => '更新建置列表';
+
+  @override
+  String get ma230fa3184 => 'Обновить цены';
 
   @override
   String get m634649d9fe => '更新階段';
@@ -3174,6 +3397,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m484c9330fa => '共用天賦';
 
   @override
+  String get me86d61909d => 'Общий бюджет';
+
+  @override
+  String m2c09a297b9(String p0) {
+    return 'Объявлений · $p0';
+  }
+
+  @override
   String get ma16dd8ce77 => 'Обычное попадание';
 
   @override
@@ -3181,6 +3412,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m8cb7d50be2 => '火';
+
+  @override
+  String get mc16ae4641a => 'Огонь, %';
 
   @override
   String mb044a9551c(String p0) {
@@ -3290,6 +3524,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m031758f4a1 => '套用區域詞綴後的武器';
 
   @override
+  String get md8de28caa2 => 'Осквернение неизвестно';
+
+  @override
+  String get m83eb26db9a => 'Осквернено';
+
+  @override
   String get md579b36c2e => '主要技能';
 
   @override
@@ -3372,6 +3612,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m54df7b22c7 => '開啟要匯入共用工作階段的配置';
 
   @override
+  String get m1a4327b9b0 =>
+      'Откройте сборку, чтобы выбрать её лигу, сравнить экипировку и вести список покупок.';
+
+  @override
+  String get m165ea0c513 => 'Откройте сборку.';
+
+  @override
   String get mfcbe3ccb7f => '目前開啟的是其他配置';
 
   @override
@@ -3379,6 +3626,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mea1f408246 => '打開';
+
+  @override
+  String get mbf55dee95e => 'Открыть PoB2Engine';
 
   @override
   String get mdccda63f51 => '開啟 XML';
@@ -3415,6 +3665,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get md920190e50 => 'Отменить цель';
+
+  @override
+  String get mc1c1b0098a => 'Отметить покупку';
 
   @override
   String m909c7519da(String p0) {
@@ -3466,13 +3719,34 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m8e8a1f5556 => 'Оценка по заданной броне противника';
 
   @override
+  String get mf5fcd9b622 =>
+      'Оценка равна цене со знаком минус. Сначала идут дешёвые подходящие варианты.';
+
+  @override
   String get ma3fa33d916 =>
       'Оценка урона по секундам. Выберите столбец для просмотра событий.';
+
+  @override
+  String get m5d05a67de8 => 'Оценка — на сколько стало меньше предупреждений.';
+
+  @override
+  String get mecfcd95779 => 'Оценка — прирост DPS в процентах.';
+
+  @override
+  String get md57b680296 => 'Оценка — прирост EHP в процентах.';
+
+  @override
+  String get mbc45999f56 =>
+      'Оценка — средний прирост доступных DPS и EHP в процентах.';
 
   @override
   String m1f7a191cf3(String p0) {
     return 'Оценка ≈ $p0';
   }
+
+  @override
+  String get ma8caacc965 =>
+      'Оценки по лиге. Проверяйте базу, вариант и осквернение. Цена конкретного объявления может отличаться.';
 
   @override
   String get m4a385547da => '清除選擇';
@@ -3516,6 +3790,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m9e0c80a069 => 'Очков дерева';
+
+  @override
+  String get mbf22dfeeba => 'Ошибка';
 
   @override
   String m2c59f0769d(String p0) {
@@ -3577,6 +3854,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mbb3d3a97ce => 'Первый удар, с';
+
+  @override
+  String get ma1b4327dfe =>
+      'Перебор ограничен. Возможно, есть более выгодный комплект.';
 
   @override
   String get md3c6b76bfd => '運動';
@@ -3649,6 +3930,9 @@ class AppLocalizationsZh extends AppLocalizations {
       'План и заметки перенесены в предварительную копию.';
 
   @override
+  String get mf023b0f720 => 'План покупок';
+
+  @override
   String get m48d5bea474 => '練等計畫';
 
   @override
@@ -3681,10 +3965,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m9b4c9ae587 => 'Победы, %';
 
   @override
+  String get ma4b5ca0670 => 'Повреждена запись курса обмена';
+
+  @override
   String get m9fd15a00ec => '流派配置與引擎的關聯資料已損毀';
 
   @override
   String get m053c28b410 => 'Повреждён комплект данных GGG.';
+
+  @override
+  String get m58e1cde78a => 'Повреждён список покупок.';
 
   @override
   String get m5189135a61 => '重試';
@@ -3723,11 +4013,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mbcc0fdbe14 => '法術抑制幾率';
 
   @override
+  String get m80e15a56d9 => 'Подбор';
+
+  @override
+  String get m79a1667668 =>
+      'Подбор учитывает остаток бюджета и все предложения до отметки о покупке. Оценки зависят от поддержки свойств движком.';
+
+  @override
   String get m518089ffac =>
       'Подбор учитывает типы умения. Взаимодействия поддержек и условия боя проверены частично.';
 
   @override
   String get mb66419affe => '設定 PoB II';
+
+  @override
+  String get m51a19694a1 => 'Подготовить поиск';
 
   @override
   String get mc1b2f9e3a6 => '設定 PoB II';
@@ -3769,6 +4069,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m767c5bcd22 => 'Подключите Go';
 
   @override
+  String get m929103aba7 =>
+      'Подключите PoB2Engine, чтобы загружать цены и сравнивать предметы.';
+
+  @override
   String get m5006f87a8a => 'Подключите движок через pob_editor_app.';
 
   @override
@@ -3799,7 +4103,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mda6427ff8a => '已連線至 PoB2Engine';
 
   @override
+  String get m060508e78d => 'Подобрать комплект';
+
+  @override
   String get m013851cece => 'Подобрать поддержки основного умения';
+
+  @override
+  String get m1d36c943cd => 'Подождите до следующей сводки GGG.';
 
   @override
   String get m6287090984 => '確認清潔';
@@ -3808,10 +4118,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m037bc9bf2f => 'Подтверждённый шанс крита, %';
 
   @override
+  String get m5a3adaee3e => 'Подходит';
+
+  @override
+  String get m1d4f837e38 =>
+      'Подходящего комплекта среди проверенных вариантов нет.';
+
+  @override
   String get m7996f71149 => '稍後';
 
   @override
   String get m180f58ab97 => '搜索';
+
+  @override
+  String get m25bf461521 => 'Поиск на Trade2';
 
   @override
   String get m885946a42e => '市場搜索';
@@ -3845,6 +4165,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mc6826c7837 => '顯示更多';
+
+  @override
+  String m95f0333ffd(String p0) {
+    return 'Показать ещё · осталось $p0';
+  }
+
+  @override
+  String get m5dfb415e92 => 'Покупки';
+
+  @override
+  String get m5e9008f47b =>
+      'Покупки отмечаются вручную. Итоги пересчитываются по выбранному курсу. Действия в игре не выполняются.';
 
   @override
   String get md10a18c40f =>
@@ -3903,6 +4235,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m49a45a3d99 => 'Пользовательский пакет';
+
+  @override
+  String get m12c016e1a4 => 'Поменять валюты';
 
   @override
   String get mcf8919fed8 => 'Попадание';
@@ -4076,6 +4411,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mbea827ca32 => 'Предел тьмы';
 
   @override
+  String get m9b6dd67f78 => 'Предложение не найдено.';
+
+  @override
+  String get m0d635ea815 => 'Предложения';
+
+  @override
+  String get m47703f98d3 => 'Предмет';
+
+  @override
   String get m7ba6aa7f66 => '配置中的物品';
 
   @override
@@ -4139,6 +4483,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mf28e8ebf5d => 'Преобразование физического урона, %';
 
   @override
+  String get m637a3343f2 =>
+      'При обновлении загружаются три последних завершённых часа. PoB II — независимое приложение без официальной поддержки Grinding Gear Games.';
+
+  @override
   String get m77fca974cc =>
       'При смене восхождения очки прежней ветви будут сняты. Основное дерево сохранится.';
 
@@ -4187,6 +4535,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m84028563e4 => '應用並計算';
 
   @override
+  String get mc6c97dcc9a => 'Применить курс';
+
+  @override
   String get m1f8f9efe4d => '應用路徑 A';
 
   @override
@@ -4200,6 +4551,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m5b1620f8ca => 'Пример Воина · без сети';
+
+  @override
+  String get m719db023ec => 'Примерить';
 
   @override
   String get mae2ea1c701 => '物品預覽';
@@ -4232,6 +4586,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m80fc22e2a6 => '群組中的召喚物數量';
 
   @override
+  String md689f2605d(String p0) {
+    return 'Проверено вариантов · $p0';
+  }
+
+  @override
   String m60785a9b22(String p0, String p1) {
     return 'Проверено поддержек · $p0 / $p1';
   }
@@ -4254,6 +4613,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get me269e51359 => '檢查物品';
 
   @override
+  String get m50e8514ee9 => 'Проверить сборку';
+
+  @override
   String get m87cb1172f2 => '檢查連線';
 
   @override
@@ -4274,6 +4636,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m6f4c708fbf => '安裝前軟體包檢查失敗';
 
   @override
+  String get ma2e850bc34 =>
+      'Проверка по очереди снимает предметы в копии сборки. Доля бюджета зависит от числа требований. Проверьте базу и фильтры перед открытием Trade2.';
+
+  @override
   String get m730f344c3c => 'Проверка совместимости Go';
 
   @override
@@ -4286,6 +4652,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mc3b35f43be => 'Проверьте данные';
 
   @override
+  String get m44377618be =>
+      'Проверьте длину текста предмета или название слота.';
+
+  @override
   String get ma5297601bd => 'Проверьте имя персонажа.';
 
   @override
@@ -4295,7 +4665,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get me616d45039 => 'Проверьте синтаксис JSON персонажа.';
 
   @override
+  String get ma0427be659 => 'Проверьте сумму';
+
+  @override
   String get m21d9ad659d => '檢查文字以查看說明和相容性';
+
+  @override
+  String get md1d8c535dc => 'Проверьте формат предложений.';
+
+  @override
+  String get mae3df7910a => 'Проверьте числовые значения.';
 
   @override
   String get m1ea3791d9d => '檢查版本...';
@@ -4359,6 +4738,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m6edf8859dc => 'Пустое гнездо';
+
+  @override
+  String get m200ba2a43f => 'Пустой список.';
 
   @override
   String get mee97fbe2f9 => '路徑A';
@@ -4482,6 +4864,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m149ef3fbb3 => 'Расход маны с поддержками';
 
   @override
+  String get m442ee9fada => 'Расходы уже превысили бюджет.';
+
+  @override
   String m56622892c6(String p0) {
     return 'Расчёт Go · $p0%';
   }
@@ -4576,6 +4961,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m5a5fbf33f0 => 'Рейтинг отклонения';
 
   @override
+  String get m5d7cfdca05 => 'Реликвии';
+
+  @override
   String get meba267d9f8 => '資源';
 
   @override
@@ -4613,6 +5001,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m92821efd32 => 'Рывков теней за бой';
+
+  @override
+  String get m34e74f1d06 => 'Рынок';
+
+  @override
+  String m38934f7caa(String p0) {
+    return 'Рынок · $p0';
+  }
 
   @override
   String get maa7d8fe68c => '要和哪個階段比較？';
@@ -4711,6 +5107,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mcd45ec7836 => '清除篩選';
+
+  @override
+  String get m8765e2af02 => 'Сверить цены';
 
   @override
   String get m87b737d42c => '折疊面板';
@@ -4887,6 +5286,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m09b17c9d35 => '圖示太大';
 
   @override
+  String get m83617feeed => 'Слишком большой файл курсов';
+
+  @override
   String get m3dd92d1153 => 'Слишком много запросов к GGG. Попробуйте позже.';
 
   @override
@@ -4902,7 +5304,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mba5ec4071c => '變更職業或昇華';
 
   @override
+  String get ma6f40ff13e =>
+      'Сначала добавьте предметы на вкладке «Предложения».';
+
+  @override
+  String get ma5ad7294d0 => 'Сначала лучшие по отдаче за цену';
+
+  @override
   String get m0cd8808fe1 => '最新的在前';
+
+  @override
+  String get m3c6ae89e09 => 'Сначала освободите место в списке предложений.';
 
   @override
   String get m93e0cd3908 => '首先開啟程序集。';
@@ -4958,6 +5370,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m74ebc564da => 'Совпадений нет';
+
+  @override
+  String get m66031b0364 =>
+      'Совпадений нет. Проверьте категорию и английское название.';
 
   @override
   String get m2cdbcd559d => '连接已恢复';
@@ -5103,7 +5519,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get mb7ce124529 => 'Список изменился. Откройте свежие данные рынка.';
+
+  @override
   String get m651f75da98 => '購物清單';
+
+  @override
+  String get me4080094b9 => 'Список покупок уже обновляется.';
 
   @override
   String get m2c0acb668e => 'Способ расчёта порогов';
@@ -5131,6 +5553,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m38745af50a => 'Срабатывания Хора бури';
 
   @override
+  String get mc2a9007bab => 'Сравнение';
+
+  @override
   String get macf3060cc3 => '輔助寶石比較';
 
   @override
@@ -5144,6 +5569,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m83b70468cd => 'Сравнить';
+
+  @override
+  String get m0cfb31df03 => 'Сравнить все';
 
   @override
   String get m18a29a98fa => '比較輔助寶石';
@@ -5226,6 +5654,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m48f348332b => 'Стихийная часть урона торнадо в секунду';
 
   @override
+  String m992d881fdc(String p0) {
+    return 'Стоимость экипировки · $p0';
+  }
+
+  @override
   String get mf7eaffec2f => '版本頁面';
 
   @override
@@ -5233,6 +5666,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m46a0edbb58 => 'Сумма';
+
+  @override
+  String get mf694fc4f67 => 'Сумма плана превышает остаток бюджета.';
 
   @override
   String get m45d7546d39 => 'Суммарное время атак зомби, с';
@@ -5251,6 +5687,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m98b6085914 => '總計 DPS';
 
   @override
+  String get m1fe1ae05b3 => 'Сфер ex за 1 div';
+
+  @override
   String get m576ba49990 => 'Сфер одновременно';
 
   @override
@@ -5258,6 +5697,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mb7f18dd0a9 => '表格';
+
+  @override
+  String get ma1d251fee2 => 'Таблички';
+
+  @override
+  String get m67c7382c68 => 'Такое изменение статуса недоступно.';
 
   @override
   String get mcda85a1ad9 => '項目文本';
@@ -5350,6 +5795,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m6aa0d59f8f => 'Убрать XML';
+
+  @override
+  String get m052323f930 => 'Убрать из плана';
 
   @override
   String get m94fde688e0 => '刪除寶石';
@@ -5455,6 +5903,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m3b917e507d => 'Укажите время применения на вкладке «Условия».';
 
   @override
+  String get m5c78005dad => 'Укажите неотрицательную сумму';
+
+  @override
   String get mb9277e42aa =>
       'Укажите обычные очки отдельно от очков наборов. Каждое испытание даёт пару очков восхождения.';
 
@@ -5491,6 +5942,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mc5a19e17f3 => 'Уклонение противника';
+
+  @override
+  String get m87aeeec742 => 'Украшения и пояса';
 
   @override
   String get mfbf2b550f9 => 'Улучшения сборки';
@@ -5740,6 +6194,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m2d56da6df4 => '支援安裝：';
 
   @override
+  String get m574464ea51 =>
+      'Уточните цену в div или ex и удалите исходную строку цены.';
+
+  @override
   String m4eab8a521d(String p0) {
     return 'Уточнить · $p0';
   }
@@ -5784,10 +6242,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m5d2173db9c => '魔力藥劑';
 
   @override
+  String get m2f75b5d2cd => 'Флаконы';
+
+  @override
   String get md97100ffee => 'Формулы расчёта';
 
   @override
   String get m62d8c4932b => '混亂';
+
+  @override
+  String get m3f867e58c9 => 'Хаос, %';
 
   @override
   String get mcf8ae48616 => '屬性';
@@ -5800,6 +6264,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m8295a5b3a5 => '冷';
+
+  @override
+  String get md57dc4b0a6 => 'Холод, %';
 
   @override
   String get m2269740a54 => 'Хор бури · Разряд';
@@ -5824,6 +6291,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String mc2671a84b2(String p0) {
     return 'Цель побеждена к концу интервала · $p0 с';
   }
+
+  @override
+  String get m055a3ad481 => 'Цена за предмет';
+
+  @override
+  String m4d7e92d20a(String p0) {
+    return 'Цена, $p0';
+  }
+
+  @override
+  String get m342dcbd35b => 'Цены';
+
+  @override
+  String get m401e9c84ea => 'Цены уникальных предметов';
 
   @override
   String get m863c9850e8 => 'Цепей молний с насыщением';
@@ -6129,6 +6610,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m86b250600f => 'Ячеек оберегов';
 
   @override
+  String get m6ba81f20b8 => 'данные устарели';
+
+  @override
   String get m550d990d35 => 'духа';
 
   @override
@@ -6147,6 +6631,28 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m8a2796de72 => 'неизвестная команда';
+
+  @override
+  String get mfcb586d6f7 => 'нет курса';
+
+  @override
+  String get mb526348348 => 'нет сохранённых цен';
+
+  @override
+  String m2ac0b304f5(String p0) {
+    return 'обновление после $p0';
+  }
+
+  @override
+  String get mb82d071745 => 'обновлено';
+
+  @override
+  String meb2cf44efc(String p0) {
+    return 'проверено $p0';
+  }
+
+  @override
+  String get mb3edaf18f9 => 'сохранено';
 
   @override
   String mfc1f7cd547(String p0) {
@@ -6296,6 +6802,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       'EHP учитывает блок, уклонение и отклонение в серии одинаковых ударов без восстановления. В таблице показан прошедший удар.';
 
   @override
+  String get m59f39e7649 => 'GGG ещё не опубликовала почасовую сводку';
+
+  @override
   String get m9b526d7fec => 'GGG не выдал разрешение на чтение персонажа.';
 
   @override
@@ -6345,10 +6854,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get me097dcd9f8 => 'XML 已儲存';
 
   @override
+  String get mc70a632d99 =>
+      '^(?:Rarity:\\s*Unique|Редкость:\\s*Уникальн)[^\\r\\n]*\\r?\\n([^\\r\\n]+)';
+
+  @override
   String get m81c7bcfbf3 => '^\\s*(rune sockets|гнёзда рун|руна|rune)\\s*:';
 
   @override
   String get m48b85b75c4 => 'pob2mcp 可編輯配置並管理收藏庫、檔案、元件和應用程式。手動切換配置會停用存取權。';
+
+  @override
+  String m9866dd8f7c(String p0, String p1) {
+    return '$p0 UTC · $p1 ex за 1 div';
+  }
 
   @override
   String m8f4f2b8df1(String p0, String p1, String p2, String p3, String p4) {
@@ -6403,6 +6921,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String m3f8bda535c(String p0) {
     return '$p0 位元組';
+  }
+
+  @override
+  String md509ae06cf(String p0) {
+    return '$p0 из 50 · Вставляйте выбранные предметы и цены вручную. Наличие и цены на сайте могут измениться.';
   }
 
   @override
@@ -6590,13 +7113,25 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get md923fcaf66 => 'Базы предметов';
 
   @override
+  String get mbf66030005 => 'Баланс';
+
+  @override
   String get m7d4b534b8d => '未昇華';
+
+  @override
+  String get m137e126cdd => 'Без дополнительных фильтров';
 
   @override
   String get me0f73d7e67 => '無聯盟';
 
   @override
+  String get m6f92d366bc => 'Без лимита';
+
+  @override
   String get m0792a052a1 => '無限制';
+
+  @override
+  String get me45a15c861 => 'Без осквернения';
 
   @override
   String get m312fc0deca => '不使用強調色';
@@ -6612,6 +7147,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mb2f2c114de => '找不到完全相符的項目。請視需要手動新增。';
+
+  @override
+  String get m4bb79fd799 =>
+      'Биржа GGG · Средний курс по объёму сделок за полный час. ';
 
   @override
   String get m1174a37a5a => '藍綠色';
@@ -6677,6 +7216,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mf6d42b8ef5 => 'Броня в ротации';
 
   @override
+  String get m602db7eaff => 'Броня и щиты';
+
+  @override
   String get mecc50ddd01 => 'Броня полностью разрушена';
 
   @override
@@ -6716,6 +7258,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m84e960d40a => '預算';
+
+  @override
+  String get mefc7001e54 =>
+      'Бюджет 0 снимает ограничение. Для разных валют задайте курс или примените его на вкладке «Валюты». При смене валюты введите новый бюджет.';
+
+  @override
+  String get m4c21beafb4 => 'Бюджет и цели';
 
   @override
   String get m2b96f1cb20 => '帳戶上沒有可用的字元。';
@@ -6767,6 +7316,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get meccb4de0ee => '共用工作階段沒有流派 XML';
 
   @override
+  String get mdd5b9324bb => 'В план';
+
+  @override
+  String get m1230280a97 => 'В плане';
+
+  @override
   String get m5e7ae30512 => '依寶石選取順序';
 
   @override
@@ -6786,6 +7341,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m6e5f8a941a => 'В среднем применений флакона маны';
 
   @override
+  String get m881ffaba31 => 'В этой лиге нет обменов за загруженные часы.';
+
+  @override
+  String get mf076cb13d0 => 'В этой лиге нет сохранённых курсов.';
+
+  @override
   String get m2b0e915880 => 'В этом интервале действий нет';
 
   @override
@@ -6797,6 +7358,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m6aa14ce33b => '貨幣';
+
+  @override
+  String get me3337a6063 => 'Валюты';
 
   @override
   String get m84bb1ae656 => '選項';
@@ -6812,6 +7376,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m65d05ab17f => '你的下一個版本';
+
+  @override
+  String m9a2e70505b(String p0, String p1) {
+    return 'Ваше предложение · $p0 · $p1';
+  }
 
   @override
   String get mda2dced409 => '請以主機:連接埠格式輸入 HTTP 代理伺服器位址。';
@@ -6854,6 +7423,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m7361a59bc3 => 'Вернуть архив GGG';
 
   @override
+  String get m7091ec5370 => 'Вернуть в предложения';
+
+  @override
   String get m73cac6c239 => '返回點';
 
   @override
@@ -6893,6 +7465,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get md3ea4d0b95 => 'Взято';
+
+  @override
+  String get m2a6860940d => 'Взять надетый предмет';
 
   @override
   String get m72030d3611 => 'Вклад';
@@ -7119,6 +7694,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get m2092d1d01f =>
       'Вставьте XML сборки. Она будет проверена и рассчитана на Go.';
+
+  @override
+  String get m786481bad2 => 'Вставьте предмет.';
+
+  @override
+  String get m98fef6b735 =>
+      'Вставьте текст предмета из игры или Trade2. Для нескольких предложений разделите их строкой ===. Можно вставить массив JSON с полями slot, raw, price и currency.';
 
   @override
   String m03c714d64c(String p0, String p1) {
@@ -7578,6 +8160,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       'Для локальных файлов проверяется контрольная сумма.';
 
   @override
+  String get ma7cba32265 => 'Для минимальной цены укажите хотя бы одну цель.';
+
+  @override
   String get m2de39a6caa => 'Для наборов';
 
   @override
@@ -7591,6 +8176,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mbeaac9e727 => '請更新引擎以編輯珠寶插槽。';
+
+  @override
+  String get m0d262636cc => 'Для разных валют укажите курс в бюджете.';
 
   @override
   String get me54176ebba =>
@@ -7675,10 +8263,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get me598ae02b1 => '新增關鍵天賦節點';
 
   @override
+  String get mb83c31f67a => 'Добавить комплект в план';
+
+  @override
   String get mb66810e408 => 'Добавить пакет';
 
   @override
   String get maf42afbd5f => '加入輔助寶石';
+
+  @override
+  String get m9280339528 => 'Добавить предложение';
+
+  @override
+  String m8723271d28(String p0) {
+    return 'Добавить предложения · $p0';
+  }
 
   @override
   String get m9cef26392f => '新增物品';
@@ -7688,6 +8287,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mbc10505bdf => '增加一組石頭以獲得技能計算。';
+
+  @override
+  String get m26ac601ef8 =>
+      'Добавьте предложения в план вручную или подберите комплект.';
+
+  @override
+  String get m2ac0aca7d2 => 'Добавьте предложения для сравнения.';
 
   @override
   String get mea8da7a1c0 => '將配置';
@@ -7834,6 +8440,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m974eae850c => '如果 PoB 詢問是否儲存流派，請在它的視窗中回應。';
 
   @override
+  String get m896273d572 =>
+      'Если в тексте есть ~price или ~b/o с ценой в div или ex, будет использована эта цена.';
+
+  @override
   String get mbea96ae776 => 'Есть';
 
   @override
@@ -7867,6 +8477,20 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mf9a38201c0 => '日誌和詳細信息';
+
+  @override
+  String m4573ae8430(String p0, String p1) {
+    return 'За 1 div · от $p0 до $p1 ex';
+  }
+
+  @override
+  String m097e60b3aa(String p0) {
+    return 'За 1 $p0';
+  }
+
+  @override
+  String get ma11da6f851 =>
+      'За последний завершённый час курса нет. Показаны более ранние сделки.';
 
   @override
   String get m60accf745a => 'За путь';
@@ -7918,6 +8542,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String m7ac5d410c5(String p0) {
     return '載入中：HTTP $p0';
   }
+
+  @override
+  String get m32b796c42c => 'Задайте хотя бы один минимум для поиска по цене.';
 
   @override
   String get m480449acdf => 'Заданная броня цели';
@@ -8104,6 +8731,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mdcd4c2c384 => '法術避免幾率';
 
   @override
+  String m035a3f3c51(String p0, String p1) {
+    return 'Известны цены $p0 из $p1 предметов. Учитывается последняя цена при точном совпадении текста и слота.';
+  }
+
+  @override
   String get me7cf0fa38c => 'Извлечено проколов';
 
   @override
@@ -8138,6 +8770,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m4685743ef9 => 'Изменения максимумов, %';
+
+  @override
+  String get mdc2b215d96 =>
+      'Изменения относительно текущей сборки. Нажмите строку для подробностей.';
 
   @override
   String get m7b447f3126 => '技能變更';
@@ -8231,6 +8867,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mbb13a53474 => 'Истечений эффекта разрушения';
 
   @override
+  String get mceb2a32200 => 'История покупок';
+
+  @override
   String get mf166866e49 => 'Источники показателей';
 
   @override
@@ -8284,6 +8923,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mc8174286cc => '卡片';
+
+  @override
+  String get mee7e9d92da => 'Карты';
 
   @override
   String get md0ef3540b0 => '目錄';
@@ -8362,6 +9004,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m3425918c48 => 'Кровотечение, урон/с';
 
   @override
+  String get m423cefab57 => 'Курс';
+
+  @override
   String get m7bf311d808 => '副手';
 
   @override
@@ -8374,7 +9019,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m1190db95a3 => '聯賽';
 
   @override
+  String get m4a36567999 => 'Лига предложений не совпадает с текущей.';
+
+  @override
   String get ma84a137cff => 'Лимит';
+
+  @override
+  String get m066ed596d6 => 'Лимит запросов GGG. Повторите позже.';
 
   @override
   String get m609fc60c74 => '敏捷';
@@ -8405,6 +9056,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m84ecb3029d => 'Лучшие пути в пределах трёх очков';
+
+  @override
+  String get m8436c30368 =>
+      'Лучший вариант среди проверенных — сохранить текущие предметы.';
 
   @override
   String get mab7d96eb1a => '任何鹼基';
@@ -8498,6 +9153,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mbe517dba6c => '介面規模';
 
   @override
+  String get m9ef96e427a => 'Меньше предупреждений';
+
+  @override
   String get mb298c567dc => 'Меткость';
 
   @override
@@ -8517,6 +9175,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m5248490c63 => '天賦樹小地圖';
+
+  @override
+  String get medfe775391 => 'Минимальная цена';
+
+  @override
+  String get m7ad8f8505a =>
+      'Минимальные значения после замены. Оставьте ненужные поля пустыми.';
 
   @override
   String get m10808f1297 => '最小值';
@@ -8560,6 +9225,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m16d1252699 => '閃電';
+
+  @override
+  String get m3211878163 => 'Молния, %';
 
   @override
   String get mbc871ac79a => 'Морозный шар';
@@ -8620,6 +9288,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m8edeba72b2 => '名稱或 ID';
+
+  @override
+  String get m4b3ba556a6 => 'Название или база на английском';
 
   @override
   String get m02fba11678 => 'Название на английском или номер';
@@ -8786,6 +9457,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get m01d31722d2 =>
+      'Не удалось обновить курсы. Проверьте подключение и повторите позже.';
+
+  @override
   String m8644bfa547(String p0) {
     return '無法停用先前的 MCP 編輯器：$p0';
   }
@@ -8852,6 +9527,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String m470f47038a(String p0) {
+    return 'Не удалось получить цены. $p0';
+  }
+
+  @override
   String get m57d96c50f4 => '申請計畫失敗';
 
   @override
@@ -8901,12 +9581,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get m375ca63fb0 => 'Не удалось прочитать сохранённые курсы.';
+
+  @override
   String get mcc677f5e61 => 'Не удалось прочитать текущую сборку.';
 
   @override
   String mbefc941808(String p0) {
     return '無法讀取節點：$p0';
   }
+
+  @override
+  String get mea280c9137 => 'Не удалось распознать сводку GGG';
 
   @override
   String get m5b0627d21c => '無法複製診斷資訊';
@@ -8969,10 +9655,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m5426ce4a91 => '發佈文件來源無效';
 
   @override
+  String get m7ae6e70c1a => 'Неверный формат истории обмена';
+
+  @override
   String get me36cd394ac => 'Недавний удар, % времени';
 
   @override
   String get m3f25e452f0 => 'Недостаточно ресурсов';
+
+  @override
+  String get mf94208209f => 'Неизвестная валюта';
 
   @override
   String get m34f418bb26 => '未知設定版本';
@@ -8993,6 +9685,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String m51629e8867(String p0) {
     return '未知的天賦屬性：$p0';
   }
+
+  @override
+  String get m8ed7bd74f6 => 'Неизвестный вариант.';
 
   @override
   String mfa6babce61(String p0) {
@@ -9144,6 +9839,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m8a210e3e2e => '沒有連接到共享會話';
 
   @override
+  String get m0d95c415de =>
+      'Нет цен для этой категории. Нажмите «Обновить цены» или выберите другую категорию.';
+
+  @override
+  String m0dcfef836e(String p0) {
+    return 'Нет цены или курса · $p0';
+  }
+
+  @override
   String get m543e0d02c3 => 'Неучтённые свойства';
 
   @override
@@ -9184,6 +9888,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       'Нужен зарегистрированный адрес вида http://127.0.0.1:8080/callback.';
 
   @override
+  String get m4ad3262dcb => 'Нужен полный текст предмета.';
+
+  @override
   String get m0c3dd103cf =>
       'Нужен публичный клиент GGG с правом account:characters. Вход откроется в браузере. Токен используется один раз и не сохраняется.';
 
@@ -9192,6 +9899,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m92782507e5 => '需要 poe.ninja 的角色頁面。';
+
+  @override
+  String get mb1b739e84c =>
+      'Нужно от 1 до 50 активных предложений с учётом уже добавленных.';
+
+  @override
+  String get m18bfdaf4a8 => 'Нужны минимумы характеристик.';
 
   @override
   String get m83e9fd7c8a => '護符 I';
@@ -9210,6 +9924,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m21f93b49b3 => 'Оберег от оглушения';
+
+  @override
+  String get m072b1c9504 => 'Обереги';
 
   @override
   String get m6920e9bb20 => '發現問題';
@@ -9257,13 +9974,25 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m7eb5a0ccef => 'Обновите мастерскую и движок до одного выпуска.';
 
   @override
+  String get mbaf5ecbc49 => 'Обновите список предложений.';
+
+  @override
   String get m3ec99cd760 => '更新 PoB2Engine';
+
+  @override
+  String get m2876bf9b90 => 'Обновить курсы';
 
   @override
   String get m84868a6960 => 'Обновить пакет';
 
   @override
+  String get m163a016f3d => 'Обновить список';
+
+  @override
   String get m3d7df93803 => '更新建置列表';
+
+  @override
+  String get ma230fa3184 => 'Обновить цены';
 
   @override
   String get m634649d9fe => '更新階段';
@@ -9325,6 +10054,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m484c9330fa => '共用天賦';
 
   @override
+  String get me86d61909d => 'Общий бюджет';
+
+  @override
+  String m2c09a297b9(String p0) {
+    return 'Объявлений · $p0';
+  }
+
+  @override
   String get ma16dd8ce77 => 'Обычное попадание';
 
   @override
@@ -9332,6 +10069,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m8cb7d50be2 => '火';
+
+  @override
+  String get mc16ae4641a => 'Огонь, %';
 
   @override
   String mb044a9551c(String p0) {
@@ -9441,6 +10181,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m031758f4a1 => '套用區域詞綴後的武器';
 
   @override
+  String get md8de28caa2 => 'Осквернение неизвестно';
+
+  @override
+  String get m83eb26db9a => 'Осквернено';
+
+  @override
   String get md579b36c2e => '主要技能';
 
   @override
@@ -9523,6 +10269,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m54df7b22c7 => '開啟要匯入共用工作階段的配置';
 
   @override
+  String get m1a4327b9b0 =>
+      'Откройте сборку, чтобы выбрать её лигу, сравнить экипировку и вести список покупок.';
+
+  @override
+  String get m165ea0c513 => 'Откройте сборку.';
+
+  @override
   String get mfcbe3ccb7f => '目前開啟的是其他配置';
 
   @override
@@ -9530,6 +10283,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mea1f408246 => '打開';
+
+  @override
+  String get mbf55dee95e => 'Открыть PoB2Engine';
 
   @override
   String get mdccda63f51 => '開啟 XML';
@@ -9566,6 +10322,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get md920190e50 => 'Отменить цель';
+
+  @override
+  String get mc1c1b0098a => 'Отметить покупку';
 
   @override
   String m909c7519da(String p0) {
@@ -9617,13 +10376,34 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m8e8a1f5556 => 'Оценка по заданной броне противника';
 
   @override
+  String get mf5fcd9b622 =>
+      'Оценка равна цене со знаком минус. Сначала идут дешёвые подходящие варианты.';
+
+  @override
   String get ma3fa33d916 =>
       'Оценка урона по секундам. Выберите столбец для просмотра событий.';
+
+  @override
+  String get m5d05a67de8 => 'Оценка — на сколько стало меньше предупреждений.';
+
+  @override
+  String get mecfcd95779 => 'Оценка — прирост DPS в процентах.';
+
+  @override
+  String get md57b680296 => 'Оценка — прирост EHP в процентах.';
+
+  @override
+  String get mbc45999f56 =>
+      'Оценка — средний прирост доступных DPS и EHP в процентах.';
 
   @override
   String m1f7a191cf3(String p0) {
     return 'Оценка ≈ $p0';
   }
+
+  @override
+  String get ma8caacc965 =>
+      'Оценки по лиге. Проверяйте базу, вариант и осквернение. Цена конкретного объявления может отличаться.';
 
   @override
   String get m4a385547da => '清除選擇';
@@ -9667,6 +10447,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m9e0c80a069 => 'Очков дерева';
+
+  @override
+  String get mbf22dfeeba => 'Ошибка';
 
   @override
   String m2c59f0769d(String p0) {
@@ -9728,6 +10511,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mbb3d3a97ce => 'Первый удар, с';
+
+  @override
+  String get ma1b4327dfe =>
+      'Перебор ограничен. Возможно, есть более выгодный комплект.';
 
   @override
   String get md3c6b76bfd => '運動';
@@ -9800,6 +10587,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       'План и заметки перенесены в предварительную копию.';
 
   @override
+  String get mf023b0f720 => 'План покупок';
+
+  @override
   String get m48d5bea474 => '練等計畫';
 
   @override
@@ -9832,10 +10622,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m9b4c9ae587 => 'Победы, %';
 
   @override
+  String get ma4b5ca0670 => 'Повреждена запись курса обмена';
+
+  @override
   String get m9fd15a00ec => '流派配置與引擎的關聯資料已損毀';
 
   @override
   String get m053c28b410 => 'Повреждён комплект данных GGG.';
+
+  @override
+  String get m58e1cde78a => 'Повреждён список покупок.';
 
   @override
   String get m5189135a61 => '重試';
@@ -9874,11 +10670,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mbcc0fdbe14 => '法術抑制幾率';
 
   @override
+  String get m80e15a56d9 => 'Подбор';
+
+  @override
+  String get m79a1667668 =>
+      'Подбор учитывает остаток бюджета и все предложения до отметки о покупке. Оценки зависят от поддержки свойств движком.';
+
+  @override
   String get m518089ffac =>
       'Подбор учитывает типы умения. Взаимодействия поддержек и условия боя проверены частично.';
 
   @override
   String get mb66419affe => '設定 PoB II';
+
+  @override
+  String get m51a19694a1 => 'Подготовить поиск';
 
   @override
   String get mc1b2f9e3a6 => '設定 PoB II';
@@ -9920,6 +10726,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m767c5bcd22 => 'Подключите Go';
 
   @override
+  String get m929103aba7 =>
+      'Подключите PoB2Engine, чтобы загружать цены и сравнивать предметы.';
+
+  @override
   String get m5006f87a8a => 'Подключите движок через pob_editor_app.';
 
   @override
@@ -9950,7 +10760,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mda6427ff8a => '已連線至 PoB2Engine';
 
   @override
+  String get m060508e78d => 'Подобрать комплект';
+
+  @override
   String get m013851cece => 'Подобрать поддержки основного умения';
+
+  @override
+  String get m1d36c943cd => 'Подождите до следующей сводки GGG.';
 
   @override
   String get m6287090984 => '確認清潔';
@@ -9959,10 +10775,20 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m037bc9bf2f => 'Подтверждённый шанс крита, %';
 
   @override
+  String get m5a3adaee3e => 'Подходит';
+
+  @override
+  String get m1d4f837e38 =>
+      'Подходящего комплекта среди проверенных вариантов нет.';
+
+  @override
   String get m7996f71149 => '稍後';
 
   @override
   String get m180f58ab97 => '搜索';
+
+  @override
+  String get m25bf461521 => 'Поиск на Trade2';
 
   @override
   String get m885946a42e => '市場搜索';
@@ -9996,6 +10822,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mc6826c7837 => '顯示更多';
+
+  @override
+  String m95f0333ffd(String p0) {
+    return 'Показать ещё · осталось $p0';
+  }
+
+  @override
+  String get m5dfb415e92 => 'Покупки';
+
+  @override
+  String get m5e9008f47b =>
+      'Покупки отмечаются вручную. Итоги пересчитываются по выбранному курсу. Действия в игре не выполняются.';
 
   @override
   String get md10a18c40f =>
@@ -10054,6 +10892,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m49a45a3d99 => 'Пользовательский пакет';
+
+  @override
+  String get m12c016e1a4 => 'Поменять валюты';
 
   @override
   String get mcf8919fed8 => 'Попадание';
@@ -10227,6 +11068,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mbea827ca32 => 'Предел тьмы';
 
   @override
+  String get m9b6dd67f78 => 'Предложение не найдено.';
+
+  @override
+  String get m0d635ea815 => 'Предложения';
+
+  @override
+  String get m47703f98d3 => 'Предмет';
+
+  @override
   String get m7ba6aa7f66 => '配置中的物品';
 
   @override
@@ -10290,6 +11140,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mf28e8ebf5d => 'Преобразование физического урона, %';
 
   @override
+  String get m637a3343f2 =>
+      'При обновлении загружаются три последних завершённых часа. PoB II — независимое приложение без официальной поддержки Grinding Gear Games.';
+
+  @override
   String get m77fca974cc =>
       'При смене восхождения очки прежней ветви будут сняты. Основное дерево сохранится.';
 
@@ -10338,6 +11192,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m84028563e4 => '應用並計算';
 
   @override
+  String get mc6c97dcc9a => 'Применить курс';
+
+  @override
   String get m1f8f9efe4d => '應用路徑 A';
 
   @override
@@ -10351,6 +11208,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m5b1620f8ca => 'Пример Воина · без сети';
+
+  @override
+  String get m719db023ec => 'Примерить';
 
   @override
   String get mae2ea1c701 => '物品預覽';
@@ -10383,6 +11243,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m80fc22e2a6 => '群組中的召喚物數量';
 
   @override
+  String md689f2605d(String p0) {
+    return 'Проверено вариантов · $p0';
+  }
+
+  @override
   String m60785a9b22(String p0, String p1) {
     return 'Проверено поддержек · $p0 / $p1';
   }
@@ -10405,6 +11270,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get me269e51359 => '檢查物品';
 
   @override
+  String get m50e8514ee9 => 'Проверить сборку';
+
+  @override
   String get m87cb1172f2 => '檢查連線';
 
   @override
@@ -10425,6 +11293,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m6f4c708fbf => '安裝前軟體包檢查失敗';
 
   @override
+  String get ma2e850bc34 =>
+      'Проверка по очереди снимает предметы в копии сборки. Доля бюджета зависит от числа требований. Проверьте базу и фильтры перед открытием Trade2.';
+
+  @override
   String get m730f344c3c => 'Проверка совместимости Go';
 
   @override
@@ -10437,6 +11309,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mc3b35f43be => 'Проверьте данные';
 
   @override
+  String get m44377618be =>
+      'Проверьте длину текста предмета или название слота.';
+
+  @override
   String get ma5297601bd => 'Проверьте имя персонажа.';
 
   @override
@@ -10446,7 +11322,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get me616d45039 => 'Проверьте синтаксис JSON персонажа.';
 
   @override
+  String get ma0427be659 => 'Проверьте сумму';
+
+  @override
   String get m21d9ad659d => '檢查文字以查看說明和相容性';
+
+  @override
+  String get md1d8c535dc => 'Проверьте формат предложений.';
+
+  @override
+  String get mae3df7910a => 'Проверьте числовые значения.';
 
   @override
   String get m1ea3791d9d => '檢查版本...';
@@ -10510,6 +11395,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m6edf8859dc => 'Пустое гнездо';
+
+  @override
+  String get m200ba2a43f => 'Пустой список.';
 
   @override
   String get mee97fbe2f9 => '路徑A';
@@ -10633,6 +11521,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m149ef3fbb3 => 'Расход маны с поддержками';
 
   @override
+  String get m442ee9fada => 'Расходы уже превысили бюджет.';
+
+  @override
   String m56622892c6(String p0) {
     return 'Расчёт Go · $p0%';
   }
@@ -10727,6 +11618,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m5a5fbf33f0 => 'Рейтинг отклонения';
 
   @override
+  String get m5d7cfdca05 => 'Реликвии';
+
+  @override
   String get meba267d9f8 => '資源';
 
   @override
@@ -10764,6 +11658,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m92821efd32 => 'Рывков теней за бой';
+
+  @override
+  String get m34e74f1d06 => 'Рынок';
+
+  @override
+  String m38934f7caa(String p0) {
+    return 'Рынок · $p0';
+  }
 
   @override
   String get maa7d8fe68c => '要和哪個階段比較？';
@@ -10862,6 +11764,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mcd45ec7836 => '清除篩選';
+
+  @override
+  String get m8765e2af02 => 'Сверить цены';
 
   @override
   String get m87b737d42c => '折疊面板';
@@ -11038,6 +11943,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m09b17c9d35 => '圖示太大';
 
   @override
+  String get m83617feeed => 'Слишком большой файл курсов';
+
+  @override
   String get m3dd92d1153 => 'Слишком много запросов к GGG. Попробуйте позже.';
 
   @override
@@ -11053,7 +11961,17 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mba5ec4071c => '變更職業或昇華';
 
   @override
+  String get ma6f40ff13e =>
+      'Сначала добавьте предметы на вкладке «Предложения».';
+
+  @override
+  String get ma5ad7294d0 => 'Сначала лучшие по отдаче за цену';
+
+  @override
   String get m0cd8808fe1 => '最新的在前';
+
+  @override
+  String get m3c6ae89e09 => 'Сначала освободите место в списке предложений.';
 
   @override
   String get m93e0cd3908 => '首先開啟程序集。';
@@ -11109,6 +12027,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m74ebc564da => 'Совпадений нет';
+
+  @override
+  String get m66031b0364 =>
+      'Совпадений нет. Проверьте категорию и английское название.';
 
   @override
   String get m2cdbcd559d => '连接已恢复';
@@ -11254,7 +12176,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get mb7ce124529 => 'Список изменился. Откройте свежие данные рынка.';
+
+  @override
   String get m651f75da98 => '購物清單';
+
+  @override
+  String get me4080094b9 => 'Список покупок уже обновляется.';
 
   @override
   String get m2c0acb668e => 'Способ расчёта порогов';
@@ -11282,6 +12210,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m38745af50a => 'Срабатывания Хора бури';
 
   @override
+  String get mc2a9007bab => 'Сравнение';
+
+  @override
   String get macf3060cc3 => '輔助寶石比較';
 
   @override
@@ -11295,6 +12226,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m83b70468cd => 'Сравнить';
+
+  @override
+  String get m0cfb31df03 => 'Сравнить все';
 
   @override
   String get m18a29a98fa => '比較輔助寶石';
@@ -11377,6 +12311,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m48f348332b => 'Стихийная часть урона торнадо в секунду';
 
   @override
+  String m992d881fdc(String p0) {
+    return 'Стоимость экипировки · $p0';
+  }
+
+  @override
   String get mf7eaffec2f => '版本頁面';
 
   @override
@@ -11384,6 +12323,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m46a0edbb58 => 'Сумма';
+
+  @override
+  String get mf694fc4f67 => 'Сумма плана превышает остаток бюджета.';
 
   @override
   String get m45d7546d39 => 'Суммарное время атак зомби, с';
@@ -11402,6 +12344,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m98b6085914 => '總計 DPS';
 
   @override
+  String get m1fe1ae05b3 => 'Сфер ex за 1 div';
+
+  @override
   String get m576ba49990 => 'Сфер одновременно';
 
   @override
@@ -11409,6 +12354,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mb7f18dd0a9 => '表格';
+
+  @override
+  String get ma1d251fee2 => 'Таблички';
+
+  @override
+  String get m67c7382c68 => 'Такое изменение статуса недоступно.';
 
   @override
   String get mcda85a1ad9 => '項目文本';
@@ -11501,6 +12452,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m6aa0d59f8f => 'Убрать XML';
+
+  @override
+  String get m052323f930 => 'Убрать из плана';
 
   @override
   String get m94fde688e0 => '刪除寶石';
@@ -11606,6 +12560,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m3b917e507d => 'Укажите время применения на вкладке «Условия».';
 
   @override
+  String get m5c78005dad => 'Укажите неотрицательную сумму';
+
+  @override
   String get mb9277e42aa =>
       'Укажите обычные очки отдельно от очков наборов. Каждое испытание даёт пару очков восхождения.';
 
@@ -11642,6 +12599,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mc5a19e17f3 => 'Уклонение противника';
+
+  @override
+  String get m87aeeec742 => 'Украшения и пояса';
 
   @override
   String get mfbf2b550f9 => 'Улучшения сборки';
@@ -11891,6 +12851,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m2d56da6df4 => '支援安裝：';
 
   @override
+  String get m574464ea51 =>
+      'Уточните цену в div или ex и удалите исходную строку цены.';
+
+  @override
   String m4eab8a521d(String p0) {
     return 'Уточнить · $p0';
   }
@@ -11935,10 +12899,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m5d2173db9c => '魔力藥劑';
 
   @override
+  String get m2f75b5d2cd => 'Флаконы';
+
+  @override
   String get md97100ffee => 'Формулы расчёта';
 
   @override
   String get m62d8c4932b => '混亂';
+
+  @override
+  String get m3f867e58c9 => 'Хаос, %';
 
   @override
   String get mcf8ae48616 => '屬性';
@@ -11951,6 +12921,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m8295a5b3a5 => '冷';
+
+  @override
+  String get md57dc4b0a6 => 'Холод, %';
 
   @override
   String get m2269740a54 => 'Хор бури · Разряд';
@@ -11975,6 +12948,20 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String mc2671a84b2(String p0) {
     return 'Цель побеждена к концу интервала · $p0 с';
   }
+
+  @override
+  String get m055a3ad481 => 'Цена за предмет';
+
+  @override
+  String m4d7e92d20a(String p0) {
+    return 'Цена, $p0';
+  }
+
+  @override
+  String get m342dcbd35b => 'Цены';
+
+  @override
+  String get m401e9c84ea => 'Цены уникальных предметов';
 
   @override
   String get m863c9850e8 => 'Цепей молний с насыщением';
@@ -12280,6 +13267,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m86b250600f => 'Ячеек оберегов';
 
   @override
+  String get m6ba81f20b8 => 'данные устарели';
+
+  @override
   String get m550d990d35 => 'духа';
 
   @override
@@ -12298,6 +13288,28 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m8a2796de72 => 'неизвестная команда';
+
+  @override
+  String get mfcb586d6f7 => 'нет курса';
+
+  @override
+  String get mb526348348 => 'нет сохранённых цен';
+
+  @override
+  String m2ac0b304f5(String p0) {
+    return 'обновление после $p0';
+  }
+
+  @override
+  String get mb82d071745 => 'обновлено';
+
+  @override
+  String meb2cf44efc(String p0) {
+    return 'проверено $p0';
+  }
+
+  @override
+  String get mb3edaf18f9 => 'сохранено';
 
   @override
   String mfc1f7cd547(String p0) {

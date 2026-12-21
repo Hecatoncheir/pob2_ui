@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-enum AppPage { library, workspace, components }
+enum AppPage { library, workspace, market, components }
 
 enum WorkshopTab { tree, items, skills, conditions, calculations }
 
@@ -89,6 +89,7 @@ class ShellBloc extends Bloc<ShellEvent, ShellState> {
 const pageLabels = {
   AppPage.library: 'Мои сборки',
   AppPage.workspace: 'Мастерская',
+  AppPage.market: 'Рынок',
   AppPage.components: 'PoB2Engine',
 };
 const pageIcons = {

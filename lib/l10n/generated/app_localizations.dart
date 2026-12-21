@@ -368,6 +368,12 @@ abstract class AppLocalizations {
   /// **'EHP учитывает блок, уклонение и отклонение в серии одинаковых ударов без восстановления. В таблице показан прошедший удар.'**
   String get mb2cb4230f0;
 
+  /// GGG ещё не опубликовала почасовую сводку
+  ///
+  /// In en, this message translates to:
+  /// **'GGG ещё не опубликовала почасовую сводку'**
+  String get m59f39e7649;
+
   /// GGG не выдал разрешение на чтение персонажа.
   ///
   /// In en, this message translates to:
@@ -464,6 +470,12 @@ abstract class AppLocalizations {
   /// **'XML saved'**
   String get me097dcd9f8;
 
+  /// ^(?:Rarity:\s*Unique|Редкость:\s*Уникальн)[^\r\n]*\r?\n([^\r\n]+)
+  ///
+  /// In en, this message translates to:
+  /// **'^(?:Rarity:\\s*Unique|Редкость:\\s*Уникальн)[^\\r\\n]*\\r?\\n([^\\r\\n]+)'**
+  String get mc70a632d99;
+
   /// ^\s*(rune sockets|гнёзда рун|руна|rune)\s*:
   ///
   /// In en, this message translates to:
@@ -475,6 +487,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'pob2mcp can edit builds and manage the library, files, components and application. Switching builds manually disables access.'**
   String get m48b85b75c4;
+
+  /// {p0} UTC · {p1} ex за 1 div
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} UTC · {p1} ex за 1 div'**
+  String m9866dd8f7c(String p0, String p1);
 
   /// {p0} · {p1}
   /// Броня {p2} · Уклонение {p3} · Щит {p4}
@@ -542,6 +560,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{p0} bytes'**
   String m3f8bda535c(String p0);
+
+  /// {p0} из 50 · Вставляйте выбранные предметы и цены вручную. Наличие и цены на сайте могут измениться.
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} из 50 · Вставляйте выбранные предметы и цены вручную. Наличие и цены на сайте могут измениться.'**
+  String md509ae06cf(String p0);
 
   /// {p0} п. п.
   ///
@@ -843,11 +867,23 @@ abstract class AppLocalizations {
   /// **'Базы предметов'**
   String get md923fcaf66;
 
+  /// Баланс
+  ///
+  /// In en, this message translates to:
+  /// **'Баланс'**
+  String get mbf66030005;
+
   /// Без восхождения
   ///
   /// In en, this message translates to:
   /// **'No ascendancy'**
   String get m7d4b534b8d;
+
+  /// Без дополнительных фильтров
+  ///
+  /// In en, this message translates to:
+  /// **'Без дополнительных фильтров'**
+  String get m137e126cdd;
 
   /// Без лиги
   ///
@@ -855,11 +891,23 @@ abstract class AppLocalizations {
   /// **'No league'**
   String get me0f73d7e67;
 
+  /// Без лимита
+  ///
+  /// In en, this message translates to:
+  /// **'Без лимита'**
+  String get m6f92d366bc;
+
   /// Без ограничения
   ///
   /// In en, this message translates to:
   /// **'No limit'**
   String get m0792a052a1;
+
+  /// Без осквернения
+  ///
+  /// In en, this message translates to:
+  /// **'Без осквернения'**
+  String get me45a15c861;
 
   /// Без подсветки
   ///
@@ -890,6 +938,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No exact match. Add these properties manually if needed.'**
   String get mb2f2c114de;
+
+  /// Биржа GGG · Средний курс по объёму сделок за полный час.
+  ///
+  /// In en, this message translates to:
+  /// **'Биржа GGG · Средний курс по объёму сделок за полный час. '**
+  String get m4bb79fd799;
 
   /// Бирюзовый
   ///
@@ -1017,6 +1071,12 @@ abstract class AppLocalizations {
   /// **'Armour during rotation'**
   String get mf6d42b8ef5;
 
+  /// Броня и щиты
+  ///
+  /// In en, this message translates to:
+  /// **'Броня и щиты'**
+  String get m602db7eaff;
+
   /// Броня полностью разрушена
   ///
   /// In en, this message translates to:
@@ -1088,6 +1148,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Budget'**
   String get m84e960d40a;
+
+  /// Бюджет 0 снимает ограничение. Для разных валют задайте курс или примените его на вкладке «Валюты». При смене валюты введите новый бюджет.
+  ///
+  /// In en, this message translates to:
+  /// **'Бюджет 0 снимает ограничение. Для разных валют задайте курс или примените его на вкладке «Валюты». При смене валюты введите новый бюджет.'**
+  String get mefc7001e54;
+
+  /// Бюджет и цели
+  ///
+  /// In en, this message translates to:
+  /// **'Бюджет и цели'**
+  String get m4c21beafb4;
 
   /// В аккаунте нет доступных персонажей.
   ///
@@ -1179,6 +1251,18 @@ abstract class AppLocalizations {
   /// **'The shared session has no build XML'**
   String get meccb4de0ee;
 
+  /// В план
+  ///
+  /// In en, this message translates to:
+  /// **'В план'**
+  String get mdd5b9324bb;
+
+  /// В плане
+  ///
+  /// In en, this message translates to:
+  /// **'В плане'**
+  String get m1230280a97;
+
   /// В порядке выбора камней
   ///
   /// In en, this message translates to:
@@ -1215,6 +1299,18 @@ abstract class AppLocalizations {
   /// **'В среднем применений флакона маны'**
   String get m6e5f8a941a;
 
+  /// В этой лиге нет обменов за загруженные часы.
+  ///
+  /// In en, this message translates to:
+  /// **'В этой лиге нет обменов за загруженные часы.'**
+  String get m881ffaba31;
+
+  /// В этой лиге нет сохранённых курсов.
+  ///
+  /// In en, this message translates to:
+  /// **'В этой лиге нет сохранённых курсов.'**
+  String get mf076cb13d0;
+
   /// В этом интервале действий нет
   ///
   /// In en, this message translates to:
@@ -1238,6 +1334,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Currency'**
   String get m6aa14ce33b;
+
+  /// Валюты
+  ///
+  /// In en, this message translates to:
+  /// **'Валюты'**
+  String get me3337a6063;
 
   /// Вариант
   ///
@@ -1268,6 +1370,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your next build'**
   String get m65d05ab17f;
+
+  /// Ваше предложение · {p0} · {p1}
+  ///
+  /// In en, this message translates to:
+  /// **'Ваше предложение · {p0} · {p1}'**
+  String m9a2e70505b(String p0, String p1);
 
   /// Введите адрес HTTP-прокси в формате хост:порт.
   ///
@@ -1347,6 +1455,12 @@ abstract class AppLocalizations {
   /// **'Вернуть архив GGG'**
   String get m7361a59bc3;
 
+  /// Вернуть в предложения
+  ///
+  /// In en, this message translates to:
+  /// **'Вернуть в предложения'**
+  String get m7091ec5370;
+
   /// Вернуть очко
   ///
   /// In en, this message translates to:
@@ -1424,6 +1538,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Взято'**
   String get md3ea4d0b95;
+
+  /// Взять надетый предмет
+  ///
+  /// In en, this message translates to:
+  /// **'Взять надетый предмет'**
+  String get m2a6860940d;
 
   /// Вклад
   ///
@@ -1868,6 +1988,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Вставьте XML сборки. Она будет проверена и рассчитана на Go.'**
   String get m2092d1d01f;
+
+  /// Вставьте предмет.
+  ///
+  /// In en, this message translates to:
+  /// **'Вставьте предмет.'**
+  String get m786481bad2;
+
+  /// Вставьте текст предмета из игры или Trade2. Для нескольких предложений разделите их строкой ===. Можно вставить массив JSON с полями slot, raw, price и currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Вставьте текст предмета из игры или Trade2. Для нескольких предложений разделите их строкой ===. Можно вставить массив JSON с полями slot, raw, price и currency.'**
+  String get m98fef6b735;
 
   /// Встроенное дерево GGG {p0} - {p1} классов
   ///
@@ -2739,6 +2871,12 @@ abstract class AppLocalizations {
   /// **'Для локальных файлов проверяется контрольная сумма.'**
   String get mbc02d1b826;
 
+  /// Для минимальной цены укажите хотя бы одну цель.
+  ///
+  /// In en, this message translates to:
+  /// **'Для минимальной цены укажите хотя бы одну цель.'**
+  String get ma7cba32265;
+
   /// Для наборов
   ///
   /// In en, this message translates to:
@@ -2768,6 +2906,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Update the engine to edit jewel sockets.'**
   String get mbeaac9e727;
+
+  /// Для разных валют укажите курс в бюджете.
+  ///
+  /// In en, this message translates to:
+  /// **'Для разных валют укажите курс в бюджете.'**
+  String get m0d262636cc;
 
   /// Для расчёта времени убийства укажите здоровье цели в условиях.
   ///
@@ -2913,6 +3057,12 @@ abstract class AppLocalizations {
   /// **'Add a key node'**
   String get me598ae02b1;
 
+  /// Добавить комплект в план
+  ///
+  /// In en, this message translates to:
+  /// **'Добавить комплект в план'**
+  String get mb83c31f67a;
+
   /// Добавить пакет
   ///
   /// In en, this message translates to:
@@ -2924,6 +3074,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add support'**
   String get maf42afbd5f;
+
+  /// Добавить предложение
+  ///
+  /// In en, this message translates to:
+  /// **'Добавить предложение'**
+  String get m9280339528;
+
+  /// Добавить предложения · {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Добавить предложения · {p0}'**
+  String m8723271d28(String p0);
 
   /// Добавить предмет
   ///
@@ -2942,6 +3104,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add a gem group to calculate a skill.'**
   String get mbc10505bdf;
+
+  /// Добавьте предложения в план вручную или подберите комплект.
+  ///
+  /// In en, this message translates to:
+  /// **'Добавьте предложения в план вручную или подберите комплект.'**
+  String get m26ac601ef8;
+
+  /// Добавьте предложения для сравнения.
+  ///
+  /// In en, this message translates to:
+  /// **'Добавьте предложения для сравнения.'**
+  String get m2ac0aca7d2;
 
   /// Добавятся
   ///
@@ -3213,6 +3387,12 @@ abstract class AppLocalizations {
   /// **'If PoB asks you to save the build, respond in its window.'**
   String get m974eae850c;
 
+  /// Если в тексте есть ~price или ~b/o с ценой в div или ex, будет использована эта цена.
+  ///
+  /// In en, this message translates to:
+  /// **'Если в тексте есть ~price или ~b/o с ценой в div или ex, будет использована эта цена.'**
+  String get m896273d572;
+
   /// Есть
   ///
   /// In en, this message translates to:
@@ -3278,6 +3458,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log and details'**
   String get mf9a38201c0;
+
+  /// За 1 div · от {p0} до {p1} ex
+  ///
+  /// In en, this message translates to:
+  /// **'За 1 div · от {p0} до {p1} ex'**
+  String m4573ae8430(String p0, String p1);
+
+  /// За 1 {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'За 1 {p0}'**
+  String m097e60b3aa(String p0);
+
+  /// За последний завершённый час курса нет. Показаны более ранние сделки.
+  ///
+  /// In en, this message translates to:
+  /// **'За последний завершённый час курса нет. Показаны более ранние сделки.'**
+  String get ma11da6f851;
 
   /// За путь
   ///
@@ -3368,6 +3566,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading: HTTP {p0}'**
   String m7ac5d410c5(String p0);
+
+  /// Задайте хотя бы один минимум для поиска по цене.
+  ///
+  /// In en, this message translates to:
+  /// **'Задайте хотя бы один минимум для поиска по цене.'**
+  String get m32b796c42c;
 
   /// Заданная броня цели
   ///
@@ -3717,6 +3921,12 @@ abstract class AppLocalizations {
   /// **'Spell avoid chance'**
   String get mdcd4c2c384;
 
+  /// Известны цены {p0} из {p1} предметов. Учитывается последняя цена при точном совпадении текста и слота.
+  ///
+  /// In en, this message translates to:
+  /// **'Известны цены {p0} из {p1} предметов. Учитывается последняя цена при точном совпадении текста и слота.'**
+  String m035a3f3c51(String p0, String p1);
+
   /// Извлечено проколов
   ///
   /// In en, this message translates to:
@@ -3782,6 +3992,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Изменения максимумов, %'**
   String get m4685743ef9;
+
+  /// Изменения относительно текущей сборки. Нажмите строку для подробностей.
+  ///
+  /// In en, this message translates to:
+  /// **'Изменения относительно текущей сборки. Нажмите строку для подробностей.'**
+  String get mdc2b215d96;
 
   /// Изменения умений
   ///
@@ -3963,6 +4179,12 @@ abstract class AppLocalizations {
   /// **'Armour breaks expired'**
   String get mbb13a53474;
 
+  /// История покупок
+  ///
+  /// In en, this message translates to:
+  /// **'История покупок'**
+  String get mceb2a32200;
+
   /// Источники показателей
   ///
   /// In en, this message translates to:
@@ -4064,6 +4286,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cards'**
   String get mc8174286cc;
+
+  /// Карты
+  ///
+  /// In en, this message translates to:
+  /// **'Карты'**
+  String get mee7e9d92da;
 
   /// Каталог
   ///
@@ -4215,6 +4443,12 @@ abstract class AppLocalizations {
   /// **'Кровотечение, урон/с'**
   String get m3425918c48;
 
+  /// Курс
+  ///
+  /// In en, this message translates to:
+  /// **'Курс'**
+  String get m423cefab57;
+
   /// Левая рука
   ///
   /// In en, this message translates to:
@@ -4239,11 +4473,23 @@ abstract class AppLocalizations {
   /// **'League'**
   String get m1190db95a3;
 
+  /// Лига предложений не совпадает с текущей.
+  ///
+  /// In en, this message translates to:
+  /// **'Лига предложений не совпадает с текущей.'**
+  String get m4a36567999;
+
   /// Лимит
   ///
   /// In en, this message translates to:
   /// **'Лимит'**
   String get ma84a137cff;
+
+  /// Лимит запросов GGG. Повторите позже.
+  ///
+  /// In en, this message translates to:
+  /// **'Лимит запросов GGG. Повторите позже.'**
+  String get m066ed596d6;
 
   /// Ловкость
   ///
@@ -4304,6 +4550,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Лучшие пути в пределах трёх очков'**
   String get m84ecb3029d;
+
+  /// Лучший вариант среди проверенных — сохранить текущие предметы.
+  ///
+  /// In en, this message translates to:
+  /// **'Лучший вариант среди проверенных — сохранить текущие предметы.'**
+  String get m8436c30368;
 
   /// Любая база
   ///
@@ -4485,6 +4737,12 @@ abstract class AppLocalizations {
   /// **'Interface scale'**
   String get mbe517dba6c;
 
+  /// Меньше предупреждений
+  ///
+  /// In en, this message translates to:
+  /// **'Меньше предупреждений'**
+  String get m9ef96e427a;
+
   /// Меткость
   ///
   /// In en, this message translates to:
@@ -4526,6 +4784,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Passive skill tree minimap'**
   String get m5248490c63;
+
+  /// Минимальная цена
+  ///
+  /// In en, this message translates to:
+  /// **'Минимальная цена'**
+  String get medfe775391;
+
+  /// Минимальные значения после замены. Оставьте ненужные поля пустыми.
+  ///
+  /// In en, this message translates to:
+  /// **'Минимальные значения после замены. Оставьте ненужные поля пустыми.'**
+  String get m7ad8f8505a;
 
   /// Минимум
   ///
@@ -4610,6 +4880,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lightning'**
   String get m16d1252699;
+
+  /// Молния, %
+  ///
+  /// In en, this message translates to:
+  /// **'Молния, %'**
+  String get m3211878163;
 
   /// Морозный шар
   ///
@@ -4724,6 +5000,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name or ID'**
   String get m8edeba72b2;
+
+  /// Название или база на английском
+  ///
+  /// In en, this message translates to:
+  /// **'Название или база на английском'**
+  String get m4b3ba556a6;
 
   /// Название на английском или номер
   ///
@@ -5001,6 +5283,12 @@ abstract class AppLocalizations {
   /// **'Не удалось изменить оформление окна. {p0}'**
   String mbfdc487b77(String p0);
 
+  /// Не удалось обновить курсы. Проверьте подключение и повторите позже.
+  ///
+  /// In en, this message translates to:
+  /// **'Не удалось обновить курсы. Проверьте подключение и повторите позже.'**
+  String get m01d31722d2;
+
   /// Не удалось отключить прежний редактор MCP: {p0}
   ///
   /// In en, this message translates to:
@@ -5092,6 +5380,12 @@ abstract class AppLocalizations {
   /// **'Failed to get hint: {p0}'**
   String mcd252d5275(String p0);
 
+  /// Не удалось получить цены. {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Не удалось получить цены. {p0}'**
+  String m470f47038a(String p0);
+
   /// Не удалось применить предмет
   ///
   /// In en, this message translates to:
@@ -5164,6 +5458,12 @@ abstract class AppLocalizations {
   /// **'Не удалось прочитать портрет Вестника войны. {p0}'**
   String mb0f98afc26(String p0);
 
+  /// Не удалось прочитать сохранённые курсы.
+  ///
+  /// In en, this message translates to:
+  /// **'Не удалось прочитать сохранённые курсы.'**
+  String get m375ca63fb0;
+
   /// Не удалось прочитать текущую сборку.
   ///
   /// In en, this message translates to:
@@ -5175,6 +5475,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to read node: {p0}'**
   String mbefc941808(String p0);
+
+  /// Не удалось распознать сводку GGG
+  ///
+  /// In en, this message translates to:
+  /// **'Не удалось распознать сводку GGG'**
+  String get mea280c9137;
 
   /// Не удалось скопировать диагностику
   ///
@@ -5284,6 +5590,12 @@ abstract class AppLocalizations {
   /// **'Invalid release file source'**
   String get m5426ce4a91;
 
+  /// Неверный формат истории обмена
+  ///
+  /// In en, this message translates to:
+  /// **'Неверный формат истории обмена'**
+  String get m7ae6e70c1a;
+
   /// Недавний удар, % времени
   ///
   /// In en, this message translates to:
@@ -5295,6 +5607,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Недостаточно ресурсов'**
   String get m3f25e452f0;
+
+  /// Неизвестная валюта
+  ///
+  /// In en, this message translates to:
+  /// **'Неизвестная валюта'**
+  String get mf94208209f;
 
   /// Неизвестная версия настроек
   ///
@@ -5331,6 +5649,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unknown passive attribute: {p0}'**
   String m51629e8867(String p0);
+
+  /// Неизвестный вариант.
+  ///
+  /// In en, this message translates to:
+  /// **'Неизвестный вариант.'**
+  String get m8ed7bd74f6;
 
   /// Неизвестный режим отрисовки дерева: {p0}
   ///
@@ -5620,6 +5944,18 @@ abstract class AppLocalizations {
   /// **'No connection to shared session'**
   String get m8a210e3e2e;
 
+  /// Нет цен для этой категории. Нажмите «Обновить цены» или выберите другую категорию.
+  ///
+  /// In en, this message translates to:
+  /// **'Нет цен для этой категории. Нажмите «Обновить цены» или выберите другую категорию.'**
+  String get m0d95c415de;
+
+  /// Нет цены или курса · {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Нет цены или курса · {p0}'**
+  String m0dcfef836e(String p0);
+
   /// Неучтённые свойства
   ///
   /// In en, this message translates to:
@@ -5698,6 +6034,12 @@ abstract class AppLocalizations {
   /// **'Нужен зарегистрированный адрес вида http://127.0.0.1:8080/callback.'**
   String get ma6c07614e8;
 
+  /// Нужен полный текст предмета.
+  ///
+  /// In en, this message translates to:
+  /// **'Нужен полный текст предмета.'**
+  String get m4ad3262dcb;
+
   /// Нужен публичный клиент GGG с правом account:characters. Вход откроется в браузере. Токен используется один раз и не сохраняется.
   ///
   /// In en, this message translates to:
@@ -5715,6 +6057,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A poe.ninja character page is required.'**
   String get m92782507e5;
+
+  /// Нужно от 1 до 50 активных предложений с учётом уже добавленных.
+  ///
+  /// In en, this message translates to:
+  /// **'Нужно от 1 до 50 активных предложений с учётом уже добавленных.'**
+  String get mb1b739e84c;
+
+  /// Нужны минимумы характеристик.
+  ///
+  /// In en, this message translates to:
+  /// **'Нужны минимумы характеристик.'**
+  String get m18bfdaf4a8;
 
   /// Оберег I
   ///
@@ -5751,6 +6105,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Оберег от оглушения'**
   String get m21f93b49b3;
+
+  /// Обереги
+  ///
+  /// In en, this message translates to:
+  /// **'Обереги'**
+  String get m072b1c9504;
 
   /// Обнаружены проблемы
   ///
@@ -5842,11 +6202,23 @@ abstract class AppLocalizations {
   /// **'Обновите мастерскую и движок до одного выпуска.'**
   String get m7eb5a0ccef;
 
+  /// Обновите список предложений.
+  ///
+  /// In en, this message translates to:
+  /// **'Обновите список предложений.'**
+  String get mbaf5ecbc49;
+
   /// Обновить PoB2Engine
   ///
   /// In en, this message translates to:
   /// **'Update PoB2Engine'**
   String get m3ec99cd760;
+
+  /// Обновить курсы
+  ///
+  /// In en, this message translates to:
+  /// **'Обновить курсы'**
+  String get m2876bf9b90;
 
   /// Обновить пакет
   ///
@@ -5854,11 +6226,23 @@ abstract class AppLocalizations {
   /// **'Обновить пакет'**
   String get m84868a6960;
 
+  /// Обновить список
+  ///
+  /// In en, this message translates to:
+  /// **'Обновить список'**
+  String get m163a016f3d;
+
   /// Обновить список сборок
   ///
   /// In en, this message translates to:
   /// **'Update build list'**
   String get m3d7df93803;
+
+  /// Обновить цены
+  ///
+  /// In en, this message translates to:
+  /// **'Обновить цены'**
+  String get ma230fa3184;
 
   /// Обновить этап
   ///
@@ -5968,6 +6352,18 @@ abstract class AppLocalizations {
   /// **'Shared passives'**
   String get m484c9330fa;
 
+  /// Общий бюджет
+  ///
+  /// In en, this message translates to:
+  /// **'Общий бюджет'**
+  String get me86d61909d;
+
+  /// Объявлений · {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Объявлений · {p0}'**
+  String m2c09a297b9(String p0);
+
   /// Обычное попадание
   ///
   /// In en, this message translates to:
@@ -5985,6 +6381,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fire'**
   String get m8cb7d50be2;
+
+  /// Огонь, %
+  ///
+  /// In en, this message translates to:
+  /// **'Огонь, %'**
+  String get mc16ae4641a;
 
   /// Ограничений · {p0}
   ///
@@ -6178,6 +6580,18 @@ abstract class AppLocalizations {
   /// **'Weapon with local modifiers'**
   String get m031758f4a1;
 
+  /// Осквернение неизвестно
+  ///
+  /// In en, this message translates to:
+  /// **'Осквернение неизвестно'**
+  String get md8de28caa2;
+
+  /// Осквернено
+  ///
+  /// In en, this message translates to:
+  /// **'Осквернено'**
+  String get m83eb26db9a;
+
   /// Основное умение
   ///
   /// In en, this message translates to:
@@ -6340,6 +6754,18 @@ abstract class AppLocalizations {
   /// **'Open a build to import into the shared session'**
   String get m54df7b22c7;
 
+  /// Откройте сборку, чтобы выбрать её лигу, сравнить экипировку и вести список покупок.
+  ///
+  /// In en, this message translates to:
+  /// **'Откройте сборку, чтобы выбрать её лигу, сравнить экипировку и вести список покупок.'**
+  String get m1a4327b9b0;
+
+  /// Откройте сборку.
+  ///
+  /// In en, this message translates to:
+  /// **'Откройте сборку.'**
+  String get m165ea0c513;
+
   /// Открыта другая сборка
   ///
   /// In en, this message translates to:
@@ -6357,6 +6783,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open'**
   String get mea1f408246;
+
+  /// Открыть PoB2Engine
+  ///
+  /// In en, this message translates to:
+  /// **'Открыть PoB2Engine'**
+  String get mbf55dee95e;
 
   /// Открыть XML
   ///
@@ -6429,6 +6861,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Отменить цель'**
   String get md920190e50;
+
+  /// Отметить покупку
+  ///
+  /// In en, this message translates to:
+  /// **'Отметить покупку'**
+  String get mc1c1b0098a;
 
   /// Относительно предела · было ({p0}) и стало, п. п.
   ///
@@ -6514,17 +6952,53 @@ abstract class AppLocalizations {
   /// **'Estimated from the specified enemy armour'**
   String get m8e8a1f5556;
 
+  /// Оценка равна цене со знаком минус. Сначала идут дешёвые подходящие варианты.
+  ///
+  /// In en, this message translates to:
+  /// **'Оценка равна цене со знаком минус. Сначала идут дешёвые подходящие варианты.'**
+  String get mf5fcd9b622;
+
   /// Оценка урона по секундам. Выберите столбец для просмотра событий.
   ///
   /// In en, this message translates to:
   /// **'Оценка урона по секундам. Выберите столбец для просмотра событий.'**
   String get ma3fa33d916;
 
+  /// Оценка — на сколько стало меньше предупреждений.
+  ///
+  /// In en, this message translates to:
+  /// **'Оценка — на сколько стало меньше предупреждений.'**
+  String get m5d05a67de8;
+
+  /// Оценка — прирост DPS в процентах.
+  ///
+  /// In en, this message translates to:
+  /// **'Оценка — прирост DPS в процентах.'**
+  String get mecfcd95779;
+
+  /// Оценка — прирост EHP в процентах.
+  ///
+  /// In en, this message translates to:
+  /// **'Оценка — прирост EHP в процентах.'**
+  String get md57b680296;
+
+  /// Оценка — средний прирост доступных DPS и EHP в процентах.
+  ///
+  /// In en, this message translates to:
+  /// **'Оценка — средний прирост доступных DPS и EHP в процентах.'**
+  String get mbc45999f56;
+
   /// Оценка ≈ {p0}
   ///
   /// In en, this message translates to:
   /// **'Оценка ≈ {p0}'**
   String m1f7a191cf3(String p0);
+
+  /// Оценки по лиге. Проверяйте базу, вариант и осквернение. Цена конкретного объявления может отличаться.
+  ///
+  /// In en, this message translates to:
+  /// **'Оценки по лиге. Проверяйте базу, вариант и осквернение. Цена конкретного объявления может отличаться.'**
+  String get ma8caacc965;
 
   /// Очистить выбор
   ///
@@ -6603,6 +7077,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Очков дерева'**
   String get m9e0c80a069;
+
+  /// Ошибка
+  ///
+  /// In en, this message translates to:
+  /// **'Ошибка'**
+  String get mbf22dfeeba;
 
   /// Ошибка GGG (HTTP {p0}).
   ///
@@ -6705,6 +7185,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'First hit, s'**
   String get mbb3d3a97ce;
+
+  /// Перебор ограничен. Возможно, есть более выгодный комплект.
+  ///
+  /// In en, this message translates to:
+  /// **'Перебор ограничен. Возможно, есть более выгодный комплект.'**
+  String get ma1b4327dfe;
 
   /// Передвижение
   ///
@@ -6838,6 +7324,12 @@ abstract class AppLocalizations {
   /// **'План и заметки перенесены в предварительную копию.'**
   String get m4287fd6737;
 
+  /// План покупок
+  ///
+  /// In en, this message translates to:
+  /// **'План покупок'**
+  String get mf023b0f720;
+
   /// План прокачки
   ///
   /// In en, this message translates to:
@@ -6892,6 +7384,12 @@ abstract class AppLocalizations {
   /// **'Победы, %'**
   String get m9b4c9ae587;
 
+  /// Повреждена запись курса обмена
+  ///
+  /// In en, this message translates to:
+  /// **'Повреждена запись курса обмена'**
+  String get ma4b5ca0670;
+
   /// Повреждена привязка сборки к движку
   ///
   /// In en, this message translates to:
@@ -6903,6 +7401,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Повреждён комплект данных GGG.'**
   String get m053c28b410;
+
+  /// Повреждён список покупок.
+  ///
+  /// In en, this message translates to:
+  /// **'Повреждён список покупок.'**
+  String get m58e1cde78a;
 
   /// Повторить
   ///
@@ -6976,6 +7480,18 @@ abstract class AppLocalizations {
   /// **'Spell Suppression Chance'**
   String get mbcc0fdbe14;
 
+  /// Подбор
+  ///
+  /// In en, this message translates to:
+  /// **'Подбор'**
+  String get m80e15a56d9;
+
+  /// Подбор учитывает остаток бюджета и все предложения до отметки о покупке. Оценки зависят от поддержки свойств движком.
+  ///
+  /// In en, this message translates to:
+  /// **'Подбор учитывает остаток бюджета и все предложения до отметки о покупке. Оценки зависят от поддержки свойств движком.'**
+  String get m79a1667668;
+
   /// Подбор учитывает типы умения. Взаимодействия поддержек и условия боя проверены частично.
   ///
   /// In en, this message translates to:
@@ -6987,6 +7503,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set up PoB II'**
   String get mb66419affe;
+
+  /// Подготовить поиск
+  ///
+  /// In en, this message translates to:
+  /// **'Подготовить поиск'**
+  String get m51a19694a1;
 
   /// Подготовка PoB II
   ///
@@ -7066,6 +7588,12 @@ abstract class AppLocalizations {
   /// **'Подключите Go'**
   String get m767c5bcd22;
 
+  /// Подключите PoB2Engine, чтобы загружать цены и сравнивать предметы.
+  ///
+  /// In en, this message translates to:
+  /// **'Подключите PoB2Engine, чтобы загружать цены и сравнивать предметы.'**
+  String get m929103aba7;
+
   /// Подключите движок через pob_editor_app.
   ///
   /// In en, this message translates to:
@@ -7126,11 +7654,23 @@ abstract class AppLocalizations {
   /// **'PoB2Engine connected'**
   String get mda6427ff8a;
 
+  /// Подобрать комплект
+  ///
+  /// In en, this message translates to:
+  /// **'Подобрать комплект'**
+  String get m060508e78d;
+
   /// Подобрать поддержки основного умения
   ///
   /// In en, this message translates to:
   /// **'Подобрать поддержки основного умения'**
   String get m013851cece;
+
+  /// Подождите до следующей сводки GGG.
+  ///
+  /// In en, this message translates to:
+  /// **'Подождите до следующей сводки GGG.'**
+  String get m1d36c943cd;
 
   /// Подтвердить очистку
   ///
@@ -7144,6 +7684,18 @@ abstract class AppLocalizations {
   /// **'Confirmed critical hit chance, %'**
   String get m037bc9bf2f;
 
+  /// Подходит
+  ///
+  /// In en, this message translates to:
+  /// **'Подходит'**
+  String get m5a3adaee3e;
+
+  /// Подходящего комплекта среди проверенных вариантов нет.
+  ///
+  /// In en, this message translates to:
+  /// **'Подходящего комплекта среди проверенных вариантов нет.'**
+  String get m1d4f837e38;
+
   /// Позже
   ///
   /// In en, this message translates to:
@@ -7155,6 +7707,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search'**
   String get m180f58ab97;
+
+  /// Поиск на Trade2
+  ///
+  /// In en, this message translates to:
+  /// **'Поиск на Trade2'**
+  String get m25bf461521;
 
   /// Поиск на рынке
   ///
@@ -7221,6 +7779,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show more'**
   String get mc6826c7837;
+
+  /// Показать ещё · осталось {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Показать ещё · осталось {p0}'**
+  String m95f0333ffd(String p0);
+
+  /// Покупки
+  ///
+  /// In en, this message translates to:
+  /// **'Покупки'**
+  String get m5dfb415e92;
+
+  /// Покупки отмечаются вручную. Итоги пересчитываются по выбранному курсу. Действия в игре не выполняются.
+  ///
+  /// In en, this message translates to:
+  /// **'Покупки отмечаются вручную. Итоги пересчитываются по выбранному курсу. Действия в игре не выполняются.'**
+  String get m5e9008f47b;
 
   /// Полное разрушение брони увеличивает физический урон от попаданий на 25%. Расколотая броня добавляет ещё 25% и требует полного разрушения.
   ///
@@ -7335,6 +7911,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Custom package'**
   String get m49a45a3d99;
+
+  /// Поменять валюты
+  ///
+  /// In en, this message translates to:
+  /// **'Поменять валюты'**
+  String get m12c016e1a4;
 
   /// Попадание
   ///
@@ -7654,6 +8236,24 @@ abstract class AppLocalizations {
   /// **'Предел тьмы'**
   String get mbea827ca32;
 
+  /// Предложение не найдено.
+  ///
+  /// In en, this message translates to:
+  /// **'Предложение не найдено.'**
+  String get m9b6dd67f78;
+
+  /// Предложения
+  ///
+  /// In en, this message translates to:
+  /// **'Предложения'**
+  String get m0d635ea815;
+
+  /// Предмет
+  ///
+  /// In en, this message translates to:
+  /// **'Предмет'**
+  String get m47703f98d3;
+
   /// Предмет из сборки
   ///
   /// In en, this message translates to:
@@ -7768,6 +8368,12 @@ abstract class AppLocalizations {
   /// **'Преобразование физического урона, %'**
   String get mf28e8ebf5d;
 
+  /// При обновлении загружаются три последних завершённых часа. PoB II — независимое приложение без официальной поддержки Grinding Gear Games.
+  ///
+  /// In en, this message translates to:
+  /// **'При обновлении загружаются три последних завершённых часа. PoB II — независимое приложение без официальной поддержки Grinding Gear Games.'**
+  String get m637a3343f2;
+
   /// При смене восхождения очки прежней ветви будут сняты. Основное дерево сохранится.
   ///
   /// In en, this message translates to:
@@ -7858,6 +8464,12 @@ abstract class AppLocalizations {
   /// **'Apply and calculate'**
   String get m84028563e4;
 
+  /// Применить курс
+  ///
+  /// In en, this message translates to:
+  /// **'Применить курс'**
+  String get mc6c97dcc9a;
+
   /// Применить путь A
   ///
   /// In en, this message translates to:
@@ -7887,6 +8499,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Пример Воина · без сети'**
   String get m5b1620f8ca;
+
+  /// Примерить
+  ///
+  /// In en, this message translates to:
+  /// **'Примерить'**
+  String get m719db023ec;
 
   /// Примерка
   ///
@@ -7942,6 +8560,12 @@ abstract class AppLocalizations {
   /// **'Minions in group'**
   String get m80fc22e2a6;
 
+  /// Проверено вариантов · {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Проверено вариантов · {p0}'**
+  String md689f2605d(String p0);
+
   /// Проверено поддержек · {p0} / {p1}
   ///
   /// In en, this message translates to:
@@ -7977,6 +8601,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check item'**
   String get me269e51359;
+
+  /// Проверить сборку
+  ///
+  /// In en, this message translates to:
+  /// **'Проверить сборку'**
+  String get m50e8514ee9;
 
   /// Проверить связь
   ///
@@ -8014,6 +8644,12 @@ abstract class AppLocalizations {
   /// **'Package check before installation failed'**
   String get m6f4c708fbf;
 
+  /// Проверка по очереди снимает предметы в копии сборки. Доля бюджета зависит от числа требований. Проверьте базу и фильтры перед открытием Trade2.
+  ///
+  /// In en, this message translates to:
+  /// **'Проверка по очереди снимает предметы в копии сборки. Доля бюджета зависит от числа требований. Проверьте базу и фильтры перед открытием Trade2.'**
+  String get ma2e850bc34;
+
   /// Проверка совместимости Go
   ///
   /// In en, this message translates to:
@@ -8038,6 +8674,12 @@ abstract class AppLocalizations {
   /// **'Проверьте данные'**
   String get mc3b35f43be;
 
+  /// Проверьте длину текста предмета или название слота.
+  ///
+  /// In en, this message translates to:
+  /// **'Проверьте длину текста предмета или название слота.'**
+  String get m44377618be;
+
   /// Проверьте имя персонажа.
   ///
   /// In en, this message translates to:
@@ -8056,11 +8698,29 @@ abstract class AppLocalizations {
   /// **'Проверьте синтаксис JSON персонажа.'**
   String get me616d45039;
 
+  /// Проверьте сумму
+  ///
+  /// In en, this message translates to:
+  /// **'Проверьте сумму'**
+  String get ma0427be659;
+
   /// Проверьте текст, чтобы увидеть описание и совместимость
   ///
   /// In en, this message translates to:
   /// **'Check text to see description and compatibility'**
   String get m21d9ad659d;
+
+  /// Проверьте формат предложений.
+  ///
+  /// In en, this message translates to:
+  /// **'Проверьте формат предложений.'**
+  String get md1d8c535dc;
+
+  /// Проверьте числовые значения.
+  ///
+  /// In en, this message translates to:
+  /// **'Проверьте числовые значения.'**
+  String get mae3df7910a;
 
   /// Проверяем выпуски…
   ///
@@ -8181,6 +8841,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Пустое гнездо'**
   String get m6edf8859dc;
+
+  /// Пустой список.
+  ///
+  /// In en, this message translates to:
+  /// **'Пустой список.'**
+  String get m200ba2a43f;
 
   /// Путь A
   ///
@@ -8404,6 +9070,12 @@ abstract class AppLocalizations {
   /// **'Расход маны с поддержками'**
   String get m149ef3fbb3;
 
+  /// Расходы уже превысили бюджет.
+  ///
+  /// In en, this message translates to:
+  /// **'Расходы уже превысили бюджет.'**
+  String get m442ee9fada;
+
   /// Расчёт Go · {p0}%
   ///
   /// In en, this message translates to:
@@ -8584,6 +9256,12 @@ abstract class AppLocalizations {
   /// **'Рейтинг отклонения'**
   String get m5a5fbf33f0;
 
+  /// Реликвии
+  ///
+  /// In en, this message translates to:
+  /// **'Реликвии'**
+  String get m5d7cfdca05;
+
   /// Ресурсы
   ///
   /// In en, this message translates to:
@@ -8655,6 +9333,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Рывков теней за бой'**
   String get m92821efd32;
+
+  /// Рынок
+  ///
+  /// In en, this message translates to:
+  /// **'Рынок'**
+  String get m34e74f1d06;
+
+  /// Рынок · {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Рынок · {p0}'**
+  String m38934f7caa(String p0);
 
   /// С каким этапом сравнить?
   ///
@@ -8835,6 +9525,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear filters'**
   String get mcd45ec7836;
+
+  /// Сверить цены
+  ///
+  /// In en, this message translates to:
+  /// **'Сверить цены'**
+  String get m8765e2af02;
 
   /// Свернуть панель
   ///
@@ -9184,6 +9880,12 @@ abstract class AppLocalizations {
   /// **'Icon is too big'**
   String get m09b17c9d35;
 
+  /// Слишком большой файл курсов
+  ///
+  /// In en, this message translates to:
+  /// **'Слишком большой файл курсов'**
+  String get m83617feeed;
+
   /// Слишком много запросов к GGG. Попробуйте позже.
   ///
   /// In en, this message translates to:
@@ -9214,11 +9916,29 @@ abstract class AppLocalizations {
   /// **'Change class or ascendancy'**
   String get mba5ec4071c;
 
+  /// Сначала добавьте предметы на вкладке «Предложения».
+  ///
+  /// In en, this message translates to:
+  /// **'Сначала добавьте предметы на вкладке «Предложения».'**
+  String get ma6f40ff13e;
+
+  /// Сначала лучшие по отдаче за цену
+  ///
+  /// In en, this message translates to:
+  /// **'Сначала лучшие по отдаче за цену'**
+  String get ma5ad7294d0;
+
   /// Сначала новые
   ///
   /// In en, this message translates to:
   /// **'Newest first'**
   String get m0cd8808fe1;
+
+  /// Сначала освободите место в списке предложений.
+  ///
+  /// In en, this message translates to:
+  /// **'Сначала освободите место в списке предложений.'**
+  String get m3c6ae89e09;
 
   /// Сначала откройте сборку.
   ///
@@ -9327,6 +10047,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Совпадений нет'**
   String get m74ebc564da;
+
+  /// Совпадений нет. Проверьте категорию и английское название.
+  ///
+  /// In en, this message translates to:
+  /// **'Совпадений нет. Проверьте категорию и английское название.'**
+  String get m66031b0364;
 
   /// Соединение восстановлено
   ///
@@ -9580,11 +10306,23 @@ abstract class AppLocalizations {
   /// **'Tree setup {p0}'**
   String mf534a9d6b4(String p0);
 
+  /// Список изменился. Откройте свежие данные рынка.
+  ///
+  /// In en, this message translates to:
+  /// **'Список изменился. Откройте свежие данные рынка.'**
+  String get mb7ce124529;
+
   /// Список покупок
   ///
   /// In en, this message translates to:
   /// **'Shopping list'**
   String get m651f75da98;
+
+  /// Список покупок уже обновляется.
+  ///
+  /// In en, this message translates to:
+  /// **'Список покупок уже обновляется.'**
+  String get me4080094b9;
 
   /// Способ расчёта порогов
   ///
@@ -9634,6 +10372,12 @@ abstract class AppLocalizations {
   /// **'Срабатывания Хора бури'**
   String get m38745af50a;
 
+  /// Сравнение
+  ///
+  /// In en, this message translates to:
+  /// **'Сравнение'**
+  String get mc2a9007bab;
+
   /// Сравнение поддержек
   ///
   /// In en, this message translates to:
@@ -9663,6 +10407,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Сравнить'**
   String get m83b70468cd;
+
+  /// Сравнить все
+  ///
+  /// In en, this message translates to:
+  /// **'Сравнить все'**
+  String get m0cfb31df03;
 
   /// Сравнить поддержки
   ///
@@ -9820,6 +10570,12 @@ abstract class AppLocalizations {
   /// **'Tornado elemental damage per second'**
   String get m48f348332b;
 
+  /// Стоимость экипировки · {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Стоимость экипировки · {p0}'**
+  String m992d881fdc(String p0);
+
   /// Страница выпусков
   ///
   /// In en, this message translates to:
@@ -9837,6 +10593,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Сумма'**
   String get m46a0edbb58;
+
+  /// Сумма плана превышает остаток бюджета.
+  ///
+  /// In en, this message translates to:
+  /// **'Сумма плана превышает остаток бюджета.'**
+  String get mf694fc4f67;
 
   /// Суммарное время атак зомби, с
   ///
@@ -9868,6 +10630,12 @@ abstract class AppLocalizations {
   /// **'Combined DPS'**
   String get m98b6085914;
 
+  /// Сфер ex за 1 div
+  ///
+  /// In en, this message translates to:
+  /// **'Сфер ex за 1 div'**
+  String get m1fe1ae05b3;
+
   /// Сфер одновременно
   ///
   /// In en, this message translates to:
@@ -9885,6 +10653,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Table'**
   String get mb7f18dd0a9;
+
+  /// Таблички
+  ///
+  /// In en, this message translates to:
+  /// **'Таблички'**
+  String get ma1d251fee2;
+
+  /// Такое изменение статуса недоступно.
+  ///
+  /// In en, this message translates to:
+  /// **'Такое изменение статуса недоступно.'**
+  String get m67c7382c68;
 
   /// Текст предмета
   ///
@@ -10053,6 +10833,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Убрать XML'**
   String get m6aa0d59f8f;
+
+  /// Убрать из плана
+  ///
+  /// In en, this message translates to:
+  /// **'Убрать из плана'**
+  String get m052323f930;
 
   /// Убрать камень
   ///
@@ -10252,6 +11038,12 @@ abstract class AppLocalizations {
   /// **'Укажите время применения на вкладке «Условия».'**
   String get m3b917e507d;
 
+  /// Укажите неотрицательную сумму
+  ///
+  /// In en, this message translates to:
+  /// **'Укажите неотрицательную сумму'**
+  String get m5c78005dad;
+
   /// Укажите обычные очки отдельно от очков наборов. Каждое испытание даёт пару очков восхождения.
   ///
   /// In en, this message translates to:
@@ -10317,6 +11109,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Уклонение противника'**
   String get mc5a19e17f3;
+
+  /// Украшения и пояса
+  ///
+  /// In en, this message translates to:
+  /// **'Украшения и пояса'**
+  String get m87aeeec742;
 
   /// Улучшения сборки
   ///
@@ -10769,6 +11567,12 @@ abstract class AppLocalizations {
   /// **'Supports installed:'**
   String get m2d56da6df4;
 
+  /// Уточните цену в div или ex и удалите исходную строку цены.
+  ///
+  /// In en, this message translates to:
+  /// **'Уточните цену в div или ex и удалите исходную строку цены.'**
+  String get m574464ea51;
+
   /// Уточнить · {p0}
   ///
   /// In en, this message translates to:
@@ -10853,6 +11657,12 @@ abstract class AppLocalizations {
   /// **'Mana flask'**
   String get m5d2173db9c;
 
+  /// Флаконы
+  ///
+  /// In en, this message translates to:
+  /// **'Флаконы'**
+  String get m2f75b5d2cd;
+
   /// Формулы расчёта
   ///
   /// In en, this message translates to:
@@ -10864,6 +11674,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Chaos'**
   String get m62d8c4932b;
+
+  /// Хаос, %
+  ///
+  /// In en, this message translates to:
+  /// **'Хаос, %'**
+  String get m3f867e58c9;
 
   /// Характеристика
   ///
@@ -10888,6 +11704,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cold'**
   String get m8295a5b3a5;
+
+  /// Холод, %
+  ///
+  /// In en, this message translates to:
+  /// **'Холод, %'**
+  String get md57dc4b0a6;
 
   /// Хор бури · Разряд
   ///
@@ -10930,6 +11752,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Цель побеждена к концу интервала · {p0} с'**
   String mc2671a84b2(String p0);
+
+  /// Цена за предмет
+  ///
+  /// In en, this message translates to:
+  /// **'Цена за предмет'**
+  String get m055a3ad481;
+
+  /// Цена, {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Цена, {p0}'**
+  String m4d7e92d20a(String p0);
+
+  /// Цены
+  ///
+  /// In en, this message translates to:
+  /// **'Цены'**
+  String get m342dcbd35b;
+
+  /// Цены уникальных предметов
+  ///
+  /// In en, this message translates to:
+  /// **'Цены уникальных предметов'**
+  String get m401e9c84ea;
 
   /// Цепей молний с насыщением
   ///
@@ -11495,6 +12341,12 @@ abstract class AppLocalizations {
   /// **'Ячеек оберегов'**
   String get m86b250600f;
 
+  /// данные устарели
+  ///
+  /// In en, this message translates to:
+  /// **'данные устарели'**
+  String get m6ba81f20b8;
+
   /// духа
   ///
   /// In en, this message translates to:
@@ -11530,6 +12382,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'неизвестная команда'**
   String get m8a2796de72;
+
+  /// нет курса
+  ///
+  /// In en, this message translates to:
+  /// **'нет курса'**
+  String get mfcb586d6f7;
+
+  /// нет сохранённых цен
+  ///
+  /// In en, this message translates to:
+  /// **'нет сохранённых цен'**
+  String get mb526348348;
+
+  /// обновление после {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'обновление после {p0}'**
+  String m2ac0b304f5(String p0);
+
+  /// обновлено
+  ///
+  /// In en, this message translates to:
+  /// **'обновлено'**
+  String get mb82d071745;
+
+  /// проверено {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'проверено {p0}'**
+  String meb2cf44efc(String p0);
+
+  /// сохранено
+  ///
+  /// In en, this message translates to:
+  /// **'сохранено'**
+  String get mb3edaf18f9;
 
   /// ур. {p0}
   ///

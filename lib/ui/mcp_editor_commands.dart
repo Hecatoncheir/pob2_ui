@@ -1,3 +1,5 @@
+import '../domain/market_book.dart';
+
 import 'dart:io';
 
 import 'package:path/path.dart' as path;
@@ -18,6 +20,7 @@ const mcpApplicationTools = {
   'pob_editor_library',
   'pob_editor_history',
   'pob_editor_notes',
+  'pob_editor_market',
   'pob_editor_files',
   'pob_editor_progression',
   'pob_editor_ui',
@@ -33,6 +36,7 @@ bool mcpApplicationRead(String tool, JsonMap args) => switch (tool) {
     'snapshot',
     'screenshot',
   }.contains(args['action']),
+  'pob_editor_market' => marketReads.contains(args['action']),
   'pob_editor_notes' => args['action'] == 'read',
   'pob_editor_progression' => args['action'] == 'list',
   'pob_editor_files' => {'export_xml', 'export_code'}.contains(args['action']),
@@ -52,11 +56,21 @@ class McpEditorCommands {
     'pob_editor_library' => _library(args),
     'pob_editor_components' => _components(args),
     'pob_editor_history' => _history(args),
+    'pob_editor_market' => _market(args),
     'pob_editor_notes' => _notes(args),
     'pob_editor_files' => _files(args),
     'pob_editor_progression' => _progression(args),
     _ => throw const McpEditorFault('INVALID_REQUEST', 'Неизвестная команда.'),
   };
+
+  Future<JsonMap> _market(JsonMap args) async {
+    final result = await model.marketRepository().execute(args);
+    if (args['action'] != 'read') return result;
+    return {
+      ...result,
+      'estimate': MarketBook.fromJson(result).estimate(model.state.report),
+    };
+  }
 
   JsonMap libraryState() => {
     'activeId': model.state.library.activeId,

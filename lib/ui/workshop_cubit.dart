@@ -1,3 +1,4 @@
+import '../data/market_repository.dart';
 import '../domain/game_version.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -1021,6 +1022,31 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     withPreview: withWorkbenchPreview,
   );
   GameCatalogRepository get catalogs => _catalogs;
+  MarketRepository marketOverview() => MarketRepository(
+    components.store.root,
+    '',
+    GameVersion.league,
+    _pricePreview,
+  );
+
+  Future<JsonMap> _pricePreview(String tool, JsonMap args) =>
+      _withTemporaryWorkbench((client) => client.call(tool, args));
+
+  MarketRepository marketRepository() {
+    final active = state.library.active;
+    if (active == null) throw StateError('Откройте сборку.');
+    return MarketRepository(
+      components.store.root,
+      '${sharedLibrary?.directory ?? ''}/${active.id}',
+      active.league ?? GameVersion.league,
+      (tool, args) {
+        if (state.library.activeId != active.id) throw StateError(_staleBuild);
+        if (tool == 'pob_trade_prices') return _pricePreview(tool, args);
+        return _callWorkbenchPreview(tool, args);
+      },
+    );
+  }
+
   TradeSearchRepository? _tradeSearch;
   TradeSearchRepository get tradeSearch => _tradeSearch ??=
       TradeSearchRepository(engine, openWorker: _openTradeWorker);

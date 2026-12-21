@@ -34,6 +34,7 @@ import 'core/panels.dart';
 import 'core/spark_art.dart';
 import 'core/spark_theme.dart';
 import 'library_view.dart';
+import 'market_view.dart';
 import 'shell_bloc.dart';
 import 'workshop_cubit.dart';
 import 'workshop_state.dart';
@@ -378,6 +379,7 @@ class _Shell extends StatelessWidget {
       switch (page) {
         AppPage.library => LibraryView(model: model, shell: shell),
         AppPage.workspace => WorkspaceView(model: model, shell: shell),
+        AppPage.market => MarketView(model, shell),
         AppPage.components => ComponentsView(model: model, appUpdates: updates),
       };
 }
@@ -688,6 +690,11 @@ class _NewButton extends StatelessWidget {
   );
 }
 
+Widget _pageIcon(AppPage page, double size, [Color? color]) =>
+    page == AppPage.market
+    ? Icon(Icons.storefront_outlined, size: size, color: color)
+    : SparkArt('icons/${pageIcons[page]}', width: size, color: color);
+
 class _NavItem extends StatelessWidget {
   const _NavItem(this.page, {required this.compact});
   final AppPage page;
@@ -722,11 +729,7 @@ class _NavItem extends StatelessWidget {
                       ? MainAxisAlignment.center
                       : MainAxisAlignment.start,
                   children: [
-                    SparkArt(
-                      'icons/${pageIcons[page]}',
-                      width: 19,
-                      color: color,
-                    ),
+                    _pageIcon(page, 19, color),
                     if (!compact) ...[
                       const SizedBox(width: 11),
                       Expanded(
@@ -821,7 +824,7 @@ class _BottomNav extends StatelessWidget {
         .map(
           (page) => NavigationDestination(
             key: ValueKey('page-${page.name}'),
-            icon: SparkArt('icons/${pageIcons[page]}', width: 21),
+            icon: _pageIcon(page, 21),
             label: pageLabels[page]!,
           ),
         )

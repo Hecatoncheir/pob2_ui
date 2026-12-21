@@ -241,6 +241,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       expect(find.text('Ваша следующая сборка'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('page-market')));
+      await tester.pumpAndSettle();
+      expect(find.text('Открыть PoB2Engine'), findsOneWidget);
+      expect(tester.takeException(), isNull);
       await tester.tap(find.byKey(const ValueKey('page-components')));
       await tester.pumpAndSettle();
       expect(find.text('Проверить обновления'), findsOneWidget);
