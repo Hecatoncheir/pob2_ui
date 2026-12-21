@@ -81,6 +81,19 @@ class TreeScene {
         ),
   };
 
+  // Соединения стартов проходят под рамкой. Разделяем слои один раз за сцену.
+  late final _layers = _splitLinks();
+
+  ({List<(int, int)> starts, List<(int, int)> rest}) _splitLinks() {
+    final starts = <(int, int)>[], rest = <(int, int)>[];
+    for (final (a, b) in _links.keys) {
+      final start =
+          nodes[a]!.kind == 'ClassStart' || nodes[b]!.kind == 'ClassStart';
+      (start ? starts : rest).add((a, b));
+    }
+    return (starts: starts, rest: rest);
+  }
+
   static (int, int) _key(int a, int b) => a < b ? (a, b) : (b, a);
   TreeLink? link(int a, int b) => _links[_key(a, b)];
 
@@ -106,8 +119,20 @@ class TreeScene {
     }
     return {
       for (final e in bounds.entries)
-        e.key: Rect.fromCircle(center: e.value.center, radius: 1760 * scale),
+        e.key: _portraitBounds(e.key, e.value.center),
     };
+  }
+
+  Rect _portraitBounds(String key, Offset fallback) {
+    final root = points[roots[key]?.id];
+    final art = orbits.branches[key];
+    if (root == null || art == null) {
+      return Rect.fromCircle(center: fallback, radius: 1760 * scale);
+    }
+    return Rect.fromCircle(
+      center: root + Offset(art.x, art.y) * scale,
+      radius: 1500 * scale,
+    );
   }
 
   String? portraitAt(Offset point) {
@@ -133,7 +158,11 @@ class TreeScene {
   final nodes = <int, TreeNode>{};
 
   bool drawsEdge(int a, int b) =>
-      !_otherStart(a) && !_otherStart(b) && tree.drawsEdge(a, b);
+      !_otherStart(a) &&
+      !_otherStart(b) &&
+      tree.drawsEdge(a, b) &&
+      !orbits.hiddenConnections.contains(a) &&
+      !orbits.hiddenConnections.contains(b);
 
   bool _otherStart(int id) {
     final node = nodes[id];
@@ -155,6 +184,7 @@ class TreePainter extends CustomPainter {
     this.ggg,
     this.mode = 0,
     this.branchNames = const {},
+    this.branchTexts = const {},
     this.hoverPath = const [],
     this.partialArtwork = false,
     this.matches,
@@ -167,7 +197,7 @@ class TreePainter extends CustomPainter {
   final TreeScene scene;
   final GggTreeArt? ggg;
   final int mode;
-  final Map<String, String> branchNames;
+  final Map<String, String> branchNames, branchTexts;
   final List<int> hoverPath;
   final int? selected;
   final int? hovered;
@@ -265,7 +295,10 @@ class TreePainter extends CustomPainter {
   void _paintTree(Canvas canvas) {
     final picture = artwork;
     if (picture == null || partialArtwork) {
-      ggg?.background(canvas, scene.center, scene.scale, scene.start);
+      _connections(canvas, starts: true);
+      if (!scene.roots.values.any((root) => root.allocated)) {
+        ggg?.background(canvas, scene.center, scene.scale, scene.start);
+      }
       _portraits(canvas);
       _effects(canvas);
       _connections(canvas);
@@ -289,6 +322,7 @@ class TreePainter extends CustomPainter {
         entry.key,
         active,
         entry.value.width * zoom < 125,
+        start: active ? scene.start : null,
       );
     }
   }
@@ -322,8 +356,61 @@ class TreePainter extends CustomPainter {
       final title = branchNames[e.key];
       if (title == null) continue;
       final active = scene.roots[e.key]?.allocated == true;
-      _label(canvas, title, bounds, active);
+      if (_intro(canvas, e.key, bounds)) continue;
+      if (!active || bounds.width * zoom < 125)
+        _label(canvas, title, bounds, active);
     }
+  }
+
+  bool _intro(Canvas canvas, String key, Rect bounds) {
+    if (bounds.width * zoom < 660) return false;
+    final art = scene.orbits.branches[key];
+    final text = branchTexts[key];
+    if (art == null || text == null || text.isEmpty) return false;
+    final area = art.area;
+    final anchor =
+        bounds.center +
+        Offset(area['x']!.toDouble(), area['y']!.toDouble()) *
+            (2 * scene.scale);
+    final label = TextPainter(
+      text: TextSpan(
+        text: text,
+        style: TextStyle(
+          fontFamily: 'serif',
+          fontSize: 52,
+          height: 1.26,
+          color: Color(0xb8000000 | art.color),
+          shadows: const [Shadow(blurRadius: 5, color: Color(0xff000000))],
+        ),
+      ),
+      textAlign: TextAlign.center,
+      textDirection: TextDirection.ltr,
+    )..layout(maxWidth: area['width']! * 1.28);
+    final size = label.size * scene.scale;
+    final box = Rect.fromCenter(
+      center: anchor,
+      width: size.width,
+      height: size.height,
+    );
+    final fits = !_coversNode(key, box);
+    if (fits) {
+      canvas.save();
+      canvas.translate(box.left, box.top);
+      canvas.scale(scene.scale);
+      label.paint(canvas, Offset.zero);
+      canvas.restore();
+    }
+    label.dispose();
+    return fits;
+  }
+
+  bool _coversNode(String key, Rect box) {
+    for (final n in scene.tree.nodes) {
+      if (n.portrait == key &&
+          box.inflate(_radius(n)).contains(scene.points[n.id]!))
+        return true;
+    }
+    return false;
   }
 
   void _label(Canvas canvas, String title, Rect bounds, bool active) {
@@ -346,7 +433,7 @@ class TreePainter extends CustomPainter {
     )..layout(maxWidth: math.max(1.0, math.max(width * 1.07, fontSize * 12)));
     final ratio = math.min(1.0, width * 1.04 / math.max(label.width, 1.0));
     canvas.save();
-    canvas.translate(bounds.center.dx, bounds.bottom - bounds.width * .062);
+    canvas.translate(bounds.center.dx, bounds.bottom + bounds.width * .046);
     canvas.scale(ratio / zoom, math.max(ratio, .85) / zoom);
     final offset = Offset(-label.width / 2, -label.height / 2);
     canvas.drawRRect(
@@ -455,7 +542,7 @@ class TreePainter extends CustomPainter {
     );
   }
 
-  void _connections(Canvas canvas) {
+  void _connections(Canvas canvas, {bool starts = false}) {
     final line = Paint()
       ..style = PaintingStyle.stroke
       ..color = const Color(0xFF494F44)
@@ -465,7 +552,9 @@ class TreePainter extends CustomPainter {
       ..color = Spark.sage
       ..strokeWidth = 2.2 / zoom;
     final clip = visible.inflate(2);
-    for (final MapEntry(key: (a, b), value: link) in scene._links.entries) {
+    final keys = starts ? scene._layers.starts : scene._layers.rest;
+    for (final (a, b) in keys) {
+      final link = scene._links[(a, b)]!;
       if (!clip.overlaps(link.bounds)) continue;
       _connection(canvas, link, scene.nodes[a]!, scene.nodes[b]!, line, active);
     }
@@ -502,6 +591,7 @@ class TreePainter extends CustomPainter {
         scene.scale,
         allocated,
         branch: a.portrait != null,
+        reachable: a.allocated || b.allocated,
       );
     } else {
       link.draw(canvas, allocated ? active : line);

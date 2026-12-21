@@ -128,6 +128,53 @@ void main() {
     },
   );
 
+  test(
+    'Рамка восхождения привязана к старту даже при открытии скрытой ветви',
+    () async {
+      final orbits = (await warrior)!.orbits;
+      expect(orbits.branches, hasLength(27));
+      expect(orbits.hiddenConnections, hasLength(19));
+      expect(orbits.hiddenConnections, containsAll([64962, 32805]));
+      expect(orbits.hiddenConnections, isNot(contains(20677)));
+      const key = 'classMonk:Class3';
+      final art = orbits.branches[key]!;
+      expect(art.x, -1153.55);
+      expect(art.y, 666);
+      expect(orbits.choices, containsAll([3781, 52395]));
+      expect(orbits.choices, isNot(contains(34817)));
+      TreeNode node(int id, String kind, double x, double y) => TreeNode(
+        id: id,
+        x: x,
+        y: y,
+        kind: kind,
+        name: '',
+        allocated: id == 74,
+        portrait: key,
+      );
+      final start = node(74, 'AscendClassStart', 1153.55, -666);
+      final choice = node(3781, 'AscendNotable', 697.65, 475.23);
+      final hidden = node(34567, 'AscendNotable', -599.15, -1176.86);
+      for (final nodes in [
+        [start, choice],
+        [start, choice, hidden],
+      ]) {
+        final scene = TreeScene(
+          TreeGeometry.fromNodes('1.0.0', nodes, []),
+          orbits: orbits,
+        );
+        expect(
+          (scene.branchBounds[key]!.center - scene.center).distance,
+          lessThan(1e-8),
+        );
+        expect(scene.portraitAt(scene.points[74]!), key);
+      }
+      expect(
+        GggTreeArt.frameKey(choice, false, choice: true),
+        'frame:AscendancyFrameMultichoiceUnallocated',
+      );
+    },
+  );
+
   test('Дуги и прямые соответствуют связям дерева GGG', () async {
     final art = await warrior;
     final orbits = art!.orbits;

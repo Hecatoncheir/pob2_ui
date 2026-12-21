@@ -703,6 +703,10 @@ class _TreeViewState extends State<TreeView>
                 for (final e in scene.roots.entries)
                   e.key: translateGame(context, e.value.name),
               },
+              branchTexts: {
+                for (final e in scene.orbits.branches.entries)
+                  e.key: translateGame(context, e.value.text),
+              },
               hoverPath: hoverModel.state.preview?.route ?? const [],
               partialArtwork:
                   powerArtwork == null && widget.tree.partialArtwork,
