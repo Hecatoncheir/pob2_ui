@@ -17,7 +17,7 @@ class _Calculator implements NativeCalculator {
     if (plan['class'] == 'Unknown')
       throw const FormatException('Неизвестный класс');
     return {
-      'tree': '1.0.0',
+      'tree': '1.0.1',
       'classes': ['Warrior', 'Witch'],
       'start': 47175,
       'points': plan.targets.length,

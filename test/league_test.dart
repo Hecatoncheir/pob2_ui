@@ -15,7 +15,7 @@ class _Local extends LeagueService {
   Future<LeagueJson> run(List<String> args, {LeagueBuild? build}) async {
     requests.add(args);
     return {
-      'from': {'league': 'Forbidden Rites', 'tree': '0.5.5'},
+      'from': {'league': 'Conquerors of Wraeclast', 'tree': '1.0.0'},
       'changes': {
         'nodes': {
           'added': 540,
@@ -80,7 +80,7 @@ void main() {
       expect(find.text('Сохранить копию XML'), findsNothing);
       await tester.tap(find.text('Сравнить'));
       await tester.pumpAndSettle();
-      expect(service.requests.single, ['compare', '--from', '0.5.5']);
+      expect(service.requests.single, ['compare', '--from', '1.0.0']);
       expect(find.text('Сохранить копию XML'), findsOneWidget);
       expect(find.text('540  /  111  /  1248'), findsOneWidget);
       expect(find.text('До и после переноса'), findsOneWidget);
@@ -142,7 +142,7 @@ void main() {
     final doc = jsonDecode(await File(auto.path).readAsString()) as LeagueJson;
     final baseline = doc['baseline'] as LeagueJson;
     expect(baseline.containsKey('xml'), isFalse);
-    final history = await service.run(['compare', '--from', '0.5.5']);
+    final history = await service.run(['compare', '--from', '1.0.0']);
     expect((history['changes'] as LeagueJson).containsKey('gems'), isFalse);
     final build = (
       name: 'Воин',

@@ -12,17 +12,17 @@ enum GameFile {
   catalog(
     'client-data.json',
     'POB2_GAME_DATA',
-    'e9e67d58104c08530f6c5e7fb737e8a1ebbe40d6f17bff48d1ff5d451ebde1a2',
+    '6dda602fd6ac3293f29f2d7784ceadd31a641d2ec893911fdf1377d0b7b5076e',
   ),
   pictures(
     'client-art.zip',
     'POB2_GAME_ART',
-    '5aa079de5dd96f3e8f43b4051b5aa10863fc8acd181214b087fc0b9777c6b6b1',
+    '01fda384fdd01da2cfe5a5546d3fa76323d72ce18b85a3bcf656bfd7c7d07cb7',
   ),
   tree(
     'ggg-tree.zip',
     'POB2_TREE_ART',
-    '1a72711348b6a5aeca1138986e0977194b6f565044fd2a7630b83690616eb0c3',
+    'c9cc2752ea5e018c9468759a11a0983af51ad0c7c53d255233bd2d8aaafc1a29',
   );
 
   const GameFile(this.name, this.environment, this.sha256);

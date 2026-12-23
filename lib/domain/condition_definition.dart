@@ -142,6 +142,8 @@ class ConditionDefinition {
       'electrocuteConsumeRate' ||
       'trapKillsPerSecond' ||
       'trapSecondaryHits' => (0, 100),
+      'detonateDistance' => (0, 120),
+      'trapsOnTarget' => (1, 100),
       'trapDelay' => (0, 120),
       'trapLifetime' => (0.01, 120),
       'trapRearms' => (0, 10),

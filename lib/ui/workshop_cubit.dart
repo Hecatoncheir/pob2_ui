@@ -2499,7 +2499,9 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     TreeGeometry? tree,
   ) {
     if (plan.characterClass != report.characterClass ||
-        (tree != null && tree.version != plan.version)) {
+        (tree != null &&
+            GameVersion.progressionVersion(tree.version) !=
+                GameVersion.progressionVersion(plan.version))) {
       throw const FormatException('Некорректный план прокачки');
     }
   }

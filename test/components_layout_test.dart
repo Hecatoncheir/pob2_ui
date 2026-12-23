@@ -90,7 +90,7 @@ void main() {
       expect(find.text('Изображения камней и вещей'), findsNothing);
       expect(find.text('Изображения дерева GGG'), findsNothing);
       expect(
-        find.text('Встроенное дерево GGG 1.0.0 - 10 классов'),
+        find.text('Встроенное дерево GGG 1.0.1 - 10 классов'),
         findsOneWidget,
       );
       final panel = find.byKey(const Key('client-catalog'));

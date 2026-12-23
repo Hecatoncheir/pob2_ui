@@ -697,6 +697,27 @@ void main() {
     expect(saved.tasks.map((task) => task.done), [true, true]);
   });
 
+  test('Патч дерева 1.0.1 сохраняет доступ к плану 1.0.0', () async {
+    final profile = await Directory.systemTemp.createTemp('pob-patch');
+    addTearDown(() => removeTemporaryDirectory(profile));
+    TreeProgressionRepository plan(String version) =>
+        TreeProgressionRepository(profile, (
+          folder: _key.folder,
+          build: _key.build,
+          characterClass: _key.characterClass,
+          version: version,
+        ));
+    await plan('1.0.0').save([
+      TreeProgressionStep(10, [2]),
+    ]);
+    expect((await plan('1.0.1').load()).single.level, 10);
+    await plan('1.0.1').save([
+      TreeProgressionStep(25, [2, 3]),
+    ]);
+    expect((await plan('1.0.0').load()).single.level, 25);
+    expect(await plan('0.5.5').load(), isEmpty);
+  });
+
   test('Этапы сохраняются по уровням отдельно для каждой сборки', () async {
     final profile = await Directory.systemTemp.createTemp('pob-progression');
     addTearDown(() => removeTemporaryDirectory(profile));

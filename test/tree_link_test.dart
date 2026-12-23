@@ -28,7 +28,7 @@ TreeOrbits _quarter() => TreeOrbits.decode(
 
 TreeScene _scene(int mode) {
   final tree = TreeGeometry.fromJson({
-    'version': '1.0.0',
+    'version': '1.0.1',
     'nodes': [
       for (final id in [1, 2])
         {

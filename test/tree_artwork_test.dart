@@ -36,7 +36,7 @@ void main() {
   test('Связь с первым узлом видна только для выбранного старта', () {
     final scene = TreeScene(
       TreeGeometry.fromJson({
-        'version': '1.0.0',
+        'version': '1.0.1',
         'nodes': [
           for (final id in [47175, 3936, 42])
             {

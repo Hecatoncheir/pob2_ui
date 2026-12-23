@@ -43,7 +43,7 @@ void main() {
     );
     JsonMap read(String name) => jsonDecode(
       utf8.decode(
-        archive.find('poe2-skilltree-export-1.0.0/$name.json')!.content,
+        archive.find('poe2-skilltree-export-1.0.1/$name.json')!.content,
       ),
     ) as JsonMap;
     final dictionary = await ClientCatalog(root).dictionary('ru');
@@ -159,7 +159,7 @@ void main() {
         [start, choice, hidden],
       ]) {
         final scene = TreeScene(
-          TreeGeometry.fromNodes('1.0.0', nodes, []),
+          TreeGeometry.fromNodes('1.0.1', nodes, []),
           orbits: orbits,
         );
         expect(
@@ -237,7 +237,7 @@ void main() {
     final socket = node(3, 'Socket', -18000);
     final scene = TreeScene(
       TreeGeometry.fromNodes(
-        '1.0.0',
+        '1.0.1',
         [start, passive, socket],
         [(1, 2), (2, 3)],
       ),

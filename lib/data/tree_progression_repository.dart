@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 
+import '../domain/game_version.dart';
 import '../domain/tree_progression.dart';
 import 'atomic_text_file.dart';
 import 'tree_progression_exchange.dart';
@@ -26,7 +27,12 @@ class TreeProgressionRepository {
   static String _id(TreeProgressionKey key) => sha256
       .convert(
         utf8.encode(
-          jsonEncode([key.folder, key.build, key.version, key.characterClass]),
+          jsonEncode([
+            key.folder,
+            key.build,
+            GameVersion.progressionVersion(key.version),
+            key.characterClass,
+          ]),
         ),
       )
       .toString();

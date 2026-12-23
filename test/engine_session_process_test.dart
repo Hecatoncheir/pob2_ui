@@ -1374,7 +1374,7 @@ Future<void> _checkWorkshopReads(String executable) async {
   final graph = jsonDecode(geometry) as Map;
   expect(tree.nodes.length, (graph['nodes'] as List).length);
   expect(tree.edges.length, (graph['edges'] as List).length);
-  expect(tree.version, '1.0.0');
+  expect(tree.version, '1.0.1');
   expect(await model.progressionPath(13397), [3936, 13397]);
   if (Platform.environment['POB2_ENGINE_TEST_WORKSHOP_TEXTURES'] == '1') {
     await _checkSharedArtwork(model);
@@ -1386,7 +1386,7 @@ Future<void> _checkWorkshopReads(String executable) async {
 Future<void> _checkSharedArtwork(WorkshopCubit model) async {
   await model.waitForTreeArtwork();
   final tree = model.state.document!.tree!;
-  expect(tree.version, '1.0.0');
+  expect(tree.version, '1.0.1');
   expect(
     tree.nodes.where((node) => (node.icon ?? '').isNotEmpty).length,
     greaterThan(1000),
@@ -1515,7 +1515,7 @@ Future<void> _checkWorkshopSkillChoice(String executable) async {
   expect(after.skillStatSetSelector['selected'], infused);
   expect(options['enabled'], isTrue);
   expect(after.raw['dataLeague'], 'Conquerors of Wraeclast');
-  expect(after.raw['clientBuild'], '27491293');
+  expect(after.raw['clientBuild'], '27615557');
   expect(after.stats['CritChance'], 9);
   expect(after.stats['AverageDamage'], closeTo(24 * 1.09, 1e-8));
   expect(after.stats['HitDPS'], greaterThan(before.stats['HitDPS'] as num));
