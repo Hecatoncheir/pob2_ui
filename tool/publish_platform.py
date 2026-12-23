@@ -84,7 +84,7 @@ def find_release(tag, commit):
     require(len(matches) <= 1, "Несколько выпусков с одним тегом")
     if matches:
         return matches[0]
-    body = {"name": f"PoB II {tag}", "tag_name": tag, "target_commitish": commit, "draft": True,
+    body = {"name": f"PoB II {tag}", "tag_name": tag, "draft": True,
             "body": release_notes(tag, commit)}
     return api("releases", method="POST", body=body)
 

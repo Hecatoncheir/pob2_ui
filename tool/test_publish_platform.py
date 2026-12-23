@@ -24,6 +24,7 @@ class PlatformTests(unittest.TestCase):
     def api(self, path, *flags, method='GET', body=None):
         if method == 'POST':
             self.assertIsNone(self.release)
+            self.assertNotIn("target_commitish", body)
             self.release = dict(id=42, prerelease=False, assets=[], html_url='test', **body)
         if method == 'PATCH':
             self.assertEqual(len(self.release['assets']), 4)
