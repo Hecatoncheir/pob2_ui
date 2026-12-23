@@ -16,7 +16,7 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - name: Проверить ссылки трёх платформ
+      - name: Проверить ссылки готовых платформ
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node tool/update_site_release.cjs

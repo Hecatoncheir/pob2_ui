@@ -434,3 +434,5 @@ body.dark {
     gap: 10px
   }
 }
+
+.download-link[hidden] { display: none; }

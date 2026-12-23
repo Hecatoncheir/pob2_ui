@@ -53,14 +53,21 @@ def verify_run(tag, run_id, macos=None):
     return run["head_sha"]
 
 
+def platform_builds(jobs, target):
+    # Прежняя матрица и вложенная задача сборки каждой платформы.
+    return [job for job in jobs if job["name"].startswith("desktop (")
+            and f", {target}," in job["name"]
+            and (" / " not in job["name"] or job["name"].endswith(" / build"))]
+
+
 def verify_rebuild(tag, run_id, commit, macos):
     require(type(macos) is int and macos > 0, "Нужен номер повторной сборки")
     jobs = api(f"actions/runs/{run_id}/jobs")["jobs"]
     for platform in ("linux-x64", "windows-x64"):
-        matches = [job for job in jobs if f", {platform}," in job["name"]]
+        matches = platform_builds(jobs, platform)
         require(len(matches) == 1 and matches[0]["conclusion"] == "success",
                 f"Не завершена проверка {platform} по тегу")
-    original = [job for job in jobs if ", macos-arm64," in job["name"]]
+    original = platform_builds(jobs, "macos-arm64")
     require(len(original) == 1 and not original[0]["steps"] and
             (original[0]["status"] == "queued" or original[0]["conclusion"] == "cancelled"),
             "Замена допустима только если исходная проверка macOS не начиналась")
@@ -102,13 +109,22 @@ def draft(tag, release_id):
     return {f["name"]: f["digest"] for f in release["assets"]}
 
 
-def checksums(root, number):
+INSTALLERS = {"linux-x64": ".run", "windows-x64": "-setup.exe", "macos-arm64": ".dmg"}
+
+
+def packages(number, platform):
+    return (f"pob2-{number}-{platform}.tar.gz", f"pob2-ui-{number}-{platform}{INSTALLERS[platform]}")
+
+
+def checksums(root, number, platforms=INSTALLERS):
     files = {}
-    for platform, extension in [("linux-x64", ".run"), ("windows-x64", "-setup.exe"), ("macos-arm64", ".dmg")]:
+    for platform in platforms:
         directory = root / f"pob2-v2-{platform}"
-        for name in [f"pob2-{number}-{platform}.tar.gz", f"pob2-ui-{number}-{platform}{extension}"]:
+        for name in packages(number, platform):
             binary = directory / name
             manifest = directory / (name + ".sha256")
+            require(binary.is_file() and manifest.is_file() and not binary.is_symlink() and not manifest.is_symlink(),
+                    f"Отсутствует обычный файл пакета или контрольной суммы {name}")
             digest = sha256(binary)
             require(binary.stat().st_size and manifest.read_text(encoding="ascii").strip() == f"{digest}  {name}",
                     f"Не совпала контрольная сумма {name}")

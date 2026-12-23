@@ -9,17 +9,22 @@ async function main() {
   });
   if (!response.ok) throw new Error(`GitHub: ${response.status}`);
   const release = await response.json();
+  release.assets = release.assets.filter(asset => asset.state === 'uploaded' && asset.size > 0);
   const checked = releaseDownloads(release);
   const catalog = { tag_name: release.tag_name, html_url: release.html_url,
     assets: release.assets.map(({ name, browser_download_url }) => ({ name, browser_download_url })) };
   writeFileSync(resolve(__dirname, '../docs/data/release.json'), `${JSON.stringify(catalog, null, 2)}\n`);
   const homepage = resolve(__dirname, '../docs/index.html');
   let html = readFileSync(homepage, 'utf8');
-  for (const [platform, url] of Object.entries(checked.downloads)) {
-    html = html.replace(new RegExp(`(<a[^>]*data-download="${platform}"[^>]*href=")[^"]+("[^>]*>)`), (_, before, after) => before + url + after);
-  }
+  html = renderDownloads(html, checked.downloads);
   html = html.replace(/(<a[^>]*data-release-version[^>]*href=")[^"]+("[^>]*>)[^<]+/, (_, before, after) => before + checked.url + after + checked.version + ' ↗');
   writeFileSync(homepage, html);
-  console.log(`Каталог загрузок: ${checked.version}, три ОС`);
+  console.log(`Каталог загрузок: ${checked.version}, платформ — ${Object.keys(checked.downloads).length}`);
 }
-main().catch(error => { console.error(error.message); process.exitCode = 1; });
+function renderDownloads(html, links) {
+  return html.replace(/(data-download="(windows|linux|macos)")(?: href="[^"]*"| hidden)?/g,
+    (_, key, platform) => links[platform] ? `${key} href="${links[platform]}"` : `${key} hidden`);
+}
+
+module.exports = { renderDownloads };
+if (require.main === module) main().catch(error => { console.error(error.message); process.exitCode = 1; });

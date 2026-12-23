@@ -1,0 +1,54 @@
+name: Опубликовать проверенный установщик
+run-name: Выпуск ${{ inputs.tag }} · ${{ inputs.target }}
+
+on:
+  workflow_call:
+    inputs:
+      tag: {type: string, required: true}
+      source_run: {type: string, required: true}
+      target: {type: string, required: true}
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Стабильный тег PoB II
+        type: string
+        required: true
+      source_run:
+        description: Номер запуска v2.yml по тегу или по main на том же коммите
+        type: string
+        required: true
+      target:
+        description: Платформа с успешной проверкой
+        type: choice
+        required: true
+        options: [linux-x64, windows-x64, macos-arm64]
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    if: >-
+      (github.event_name == 'push' && github.ref_type == 'tag' && github.ref_name == inputs.tag) ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: write
+    concurrency:
+      group: pob2-ui-release
+      queue: max
+    env:
+      TAG: ${{ inputs.tag }}
+      SOURCE_RUN: ${{ inputs.source_run }}
+      TARGET: ${{ inputs.target }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Проверить источник и опубликовать файлы платформы
+        run: python3 -B tool/publish_platform.py
+      - name: Обновить ссылки на сайте
+        run: gh workflow run site-release.yml --ref main

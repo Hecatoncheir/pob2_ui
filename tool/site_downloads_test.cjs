@@ -5,13 +5,31 @@ const release = require('../docs/data/release.json');
 const { readFileSync } = require('node:fs');
 const { resolve } = require('node:path');
 
-test('Последний выпуск содержит прямые загрузки трёх ОС', () => {
-  const result = releaseDownloads(release);
-  assert.match(result.downloads.windows, /\.exe$/);
-  assert.match(result.downloads.macos, /\.dmg$/);
-  assert.match(result.downloads.linux, /\.run$/);
+const { renderDownloads } = require('./update_site_release.cjs');
+
+test('После первой платформы остальные добавляются по мере готовности', () => {
+  const page = readFileSync(resolve(__dirname, '../docs/index.html'), 'utf8');
+  const files = { windows: 'windows-x64-setup.exe', macos: 'macos-arm64.dmg', linux: 'linux-x64.run' };
+  let html = page;
+  const assets = [];
+  for (const [platform, suffix] of Object.entries(files)) {
+    for (const ext of ['', '.sha256']) {
+      const name = `pob2-ui-7.20.0-${suffix}${ext}`;
+      assets.push({ name, browser_download_url: `https://github.com/Hecatoncheir/pob2_ui/releases/download/v7.20.0/${name}` });
+    }
+    const data = { tag_name: 'v7.20.0', html_url: 'https://github.com/Hecatoncheir/pob2_ui/releases/tag/v7.20.0', assets };
+    const { downloads } = releaseDownloads(data);
+    assert.equal(Object.keys(downloads).length, assets.length / 2);
+    html = renderDownloads(html, downloads);
+    for (const key of Object.keys(files)) {
+      const expected = downloads[key] ? `href="${downloads[key]}"` : 'hidden';
+      assert.ok(html.includes(`data-download="${key}" ${expected}`));
+    }
+    assert.throws(() => releaseDownloads({ ...data, assets: assets.slice(0, -1) }));
+    assert.throws(() => releaseDownloads({ ...data, assets: assets.concat(assets[0]) }));
+  }
 });
-test('Неполный, предварительный или подменённый выпуск не заменяет ссылки', () => {
+test('Пустой, предварительный или подменённый выпуск не заменяет ссылки', () => {
   assert.throws(() => releaseDownloads({ ...release, assets: [] }));
   assert.throws(() => releaseDownloads({ ...release, prerelease: true }));
   assert.throws(() => releaseDownloads({ ...release, html_url: 'https://example.com' }));

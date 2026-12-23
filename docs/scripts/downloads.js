@@ -5,16 +5,22 @@ function releaseDownloads(release) {
     throw new Error('Ожидался стабильный выпуск');
   }
   if (release.html_url !== `${root}tag/${release.tag_name}`) throw new Error('Неизвестный источник выпуска');
-  const patterns = { windows: /-windows-x64-setup\.exe$/, macos: /-macos-arm64\.dmg$/, linux: /-linux-x64\.run$/ };
+  const files = { windows: 'windows-x64-setup.exe', macos: 'macos-arm64.dmg', linux: 'linux-x64.run' };
   const downloads = {};
-  for (const [platform, pattern] of Object.entries(patterns)) {
-    const matches = release.assets.filter(asset => pattern.test(asset.name));
-    if (matches.length !== 1) throw new Error(`Нет однозначного установщика: ${platform}`);
-    const asset = matches[0];
-    const expected = `${root}download/${release.tag_name}/${asset.name}`;
-    if (asset.browser_download_url !== expected || !/^[a-z0-9.+-]+$/.test(asset.name)) throw new Error('Некорректная ссылка установщика');
-    downloads[platform] = expected;
+  for (const [platform, suffix] of Object.entries(files)) {
+    const name = `pob2-ui-${release.tag_name.slice(1)}-${suffix}`;
+    const matches = release.assets.filter(asset => asset.name === name);
+    if (!matches.length) continue;
+    if (matches.length !== 1) throw new Error(`Установщик повторяется: ${platform}`);
+    const url = `${root}download/${release.tag_name}/${name}`;
+    if (matches[0].browser_download_url !== url) throw new Error('Некорректная ссылка установщика');
+    const sums = release.assets.filter(asset => asset.name === name + '.sha256');
+    if (sums.length !== 1 || sums[0].browser_download_url !== url + '.sha256') {
+      throw new Error('Нет контрольной суммы установщика');
+    }
+    downloads[platform] = url;
   }
+  if (!Object.keys(downloads).length) throw new Error('Нет готовых установщиков');
   return { version: release.tag_name, url: release.html_url, downloads };
 }
 
@@ -25,7 +31,10 @@ if (typeof document !== 'undefined') {
     return response.json();
   }).then(releaseDownloads).then(release => {
     document.querySelectorAll('[data-download]').forEach(link => {
-      link.href = release.downloads[link.dataset.download];
+      const url = release.downloads[link.dataset.download];
+      link.hidden = !url;
+      if (url) link.href = url;
+      else link.removeAttribute('href');
     });
     document.querySelectorAll('[data-release-version]').forEach(link => {
       link.textContent = `${release.version} ↗`;

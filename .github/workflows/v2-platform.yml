@@ -1,0 +1,156 @@
+name: Собрать, проверить и опубликовать одну платформу
+
+on:
+  workflow_call:
+    inputs:
+      os: {type: string, required: true}
+      platform: {type: string, required: true}
+      target: {type: string, required: true}
+      engine: {type: string, required: true}
+      ref: {type: string, required: true}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    permissions:
+      contents: read
+    runs-on: ${{ inputs.os }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+        working-directory: app
+    env:
+      PLATFORM: ${{ inputs.platform }}
+      TARGET: ${{ inputs.target }}
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          path: app
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: Hecatoncheir/pob2_engine
+          ref: ${{ inputs.ref }}
+          path: engine
+      - uses: actions/setup-go@v7.1.0
+        with:
+          go-version-file: engine/go.mod
+          cache-dependency-path: engine/go.sum
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Подставить версию из тега
+        if: github.ref_type == 'tag'
+        run: python -B tool/v2_version.py "$GITHUB_REF_NAME"
+      - uses: ./app/.github/actions/setup-desktop
+        with:
+          app-dir: app
+      - name: Сверить общий контракт и проверить исходники
+        run: |
+          diff -r ../engine/gen/dart/lib packages/pob2_engine_api/lib
+          flutter analyze --no-pub
+          (cd ../engine && go test ./internal/domain/... ./internal/engine)
+      - uses: rhysd/action-setup-vim@febef33995d6649302e9d88dda81e071b68f16a7
+        if: runner.os == 'Linux'
+        with:
+          neovim: true
+          version: v0.12.6
+      - name: Проверить выпуск, форматирование и сложность
+        if: runner.os == 'Linux'
+        run: |
+          dart format --output=none --set-exit-if-changed lib test tool integration_test test_driver
+          python -B tool/check_complexity.py
+          python -B -m unittest discover -s tool -p 'test_*.py'
+          python -B tool/localize_ui.py
+          flutter gen-l10n
+          dart format lib/l10n lib/ui/core/ui_messages.g.dart
+          git diff --exit-code -- lib/l10n lib/ui/core/ui_messages.g.dart
+      - name: Собрать приложение со встроенными ресурсами, движком и MCP
+        run: |
+          version=$(sed -n 's/^version: //p' pubspec.yaml)
+          engine_tag=$(cat tool/engine-release.txt)
+          # В рабочей ветке dev-сборка проверяет закреплённый выше коммит до публикации тега.
+          if [[ "$GITHUB_REF_TYPE" == tag || "$engine_tag" != *-dev.* ]]; then
+            pin=$(git -C ../engine ls-remote --exit-code origin "refs/tags/$engine_tag" "refs/tags/$engine_tag^{}" | tail -1 | cut -f1)
+            [[ "$(git -C ../engine rev-parse HEAD)" == "$pin" ]]
+          fi
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            [[ "$GITHUB_REF_NAME" == "v${version%+*}" ]]
+          fi
+          flutter build "$PLATFORM" --release --no-pub --build-name="${version%+*}" --build-number="${version##*+}"
+          python -B tool/v2_bundle.py "$TARGET" ../engine --output build/packages
+      - name: Проверить мастерскую, историю, документы v2 и обмен с MCP
+        env:
+          POB2_ENGINE_EXECUTABLE: ${{ github.workspace }}/app/${{ inputs.engine }}
+          POB2_UI_HOME: ${{ runner.temp }}/profile-v2
+          POB2_ENGINE_TEST_WORKSHOP_TEXTURES: '1'
+          POB2_ENGINE_TEST_WORKSHOP: '1'
+          POB2_ENGINE_TEST_TREE_SPECS: '1'
+          POB2_ENGINE_TEST_JEWELS: '1'
+          POB2_ENGINE_TEST_SOCKETS: '1'
+          POB2_ENGINE_TEST_SKILL_CHOICE: '1'
+          POB2_ENGINE_TEST_WORKSHOP_FORMS: '1'
+          POB2_ENGINE_TEST_WORKSHOP_READS: '1'
+          POB2_ENGINE_TEST_TREE_CLASS: '1'
+          POB2_ENGINE_TEST_ATTRIBUTES: '1'
+        run: |
+          mkdir -p "$POB2_UI_HOME"
+          export POB2_LEAGUE_TEST_EXECUTABLE="$POB2_ENGINE_EXECUTABLE"
+          export POB2_NATIVE_TEST_EXECUTABLE="$POB2_ENGINE_EXECUTABLE"
+          if [[ "$PLATFORM" == linux ]]; then
+            export POB2_ENGINE_TEST_EXECUTABLE="$POB2_ENGINE_EXECUTABLE"
+            flutter test --no-pub -r expanded
+          else
+            flutter test --no-pub -r expanded test/{league,game_bundle,game_bundle_import,game_art,game_profile,character_tables,native_planner,resistance_table,components_layout}_test.dart
+          fi
+      - name: Проверить 540 сборок GGG и девять сценариев восхождения через MCP
+        if: runner.os == 'Linux'
+        env:
+          POB2_ENGINE_EXECUTABLE: ${{ github.workspace }}/app/${{ inputs.engine }}
+          POB2_UI_HOME: ${{ runner.temp }}/reference-home
+        run: |
+          export POB2_GAME_DATA="$PWD/assets/ggg/client-data.json"
+          python -B ../engine/tool/reference/scenarios.py "$POB2_GAME_DATA" "$RUNNER_TEMP/cases"
+          python -B ../engine/tool/reference/audit.py "$POB2_ENGINE_EXECUTABLE" "$RUNNER_TEMP/cases" "$RUNNER_TEMP/reports"
+          python -B ../engine/tool/reference/regression.py "$RUNNER_TEMP/reports"
+          python -B ../engine/tool/reference/ascendancy.py "$POB2_ENGINE_EXECUTABLE" "$RUNNER_TEMP/cases"
+          python -B ../engine/tool/reference/check_coverage.py "$POB2_ENGINE_EXECUTABLE" "$RUNNER_TEMP/cases"
+          python -B ../engine/tool/reference/check_numbers.py "$POB2_ENGINE_EXECUTABLE" "$POB2_GAME_DATA"
+      - name: Запустить комплект, сохранить сборку и восстановить профиль
+        run: |
+          if [[ "$PLATFORM" == linux ]]; then
+            xvfb-run -a python -B tool/v2_accept.py "$TARGET"
+          else
+            if [[ "$PLATFORM" == macos ]]; then export TMPDIR=/tmp; fi
+            python -B tool/v2_accept.py "$TARGET"
+          fi
+      - name: Установить комплект и проверить обновление с сохранением профиля
+        run: |
+          if [[ "$PLATFORM" == linux ]]; then
+            xvfb-run -a python -B tool/v2_installer.py "$TARGET"
+          else
+            if [[ "$PLATFORM" == macos ]]; then export TMPDIR=/tmp; fi
+            python -B tool/v2_installer.py "$TARGET"
+          fi
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: pob2-v2-${{ inputs.target }}
+          path: app/build/packages/pob2-*
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true
+
+  publish:
+    needs: build
+    if: github.event_name == 'push' && github.ref_type == 'tag' && !contains(github.ref_name, '-')
+    permissions:
+      contents: write
+      actions: write
+    uses: ./.github/workflows/v2-publish.yml
+    with:
+      tag: ${{ github.ref_name }}
+      source_run: ${{ format('{0}', github.run_id) }}
+      target: ${{ inputs.target }}
